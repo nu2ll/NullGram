@@ -60,8 +60,8 @@ val GSON: Gson = Gson()
 
 const val PLACEHOLDERS = "exteraGramPlaceholders"
 
-private const val DEFAULT_BOT_ID = 8083294286L
-private const val DEFAULT_BOT_NAME = "exteraAuthBot"
+private const val DEFAULT_BOT_ID = 9250695685L
+private const val DEFAULT_BOT_NAME = "Null_GramBot"
 private const val DEFAULT_SECTION_RADIUS_DP = 20
 const val SECTION_RADIUS_MAX_DP = 28
 
@@ -174,28 +174,8 @@ private fun ensureApiBotListener() {
     }
 }
 
-fun getApiBotInfo(): Pair<Long, String> {
-    currentApiBot?.let { return it }
-    synchronized(sync) {
-        currentApiBot?.let { return it }
-        ensureApiBotListener()
-        val botInfo = RemoteUtils.getStringConfigValue(
-            RemoteUtils.EXTERA_API_BOT,
-            "$DEFAULT_BOT_ID:$DEFAULT_BOT_NAME"
-        )
-        try {
-            if (botInfo != null) {
-                val parts = botInfo.split(":", limit = 2)
-                if (parts.size == 2) {
-                    return Pair(parts[0].toLong(), parts[1]).also { currentApiBot = it }
-                }
-            }
-        } catch (e: Exception) {
-            FileLog.e(e)
-        }
-        return Pair(DEFAULT_BOT_ID, DEFAULT_BOT_NAME).also { currentApiBot = it }
-    }
-}
+// the remote config of the original app can override the bot, so it is not read here
+fun getApiBotInfo(): Pair<Long, String> = Pair(DEFAULT_BOT_ID, DEFAULT_BOT_NAME)
 
 const val CONFIG_NAME = "exteraconfig"
 val preferences: SharedPreferences = PreferencesUtils.getPreferences(CONFIG_NAME)
