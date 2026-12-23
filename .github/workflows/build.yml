@@ -27,6 +27,8 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           cache-read-only: false
+          gradle-version: "9.4.1"
+          validate-wrappers: false
 
       - name: Install ccache
         run: sudo apt-get update && sudo apt-get install -y ccache
@@ -78,8 +80,7 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           NDK_CCACHE: /usr/bin/ccache
         run: |
-          chmod +x gradlew
-          ./gradlew :TMessagesProj:assembleFullArm64Debug --build-cache --stacktrace
+          gradle :TMessagesProj:assembleFullArm64Debug --build-cache --stacktrace
           ccache -s
 
       - uses: actions/cache/save@v4
