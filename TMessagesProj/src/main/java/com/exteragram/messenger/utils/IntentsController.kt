@@ -27,7 +27,6 @@ import com.exteragram.messenger.plugins.PluginsController
 import com.exteragram.messenger.pluginsEngine
 import com.exteragram.messenger.pluginsSafeMode
 import com.exteragram.messenger.preferences.MainPreferencesActivity
-import com.exteragram.messenger.preferences.OtherPreferencesActivity
 import com.exteragram.messenger.preferences.utils.SettingsRegistry
 import com.exteragram.messenger.utils.chats.ChatUtils
 import org.telegram.messenger.AndroidUtilities
@@ -75,11 +74,6 @@ object IntentsController {
         "support" to {
             getSafeLastFragment()?.let { fragment ->
                 fragment.showDialog(SupporterBottomSheet(fragment, null, fragment.resourceProvider))
-            }
-        },
-        "donate" to {
-            AndroidUtilities.runOnUIThread {
-                LaunchActivity.instance.presentFragment(OtherPreferencesActivity())
             }
         },
         "emoji" to { uri ->

@@ -50,7 +50,7 @@ object BadgesController {
     private val scope = backgroundScope()
     private val apiBadgeSource: ApiBadgeSource
 
-    private val trustedPluginsCache = CachedRemoteSet(RemoteUtils.TRUSTED_PLUGINS, setOf(2562664432L))
+    private val trustedPluginsCache = CachedRemoteSet(RemoteUtils.TRUSTED_PLUGINS, emptySet())
 
     private const val NAME_PLACEHOLDER = "{name}"
 
