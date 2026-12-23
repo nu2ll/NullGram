@@ -1,1 +1,60 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Android SDK and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;29.0.14206865" > /dev/null
+
+      - name: Write keys
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_HASH: ${{ secrets.APP_HASH }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: |
+          mkdir -p TMessagesProj/config
+          echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/config/exteraGram.jks
+          {
+            echo "APP_ID = $APP_ID"
+            echo "APP_HASH = \"$APP_HASH\""
+            echo "MAPS_V2_API = none"
+            echo "SIGNING_KEY_PASSWORD = $KEY_PASSWORD"
+            echo "SIGNING_KEY_ALIAS = $KEY_ALIAS"
+            echo "SIGNING_KEY_STORE_PASSWORD = $STORE_PASSWORD"
+          } > API_KEYS
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew :TMessagesProj:assembleFullArm64Debug --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: TMessagesProj/build/outputs/apk/**/*.apk
 
