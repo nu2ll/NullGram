@@ -71,6 +71,10 @@ jobs:
           find TMessagesProj/src -path '*/res/values*' -name '*.xml' -print0 |
             xargs -0 perl -pi -e 's{>([^<]*)<}{my $t=$1; $t =~ s/(?<![\w.\/\@])extera(gram)?(?!\w|\.\w)/$1 ? qq(NullGram) : qq(Null)/gie; ">$t<"}ge'
 
+      - name: Replace support username
+        run: |
+          grep -rlI 'exteraOwner' TMessagesProj/src | xargs -r sed -i 's/exteraOwner/NullGramOwner/g'
+
       - name: Build
         env:
           CCACHE_DIR: /home/runner/.cache/ccache
@@ -80,7 +84,7 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           NDK_CCACHE: /usr/bin/ccache
         run: |
-          gradle :TMessagesProj:assembleFullArm64Debug --build-cache --stacktrace
+          gradle :TMessagesProj:assembleFullAfatRelease --build-cache --stacktrace
           ccache -s
 
       - uses: actions/cache/save@v4
