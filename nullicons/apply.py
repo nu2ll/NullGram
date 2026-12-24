@@ -24,7 +24,7 @@ def put(folder, source):
 spec = json.loads((root / "icons.json").read_text())
 icons = spec["icons"]
 # safe to run again after the changes are committed to the repository
-first_run = all(icon["id"] not in ("classic", "extera", "exteraicon") for icon in icons)
+first_run = all(icon["id"] not in ("classic", "extera") for icon in icons)
 
 old_folder = root / "exteragram/classic"
 new_folder = root / "exteragram/extera"
@@ -53,8 +53,8 @@ for icon in icons:
     if icon["id"] == "default":
         icon.pop("titleRes", None)
         icon["title"] = "Null"
-    if icon["id"] in ("classic", "extera", "exteraicon"):
-        icon.update(id="exteraicon", resource="ic_launcher_extera", title="extera")
+    if icon["id"] in ("classic", "extera"):
+        icon.update(id="extera", resource="ic_launcher_extera", title="extera")
         # no description, so the app would show "@author" under the name
         icon.pop("author", None)
     if icon.get("foreground") in ("@mipmap/ic_launcher_foreground", "@mipmap/ic_launcher_classic_foreground"):
