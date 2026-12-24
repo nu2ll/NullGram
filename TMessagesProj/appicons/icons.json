@@ -5,11 +5,17 @@
       "id": "default",
       "resource": "ic_launcher",
       "component": "DefaultIcon",
-      "titleRes": "AppIconDefault",
       "descriptionRes": "AppIconDefaultInfo",
-      "background": "@color/ic_background",
       "round": true,
-      "author": "exteraGram"
+      "author": "exteraGram",
+      "title": "Null"
+    },
+    {
+      "id": "extera",
+      "resource": "ic_launcher_extera",
+      "component": "ClassicIcon",
+      "background": "@color/ic_background",
+      "title": "extera"
     },
     {
       "id": "beta",
@@ -21,7 +27,7 @@
       "id": "winter",
       "titleRes": "AppIconWinter",
       "descriptionRes": "AppIconWinterInfo",
-      "foreground": "@mipmap/ic_launcher_foreground",
+      "foreground": "@mipmap/ic_launcher_extera_foreground",
       "availability": "winter",
       "author": "exteraGram"
     },
@@ -196,7 +202,7 @@
     },
     {
       "id": "google26",
-      "title": "Google ’26",
+      "title": "Google \u201926",
       "background": "@color/white",
       "author": "Slucket"
     }

@@ -12,8 +12,8 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">exteraGram</string>
-    <string name="Preferences">Настройки exteraGram</string>
+    <string name="exteraAppName" translatable="false">NullGram</string>
+    <string name="Preferences">Настройки NullGram</string>
 
     <!-- Главное меню -->
     <string name="Links">Ссылки</string>
@@ -21,10 +21,10 @@
     <string name="Website">Веб-сайт</string>
     <string name="SourceCode">Исходный код</string>
     <string name="Categories">Категории</string>
-    <string name="Developer">**%1$s** является членом команды разработчиков **exteraGram**.</string>
-    <string name="DeveloperCompact">Участник команды разработчиков **exteraGram**.</string>
-    <string name="Supporter">**%1$s** поддержал(а) разработку **exteraGram** и получил(а) уникальный значок.</string>
-    <string name="OfficialChannel">**%1$s** является официальным ресурсом **exteraGram**.</string>
+    <string name="Developer">**%1$s** является членом команды разработчиков **NullGram**.</string>
+    <string name="DeveloperCompact">Участник команды разработчиков **NullGram**.</string>
+    <string name="Supporter">**%1$s** поддержал(а) разработку **NullGram** и получил(а) уникальный значок.</string>
+    <string name="OfficialChannel">**%1$s** является официальным ресурсом **NullGram**.</string>
     <string name="NoSuchSetting">Похоже, что такой настройки пока нет.</string>
     <string name="SettingLinkToSavedMessages">Ссылка на настройку отправлена в **Избранное**.</string>
     <string name="SettingLinkToUser">Ссылка на настройку отправлена **%1$s**.</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">Погода</string>
     <string name="WeatherSettingsInfo">Выберите способ определения местоположения для получения данных о погоде.</string>
     <string name="WeatherLocation">Определение местоположения</string>
-    <string name="WeatherLocationPermissionNo">Для отображения погоды exteraGram требуется доступ к вашей геопозиции.</string>
+    <string name="WeatherLocationPermissionNo">Для отображения погоды NullGram требуется доступ к вашей геопозиции.</string>
     <string name="WeatherLocationPermissionGrant">Предоставить доступ</string>
     <string name="WeatherLocationServicesEnable">Включить геолокацию</string>
     <string name="WeatherPillTopInfo">Настройки виджета погоды для Pill Stack.</string>
@@ -601,7 +601,7 @@
     <string name="UnmuteWithVolumeButtonsInfo">Нажатие кнопки громкости будет включать звук в видео вместо изменения системной громкости.</string>
 
     <!-- Плагины -->
-    <string name="PluginsNotSupported">Установка плагинов доступна только в **Full**-версии **exteraGram**.</string>
+    <string name="PluginsNotSupported">Установка плагинов доступна только в **Full**-версии **NullGram**.</string>
     <string name="Plugins">Плагины</string>
     <string name="PluginsEngine">Система плагинов</string>
     <string name="EnablePluginsEngine">Включить систему плагинов</string>
@@ -623,7 +623,7 @@
     <string name="PluginCatalogGitRepository">Git-репозиторий</string>
     <string name="PluginCatalogGitLinkHint">github.com/user/repo</string>
     <string name="PluginCatalogGitLoadFailed">Не удалось загрузить репозиторий. Проверьте ссылку и попробуйте ещё раз.</string>
-    <string name="PluginCatalogGitUnsupported">Для этого репозитория нужна более новая версия exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Для этого репозитория нужна более новая версия NullGram.</string>
     <string name="PluginCatalogOpenRepository">Открыть репозиторий</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** добавлен в репозитории.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** удалён из репозиториев.</string>
@@ -960,8 +960,8 @@
     <string name="AnalyticsInfo">Когда эти опции включены, данные об устройстве собираются и отправляются в Google Analytics и Crashlytics, что позволяет нам вести статистику использования и отслеживать ошибки в приложении. \n\nОднако если опции выключены, сбор данных прекращается, а отправленные данные мгновенно удаляются.</string>
     <string name="DeleteAccount">Удалить аккаунт</string>
     <string name="ResetSettings">Сбросить настройки</string>
-    <string name="ResetPreferences">Настройки **exteraGram** были сброшены.</string>
-    <string name="ResetPreferencesInfo">Вы уверены, что хотите сбросить **все** настройки exteraGram до стандартных?</string>
+    <string name="ResetPreferences">Настройки **NullGram** были сброшены.</string>
+    <string name="ResetPreferencesInfo">Вы уверены, что хотите сбросить **все** настройки NullGram до стандартных?</string>
 
     <!-- Вход и QR -->
     <string name="LoginQrTitle">Вход по QR-коду</string>
@@ -974,7 +974,7 @@
 
     <!-- Блокировщик рекламы -->
     <string name="PageBlocked">Страница заблокирована</string>
-    <string name="PageBlockedDescription">exteraGram предотвратил загрузку следующей страницы:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram предотвратил загрузку следующей страницы:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Назад</string>
     <string name="BlockAds">Блокировка рекламы</string>
     <string name="BlockedRequests_one">%1$d заблокировано</string>
@@ -1106,7 +1106,7 @@
     <string name="MakeDonation">Сделать пожертвование</string>
     <string name="DonateApp">Карта, СБП или криптовалюта</string>
     <string name="DonateAppInfo">Оплатите %1$s картой, по СБП или криптовалютой.</string>
-    <string name="SupportBannerTitle">Поддержите exteraGram</string>
+    <string name="SupportBannerTitle">Поддержите NullGram</string>
     <string name="SupportBannerInfo">Получите номерной значок и другие бонусы.</string>
     <string name="SupportBannerButton">Поддержать</string>
     <string name="SupportBannerBadge">Ваш значок — %1$s.</string>
@@ -1116,18 +1116,18 @@
     <string name="SupporterCustomBadgeChoose">Выберите свой значок</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Сразу после оплаты нажмите на значок в профиле, чтобы выбрать любой эмодзи и подпись.</string>
     <string name="DonationIssues">Проблемы с оплатой</string>
-    <string name="DonationIssuesInfo">Если значок не появился, напишите **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Если значок не появился, напишите **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Ваш значок</string>
     <string name="SupporterBadgeEditInfo">Нажмите на значок, чтобы выбрать любой эмодзи.</string>
     <string name="SupporterBadgeCaptionInfo">Подпись видят все, кто нажмёт на ваш значок. {name} заменяется вашим именем, поддерживаются **жирный**, [ссылки](url) и @username.</string>
     <string name="SupporterBadgeReset">Сбросить значок</string>
     <string name="SupporterBadgeName">Стрелка %1$s</string>
     <string name="SupporterBadgeNameCustom">Значок %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** поддерживает exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** поддерживает NullGram</string>
     <string name="SupporterOtherSubtitle">Поддержавшие получают:</string>
     <string name="SupporterHowToGet">Как получить</string>
     <string name="SupporterPerkBadge">Номерной значок</string>
-    <string name="SupporterPerkBadgeInfo">Значок с вашим номером рядом с именем, его видят все в exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Значок с вашим номером рядом с именем, его видят все в NullGram.</string>
     <string name="SupporterPerkNowPlaying">Сейчас играет</string>
     <string name="SupporterPerkNowPlayingInfo">Показывайте в профиле трек, который играет в Last.fm или stats.fm.</string>
     <string name="SupporterPerkRegDate">Даты регистрации</string>
@@ -1157,7 +1157,7 @@
     <string name="BoostyPeopleCount_few">%1$d человека</string>
     <string name="BoostyPeopleCount_many">%1$d человек</string>
     <string name="BoostyPeopleCount_other">%1$d человек</string>
-    <string name="BoostyInfo">Активно поддерживают **exteraGram** на **Boosty**.</string>
+    <string name="BoostyInfo">Активно поддерживают **NullGram** на **Boosty**.</string>
     <string name="BoostyInfo2">Спасибо за вашу поддержку!</string>
 
     <!-- Контекстное меню кнопок бота -->
@@ -1180,7 +1180,7 @@
     <string name="EmojiSavedHint">Эмодзи сохранён в галерею.</string>
     <string name="GifGallerySavedHint">GIF сохранена в галерею.</string>
     <string name="MutualContactInfo">Этот контакт является взаимным.</string>
-    <string name="LocalPremiumEmojiHint">У вас нет подписки **Telegram Premium**, поэтому этот эмодзи будут видеть только пользователи **exteraGram**.</string>
+    <string name="LocalPremiumEmojiHint">У вас нет подписки **Telegram Premium**, поэтому этот эмодзи будут видеть только пользователи **NullGram**.</string>
 
     <!-- Main Tabs -->
     <string name="HideContactsTab">Скрыть вкладку «Контакты»</string>
