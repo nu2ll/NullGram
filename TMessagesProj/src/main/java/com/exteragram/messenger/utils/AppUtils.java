@@ -298,19 +298,6 @@ public class AppUtils {
 
         builder.append(BuildVars.BUILD_VERSION_STRING);
 
-        try {
-            PackageInfo info = ApplicationLoader.applicationContext
-                    .getPackageManager()
-                    .getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-            builder.append(" (").append(PackageInfoCompat.getLongVersionCode(info)).append(")");
-        } catch (PackageManager.NameNotFoundException e) {
-            FileLog.e(e);
-        }
-
-        if (AppUtils.isAppModified()) {
-            builder.append("\nbased on @exteraGram");
-        }
-
         return builder.toString();
     }
 

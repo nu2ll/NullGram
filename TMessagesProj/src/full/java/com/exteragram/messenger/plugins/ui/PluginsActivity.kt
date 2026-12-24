@@ -232,7 +232,7 @@ class PluginsActivity : BasePreferencesActivity(), NotificationCenter.Notificati
                             "100_100"
                         )
                     localEmptyView.setTitle(LocaleController.getString(R.string.PluginsEmptyTitle))
-                    localEmptyView.setText(LocaleUtils.formatWithUsernames(LocaleController.getString(R.string.PluginsEmptyInfo)))
+                    localEmptyView.setText(LocaleUtils.formatWithUsernames(LocaleController.getString(R.string.PluginsEmptyInfo).replace("@exteraPlugins", "@Null_Plugins")))
                     localEmptyView.setButton(LocaleController.getString(R.string.PluginCatalogOpen), ::openCatalog)
                     localEmptyView.tag = 2
                 }

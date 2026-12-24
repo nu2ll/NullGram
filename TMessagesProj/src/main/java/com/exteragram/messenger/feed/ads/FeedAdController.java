@@ -36,8 +36,8 @@ import java.util.Set;
 
 public final class FeedAdController {
 
-    private static final long AD_CHANNEL_ID = 3514621311L;
-    private static final String AD_CHANNEL_USERNAME = "exteraFeedAds";
+    private static final long AD_CHANNEL_ID = 0L;
+    private static final String AD_CHANNEL_USERNAME = "NullFeedAds";
     private static final int HISTORY_LIMIT = 75;
     private static final long REFRESH_TTL_MS = 30 * 60 * 1000L;
     private static final long RETRY_TTL_MS = 60 * 1000L;

@@ -57,7 +57,7 @@ public class RemoteUtils {
             DONATES_TON_MARKUP_PERCENT = "donates_ton_markup_percent",
             TRUSTED_PLUGINS = "trusted_plugins",
             SEARCH_BOT = "search_bot",
-            EXTERA_API_BOT = "extera_api_bot",
+            EXTERA_API_BOT = "null_api_bot",
             SEPARATE_MUSIC_STYLES = "separate_music_styles",
             PREFERENCES_PREVIEW_STYLE = "preferences_preview_style",
             SUPPORTERS_CHANNEL_LINK = "supporters_channel_link";

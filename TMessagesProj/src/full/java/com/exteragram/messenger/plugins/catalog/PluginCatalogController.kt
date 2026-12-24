@@ -876,7 +876,7 @@ class PluginCatalogController private constructor(private val account: Int) :
     }
 
     companion object {
-        const val TRUSTED_FOLDER_SLUG = "pPhOtEq00KhjYTc6"
+        const val TRUSTED_FOLDER_SLUG = "wFzhbbNrLUI1Njdk"
         const val ALL_REPOSITORIES = 0L
 
         const val ADD_OK = 0

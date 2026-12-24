@@ -80,6 +80,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         headerSettingsCell = HeaderSettingsCell(context)
         fragmentView = super.createView(context)
         if (parentLayout?.isRightLayout == true) actionBar.setBackButtonImage(R.drawable.ic_ab_close)
+        requestCommunity()
         return fragmentView
     }
 
@@ -92,6 +93,20 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(uButton(PreferenceItem.CHATS_CATEGORY, getString(R.string.SearchAllChatsShort), R.drawable.msg_discussion, linkAlias = "chats"))
         items.addIf(PluginsController.isPluginEngineSupported(), uButton(PreferenceItem.PLUGINS_CATEGORY, getString(R.string.Plugins), R.drawable.msg_plugins, linkAlias = "plugins"))
         items.add(UItem.asShadow())
+
+        items.add(UItem.asHeader(getString(R.string.Links)))
+        val community = findCommunity()
+        val linkedPeers = community?.let { messagesController.getChatFull(it.id)?.linked_peers }
+        val chat = community ?: findChannel()
+        val title = chat?.title ?: getString(R.string.exteraAppName)
+        val subtitle = if (linkedPeers.isNullOrEmpty()) "@$CHANNEL_USERNAME · @$FORUM_USERNAME" else formatPluralString("CommunityWithChats", linkedPeers.size)
+        items.add(
+            CommunityCardCell.Factory.of(PreferenceItem.COMMUNITY.id, chat, title, subtitle)
+                .setLinkAlias("community", this)
+                .setLinkAlias("channel", this)
+                .setLinkAlias("chat", this)
+        )
+        items.add(UItem.asShadow())
     }
 
     override fun onClick(item: UItem, view: View, position: Int, x: Float, y: Float) {
@@ -100,10 +115,10 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         when (clickedItem) {
             PreferenceItem.HEADER_CELL -> if (!BuildVars.PM_BUILD) (parentActivity as? LaunchActivity)?.checkAppUpdate(true)
             PreferenceItem.GENERAL_CATEGORY -> presentFragment(GeneralPreferencesActivity())
-            PreferenceItem.OTHER_CATEGORY -> Unit
             PreferenceItem.APPEARANCE_CATEGORY -> presentFragment(AppearancePreferencesActivity())
             PreferenceItem.CHATS_CATEGORY -> presentFragment(ChatsPreferencesActivity())
             PreferenceItem.PLUGINS_CATEGORY -> presentFragment(PluginsActivity())
+            PreferenceItem.OTHER_CATEGORY -> Unit
             PreferenceItem.CHANNEL -> messagesController.openByUserName(CHANNEL_USERNAME, this, 1)
             PreferenceItem.FORUM -> messagesController.openByUserName(FORUM_USERNAME, this, 1)
             PreferenceItem.COMMUNITY -> {
@@ -202,8 +217,8 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         topInset + ActionBar.getCurrentActionBarHeight() - AndroidUtilities.dp(20f)
 
     private companion object {
-        const val CHANNEL_USERNAME = "exteraGram"
-        const val FORUM_USERNAME = "exteraForum"
-        const val COMMUNITY_SOURCE_USERNAME = "exteraDevLog"
+        const val CHANNEL_USERNAME = "NullGramNews"
+        const val FORUM_USERNAME = "NullGramForum"
+        const val COMMUNITY_SOURCE_USERNAME = "NullDevLog"
     }
 }
