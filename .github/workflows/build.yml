@@ -3,6 +3,9 @@ name: Build APK
 on:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -74,6 +77,20 @@ jobs:
       - name: Replace support username
         run: |
           grep -rlI 'exteraOwner' TMessagesProj/src | xargs -r sed -i 's/exteraOwner/NullGramOwner/g'
+
+      - name: Apply NullGram icons
+        run: |
+          sudo apt-get install -y webp librsvg2-bin
+          python3 nullicons/apply.py
+          gradle :TMessagesProj:generateAppIcons
+          # only the icon files: the keystore and other build edits must never be committed
+          git add TMessagesProj/appicons TMessagesProj/src/main/res-appicons \
+            TMessagesProj/src/main/AndroidManifest-appicons.xml \
+            TMessagesProj/src/main/java/com/exteragram/messenger/appicons/GeneratedAppIcons.java
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Apply NullGram icons"
+            git push
+          fi
 
       - name: Build
         env:
