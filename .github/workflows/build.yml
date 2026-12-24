@@ -2,6 +2,22 @@ name: Build APK
 
 on:
   workflow_dispatch:
+    inputs:
+      edition:
+        description: "Edition (full = with plugins, lite = without plugins)"
+        type: choice
+        options: [full, lite]
+        default: full
+      abi:
+        description: "Architecture (x86 and x64: lite only, beta: Debug only)"
+        type: choice
+        options: [arm64, armv7, afat, beta, x86, x64]
+        default: arm64
+      build_type:
+        description: "Build type"
+        type: choice
+        options: [Release, Debug]
+        default: Release
 
 permissions:
   contents: write
@@ -11,6 +27,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
+      - name: Check selected variant
+        if: inputs.edition == 'full' && (inputs.abi == 'x86' || inputs.abi == 'x64')
+        run: |
+          echo "::error::full only supports armv7, arm64, afat and beta. Choose lite for x86/x64."
+          exit 1
+
+      - name: Check beta build type
+        if: inputs.abi == 'beta' && inputs.build_type != 'Debug'
+        run: |
+          echo "::error::beta only builds as Debug. Choose build_type = Debug."
+          exit 1
+
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
 
@@ -74,6 +102,11 @@ jobs:
           find TMessagesProj/src -path '*/res/values*' -name '*.xml' -print0 |
             xargs -0 perl -pi -e 's{>([^<]*)<}{my $t=$1; $t =~ s/(?<![\w.\/\@])extera(gram)?(?!\w|\.\w)/$1 ? qq(NullGram) : qq(Null)/gie; ">$t<"}ge'
 
+      - name: Replace session name
+        run: |
+          ui=TMessagesProj/src/main/java/org/telegram/ui
+          sed -i 's/app_name\.toLowerCase()\.contains("exteragram")/app_name.toLowerCase().contains("nullgram")/g' "$ui/Cells/SessionCell.java" "$ui/SessionBottomSheet.java"
+
       - name: Replace support username
         run: |
           grep -rlI 'exteraOwner' TMessagesProj/src | xargs -r sed -i 's/exteraOwner/NullGramOwner/g'
@@ -96,6 +129,9 @@ jobs:
 
       - name: Build
         env:
+          EDITION: ${{ inputs.edition }}
+          ABI: ${{ inputs.abi }}
+          BUILD_TYPE: ${{ inputs.build_type }}
           CCACHE_DIR: /home/runner/.cache/ccache
           CCACHE_MAXSIZE: 2G
           CCACHE_COMPILERCHECK: content
@@ -103,8 +139,18 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           NDK_CCACHE: /usr/bin/ccache
         run: |
-          gradle :TMessagesProj:assembleFullAfatRelease --build-cache --stacktrace
+          gradle ":TMessagesProj:assemble${EDITION^}${ABI^}${BUILD_TYPE}" --build-cache --stacktrace
           ccache -s
+
+      - name: Rename APK to NullGram
+        run: |
+          find TMessagesProj/build/outputs/apk -name '*.apk' -print0 |
+            while IFS= read -r -d '' apk; do
+              name=$(basename "$apk")
+              new=$(echo "$name" | sed 's/exteragram/NullGram/Ig; s/extera/Null/Ig')
+              if [ "$name" != "$new" ]; then mv "$apk" "$(dirname "$apk")/$new"; fi
+              echo "APK: $new"
+            done
 
       - uses: actions/cache/save@v4
         if: always()
@@ -114,5 +160,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: apk
+          name: NullGram-${{ inputs.edition }}-${{ inputs.abi }}-${{ inputs.build_type }}
           path: TMessagesProj/build/outputs/apk/**/*.apk
