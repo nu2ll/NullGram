@@ -53,10 +53,20 @@ for icon in icons:
     if icon["id"] == "default":
         icon.pop("titleRes", None)
         icon["title"] = "Null"
+        icon["descriptionRes"] = "AppIconNullInfo"
     if icon["id"] in ("classic", "extera"):
         icon.update(id="extera", resource="ic_launcher_extera", title="extera")
-        # no description, so the app would show "@author" under the name
+        # the original description belongs to the original artwork, still translated
+        icon["descriptionRes"] = "AppIconDefaultInfo"
         icon.pop("author", None)
     if icon.get("foreground") in ("@mipmap/ic_launcher_foreground", "@mipmap/ic_launcher_classic_foreground"):
         icon["foreground"] = "@mipmap/ic_launcher_extera_foreground"
 (root / "icons.json").write_text(json.dumps(spec, indent=2))
+
+# only in values/ and not translatable, so every language shows the same text
+(Path("TMessagesProj/src/main/res/values") / "nullgram_strings.xml").write_text(
+    '<?xml version="1.0" encoding="utf-8"?>\n'
+    "<resources>\n"
+    '    <string name="AppIconNullInfo" translatable="false">Nothing but Null</string>\n'
+    "</resources>\n"
+)
