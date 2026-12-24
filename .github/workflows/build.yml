@@ -3,21 +3,29 @@ name: Build APK
 on:
   workflow_dispatch:
     inputs:
-      edition:
-        description: "Edition (full = with plugins, lite = without plugins)"
+      variant:
+        description: "Build variant"
         type: choice
-        options: [full, lite]
-        default: full
-      abi:
-        description: "Architecture (x86 and x64: lite only, beta: Debug only)"
-        type: choice
-        options: [arm64, armv7, afat, beta, x86, x64]
-        default: arm64
-      build_type:
-        description: "Build type"
-        type: choice
-        options: [Release, Debug]
-        default: Release
+        default: FullArm64Release
+        options:
+          - FullArm64Release
+          - FullArm64Debug
+          - FullArmv7Release
+          - FullArmv7Debug
+          - FullAfatRelease
+          - FullAfatDebug
+          - FullBetaDebug
+          - LiteArm64Release
+          - LiteArm64Debug
+          - LiteArmv7Release
+          - LiteArmv7Debug
+          - LiteAfatRelease
+          - LiteAfatDebug
+          - LiteX86Release
+          - LiteX86Debug
+          - LiteX64Release
+          - LiteX64Debug
+          - LiteBetaDebug
 
 permissions:
   contents: write
@@ -27,18 +35,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
-      - name: Check selected variant
-        if: inputs.edition == 'full' && (inputs.abi == 'x86' || inputs.abi == 'x64')
-        run: |
-          echo "::error::full only supports armv7, arm64, afat and beta. Choose lite for x86/x64."
-          exit 1
-
-      - name: Check beta build type
-        if: inputs.abi == 'beta' && inputs.build_type != 'Debug'
-        run: |
-          echo "::error::beta only builds as Debug. Choose build_type = Debug."
-          exit 1
-
       - name: Free disk space
         run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
 
@@ -129,9 +125,7 @@ jobs:
 
       - name: Build
         env:
-          EDITION: ${{ inputs.edition }}
-          ABI: ${{ inputs.abi }}
-          BUILD_TYPE: ${{ inputs.build_type }}
+          VARIANT: ${{ inputs.variant }}
           CCACHE_DIR: /home/runner/.cache/ccache
           CCACHE_MAXSIZE: 2G
           CCACHE_COMPILERCHECK: content
@@ -139,7 +133,7 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           NDK_CCACHE: /usr/bin/ccache
         run: |
-          gradle ":TMessagesProj:assemble${EDITION^}${ABI^}${BUILD_TYPE}" --build-cache --stacktrace
+          gradle ":TMessagesProj:assemble${VARIANT}" --build-cache --stacktrace
           ccache -s
 
       - name: Rename APK to NullGram
@@ -160,5 +154,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: NullGram-${{ inputs.edition }}-${{ inputs.abi }}-${{ inputs.build_type }}
+          name: NullGram-${{ inputs.variant }}
           path: TMessagesProj/build/outputs/apk/**/*.apk
