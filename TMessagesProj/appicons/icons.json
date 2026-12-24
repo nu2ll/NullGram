@@ -5,7 +5,7 @@
       "id": "default",
       "resource": "ic_launcher",
       "component": "DefaultIcon",
-      "descriptionRes": "AppIconDefaultInfo",
+      "descriptionRes": "AppIconNullInfo",
       "round": true,
       "author": "exteraGram",
       "title": "Null"
@@ -15,7 +15,8 @@
       "resource": "ic_launcher_extera",
       "component": "ClassicIcon",
       "background": "@color/ic_background",
-      "title": "extera"
+      "title": "extera",
+      "descriptionRes": "AppIconDefaultInfo"
     },
     {
       "id": "beta",

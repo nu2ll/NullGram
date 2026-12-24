@@ -10,8 +10,8 @@ public final class GeneratedAppIcons {
 
     public static AppIcon[] create() {
         return new AppIcon[]{
-            AppIcon.of("default", "com.nullgram.messenger.DefaultIcon", "always", 0, "Null", R.string.AppIconDefaultInfo, null, 0, "exteraGram", null, R.mipmap.ic_launcher_background, false, R.mipmap.ic_launcher_foreground, R.drawable.ic_monochrome),
-            AppIcon.of("extera", "com.nullgram.messenger.ClassicIcon", "always", 0, "extera", 0, null, 0, null, null, R.color.ic_background, true, R.mipmap.ic_launcher_extera_foreground, R.drawable.ic_monochrome),
+            AppIcon.of("default", "com.nullgram.messenger.DefaultIcon", "always", 0, "Null", R.string.AppIconNullInfo, null, 0, "exteraGram", null, R.mipmap.ic_launcher_background, false, R.mipmap.ic_launcher_foreground, R.drawable.ic_monochrome),
+            AppIcon.of("extera", "com.nullgram.messenger.ClassicIcon", "always", 0, "extera", R.string.AppIconDefaultInfo, null, 0, null, null, R.color.ic_background, true, R.mipmap.ic_launcher_extera_foreground, R.drawable.ic_monochrome),
             AppIcon.of("winter", "com.nullgram.messenger.WinterIcon", "winter", R.string.AppIconWinter, null, R.string.AppIconWinterInfo, null, 0, "exteraGram", null, R.mipmap.ic_launcher_winter_background, false, R.mipmap.ic_launcher_extera_foreground, R.drawable.ic_monochrome),
             AppIcon.of("monet", "com.nullgram.messenger.MonetIcon", "monet", R.string.AppIconMonet, null, R.string.AppIconMonetInfo, null, 0, "exteraGram", null, R.color.ic_background_monet, true, R.drawable.ic_foreground_monet, 0),
             AppIcon.of("orbit", "com.nullgram.messenger.OrbitIcon", "always", R.string.AppIconOrbit, null, R.string.AppIconOrbitInfo, null, 0, "exteraGram", null, R.color.ic_background, true, R.mipmap.ic_launcher_orbit_foreground, R.drawable.ic_monochrome_orbit),
