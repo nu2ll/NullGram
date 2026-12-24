@@ -2,6 +2,30 @@ name: Build APK
 
 on:
   workflow_dispatch:
+    inputs:
+      variant:
+        description: "Build variant"
+        type: choice
+        default: FullArm64Release
+        options:
+          - FullArm64Release
+          - FullArm64Debug
+          - FullArmv7Release
+          - FullArmv7Debug
+          - FullAfatRelease
+          - FullAfatDebug
+          - FullBetaDebug
+          - LiteArm64Release
+          - LiteArm64Debug
+          - LiteArmv7Release
+          - LiteArmv7Debug
+          - LiteAfatRelease
+          - LiteAfatDebug
+          - LiteX86Release
+          - LiteX86Debug
+          - LiteX64Release
+          - LiteX64Debug
+          - LiteBetaDebug
 
 permissions:
   contents: write
@@ -74,6 +98,11 @@ jobs:
           find TMessagesProj/src -path '*/res/values*' -name '*.xml' -print0 |
             xargs -0 perl -pi -e 's{>([^<]*)<}{my $t=$1; $t =~ s/(?<![\w.\/\@])extera(gram)?(?!\w|\.\w)/$1 ? qq(NullGram) : qq(Null)/gie; ">$t<"}ge'
 
+      - name: Replace session name
+        run: |
+          ui=TMessagesProj/src/main/java/org/telegram/ui
+          sed -i 's/app_name\.toLowerCase()\.contains("exteragram")/app_name.toLowerCase().contains("nullgram")/g' "$ui/Cells/SessionCell.java" "$ui/SessionBottomSheet.java"
+
       - name: Replace support username
         run: |
           grep -rlI 'exteraOwner' TMessagesProj/src | xargs -r sed -i 's/exteraOwner/NullGramOwner/g'
@@ -83,11 +112,9 @@ jobs:
           sudo apt-get install -y webp librsvg2-bin
           python3 nullicons/apply.py
           gradle :TMessagesProj:generateAppIcons
-          # only the icon files: the keystore and other build edits must never be committed
           git add TMessagesProj/appicons TMessagesProj/src/main/res-appicons \
             TMessagesProj/src/main/AndroidManifest-appicons.xml \
             TMessagesProj/src/main/java/com/exteragram/messenger/appicons/GeneratedAppIcons.java
-          # renamed texts and support username: modified tracked files under src only
           git add -u TMessagesProj/src
           if ! git diff --cached --quiet; then
             git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Apply NullGram branding"
@@ -96,6 +123,7 @@ jobs:
 
       - name: Build
         env:
+          VARIANT: ${{ inputs.variant }}
           CCACHE_DIR: /home/runner/.cache/ccache
           CCACHE_MAXSIZE: 2G
           CCACHE_COMPILERCHECK: content
@@ -103,8 +131,18 @@ jobs:
           CMAKE_CXX_COMPILER_LAUNCHER: ccache
           NDK_CCACHE: /usr/bin/ccache
         run: |
-          gradle :TMessagesProj:assembleFullAfatRelease --build-cache --stacktrace
+          gradle ":TMessagesProj:assemble${VARIANT}" --build-cache --stacktrace
           ccache -s
+
+      - name: Rename APK to NullGram
+        run: |
+          find TMessagesProj/build/outputs/apk -name '*.apk' -print0 |
+            while IFS= read -r -d '' apk; do
+              name=$(basename "$apk")
+              new=$(echo "$name" | sed 's/exteragram/NullGram/Ig; s/extera/Null/Ig')
+              if [ "$name" != "$new" ]; then mv "$apk" "$(dirname "$apk")/$new"; fi
+              echo "APK: $new"
+            done
 
       - uses: actions/cache/save@v4
         if: always()
@@ -114,5 +152,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: apk
+          name: NullGram-${{ inputs.variant }}
           path: TMessagesProj/build/outputs/apk/**/*.apk

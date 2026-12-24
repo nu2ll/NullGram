@@ -345,7 +345,6 @@ async function command(message, env) {
   } else if (name === "remove") {
     target.deleted = true;
   } else if (name === "restore") {
-    // a removed profile may hold a number that was given to someone else since
     if (list.some((p) => p !== target && !p.deleted && p.number === target.number)) {
       target.number = Math.max(0, ...list.map((p) => p.number || 0)) + 1;
     }
