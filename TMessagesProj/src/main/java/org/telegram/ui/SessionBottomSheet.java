@@ -379,7 +379,7 @@ public class SessionBottomSheet extends BottomSheet {
                 colorKey2 = Theme.key_avatar_background2Pink;
             }
         }
-        boolean isExtera = session.app_name.toLowerCase().contains("exteragram");
+        boolean isExtera = session.app_name.toLowerCase().contains("nullgram");
         if (isExtera) {
             imageView.setBackground(Theme.createCircleDrawable(dp(42), 0xFF0A0A0A));
         } else {
