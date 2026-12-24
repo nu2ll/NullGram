@@ -1,0 +1,118 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          gradle-version: "9.4.1"
+          validate-wrappers: false
+
+      - name: Install ccache
+        run: sudo apt-get update && sudo apt-get install -y ccache
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ github.run_id }}
+          restore-keys: ccache-
+
+      - name: Install Android SDK and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;29.0.14206865" > /dev/null
+
+      - name: Write keys
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_HASH: ${{ secrets.APP_HASH }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+        run: |
+          for name in APP_ID APP_HASH KEYSTORE_B64 KEY_ALIAS KEY_PASSWORD STORE_PASSWORD; do
+            if [ -z "${!name}" ]; then echo "::error::Secret $name is empty"; exit 1; fi
+          done
+          mkdir -p TMessagesProj/config
+          echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/config/exteraGram.jks
+          {
+            echo "APP_ID = $APP_ID"
+            echo "APP_HASH = \"$APP_HASH\""
+            echo "MAPS_V2_API = none"
+            echo "SIGNING_KEY_PASSWORD = $KEY_PASSWORD"
+            echo "SIGNING_KEY_ALIAS = $KEY_ALIAS"
+            echo "SIGNING_KEY_STORE_PASSWORD = $STORE_PASSWORD"
+          } > API_KEYS
+
+      - name: Rename app texts
+        run: |
+          find TMessagesProj/src -path '*/res/values*' -name '*.xml' -print0 |
+            xargs -0 perl -pi -e 's{>([^<]*)<}{my $t=$1; $t =~ s/(?<![\w.\/\@])extera(gram)?(?!\w|\.\w)/$1 ? qq(NullGram) : qq(Null)/gie; ">$t<"}ge'
+
+      - name: Replace support username
+        run: |
+          grep -rlI 'exteraOwner' TMessagesProj/src | xargs -r sed -i 's/exteraOwner/NullGramOwner/g'
+
+      - name: Apply NullGram icons
+        run: |
+          sudo apt-get install -y webp librsvg2-bin
+          python3 nullicons/apply.py
+          gradle :TMessagesProj:generateAppIcons
+          # only the icon files: the keystore and other build edits must never be committed
+          git add TMessagesProj/appicons TMessagesProj/src/main/res-appicons \
+            TMessagesProj/src/main/AndroidManifest-appicons.xml \
+            TMessagesProj/src/main/java/com/exteragram/messenger/appicons/GeneratedAppIcons.java
+          # renamed texts and support username: modified tracked files under src only
+          git add -u TMessagesProj/src
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Apply NullGram branding"
+            git push
+          fi
+
+      - name: Build
+        env:
+          CCACHE_DIR: /home/runner/.cache/ccache
+          CCACHE_MAXSIZE: 2G
+          CCACHE_COMPILERCHECK: content
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          NDK_CCACHE: /usr/bin/ccache
+        run: |
+          gradle :TMessagesProj:assembleFullAfatRelease --build-cache --stacktrace
+          ccache -s
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ github.run_id }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: TMessagesProj/build/outputs/apk/**/*.apk
