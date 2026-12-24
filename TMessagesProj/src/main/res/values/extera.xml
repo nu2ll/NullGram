@@ -1460,4 +1460,5 @@
     <string name="MessageExportStickerToSavedMessages">Sticker sent to **Saved Messages**.</string>
     <string name="MessageExportStickerToUser">Sticker sent to **%1$s**.</string>
     <string name="MessageExportStickerToChats">Sticker sent to **%1$s**.</string>
+    <string name="AppIconNullInfo" translatable="false">Nothing but Null</string>
 </resources>

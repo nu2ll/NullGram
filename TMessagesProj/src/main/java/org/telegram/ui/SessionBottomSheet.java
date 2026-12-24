@@ -381,7 +381,7 @@ public class SessionBottomSheet extends BottomSheet {
         }
         boolean isExtera = session.app_name.toLowerCase().contains("exteragram");
         if (isExtera) {
-            imageView.setBackground(Theme.createCircleDrawable(dp(42), ContextCompat.getColor(ApplicationLoader.applicationContext, R.color.ic_background)));
+            imageView.setBackground(Theme.createCircleDrawable(dp(42), 0xFF0A0A0A));
         } else {
             imageView.setBackground(new SessionCell.CircleGradientDrawable(AndroidUtilities.dp(42), Theme.getColor(colorKey), Theme.getColor(colorKey2)));
         }

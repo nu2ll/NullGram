@@ -852,7 +852,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, Theme.isCurrentThemeMonet() ? R.drawable.ic_foreground_solid : R.drawable.ic_foreground, getString(R.string.Preferences)));
+        items.add(SettingCell.Factory.of(-1, 0xFF0A0A0A, 0xFF0A0A0A, Theme.isCurrentThemeMonet() ? R.drawable.ic_foreground_solid : R.drawable.ic_foreground, getString(R.string.Preferences)));
 
         items.add(UItem.asShadow(null));
 
@@ -1411,7 +1411,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
             var shouldApplyMonet = Theme.isCurrentThemeMonet();
             var monetColor = Theme.getColor(Theme.key_chats_actionIcon);
-            if (hasBackground) {
+            if (hasBackground && !Integer.valueOf(R.drawable.ic_foreground).equals(iconView.getTag())) {
                 iconView.setColorFilter(shouldApplyMonet ? monetColor : Color.WHITE, PorterDuff.Mode.SRC_IN);
             } else {
                 iconView.clearColorFilter();
@@ -1440,6 +1440,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
             iconBackground.setColor(iconColorTop, iconColorBottom);
             iconView.setImageResource(icon);
+            iconView.setTag(icon);
             titleView.setText(title);
             subtitleView.setVisibility((twoLines = !TextUtils.isEmpty(subtitle)) ? View.VISIBLE : View.GONE);
             subtitleView.setText(subtitle);
