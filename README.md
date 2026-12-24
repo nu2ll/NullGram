@@ -93,6 +93,7 @@ exteraGram are translated on [Crowdin](https://crowdin.com/project/exteralocales
 - [Catogram](https://github.com/Catogram/Catogram)
 - [Nekogram](https://gitlab.com/Nekogram/Nekogram)
 - [OwlGram](https://github.com/OwlGramDev/OwlGram)
+- [extragram](https://github.com/OwlGramDev/OwlGram)
 
 ## License
 
