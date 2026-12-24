@@ -93,9 +93,4 @@ exteraGram are translated on [Crowdin](https://crowdin.com/project/exteralocales
 - [Catogram](https://github.com/Catogram/Catogram)
 - [Nekogram](https://gitlab.com/Nekogram/Nekogram)
 - [OwlGram](https://github.com/OwlGramDev/OwlGram)
-- [extragram](https://github.com/OwlGramDev/OwlGram)
-
-## License
-
-[GNU General Public License v3.0 or later](LICENSE), with [additional terms](ADDITIONAL_TERMS.md)
-about attribution and the use of the exteraGram name and logo.
+- [exteraGram](https://github.com/exteraSquad/exteraGram)
