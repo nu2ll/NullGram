@@ -1,0 +1,211 @@
+import json
+import urllib.error
+import urllib.request
+
+from android_utils import run_on_ui_thread
+from base_plugin import BasePlugin
+from com.exteragram.messenger import ExteraConfig
+from com.exteragram.messenger.api import ApiController
+from client_utils import (get_last_fragment, get_messages_controller, get_user_config,
+                          run_on_queue, send_request, send_text)
+from org.telegram.tgnet import TLRPC
+from ui.alert import AlertDialogBuilder
+from ui.settings import Divider, Header, Input, Switch, Text
+
+__id__ = "nullgram_tester"
+__name__ = "NullGram Server Tester"
+__description__ = "تست سرور و ربات NullGram قبل از کامپایل"
+__author__ = "NullGram"
+__version__ = "1.2"
+__icon__ = "exteraPlugins/1"
+
+SYNC_DELAY_MS = 5000
+
+
+def show(title, text):
+    def ui():
+        fragment = get_last_fragment()
+        if not fragment or not fragment.getParentActivity():
+            return
+        builder = AlertDialogBuilder(fragment.getParentActivity())
+        builder.set_title(title)
+        builder.set_message(text[:3500])
+        builder.set_positive_button("OK", None)
+        builder.show()
+    run_on_ui_thread(ui)
+
+
+class NullGramTester(BasePlugin):
+
+    sync_run = 0
+
+    def on_plugin_load(self):
+        if self.get_setting("auto_sync", True):
+            self.start_sync()
+
+    def on_plugin_unload(self):
+        self.stop_sync()
+
+    def start_sync(self):
+        self.sync_run += 1
+        self.sync_loop(self.sync_run)
+
+    def stop_sync(self):
+        self.sync_run += 1
+
+    def sync_loop(self, run):
+        if run != self.sync_run:
+            return
+        try:
+            ApiController.sync(ExteraConfig.getPreferences(), True)
+        except Exception as e:
+            self.log(f"sync failed: {e}")
+            show("خطای همگام‌سازی", str(e))
+            return
+        run_on_queue(lambda: self.sync_loop(run), delay=SYNC_DELAY_MS)
+
+    def toggle_sync(self, enabled):
+        if enabled:
+            self.start_sync()
+        else:
+            self.stop_sync()
+
+    def create_settings(self):
+        return [
+            Header(text="تنظیمات"),
+            Input(key="url", text="آدرس ورکر", default="", subtext="https://name.sub.workers.dev"),
+            Input(key="bot", text="یوزرنیم ربات", default="", subtext="بدون @"),
+            Switch(key="auto_sync", text="گرفتن پروفایل‌ها هر ۵ ثانیه", default=True,
+                   on_change=self.toggle_sync),
+            Divider(),
+            Header(text="بررسی یه پروفایل"),
+            Input(key="target", text="آیدی عددی", default="", subtext="کاربر یا ربات"),
+            Text(text="این آیدی روی سرور نشان داره؟", on_click=lambda v: run_on_queue(self.test_target)),
+            Divider(),
+            Header(text="تست"),
+            Text(text="تست API سرور", on_click=lambda v: run_on_queue(self.test_api)),
+            Text(text="تست inline: رج دیت خودم", on_click=lambda v: self.test_regdate()),
+            Text(text="تست ثبت رج دیت (آیدی آزمایشی 1)", subtext="فقط سازنده یا توسعه‌دهنده",
+                 on_click=lambda v: self.test_add_regdate()),
+            Text(text="ارسال /help و /me و /stats به ربات", on_click=lambda v: self.send_commands()),
+        ]
+
+    # ---------- HTTP API ----------
+
+    def fetch(self, base, path):
+        request = urllib.request.Request(f"{base}/api/v1/{path}", headers={"User-Agent": "NullGramTester"})
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                return response.status, response.read().decode()
+        except urllib.error.HTTPError as e:
+            return e.code, e.read().decode()
+
+    def test_api(self):
+        base = self.get_setting("url", "").strip().rstrip("/")
+        if not base.startswith("https://"):
+            show("خطا", "آدرس ورکر رو کامل و با https بنویس.")
+            return
+        my_id = get_user_config().getClientUserId()
+        tests = [
+            ("profiles", (200,)),
+            ("profiles/updates", (200,)),
+            (f"profiles/{my_id}", (200, 404)),
+            (f"profiles/{my_id}/now-playing", (200, 404)),
+            ("boosty-subscribers", (404,)),
+        ]
+        lines = []
+        for path, expected in tests:
+            try:
+                status, body = self.fetch(base, path)
+                json.loads(body)
+                mark = "✅" if status in expected else "❌"
+                lines.append(f"{mark} {path} → {status}\n{body[:200]}")
+            except Exception as e:
+                lines.append(f"❌ {path}\n{e}")
+        show("تست API", "\n\n".join(lines))
+
+    def test_target(self):
+        base = self.get_setting("url", "").strip().rstrip("/")
+        target = self.get_setting("target", "").strip()
+        if not base.startswith("https://") or not target.isdigit():
+            show("خطا", "آدرس ورکر و آیدی عددی رو درست بنویس.")
+            return
+        try:
+            status, body = self.fetch(base, f"profiles/{target}")
+        except Exception as e:
+            show("خطا", str(e))
+            return
+        if status == 200:
+            show("✅ روی سرور ثبت شده", body)
+        else:
+            show("❌ روی سرور نیست", f"status {status}\nاول به ربات /supporter {target} بده.")
+
+    # ---------- Bot ----------
+
+    def with_bot(self, callback):
+        name = self.get_setting("bot", "").strip().lstrip("@")
+        if not name:
+            show("خطا", "یوزرنیم ربات رو بنویس.")
+            return
+        request = TLRPC.TL_contacts_resolveUsername()
+        request.username = name
+
+        def done(response, error):
+            if error or not response or response.users.isEmpty():
+                show("خطا", f"ربات پیدا نشد. {error.text if error else ''}")
+                return
+            get_messages_controller().putUsers(response.users, False)
+            callback(response.users.get(0))
+
+        send_request(request, done)
+
+    def inline(self, query, callback):
+        def with_user(bot):
+            request = TLRPC.TL_messages_getInlineBotResults()
+            request.bot = get_messages_controller().getInputUser(bot)
+            request.peer = TLRPC.TL_inputPeerSelf()
+            request.query = query
+            request.offset = ""
+
+            def done(response, error):
+                if error or not response or response.results.isEmpty():
+                    show("خطای inline", error.text if error else "جوابی نیومد. inline و webhook رو چک کن.")
+                    return
+                callback(str(response.results.get(0).send_message.message))
+
+            send_request(request, done)
+
+        self.with_bot(with_user)
+
+    def test_regdate(self):
+        my_id = get_user_config().getClientUserId()
+
+        def done(answer):
+            if answer == "failed: not allowed":
+                note = "این اکانت نشان نداره و سازنده هم نیست."
+            elif answer == "failed: not found":
+                note = "دسترسی داری، ولی تاریخی ثبت نشده."
+            else:
+                note = "تاریخ ثبت‌شده برگشت."
+            show("inline: regdate", f"{answer}\n\n{note}")
+
+        self.inline(f"regdate {my_id}", done)
+
+    def test_add_regdate(self):
+        def added(answer):
+            if answer != "ok":
+                show("ثبت رج دیت", f"❌ {answer}")
+                return
+            self.inline("regdate 1", lambda saved: show("ثبت رج دیت", f"✅ ثبت: ok\nخواندن: {saved}"))
+
+        self.inline("addregdate 1 01.2020", added)
+
+    def send_commands(self):
+        def send(bot):
+            def ui():
+                for command in ("/help", "/me", "/stats"):
+                    send_text(bot.id, command)
+                show("ارسال شد", "جواب‌ها رو توی چت ربات ببین.")
+            run_on_ui_thread(ui)
+
+        self.with_bot(send)
