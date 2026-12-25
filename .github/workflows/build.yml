@@ -95,8 +95,89 @@ jobs:
 
       - name: Rename app texts
         run: |
-          find TMessagesProj/src -path '*/res/values*' -name '*.xml' -print0 |
-            xargs -0 perl -pi -e 's{>([^<]*)<}{my $t=$1; $t =~ s/(?<![\w.\/\@])extera(gram)?(?!\w|\.\w)/$1 ? qq(NullGram) : qq(Null)/gie; ">$t<"}ge'
+          python3 - <<'EOF'
+          import re
+          from collections import Counter
+          from pathlib import Path
+
+          LATIN = re.compile(r"(?<![\w./@])(?:(?i:extera(gram)?)|Null(Gram)?)(?![A-Za-z0-9_]|\.[A-Za-z0-9_])", re.A)
+
+          NAMES = {}
+          for codes, full, short in (
+              ("fa", "نالگرام", "نال"),
+              ("ar", "نولغرام", "نول"),
+              ("ur ps sd", "نل گرام", "نل"),
+              ("ug", "نۇلگرام", "نۇل"),
+              ("ckb", "نوڵگرام", "نوڵ"),
+              ("ru uk kk ky tg tt ba mn bg", "НуллГрам", "Нулл"),
+              ("be", "НулГрам", "Нул"),
+              ("sr mk", "НулГрам", "Нул"),
+              ("cv", "НуллГрам", "Нулл"),
+              ("he iw yi ji", "נאלגרם", "נאל"),
+              ("hi mr ne", "नलग्राम", "नल"),
+              ("bn as", "নালগ্রাম", "নাল"),
+              ("pa", "ਨਲਗ੍ਰਾਮ", "ਨਲ"),
+              ("gu", "નલગ્રામ", "નલ"),
+              ("or", "ନଲଗ୍ରାମ", "ନଲ"),
+              ("ta", "நல்கிராம்", "நல்"),
+              ("te", "నల్‌గ్రామ్", "నల్"),
+              ("kn", "ನಲ್‌ಗ್ರಾಮ್", "ನಲ್"),
+              ("ml", "നൾഗ്രാം", "നൾ"),
+              ("si", "නල්ග්‍රෑම්", "නල්"),
+              ("th", "นัลแกรม", "นัล"),
+              ("lo", "ນັລແກຣມ", "ນັລ"),
+              ("my", "နားလ်ဂရမ်", "နားလ်"),
+              ("km", "ណាល់ក្រាម", "ណាល់"),
+              ("ka", "ნალგრამი", "ნალ"),
+              ("hy", "ՆուլԳրամ", "Նուլ"),
+              ("am ti", "ናልግራም", "ናል"),
+              ("el", "ΝαλΓκραμ", "Ναλ"),
+              ("ja", "ヌルグラム", "ヌル"),
+              ("ko", "널그램", "널"),
+              ("zh", "纳尔格拉姆", "纳尔"),
+          ):
+              for code in codes.split():
+                  NAMES[code] = (full, short)
+          LOCAL = re.compile(
+              r"(?:[اإ][کك]ستر[اه][\s\u200c]*[گجغك]رام|[эе]кстер[аa][\s-]*грам)", re.I)
+          TOKEN = re.compile(r"(<!--.*?-->|<!\[CDATA\[.*?\]\]>|<[^>]*>)", re.S)
+          LEFT = re.compile(r"extera|[اإ][کك]ستر|[эе]кстер", re.I)
+
+
+          def rename(text, lang):
+              full, short = NAMES.get(lang, ("NullGram", "Null"))
+              text = LATIN.sub(lambda m: full if m[1] or m[2] else short, text)
+              return LOCAL.sub(full, text)
+
+
+          changed = Counter()
+          left = []
+          for path in Path("TMessagesProj").rglob("*.xml"):
+              folder = path.parent.name
+              if "build" in path.parts or not folder.startswith("values"):
+                  continue
+              qualifier = (folder.split("-") + [""])[1]
+              tags = qualifier[2:].split("+") if qualifier.startswith("b+") else [qualifier]
+              lang = "" if "Latn" in folder else tags[0]
+              old = path.read_text(encoding="utf-8")
+              parts = TOKEN.split(old)
+              for i, part in enumerate(parts):
+                  if i % 2 == 0 or part.startswith("<![CDATA["):
+                      parts[i] = rename(part, lang)
+                      if LEFT.search(parts[i]):
+                          left.append(f"{path}: {parts[i].strip()[:100]}")
+              new = "".join(parts)
+              changed[folder] += 0
+              if new != old:
+                  path.write_text(new, encoding="utf-8")
+                  changed[folder] += 1
+
+          print("Changed files per folder:")
+          for folder, count in sorted(changed.items()):
+              print(f"  {folder}: {count}")
+          print(f"Leftovers: {len(left)}")
+          print("\n".join(left[:80]))
+          EOF
 
       - name: Replace session name
         run: |
