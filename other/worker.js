@@ -10,12 +10,15 @@ const COMMANDS = {
   badge: ["holder", "EMOJI", "Badge emoji"],
   badgetext: ["holder", "TEXT", "Badge text (- clears)"],
   music: ["holder", "lastfm|statsfm USERNAME", "Connect music"],
+  nobadge: ["holder", "", "Reset badge emoji"],
+  nobadgetext: ["holder", "", "Remove badge text"],
   nomusic: ["holder", "", "Remove music"],
   supporter: ["owner", "ID [EMOJI]", "Add supporter"],
   developer: ["owner", "ID [EMOJI]", "Add developer"],
   chat: ["owner", "ID [EMOJI]", "Groups / Channels"],
   default: ["owner", "ID", "Reset"],
   settext: ["owner", "ID TEXT", "Text (- clears)"],
+  deltext: ["owner", "ID", "Remove text"],
   setnumber: ["owner", "ID NUMBER", "Number"],
   allow: ["owner", "ID", "Allow edits"],
   deny: ["owner", "ID", "Block edits"],
@@ -25,6 +28,7 @@ const COMMANDS = {
   move: ["owner", "OLD_ID NEW_ID", "Move"],
   list: ["owner", "", "List"],
   setregdate: ["owner", "ID MM.YYYY", "Reg date"],
+  delregdate: ["owner", "ID", "Remove reg date"],
   stats: ["owner", "", "Stats"],
 };
 
@@ -32,12 +36,26 @@ const quote = (text) => `<blockquote>${text}</blockquote>`;
 const ok = (text) => `◈ <b>NullGram</b>\n${quote(`✓ ${text}`)}`;
 const fail = (text) => `◈ <b>NullGram</b>\n${quote(`✗ ${text}`)}`;
 const panel = (title, body) => `◈ <b>NullGram</b> · ${title}\n\n${quote(body)}`;
+const rich = (html) => ({ html: html.replace(/\n/g, "<br>").replace(/<br><br>(?=<blockquote>)|<br>(?=<blockquote>)/g, "") });
 const escape = (text) => String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const usage = (name) => fail(`Usage: <code>/${name} ${COMMANDS[name][1]}</code>`);
 const isId = (value) => /^-?\d{1,18}$/.test(value || "");
 
-const read = async (env, key) => (await env.DB.get(key, "json")) || [];
-const write = (env, key, value) => env.DB.put(key, JSON.stringify(value));
+let ready = false;
+
+async function load(env) {
+  if (!ready) {
+    await env.SQL.prepare("CREATE TABLE IF NOT EXISTS profiles (id TEXT PRIMARY KEY, data TEXT NOT NULL)").run();
+    ready = true;
+  }
+  const { results } = await env.SQL.prepare("SELECT data FROM profiles").all();
+  return results.map((row) => JSON.parse(row.data));
+}
+
+function store(env, ...profiles) {
+  const query = env.SQL.prepare("INSERT INTO profiles (id, data) VALUES (?1, ?2) ON CONFLICT(id) DO UPDATE SET data = ?2");
+  return env.SQL.batch(profiles.map((p) => query.bind(p.id, JSON.stringify(p))));
+}
 
 function profile(p) {
   return {
@@ -100,7 +118,7 @@ async function startTransfer(env, own) {
   if (own?.status !== "SUPPORTER") return "failed: not allowed";
   if (cooldownEnd(own) > Date.now() / 1000) return `cooldown:${cooldownEnd(own)}`;
   const token = crypto.randomUUID();
-  await env.DB.put(`transfer:${token}`, own.id, { expirationTtl: 300 });
+  await env.DB.put(`transfer:${token}`, own.id, { expirationTtl: 14 * 60 });
   return `token:${token}`;
 }
 
@@ -108,10 +126,8 @@ async function moveBadge(env, list, source, targetId) {
   const existing = list.find((p) => p.id === targetId);
   if (existing && !existing.deleted && existing.status !== "DEFAULT") return "target_not_eligible";
   const moved = { ...source, id: targetId, transferredAt: Math.floor(Date.now() / 1000) };
-  if (existing) Object.assign(existing, moved);
-  else list.push(moved);
   source.deleted = true;
-  await write(env, "profiles", list);
+  await store(env, moved, source);
   return "ok";
 }
 
@@ -136,8 +152,8 @@ async function transferCommand(env, list, own, args) {
     text: panel("Transfer", `Move badge to <code>${id}</code>?`),
     reply_markup: {
       inline_keyboard: [[
-        { text: "✓ Confirm", callback_data: `tr:${id}` },
-        { text: "✗ Reject", callback_data: "tr:no" },
+        { text: "✓ Confirm", callback_data: `tr:${id}`, style: "success" },
+        { text: "✗ Reject", callback_data: "tr:no", style: "danger" },
       ]],
     },
   };
@@ -146,7 +162,7 @@ async function transferCommand(env, list, own, args) {
 async function transferButton(query, env) {
   const value = (query.data || "").replace(/^tr:/, "");
   if (value === "no") return fail("Cancelled.");
-  const list = await read(env, "profiles");
+  const list = await load(env);
   const own = list.find((p) => p.id === String(query.from.id) && !p.deleted);
   if (own?.status !== "SUPPORTER" || !/^\d{1,18}$/.test(value) || value === own.id) return fail("Not allowed.");
   if (cooldownEnd(own) > Date.now() / 1000) return fail("Cooldown active.");
@@ -170,11 +186,11 @@ async function inline(query, env) {
   const [action, first, second] = text.split(/\s+/);
   const sender = String(query.from.id);
   const owner = sender === String(env.OWNER_ID);
-  const list = await read(env, "profiles");
+  const list = await load(env);
   const own = list.find((p) => p.id === sender && !p.deleted);
   const holder = Boolean(own && own.status !== "DEFAULT");
   const save = async () => {
-    await write(env, "profiles", list);
+    await store(env, own);
     return "ok";
   };
 
@@ -246,7 +262,7 @@ async function command(message, env) {
   const name = first.slice(1).split("@")[0];
   const sender = String(message.from.id);
   const owner = sender === String(env.OWNER_ID);
-  const list = await read(env, "profiles");
+  const list = await load(env);
   const own = list.find((p) => p.id === sender && !p.deleted);
   const holder = Boolean(own && own.status !== "DEFAULT");
   const can = (role) => role === "user" || (role === "holder" && holder) || (role === "owner" && owner);
@@ -261,7 +277,7 @@ async function command(message, env) {
     const lines = Object.entries(COMMANDS)
       .filter(([, [role]]) => can(role))
       .map(([key, [, args, about]]) => `/${key}${args ? ` <code>${args}</code>` : ""} — ${about}`);
-    return `◈ <b>NullGram</b> · Commands\n\n${lines.join("\n")}`;
+    return panel("Commands", lines.join("\n"));
   }
 
   if (!Object.hasOwn(COMMANDS, name)) return null;
@@ -269,7 +285,7 @@ async function command(message, env) {
   if (!can(role)) return role === "owner" ? null : fail("No badge yet.");
 
   const emoji = (message.entities || []).find((e) => e.type === "custom_emoji")?.custom_emoji_id;
-  const save = () => write(env, "profiles", list);
+  const save = (...profiles) => store(env, ...profiles);
   const rest = (from) => args.slice(from).join(" ");
   const badgeText = (value) => (value === "-" ? null : value.slice(0, 200));
 
@@ -292,10 +308,14 @@ async function command(message, env) {
       if (!service || !args[1]) return usage(name);
       own.service = service;
       own.music = args[1];
+    } else if (name === "nobadge" || name === "nobadgetext") {
+      if (!own.canChange) return fail("Edits blocked.");
+      if (name === "nobadge") own.emoji = null;
+      else own.text = null;
     } else {
       own.music = null;
     }
-    await save();
+    await save(own);
     return ok("Saved.");
   }
 
@@ -312,6 +332,11 @@ async function command(message, env) {
   if (!isId(id)) return usage(name);
   if (name === "setregdate") return (await saveRegDate(env, id, value)) ? ok("Saved.") : usage(name);
 
+  if (name === "delregdate") {
+    await env.DB.delete(`regdate:${id}`);
+    return ok("Removed.");
+  }
+
   let target = list.find((p) => p.id === id);
 
   if (name === "supporter" || name === "developer" || name === "chat") {
@@ -321,10 +346,10 @@ async function command(message, env) {
       target = { id, number: null, text: null, music: null, service: null };
       list.push(target);
     }
-    const status = name === "developer" ? "DEVELOPER" : "SUPPORTER";
+    const status = name === "supporter" ? "SUPPORTER" : "DEVELOPER";
     Object.assign(target, { type: name === "chat" ? "CHAT" : "USER", status, emoji: badge || target.emoji || null, canChange: true, deleted: false });
     target.number ??= Math.max(0, ...list.map((p) => p.number || 0)) + 1;
-    await save();
+    await save(target);
     return ok("Added.");
   }
 
@@ -336,6 +361,8 @@ async function command(message, env) {
   } else if (name === "settext") {
     if (!rest(1)) return usage(name);
     target.text = badgeText(rest(1));
+  } else if (name === "deltext") {
+    target.text = null;
   } else if (name === "setnumber") {
     if (!/^\d{1,9}$/.test(value || "")) return usage(name);
     if (list.some((p) => p !== target && !p.deleted && p.number === Number(value))) return fail("Number taken.");
@@ -353,17 +380,38 @@ async function command(message, env) {
     if (!isId(value) || value === id) return usage(name);
     if (list.some((p) => p.id === value && !p.deleted)) return fail("New ID is taken.");
     const moved = { ...target, id: value };
-    const existing = list.find((p) => p.id === value);
-    if (existing) Object.assign(existing, moved);
-    else list.push(moved);
     target.deleted = true;
+    await save(moved, target);
+    return ok("Done.");
   }
-  await save();
+  await save(target);
   return ok("Done.");
 }
 
+function d1Store(sql) {
+  const init = () => sql.prepare("CREATE TABLE IF NOT EXISTS kv (key TEXT PRIMARY KEY, value TEXT NOT NULL, expires INTEGER)").run();
+  const now = () => Math.floor(Date.now() / 1000);
+  return {
+    async get(key) {
+      await init();
+      const row = await sql.prepare("SELECT value FROM kv WHERE key = ?1 AND (expires IS NULL OR expires > ?2)").bind(key, now()).first();
+      return row ? row.value : null;
+    },
+    async put(key, value, options) {
+      await init();
+      const expires = options?.expirationTtl ? now() + options.expirationTtl : null;
+      await sql.prepare("INSERT OR REPLACE INTO kv (key, value, expires) VALUES (?1, ?2, ?3)").bind(key, value, expires).run();
+    },
+    async delete(key) {
+      await init();
+      await sql.prepare("DELETE FROM kv WHERE key = ?1").bind(key).run();
+    },
+  };
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, bindings) {
+    const env = { ...bindings, DB: d1Store(bindings.SQL) };
     const url = new URL(request.url);
     const send = (method, body) =>
       fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${method}`, {
@@ -392,19 +440,19 @@ export default {
       if (button?.message) {
         const text = await transferButton(button, env);
         await send("answerCallbackQuery", { callback_query_id: button.id });
-        await send("editMessageText", { chat_id: button.message.chat.id, message_id: button.message.message_id, text, parse_mode: "HTML" });
+        await send("editMessageText", { chat_id: button.message.chat.id, message_id: button.message.message_id, rich_message: rich(text) });
       }
       const result = message && (await command(message, env));
       if (result) {
         const { text, reply_markup } = typeof result === "string" ? { text: result } : result;
-        await send("sendMessage", { chat_id: message.chat.id, text: text.slice(0, 4000), reply_markup, parse_mode: "HTML" });
+        await send("sendRichMessage", { chat_id: message.chat.id, rich_message: rich(text), reply_markup });
       }
       return reply({});
     }
 
     if (request.method !== "GET") return reply({}, 405);
     const path = url.pathname.replace(/^\/api\/v1\//, "").replace(/\/$/, "");
-    const list = await read(env, "profiles");
+    const list = await load(env);
     if (path === "profiles") return reply(list.filter((p) => !p.deleted).map(profile));
     if (path === "profiles/updates") return reply(list.map(profile));
     const match = path.match(/^profiles\/(-?\d+)(\/now-playing)?$/);

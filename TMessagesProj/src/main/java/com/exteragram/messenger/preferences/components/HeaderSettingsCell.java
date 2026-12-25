@@ -62,7 +62,7 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
 
         Drawable arrow = ContextCompat.getDrawable(context, R.drawable.ic_foreground).mutate();
         Theme.ThemeInfo theme = Theme.getActiveTheme();
-        int color = 0xFF0A0A0A;
+        int color = ContextCompat.getColor(context, R.color.ic_background);
 
         if (theme.isMonet() && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             color = MonetUtils.getColor(theme.isDark() ? "a2_800" : "a1_100");
