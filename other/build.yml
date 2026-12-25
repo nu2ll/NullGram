@@ -100,7 +100,9 @@ jobs:
           from collections import Counter
           from pathlib import Path
 
-          LATIN = re.compile(r"(?<![\w./@])(?:(?i:extera(gram)?)|Null(Gram)?)(?![A-Za-z0-9_]|\.[A-Za-z0-9_])", re.A)
+          LATIN = re.compile(
+              r"(?<![\w./@])(?:(?P<full>(?i:exteragramm(?![a-z])|exteragram)|NullGram)(?![A-Z0-9_]|\.[A-Za-z0-9_])"
+              r"|(?:(?i:extera)|Null)(?![A-Za-z0-9_]|\.[A-Za-z0-9_]))", re.A)
 
           NAMES = {}
           for codes, full, short in (
@@ -111,7 +113,7 @@ jobs:
               ("ckb", "نوڵگرام", "نوڵ"),
               ("ru uk kk ky tg tt ba mn bg", "НуллГрам", "Нулл"),
               ("be", "НулГрам", "Нул"),
-              ("sr mk", "НулГрам", "Нул"),
+              ("mk", "НулГрам", "Нул"),
               ("cv", "НуллГрам", "Нулл"),
               ("he iw yi ji", "נאלגרם", "נאל"),
               ("hi mr ne", "नलग्राम", "नल"),
@@ -135,6 +137,7 @@ jobs:
               ("ja", "ヌルグラム", "ヌル"),
               ("ko", "널그램", "널"),
               ("zh", "纳尔格拉姆", "纳尔"),
+              ("zht", "納爾格拉姆", "納爾"),
           ):
               for code in codes.split():
                   NAMES[code] = (full, short)
@@ -146,7 +149,13 @@ jobs:
 
           def rename(text, lang):
               full, short = NAMES.get(lang, ("NullGram", "Null"))
-              text = LATIN.sub(lambda m: full if m[1] or m[2] else short, text)
+              text = LATIN.sub(lambda m: full if m["full"] else short, text)
+              if lang == "sr":
+                  text = re.sub(r"\bНулГрам", "NullGram", text)
+                  text = re.sub(r"\bНул\b", "Null", text)
+              if lang == "zht":
+                  text = text.replace("纳尔格拉姆", full).replace("纳尔", short)
+              text = text.replace("@exteraPlugins", "@Null_Plugins")
               return LOCAL.sub(full, text)
 
 
@@ -159,6 +168,8 @@ jobs:
               qualifier = (folder.split("-") + [""])[1]
               tags = qualifier[2:].split("+") if qualifier.startswith("b+") else [qualifier]
               lang = "" if "Latn" in folder else tags[0]
+              if lang == "zh" and folder.endswith(("rTW", "rHK")):
+                  lang = "zht"
               old = path.read_text(encoding="utf-8")
               parts = TOKEN.split(old)
               for i, part in enumerate(parts):
