@@ -407,7 +407,7 @@
     <string name="Plugins">Dodaci</string>
     <string name="PluginsEngine">Pogon dodataka</string>
     <string name="EnablePluginsEngine">Omogući pogon dodataka</string>
-    <string name="PluginsInfo">Dodatke možete pronaći u @exteraPlugins.</string>
+    <string name="PluginsInfo">Dodatke možete pronaći u @Null_Plugins.</string>
     <string name="PluginsNotFound">Nema pronađenih dodataka.</string>
     <string name="InstallPlugin">Instaliraj</string>
     <string name="UpdatePlugin">Ažuriraj</string>

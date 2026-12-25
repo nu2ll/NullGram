@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Předvolby exteraGramu</string>
+    <string name="Preferences">Předvolby NullGramu</string>
     <!-- Main Menu -->
     <string name="Links">Odkazy</string>
     <string name="Crowdin">Přeložit</string>
@@ -18,7 +18,7 @@
     <string name="Categories">Kategorie</string>
     <string name="Developer">**%1$s** je členem vývojového týmu **NullGram**.</string>
     <string name="DeveloperCompact">Člen vývojového týmu **NullGram**.</string>
-    <string name="Supporter">**%1$s** podpořil vývoj **exteraGramu** a získal exkluzivní odznak.</string>
+    <string name="Supporter">**%1$s** podpořil vývoj **NullGramu** a získal exkluzivní odznak.</string>
     <string name="OfficialChannel">**%1$s** je oficiální zdroj **NullGram**.</string>
     <string name="NoSuchSetting">Zdá se, že takové nastavení neexistuje.</string>
     <string name="SettingLinkToSavedMessages">Odkaz na nastavení odeslán do **Uložených zpráv**.</string>
@@ -406,7 +406,7 @@
     <string name="Plugins">Pluginy</string>
     <string name="PluginsEngine">Engine pluginů</string>
     <string name="EnablePluginsEngine">Povolit engine pluginů</string>
-    <string name="PluginsInfo">Pluginy najdete na @exteraPlugins.</string>
+    <string name="PluginsInfo">Pluginy najdete na @Null_Plugins.</string>
     <string name="PluginsNotFound">Nebyly nalezeny žádné pluginy.</string>
     <string name="InstallPlugin">Nainstalovat</string>
     <string name="UpdatePlugin">Aktualizovat</string>

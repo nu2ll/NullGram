@@ -366,7 +366,7 @@
     <string name="DeleteAccount">Benutzerkonto löschen</string>
     <string name="ResetSettings">Einstellungen zurücksetzen</string>
     <string name="ResetPreferences">** NullGram ** Einstellungen wurden zurückgesetzt.</string>
-    <string name="ResetPreferencesInfo">Sind Sie sicher, dass Sie ** alle ** Exteragramm-Einstellungen auf ihre Standardeinstellungen zurücksetzen möchten?</string>
+    <string name="ResetPreferencesInfo">Sind Sie sicher, dass Sie ** alle ** NullGram-Einstellungen auf ihre Standardeinstellungen zurücksetzen möchten?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Entwicklung unterstützen</string>
     <string name="SupportDevelopmentInfo">Indem Sie das Projekt unterstützen, tragen Sie nicht nur zu seiner Entwicklung bei, sondern erhalten auch ein einzigartiges Abzeichen.</string>
@@ -389,7 +389,7 @@
     <string name="PluginsNotSupported">Die Plugin-Installation ist nur in der **Vollversion** von **NullGram** verfügbar.</string>
     <string name="Plugins">Plugin</string>
     <string name="EnablePluginsEngine">Plugins Engine aktivieren</string>
-    <string name="PluginsInfo">Sie finden Plugins in @exteraPlugins.</string>
+    <string name="PluginsInfo">Sie finden Plugins in @Null_Plugins.</string>
     <string name="PluginsNotFound">Keine Plugins gefunden.</string>
     <string name="InstallPlugin">Installieren</string>
     <string name="PluginNotEnabled">Aktivieren Sie die **Plug-in-Engine**, um **%1$s** zu installieren.</string>

@@ -395,7 +395,7 @@
     <string name="PluginsNotSupported">L\'installation de plugins est disponible uniquement dans la version **Full** de **NullGram**.</string>
     <string name="PluginsEngine">Moteur de plugins</string>
     <string name="EnablePluginsEngine">Activer le moteur de plugins</string>
-    <string name="PluginsInfo">Vous pouvez trouver des plugins dans @exteraPlugins.</string>
+    <string name="PluginsInfo">Vous pouvez trouver des plugins dans @Null_Plugins.</string>
     <string name="PluginsNotFound">Aucun plugin trouvé.</string>
     <string name="InstallPlugin">Installer</string>
     <string name="UpdatePlugin">Mettre à jour</string>

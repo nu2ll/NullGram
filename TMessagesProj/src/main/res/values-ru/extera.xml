@@ -605,10 +605,10 @@
     <string name="Plugins">Плагины</string>
     <string name="PluginsEngine">Система плагинов</string>
     <string name="EnablePluginsEngine">Включить систему плагинов</string>
-    <string name="PluginsInfo">Вы можете найти плагины в @exteraPlugins.</string>
+    <string name="PluginsInfo">Вы можете найти плагины в @Null_Plugins.</string>
     <string name="PluginsNotFound">Плагины не найдены.</string>
     <string name="PluginsEmptyTitle">Плагинов пока нет</string>
-    <string name="PluginsEmptyInfo">Выберите плагины в каталоге или найдите больше в @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Выберите плагины в каталоге или найдите больше в @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Открыть каталог</string>
     <string name="PluginCatalog">Каталог плагинов</string>
     <string name="PluginCatalogInfo">Плагины из Telegram-каналов и Git-репозиториев — смотрите и устанавливайте в одно касание.</string>

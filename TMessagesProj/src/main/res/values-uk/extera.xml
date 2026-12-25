@@ -676,10 +676,10 @@
     <string name="Plugins">Плагіни</string>
     <string name="PluginsEngine">Система плагінів</string>
     <string name="EnablePluginsEngine">Увімкнути систему плагінів</string>
-    <string name="PluginsInfo">Ви можете знайти плагіни в @exteraPlugins.</string>
+    <string name="PluginsInfo">Ви можете знайти плагіни в @Null_Plugins.</string>
     <string name="PluginsNotFound">Плагінів не знайдено.</string>
     <string name="PluginsEmptyTitle">Плагінів поки немає</string>
-    <string name="PluginsEmptyInfo">Виберіть плагіни в каталозі або знайдіть більше в @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Виберіть плагіни в каталозі або знайдіть більше в @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Відкрити каталог</string>
     <string name="PluginCatalog">Каталог плагінів</string>
     <string name="PluginCatalogVerified">Перевірені</string>

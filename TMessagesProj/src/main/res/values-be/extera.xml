@@ -725,10 +725,10 @@
     <string name="Plugins">Плагіны</string>
     <string name="PluginsEngine">Рухавік плагінаў</string>
     <string name="EnablePluginsEngine">Уключыць рухавік плагінаў</string>
-    <string name="PluginsInfo">Вы можаце знайсці плагіны ў @exteraPlugins.</string>
+    <string name="PluginsInfo">Вы можаце знайсці плагіны ў @Null_Plugins.</string>
     <string name="PluginsNotFound">Плагіны не знойдзены.</string>
     <string name="PluginsEmptyTitle">Плагінаў пакуль няма</string>
-    <string name="PluginsEmptyInfo">Выберыце плагіны ў каталогу або знайдзіце больш у @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Выберыце плагіны ў каталогу або знайдзіце больш у @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Адкрыць каталог</string>
     <string name="PluginCatalog">Каталог плагінаў</string>
     <string name="PluginCatalogInfo">Праглядайце плагіны з Telegram-каналаў і Git-рэпазіторыяў і ўсталёўвайце іх у адзін дотык.</string>

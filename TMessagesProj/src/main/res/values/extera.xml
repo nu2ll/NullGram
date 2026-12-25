@@ -917,10 +917,10 @@
     <string name="Plugins">Plugins</string>
     <string name="PluginsEngine">Plugins Engine</string>
     <string name="EnablePluginsEngine">Enable Plugins Engine</string>
-    <string name="PluginsInfo">You can find plugins in @exteraPlugins.</string>
+    <string name="PluginsInfo">You can find plugins in @Null_Plugins.</string>
     <string name="PluginsNotFound">No plugins found.</string>
     <string name="PluginsEmptyTitle">No Plugins Yet</string>
-    <string name="PluginsEmptyInfo">Pick plugins in the catalog or find more in @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Pick plugins in the catalog or find more in @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Open Catalog</string>
     <string name="PluginCatalog">Plugin Catalog</string>
     <string name="PluginCatalogInfo">Browse plugins published in Telegram channels and Git repositories and install them in a tap.</string>

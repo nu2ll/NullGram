@@ -16,10 +16,10 @@
     <string name="Crowdin">Käännä</string>
     <string name="Website">Verkkosivusto</string>
     <string name="Categories">Kategoriat</string>
-    <string name="Developer">**%1$s** on **exteraGramin** kehitystiimin jäsen.</string>
-    <string name="DeveloperCompact">**exteraGramin** kehitystiimin jäsen.</string>
-    <string name="Supporter">**%1$s** on tukenut **exteraGramin** kehitystä ja saanut ainutlaatuisen merkin.	</string>
-    <string name="OfficialChannel">**%1$s** on **exteraGramin** virallinen resurssi.</string>
+    <string name="Developer">**%1$s** on **NullGramin** kehitystiimin jäsen.</string>
+    <string name="DeveloperCompact">**NullGramin** kehitystiimin jäsen.</string>
+    <string name="Supporter">**%1$s** on tukenut **NullGramin** kehitystä ja saanut ainutlaatuisen merkin.	</string>
+    <string name="OfficialChannel">**%1$s** on **NullGramin** virallinen resurssi.</string>
     <string name="NoSuchSetting">Näyttää siltä, ettei tällaista asetusta ole olemassa.</string>
     <string name="SettingLinkToSavedMessages">Asetuslinkki lähetetty **Tallennettuihin viesteihin**.</string>
     <string name="SettingLinkToUser">Asetuslinkki lähetetty käyttäjälle **%1$s**.</string>
@@ -403,14 +403,14 @@
     <string name="BoostyPeopleCount_few">%1$d henkilöä</string>
     <string name="BoostyPeopleCount_many">%1$d henkilöä</string>
     <string name="BoostyPeopleCount_other">%1$d henkilöä</string>
-    <string name="BoostyInfo">Tue aktiivisesti **exteraGramia** **Boosty**-alustalla.</string>
+    <string name="BoostyInfo">Tue aktiivisesti **NullGramia** **Boosty**-alustalla.</string>
     <string name="BoostyInfo2">Kiitos tuestasi!</string>
     <!-- Plugins -->
     <string name="PluginsNotSupported">Laajennusten asennus on mahdollista vain **Full**-versiossa **NullGram**.</string>
     <string name="Plugins">Laajennukset</string>
     <string name="PluginsEngine">Laajennusmoottori</string>
     <string name="EnablePluginsEngine">Ota laajennusmoottori käyttöön</string>
-    <string name="PluginsInfo">Löydät laajennuksia @exteraPlugins.</string>
+    <string name="PluginsInfo">Löydät laajennuksia @Null_Plugins.</string>
     <string name="PluginsNotFound">Laajennuksia ei löytynyt.</string>
     <string name="InstallPlugin">Asenna</string>
     <string name="UpdatePlugin">Päivitä</string>
