@@ -54,8 +54,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         CHANNEL,
         FORUM,
         CROWDIN,
-        COMMUNITY,
-        SOURCE_CODE;
+        COMMUNITY;
 
         val id: Int = ordinal + 1
     }
@@ -130,7 +129,6 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
                 }
             }
             PreferenceItem.CROWDIN -> Browser.openUrl(parentActivity, "https://crowdin.com/project/exteralocales")
-            PreferenceItem.SOURCE_CODE -> Browser.openUrl(parentActivity, "https://github.com/exteraSquad/exteraGram")
         }
     }
 
