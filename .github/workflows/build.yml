@@ -78,8 +78,9 @@ jobs:
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          MAPS_V2_API: ${{ secrets.MAPS_V2_API }}
         run: |
-          for name in APP_ID APP_HASH KEYSTORE_B64 KEY_ALIAS KEY_PASSWORD STORE_PASSWORD; do
+          for name in APP_ID APP_HASH KEYSTORE_B64 KEY_ALIAS KEY_PASSWORD STORE_PASSWORD MAPS_V2_API; do
             if [ -z "${!name}" ]; then echo "::error::Secret $name is empty"; exit 1; fi
           done
           mkdir -p TMessagesProj/config
@@ -87,7 +88,7 @@ jobs:
           {
             echo "APP_ID = $APP_ID"
             echo "APP_HASH = \"$APP_HASH\""
-            echo "MAPS_V2_API = $MAPS_KEY"
+            echo "MAPS_V2_API = $MAPS_V2_API"
             echo "SIGNING_KEY_PASSWORD = $KEY_PASSWORD"
             echo "SIGNING_KEY_ALIAS = $KEY_ALIAS"
             echo "SIGNING_KEY_STORE_PASSWORD = $STORE_PASSWORD"
