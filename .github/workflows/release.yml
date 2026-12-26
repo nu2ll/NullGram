@@ -1,0 +1,32 @@
+name: Publish APK
+
+on:
+  workflow_run:
+    workflows: ["Build APK"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  release:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish APK to Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list --workflow build.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          fi
+          gh run download "$RUN_ID" --dir apk
+          mapfile -d '' files < <(find apk -name '*.apk' -print0)
+          if [ ${#files[@]} -eq 0 ]; then echo "::error::No APK found"; exit 1; fi
+          tag=$(gh api "repos/$GH_REPO/actions/runs/$RUN_ID/artifacts" --jq '.artifacts[0].name')
+          gh release delete "$tag" --yes --cleanup-tag || true
+          gh release create "$tag" "${files[@]}" --title "$tag" --notes "APK"
