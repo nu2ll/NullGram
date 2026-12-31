@@ -82,8 +82,8 @@ def patch(path, old, new):
 settings = Path("TMessagesProj/src/main/java/org/telegram/ui/SettingsActivity.java")
 patch(settings, "iconView.setImageResource(icon);\n",
       "iconView.setImageResource(icon);\n            iconView.setTag(icon);\n")
-patch(settings, "if (hasBackground) {\n                iconView.setColorFilter(",
-      "if (hasBackground && !Integer.valueOf(R.drawable.ic_foreground).equals(iconView.getTag())) {\n                iconView.setColorFilter(")
+patch(settings, "iconView.setColorFilter(shouldApplyMonet ? monetColor : Color.WHITE, PorterDuff.Mode.SRC_IN);\n",
+      "if (Integer.valueOf(R.drawable.ic_foreground).equals(iconView.getTag())) iconView.clearColorFilter();\n                else iconView.setColorFilter(shouldApplyMonet ? monetColor : Color.WHITE, PorterDuff.Mode.SRC_IN);\n")
 
 for image in (here / "intro").glob("drawable-*/intro_etg_arrow.png"):
     shutil.copy(image, Path("TMessagesProj/src/main/res") / image.parent.name / image.name)
