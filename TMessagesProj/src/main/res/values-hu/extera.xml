@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram beállítások</string>
+    <string name="Preferences">NullGram beállítások</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nkosátílláeb marGaretxe\nʞosáʇílláǝq ɯɐɹ⅁ɐɹǝʇxǝ\nblltsk\nexterimentális funkciók\nexterial Design 3\nItt nincs szellemmód\nHová vezetett ez? Vissza hozzám\nCo-Authored-By: Claude\nAhol állíthatsz valamit\nNe nyomd meg\nexteraOrdinárius beállítások\nexteravagáns beállítások\nexteravertált kliens\ngetPreferencesInfo()\nCsak saját felelősségre\nNyomj F-et a testreszabáshoz\nMinden, ami a gyáriból kimaradt</string>
     <!-- Main Menu -->
     <string name="Links">Linkek</string>
@@ -18,16 +18,16 @@
     <string name="Website">Weboldal</string>
     <string name="SourceCode">Forráskód</string>
     <string name="Categories">Kategóriák</string>
-    <string name="Developer">**%1$s** tagja az **exteraGram** fejlesztői csapatának.</string>
-    <string name="DeveloperCompact">Az **exteraGram** fejlesztői csapatának tagja.</string>
-    <string name="Supporter">**%1$s** támogatta az **exteraGram** fejlesztését, és egyedi jelvényt kapott.</string>
-    <string name="OfficialChannel">**%1$s** az **exteraGram** hivatalos forrása.</string>
+    <string name="Developer">**%1$s** tagja az **NullGram** fejlesztői csapatának.</string>
+    <string name="DeveloperCompact">Az **NullGram** fejlesztői csapatának tagja.</string>
+    <string name="Supporter">**%1$s** támogatta az **NullGram** fejlesztését, és egyedi jelvényt kapott.</string>
+    <string name="OfficialChannel">**%1$s** az **NullGram** hivatalos forrása.</string>
     <string name="NoSuchSetting">Úgy tűnik, hogy ilyen beállítás nem létezik.</string>
     <string name="OpenSetting">Beállítás megnyitása</string>
     <string name="OpenPluginSettings">Bővítmény beállításai</string>
     <string name="PluginNotInstalled">A bővítmény nincs telepítve</string>
     <string name="PluginEngineDisabled">A bővítmény motor ki van kapcsolva</string>
-    <string name="PluginsLiteNotSupported">A bővítmények csak az exteraGram Full verzióban érhetők el</string>
+    <string name="PluginsLiteNotSupported">A bővítmények csak az NullGram Full verzióban érhetők el</string>
     <string name="SettingLinkToSavedMessages">Beállítási hivatkozás elküldve a **Mentett üzenetek**-be.</string>
     <string name="SettingLinkToUser">Beállítási hivatkozás elküldve neki: **%1$s**.</string>
     <string name="SettingLinkToChats">Beállítási hivatkozás elküldve ide: **%1$s**.</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">Időjárás</string>
     <string name="WeatherSettingsInfo">Válaszd ki, hogyan határozd meg a helyet az időjárás megjelenítéséhez a keresésben.</string>
     <string name="WeatherLocation">Helymeghatározás</string>
-    <string name="WeatherLocationPermissionNo">Az exteraGram hozzáférést igényel a helyzetedhez az aktuális időjárás megjelenítéséhez.</string>
+    <string name="WeatherLocationPermissionNo">Az NullGram hozzáférést igényel a helyzetedhez az aktuális időjárás megjelenítéséhez.</string>
     <string name="WeatherLocationPermissionGrant">Engedély megadása</string>
     <string name="WeatherLocationServicesEnable">Hely engedélyezése</string>
     <string name="WeatherPillTopInfo">Időjárás-widget beállítások a Pill Stack-hez.</string>
@@ -789,7 +789,7 @@
     <string name="PauseOnMinimizeVideo">Videó</string>
     <string name="PauseOnMinimizeVoice">Hang</string>
     <string name="PauseOnMinimizeRound">Videóüzenet</string>
-    <string name="PauseOnMinimizeInfo">Szünetelteti a média lejátszását, amikor az eszköz zárolva van, vagy az exteraGram minimalizálva van.</string>
+    <string name="PauseOnMinimizeInfo">Szünetelteti a média lejátszását, amikor az eszköz zárolva van, vagy az NullGram minimalizálva van.</string>
     <string name="SwipeToPip">Csúsztatás PiP módba</string>
     <string name="UnmuteWithVolumeButtons">Videó hangja hangerőgombokkal</string>
     <string name="UnmuteWithVolumeButtonsInfo">A hangerőgomb megnyomása feloldja a videó némítását a rendszer hangerő módosítása helyett.</string>
@@ -911,15 +911,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Fiók törlése</string>
     <string name="ResetSettings">Beállítások visszaállítása</string>
-    <string name="ResetPreferences">Az **exteraGram** beállítások visszaállításra kerültek.</string>
-    <string name="ResetPreferencesInfo">Biztosan vissza szeretnéd állítani az **összes** exteraGram beállítást az alapértelmezettre?</string>
+    <string name="ResetPreferences">Az **NullGram** beállítások visszaállításra kerültek.</string>
+    <string name="ResetPreferencesInfo">Biztosan vissza szeretnéd állítani az **összes** NullGram beállítást az alapértelmezettre?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Fejlesztés támogatása</string>
     <string name="SupportDevelopmentInfo">A projekt támogatásával nemcsak a fejlesztéséhez járulsz hozzá, hanem egyedi jelvényt is kapsz.</string>
     <string name="MakeDonation">Adományozás</string>
     <string name="DonateApp">Kártya, SBP vagy kripto</string>
     <string name="DonateAppInfo">Fizetés (%1$s): kártya, SBP vagy kripto.</string>
-    <string name="SupportBannerTitle">Támogasd az exteraGramot</string>
+    <string name="SupportBannerTitle">Támogasd az NullGramot</string>
     <string name="SupportBannerInfo">Szerezz sorszámozott jelvényt és további előnyöket.</string>
     <string name="SupportBannerButton">Támogatás</string>
     <string name="SupportBannerBadge">A jelvényed: %1$s.</string>
@@ -929,18 +929,18 @@
     <string name="SupporterCustomBadgeChoose">Válassz jelvényt</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Fizetés után rögtön koppints a jelvényre a profilodon, és válassz bármilyen emojit és opcionális feliratot.</string>
     <string name="DonationIssues">Fizetési problémák</string>
-    <string name="DonationIssuesInfo">Ha a jelvény nem jelent meg, írj neki: **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Ha a jelvény nem jelent meg, írj neki: **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">A jelvényed</string>
     <string name="SupporterBadgeEditInfo">Koppints a jelvényre egy emoji választásához.</string>
     <string name="SupporterBadgeCaptionInfo">Mindenki látja a feliratot, ha a jelvényedre koppint. A {name} a nevedre cserélődik; a **félkövér**, a [linkek](url) és a @felhasználónevek támogatottak.</string>
     <string name="SupporterBadgeReset">Alapértelmezett visszaállítása</string>
     <string name="SupporterBadgeName">Nyíl jelvény %1$s</string>
     <string name="SupporterBadgeNameCustom">Jelvény %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** támogatja az exteraGramot</string>
+    <string name="SupporterOtherTitle">**%1$s** támogatja az NullGramot</string>
     <string name="SupporterOtherSubtitle">A támogatók ezeket az előnyöket kapják:</string>
     <string name="SupporterHowToGet">Hogyan szerezheted meg</string>
     <string name="SupporterPerkBadge">Sorszámozott jelvény</string>
-    <string name="SupporterPerkBadgeInfo">Sorszámozott jelvény a neved mellett, amelyet mindenki lát az exteraGramban.</string>
+    <string name="SupporterPerkBadgeInfo">Sorszámozott jelvény a neved mellett, amelyet mindenki lát az NullGramban.</string>
     <string name="SupporterPerkNowPlaying">Tevékenység és linkek</string>
     <string name="SupporterPerkNowPlayingInfo">Mutasd meg, mit hallgatsz, mivel játszol Steamen, és adj meg akár 4 profillinket.</string>
     <string name="SupporterPerkRegDate">Regisztráció dátuma</string>
@@ -1001,17 +1001,17 @@
     <string name="BoostyPeopleCount_few">%1$d fő</string>
     <string name="BoostyPeopleCount_many">%1$d fő</string>
     <string name="BoostyPeopleCount_other">%1$d fő</string>
-    <string name="BoostyInfo">Aktívan támogatják az **exteraGram**-ot a **Boosty**-n.</string>
+    <string name="BoostyInfo">Aktívan támogatják az **NullGram**-ot a **Boosty**-n.</string>
     <string name="BoostyInfo2">Köszönjük a támogatásodat!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">A bővítmény telepítése csak az **exteraGram** **Full** verziójában érhető el.</string>
+    <string name="PluginsNotSupported">A bővítmény telepítése csak az **NullGram** **Full** verziójában érhető el.</string>
     <string name="Plugins">Bővítmények</string>
     <string name="PluginsEngine">Bővítmény motor</string>
     <string name="EnablePluginsEngine">Bővítmény motor engedélyezése</string>
-    <string name="PluginsInfo">Bővítményeket találsz a @exteraPlugins csatornán.</string>
+    <string name="PluginsInfo">Bővítményeket találsz a @Null_Plugins csatornán.</string>
     <string name="PluginsNotFound">Nem található bővítmény.</string>
     <string name="PluginsEmptyTitle">Még nincsenek bővítmények</string>
-    <string name="PluginsEmptyInfo">Válassz bővítményeket a katalógusból, vagy találj többet a @exteraPlugins csatornán.</string>
+    <string name="PluginsEmptyInfo">Válassz bővítményeket a katalógusból, vagy találj többet a @Null_Plugins csatornán.</string>
     <string name="PluginCatalogOpen">Katalógus megnyitása</string>
     <string name="PluginCatalog">Bővítménykatalógus</string>
     <string name="PluginCatalogInfo">Böngéssz a Telegram csatornákon és Git-tárolókban közzétett bővítmények között, és telepítsd őket egy koppintással.</string>
@@ -1025,7 +1025,7 @@
     <string name="PluginCatalogChannelNotFound">A csatorna nem található.</string>
     <string name="PluginCatalogGitRepository">Git-tároló</string>
     <string name="PluginCatalogGitLoadFailed">Nem sikerült betölteni a tárolót. Ellenőrizd a linket és próbáld újra.</string>
-    <string name="PluginCatalogGitUnsupported">Ehhez a tárolóhoz újabb exteraGram verzió szükséges.</string>
+    <string name="PluginCatalogGitUnsupported">Ehhez a tárolóhoz újabb NullGram verzió szükséges.</string>
     <string name="PluginCatalogOpenRepository">Tároló megnyitása</string>
     <string name="PluginCatalogRepositoryAdded">A(z) **%1$s** hozzáadva a tárolókhoz.</string>
     <string name="PluginCatalogRepositoryRemoved">A(z) **%1$s** eltávolítva a tárolókból.</string>
@@ -1243,7 +1243,7 @@
     <string name="PluginAnalyzerFeatureLocal">Az eszközödön fut</string>
     <string name="PluginAnalyzerFeatureLocalInfo">A bővítmény kódja helyben, külön folyamatban ellenőrződik</string>
     <string name="PluginAnalyzerFeatureSeparate">Külön komponens</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Zárt forráskódú, az exteraGram frissítési csatornájáról töltődik le</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Zárt forráskódú, az NullGram frissítési csatornájáról töltődik le</string>
     <string name="PluginAnalyzerUpdateReady">Frissítés letöltve. A következő bővítmény-ellenőrzéskor lép életbe.</string>
     <string name="PluginAnalyzerUpdateFailed">Nem sikerült előkészíteni a bővítmény-elemző frissítését.</string>
     <string name="PluginsPySdkUpdate">PySDK frissítés</string>
@@ -1306,7 +1306,7 @@
     <string name="AreYouSureToLogin">Biztosan be szeretnél jelentkezni ebbe a fiókba egy másik eszközön?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Oldal blokkolva</string>
-    <string name="PageBlockedDescription">Az exteraGram megakadályozta a következő oldal betöltését:\n**%1$s**</string>
+    <string name="PageBlockedDescription">Az NullGram megakadályozta a következő oldal betöltését:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Vissza</string>
     <string name="BlockAds">Hirdetések blokkolása</string>
     <string name="BlockedRequests_one">%1$d blokkolva</string>
@@ -1344,7 +1344,7 @@
     <string name="EmojiSavedHint">Emoji mentve a galériába.</string>
     <string name="GifGallerySavedHint">GIF mentve a galériába.</string>
     <string name="MutualContactInfo">Ez a kapcsolat kölcsönös.</string>
-    <string name="LocalPremiumEmojiHint">Nincs **Telegram Premium** előfizetésed, így csak az **exteraGram** felhasználók láthatják ezt az emojit.</string>
+    <string name="LocalPremiumEmojiHint">Nincs **Telegram Premium** előfizetésed, így csak az **NullGram** felhasználók láthatják ezt az emojit.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Névjegyek fül elrejtése</string>
     <string name="ShowContactsTab">Névjegyek fül megjelenítése</string>

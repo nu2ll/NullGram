@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">تنظیمات exteraGram</string>
+    <string name="Preferences">تنظیمات نالگرام</string>
     <string name="PreferencesInfo">تنظیمات فوق‌اکسترا\nمارگارتسکا تامیظنت\nحالت روح اینجا نیست، نگرد\nآخرش دوباره برگشتی همین‌جا\nهمکاری‌شده با کلود\nجایی که می‌تونی یه چیزی رو عوض کنی\nلطفاً اینجا کلیک نکن\nتنظیمات اکسترا‌عادی\nتنظیمات لاکچری و اکستراواگانت\nکلاینت برون‌گرای اکستراورت\nویژگی‌های اکسترا‌عجیب\nexterial Design 3\ngetPreferencesInfo()\nبا مسئولیت خودت وارد شو\nتنظمت اکسترگرم\nهمه‌چیزی که تلگرام جا گذاشت\nهیچ چیز اضافه نیست (تقریباً)\nبرای شخصی‌سازی F را فشار دهید</string>
     <!-- Main Menu -->
     <string name="Links">لینک‌ها</string>
@@ -18,16 +18,16 @@
     <string name="Website">وبسایت</string>
     <string name="SourceCode">کد منبع</string>
     <string name="Categories">دسته‌ها</string>
-    <string name="Developer">**%1$s** یکی از اعضای تیم توسعه‌ی **اکستراگرام** است.</string>
-    <string name="DeveloperCompact">عضوی از تیم توسعه‌ی **اکستراگرام**.</string>
-    <string name="Supporter">**%1$s** از توسعه‌ی **اکستراگرام** حمایت کرد و یک نشان ویژه دریافت کرد.</string>
-    <string name="OfficialChannel">**%1$s** منبع رسمی **اکستراگرام** است.</string>
+    <string name="Developer">**%1$s** یکی از اعضای تیم توسعه‌ی **نالگرام** است.</string>
+    <string name="DeveloperCompact">عضوی از تیم توسعه‌ی **نالگرام**.</string>
+    <string name="Supporter">**%1$s** از توسعه‌ی **نالگرام** حمایت کرد و یک نشان ویژه دریافت کرد.</string>
+    <string name="OfficialChannel">**%1$s** منبع رسمی **نالگرام** است.</string>
     <string name="NoSuchSetting">به نظر می‌رسد چنین تنظیماتی وجود ندارد.</string>
     <string name="OpenSetting">باز کردن تنظیمات</string>
     <string name="OpenPluginSettings">تنظیمات افزونه</string>
     <string name="PluginNotInstalled">افزونه نصب نشده است</string>
     <string name="PluginEngineDisabled">موتور افزونه‌ها غیرفعال است</string>
-    <string name="PluginsLiteNotSupported">افزونه‌ها فقط در exteraGram Full در دسترس هستند</string>
+    <string name="PluginsLiteNotSupported">افزونه‌ها فقط در نالگرام Full در دسترس هستند</string>
     <string name="SettingLinkToSavedMessages">لینک تنظیمات به **پیام‌های ذخیره‌شده** ارسال شد.</string>
     <string name="SettingLinkToUser">لینک تنظیمات به **%1$s** ارسال شد.</string>
     <string name="SettingLinkToChats">لینک تنظیمات به **%1$s** ارسال شد.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">آب و هوا</string>
     <string name="WeatherSettingsInfo">نحوه تعیین مکان برای نمایش آب و هوا در جستجو را انتخاب کنید.</string>
     <string name="WeatherLocation">تشخیص مکان</string>
-    <string name="WeatherLocationPermissionNo">اکستراگرام برای نمایش آب و هوای فعلی به دسترسی به موقعیت مکانی شما نیاز دارد.</string>
+    <string name="WeatherLocationPermissionNo">نالگرام برای نمایش آب و هوای فعلی به دسترسی به موقعیت مکانی شما نیاز دارد.</string>
     <string name="WeatherLocationPermissionGrant">اعطای مجوز</string>
     <string name="WeatherLocationServicesEnable">فعال‌سازی موقعیت مکانی</string>
     <string name="WeatherPillTopInfo">تنظیمات ابزارک آب و هوا برای ابزارک‌های تعاملی.</string>
@@ -802,7 +802,7 @@
     <string name="PauseOnMinimizeVideo">ویدیو</string>
     <string name="PauseOnMinimizeVoice">صدا</string>
     <string name="PauseOnMinimizeRound">پیام ویدیویی</string>
-    <string name="PauseOnMinimizeInfo">پخش رسانه را هنگام قفل شدن دستگاه یا کوچک‌سازی exteraGram متوقف می‌کند.</string>
+    <string name="PauseOnMinimizeInfo">پخش رسانه را هنگام قفل شدن دستگاه یا کوچک‌سازی نالگرام متوقف می‌کند.</string>
     <string name="SwipeToPip">کشیدن به تصویر در تصویر</string>
     <string name="UnmuteWithVolumeButtons">پخش صدای ویدیو با دکمه‌های صدا</string>
     <string name="UnmuteWithVolumeButtonsInfo">فشار دادن دکمه صدا به جای تغییر صدای سیستم، صدای ویدیو را فعال می‌کند.</string>
@@ -924,15 +924,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">حذف حساب کاربری</string>
     <string name="ResetSettings">بازنشانی تنظیمات</string>
-    <string name="ResetPreferences">تنظیمات **exteraGram** بازنشانی شد.</string>
-    <string name="ResetPreferencesInfo">آیا مطمئنید که می‌خواهید **همه** تنظیمات exteraGram را به پیش‌فرض بازنشانی کنید؟</string>
+    <string name="ResetPreferences">تنظیمات **نالگرام** بازنشانی شد.</string>
+    <string name="ResetPreferencesInfo">آیا مطمئنید که می‌خواهید **همه** تنظیمات نالگرام را به پیش‌فرض بازنشانی کنید؟</string>
     <!-- Donates -->
     <string name="SupportDevelopment">حمایت از توسعه</string>
     <string name="SupportDevelopmentInfo">با حمایت از پروژه، نه تنها به توسعه آن کمک می‌کنید، بلکه نشان منحصر به فردی نیز دریافت می‌کنید.</string>
     <string name="MakeDonation">کمک مالی کنید</string>
     <string name="DonateApp">کارت، SBP یا رمزارز</string>
     <string name="DonateAppInfo">%1$s را با کارت، SBP یا رمزارز پرداخت کنید.</string>
-    <string name="SupportBannerTitle">حمایت از exteraGram</string>
+    <string name="SupportBannerTitle">حمایت از نالگرام</string>
     <string name="SupportBannerInfo">یک نشان شماره‌دار و چند مزیت دیگر دریافت کنید.</string>
     <string name="SupportBannerButton">حمایت</string>
     <string name="SupportBannerBadge">نشان شما %1$s است.</string>
@@ -942,18 +942,18 @@
     <string name="SupporterCustomBadgeChoose">نشان خود را انتخاب کنید</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">بلافاصله پس از پرداخت، روی نشان در پروفایل خود ضربه بزنید تا هر ایموجی و توضیح دلخواهی تنظیم کنید.</string>
     <string name="DonationIssues">مشکلات پرداخت</string>
-    <string name="DonationIssuesInfo">اگر نشان ظاهر نشد، به **@exteraOwner** پیام دهید.</string>
+    <string name="DonationIssuesInfo">اگر نشان ظاهر نشد، به **@NullGramOwner** پیام دهید.</string>
     <string name="SupporterBadgeEditTitle">نشان شما</string>
     <string name="SupporterBadgeEditInfo">برای انتخاب هر ایموجی روی نشان ضربه بزنید.</string>
     <string name="SupporterBadgeCaptionInfo">وقتی کسی روی نشان شما ضربه بزند، این توضیح را می‌بیند. {name} به نام شما تبدیل می‌شود؛ **ضخیم**، [لینک‌ها](url) و @username پشتیبانی می‌شوند.</string>
     <string name="SupporterBadgeReset">بازنشانی به پیش‌فرض</string>
     <string name="SupporterBadgeName">نشان پیکان %1$s</string>
     <string name="SupporterBadgeNameCustom">نشان %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** از exteraGram حمایت می‌کند</string>
+    <string name="SupporterOtherTitle">**%1$s** از نالگرام حمایت می‌کند</string>
     <string name="SupporterOtherSubtitle">حامیان این مزایا را دریافت می‌کنند:</string>
     <string name="SupporterHowToGet">نحوه دریافت</string>
     <string name="SupporterPerkBadge">نشان شماره‌دار</string>
-    <string name="SupporterPerkBadgeInfo">نشانی همراه با شماره شما کنار نامتان که برای همه کاربران exteraGram قابل مشاهده است.</string>
+    <string name="SupporterPerkBadgeInfo">نشانی همراه با شماره شما کنار نامتان که برای همه کاربران نالگرام قابل مشاهده است.</string>
     <string name="SupporterPerkNowPlaying">فعالیت و لینک‌ها</string>
     <string name="SupporterPerkNowPlayingInfo">آنچه گوش می‌دهید، در Steam بازی می‌کنید و تا ۴ لینک پروفایل را نمایش دهید.</string>
     <string name="SupporterPerkRegDate">تاریخ‌های ثبت‌نام</string>
@@ -1015,17 +1015,17 @@
     <string name="BoostyPeopleCount_few">%1$d نفر</string>
     <string name="BoostyPeopleCount_many">%1$d نفر</string>
     <string name="BoostyPeopleCount_other">%1$d نفر</string>
-    <string name="BoostyInfo">به‌طور فعال از **exteraGram** در **Boosty** حمایت می‌کنند.</string>
+    <string name="BoostyInfo">به‌طور فعال از **نالگرام** در **Boosty** حمایت می‌کنند.</string>
     <string name="BoostyInfo2">از حمایت شما متشکریم!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">نصب افزونه فقط در نسخه **Full** از **exteraGram** در دسترس است.</string>
+    <string name="PluginsNotSupported">نصب افزونه فقط در نسخه **Full** از **نالگرام** در دسترس است.</string>
     <string name="Plugins">افزونه‌ها</string>
     <string name="PluginsEngine">موتور افزونه‌ها</string>
     <string name="EnablePluginsEngine">فعال‌سازی موتور افزونه‌ها</string>
-    <string name="PluginsInfo">می‌توانید افزونه‌ها را در @exteraPlugins پیدا کنید.</string>
+    <string name="PluginsInfo">می‌توانید افزونه‌ها را در @Null_Plugins پیدا کنید.</string>
     <string name="PluginsNotFound">هیچ افزونه‌ای یافت نشد.</string>
     <string name="PluginsEmptyTitle">هنوز افزونه‌ای نیست</string>
-    <string name="PluginsEmptyInfo">افزونه‌ها را از کاتالوگ انتخاب کنید یا موارد بیشتر را در @exteraPlugins بیابید.</string>
+    <string name="PluginsEmptyInfo">افزونه‌ها را از کاتالوگ انتخاب کنید یا موارد بیشتر را در @Null_Plugins بیابید.</string>
     <string name="PluginCatalogOpen">باز کردن کاتالوگ</string>
     <string name="PluginCatalog">کاتالوگ افزونه‌ها</string>
     <string name="PluginCatalogInfo">افزونه‌های منتشرشده در کانال‌های تلگرام و مخازن Git را مرور کنید و با یک ضربه نصب نمایید.</string>
@@ -1039,7 +1039,7 @@
     <string name="PluginCatalogChannelNotFound">کانال یافت نشد.</string>
     <string name="PluginCatalogGitRepository">مخزن Git</string>
     <string name="PluginCatalogGitLoadFailed">بارگیری مخزن ناموفق بود. لینک را بررسی کنید و دوباره تلاش نمایید.</string>
-    <string name="PluginCatalogGitUnsupported">این مخزن به نسخه جدیدتری از exteraGram نیاز دارد.</string>
+    <string name="PluginCatalogGitUnsupported">این مخزن به نسخه جدیدتری از نالگرام نیاز دارد.</string>
     <string name="PluginCatalogOpenRepository">باز کردن مخزن</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** به مخازن اضافه شد.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** از مخازن حذف شد.</string>
@@ -1257,7 +1257,7 @@
     <string name="PluginAnalyzerFeatureLocal">اجرا روی دستگاه شما</string>
     <string name="PluginAnalyzerFeatureLocalInfo">کد افزونه به‌صورت محلی و در یک فرآیند جداگانه بررسی می‌شود</string>
     <string name="PluginAnalyzerFeatureSeparate">جزء جداگانه</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">متن‌بسته، دانلودشده از کانال به‌روزرسانی exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">متن‌بسته، دانلودشده از کانال به‌روزرسانی نالگرام</string>
     <string name="PluginAnalyzerUpdateReady">به‌روزرسانی دانلود شد و در بررسی بعدی افزونه اعمال می‌شود.</string>
     <string name="PluginAnalyzerUpdateFailed">آماده‌سازی به‌روزرسانی تحلیل‌گر افزونه‌ها ناموفق بود.</string>
     <string name="PluginsPySdkUpdate">به‌روزرسانی PySDK</string>
@@ -1321,7 +1321,7 @@
     <string name="AreYouSureToLogin">آیا مطمئن هستید که می‌خواهید در دستگاه دیگری وارد این حساب شوید؟</string>
     <!-- AdBlock -->
     <string name="PageBlocked">صفحه مسدود شده است</string>
-    <string name="PageBlockedDescription">exteraGram از بارگذاری صفحه زیر جلوگیری کرد:\n**%1$s**</string>
+    <string name="PageBlockedDescription">نالگرام از بارگذاری صفحه زیر جلوگیری کرد:\n**%1$s**</string>
     <string name="PageBlockedGoBack">بازگشت</string>
     <string name="BlockAds">مسدود کردن تبلیغات</string>
     <string name="BlockedRequests_one">%1$d مسدودشده</string>
@@ -1359,7 +1359,7 @@
     <string name="EmojiSavedHint">ایموجی در گالری ذخیره شد.</string>
     <string name="GifGallerySavedHint">GIF در گالری ذخیره شد.</string>
     <string name="MutualContactInfo">این مخاطب دوطرفه است.</string>
-    <string name="LocalPremiumEmojiHint">شما اشتراک **Telegram Premium** ندارید، بنابراین فقط کاربران **exteraGram** قادر به دیدن این ایموجی خواهند بود.</string>
+    <string name="LocalPremiumEmojiHint">شما اشتراک **Telegram Premium** ندارید، بنابراین فقط کاربران **نالگرام** قادر به دیدن این ایموجی خواهند بود.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">پنهان‌سازی برگه مخاطبین</string>
     <string name="ShowContactsTab">نمایش برگه مخاطبین</string>

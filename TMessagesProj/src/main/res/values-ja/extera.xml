@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram 設定</string>
+    <string name="Preferences">ヌルグラム 設定</string>
     <string name="PreferencesInfo">エクステラ級の機能たち\n定設 marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nえくすてらぐらむせってい\nせってぃ\nエクステリメンタルな機能\nexterial Design 3\nゴーストモードはありません\n結局ここに戻ってくる\nCo-Authored-By: Claude\n何かを変えられる場所\n押さないでください\nエクステラOrdinaryな設定\nエクステラバガントな設定\n純正にないもの、全部入り\ngetPreferencesInfo()\n自己責任でお進みください\nFキーを押してカスタマイズ\n余計なものはありません（たぶん）</string>
     <!-- Main Menu -->
     <string name="Links">リンク</string>
@@ -18,16 +18,16 @@
     <string name="Website">ウェブサイト</string>
     <string name="SourceCode">ソースコード</string>
     <string name="Categories">カテゴリ</string>
-    <string name="Developer">**%1$s** は **exteraGram** 開発チームのメンバーです。</string>
-    <string name="DeveloperCompact">**exteraGram** 開発チームのメンバー。</string>
-    <string name="Supporter">**%1$s** は **exteraGram** の開発を支援し、ユニークなバッジを受け取りました。</string>
-    <string name="OfficialChannel">**%1$s** は **exteraGram** の公式リソースです。</string>
+    <string name="Developer">**%1$s** は **ヌルグラム** 開発チームのメンバーです。</string>
+    <string name="DeveloperCompact">**ヌルグラム** 開発チームのメンバー。</string>
+    <string name="Supporter">**%1$s** は **ヌルグラム** の開発を支援し、ユニークなバッジを受け取りました。</string>
+    <string name="OfficialChannel">**%1$s** は **ヌルグラム** の公式リソースです。</string>
     <string name="NoSuchSetting">そのような設定は存在しないようです。</string>
     <string name="OpenSetting">設定を開く</string>
     <string name="OpenPluginSettings">プラグイン設定を開く</string>
     <string name="PluginNotInstalled">プラグインがインストールされていません</string>
     <string name="PluginEngineDisabled">プラグインエンジンが無効です</string>
-    <string name="PluginsLiteNotSupported">プラグインは exteraGram Full でのみ利用できます</string>
+    <string name="PluginsLiteNotSupported">プラグインは ヌルグラム Full でのみ利用できます</string>
     <string name="SettingLinkToSavedMessages">設定リンクが **保存済みメッセージ** に送信されました。</string>
     <string name="SettingLinkToUser">設定リンクが **%1$s** に送信されました。</string>
     <string name="SettingLinkToChats">設定リンクが **%1$s** に送信されました。</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">天気</string>
     <string name="WeatherSettingsInfo">検索時の天気表示に使用する位置情報の決定方法を選択します。</string>
     <string name="WeatherLocation">位置情報の検出</string>
-    <string name="WeatherLocationPermissionNo">現在の天気を表示するには、exteraGramが位置情報へのアクセスを必要とします。</string>
+    <string name="WeatherLocationPermissionNo">現在の天気を表示するには、ヌルグラムが位置情報へのアクセスを必要とします。</string>
     <string name="WeatherLocationPermissionGrant">許可する</string>
     <string name="WeatherLocationServicesEnable">位置情報を有効にする</string>
     <string name="WeatherPillTopInfo">ピルスタック用の天気ウィジェット設定。</string>
@@ -796,7 +796,7 @@
     <string name="PauseOnMinimizeVideo">ビデオ</string>
     <string name="PauseOnMinimizeVoice">音声</string>
     <string name="PauseOnMinimizeRound">ビデオメッセージ</string>
-    <string name="PauseOnMinimizeInfo">デバイスがロックされているか、exteraGramが最小化されている場合、メディアの再生を一時停止します。</string>
+    <string name="PauseOnMinimizeInfo">デバイスがロックされているか、ヌルグラムが最小化されている場合、メディアの再生を一時停止します。</string>
     <string name="SwipeToPip">スワイプしてPiP</string>
     <string name="UnmuteWithVolumeButtons">音量ボタンでビデオのミュートを解除</string>
     <string name="UnmuteWithVolumeButtonsInfo">音量ボタンを押すと、システム音量を変更する代わりにビデオのミュートが解除されます。</string>
@@ -918,15 +918,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">アカウントを削除</string>
     <string name="ResetSettings">設定をリセット</string>
-    <string name="ResetPreferences">**exteraGram** の設定がリセットされました。</string>
-    <string name="ResetPreferencesInfo">**すべての** exteraGram の設定をデフォルトにリセットしてもよろしいですか？</string>
+    <string name="ResetPreferences">**ヌルグラム** の設定がリセットされました。</string>
+    <string name="ResetPreferencesInfo">**すべての** ヌルグラム の設定をデフォルトにリセットしてもよろしいですか？</string>
     <!-- Donates -->
     <string name="SupportDevelopment">開発を支援</string>
     <string name="SupportDevelopmentInfo">プロジェクトを支援することで、開発に貢献するだけでなく、ユニークなバッジも入手できます。</string>
     <string name="MakeDonation">寄付する</string>
     <string name="DonateApp">カード、SBP、または暗号資産</string>
     <string name="DonateAppInfo">カード、SBP、または暗号資産で %1$s を支払います。</string>
-    <string name="SupportBannerTitle">exteraGram を支援</string>
+    <string name="SupportBannerTitle">ヌルグラム を支援</string>
     <string name="SupportBannerInfo">番号付きバッジやその他の特典を受け取れます。</string>
     <string name="SupportBannerButton">支援する</string>
     <string name="SupportBannerBadge">あなたのバッジは %1$s です。</string>
@@ -936,18 +936,18 @@
     <string name="SupporterCustomBadgeChoose">バッジを選択</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">お支払い直後に、プロフィールのバッジをタップして任意の絵文字とキャプションを設定できます。</string>
     <string name="DonationIssues">お支払いの問題</string>
-    <string name="DonationIssuesInfo">バッジが表示されない場合は、**@exteraOwner** までご連絡ください。</string>
+    <string name="DonationIssuesInfo">バッジが表示されない場合は、**@NullGramOwner** までご連絡ください。</string>
     <string name="SupporterBadgeEditTitle">あなたのバッジ</string>
     <string name="SupporterBadgeEditInfo">バッジをタップして任意の絵文字を選択します。</string>
     <string name="SupporterBadgeCaptionInfo">あなたのバッジをタップしたすべての人にキャプションが表示されます。{name} はあなたの名前に置き換わります。**太字**、[リンク](url)、@ユーザー名 に対応しています。</string>
     <string name="SupporterBadgeReset">デフォルトにリセット</string>
     <string name="SupporterBadgeName">アローバッジ %1$s</string>
     <string name="SupporterBadgeNameCustom">バッジ %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** は exteraGram を支援しています</string>
+    <string name="SupporterOtherTitle">**%1$s** は ヌルグラム を支援しています</string>
     <string name="SupporterOtherSubtitle">サポーターには以下の特典があります:</string>
     <string name="SupporterHowToGet">入手方法</string>
     <string name="SupporterPerkBadge">番号付きバッジ</string>
-    <string name="SupporterPerkBadgeInfo">名前の横に番号付きバッジが表示され、exteraGram の全ユーザーから見ることができます。</string>
+    <string name="SupporterPerkBadgeInfo">名前の横に番号付きバッジが表示され、ヌルグラム の全ユーザーから見ることができます。</string>
     <string name="SupporterPerkNowPlaying">アクティビティとリンク</string>
     <string name="SupporterPerkNowPlayingInfo">再生中の曲、Steam でプレイ中のゲーム、最大 4 件のプロフィールリンクを表示します。</string>
     <string name="SupporterPerkRegDate">登録日</string>
@@ -1009,17 +1009,17 @@
     <string name="BoostyPeopleCount_few">%1$d人</string>
     <string name="BoostyPeopleCount_many">%1$d人</string>
     <string name="BoostyPeopleCount_other">%1$d人</string>
-    <string name="BoostyInfo">**Boosty** で **exteraGram** を積極的に支援しています。</string>
+    <string name="BoostyInfo">**Boosty** で **ヌルグラム** を積極的に支援しています。</string>
     <string name="BoostyInfo2">ご支援ありがとうございます！</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">プラグインのインストールは **exteraGram** の **Full** バージョンでのみ利用可能です。</string>
+    <string name="PluginsNotSupported">プラグインのインストールは **ヌルグラム** の **Full** バージョンでのみ利用可能です。</string>
     <string name="Plugins">プラグイン</string>
     <string name="PluginsEngine">プラグインエンジン</string>
     <string name="EnablePluginsEngine">プラグインエンジンを有効にする</string>
-    <string name="PluginsInfo">プラグインは @exteraPlugins で見つけることができます。</string>
+    <string name="PluginsInfo">プラグインは @Null_Plugins で見つけることができます。</string>
     <string name="PluginsNotFound">プラグインが見つかりません。</string>
     <string name="PluginsEmptyTitle">プラグインはまだありません</string>
-    <string name="PluginsEmptyInfo">カタログからプラグインを選ぶか、@exteraPlugins で探してください。</string>
+    <string name="PluginsEmptyInfo">カタログからプラグインを選ぶか、@Null_Plugins で探してください。</string>
     <string name="PluginCatalogOpen">カタログを開く</string>
     <string name="PluginCatalog">プラグインカタログ</string>
     <string name="PluginCatalogInfo">Telegram チャンネルや Git リポジトリで公開されているプラグインを閲覧し、タップしてインストールできます。</string>
@@ -1033,7 +1033,7 @@
     <string name="PluginCatalogChannelNotFound">チャンネルが見つかりません。</string>
     <string name="PluginCatalogGitRepository">Git リポジトリ</string>
     <string name="PluginCatalogGitLoadFailed">リポジトリを読み込めませんでした。リンクを確認してもう一度お試しください。</string>
-    <string name="PluginCatalogGitUnsupported">このリポジトリには新しいバージョンの exteraGram が必要です。</string>
+    <string name="PluginCatalogGitUnsupported">このリポジトリには新しいバージョンの ヌルグラム が必要です。</string>
     <string name="PluginCatalogOpenRepository">リポジトリを開く</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** をリポジトリに追加しました。</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** をリポジトリから削除しました。</string>
@@ -1251,7 +1251,7 @@
     <string name="PluginAnalyzerFeatureLocal">デバイス上で実行</string>
     <string name="PluginAnalyzerFeatureLocalInfo">プラグインのコードは別のプロセスでローカルに検査されます</string>
     <string name="PluginAnalyzerFeatureSeparate">独立したコンポーネント</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">クローズドソースで、exteraGram の更新チャンネルからダウンロードされます</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">クローズドソースで、ヌルグラム の更新チャンネルからダウンロードされます</string>
     <string name="PluginAnalyzerUpdateReady">更新をダウンロードしました。次回のプラグイン検査時に適用されます。</string>
     <string name="PluginAnalyzerUpdateFailed">プラグインアナライザーの更新を準備できませんでした。</string>
     <string name="PluginsPySdkUpdate">PySDK の更新</string>
@@ -1315,7 +1315,7 @@
     <string name="AreYouSureToLogin">別のデバイスでこのアカウントにログインしてもよろしいですか？</string>
     <!-- AdBlock -->
     <string name="PageBlocked">ページがブロックされました</string>
-    <string name="PageBlockedDescription">exteraGramは次のページの読み込みをブロックしました:\n**%1$s**</string>
+    <string name="PageBlockedDescription">ヌルグラムは次のページの読み込みをブロックしました:\n**%1$s**</string>
     <string name="PageBlockedGoBack">戻る</string>
     <string name="BlockAds">広告をブロック</string>
     <string name="BlockedRequests_one">%1$d 件ブロック済み</string>
@@ -1353,7 +1353,7 @@
     <string name="EmojiSavedHint">絵文字がギャラリーに保存されました。</string>
     <string name="GifGallerySavedHint">GIFをギャラリーに保存しました。</string>
     <string name="MutualContactInfo">この連絡先は相互です。</string>
-    <string name="LocalPremiumEmojiHint">**Telegram Premium**サブスクリプションをお持ちでないため、この絵文字は**exteraGram**ユーザーのみが表示できます。</string>
+    <string name="LocalPremiumEmojiHint">**Telegram Premium**サブスクリプションをお持ちでないため、この絵文字は**ヌルグラム**ユーザーのみが表示できます。</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">連絡先タブを非表示</string>
     <string name="ShowContactsTab">連絡先タブを表示</string>

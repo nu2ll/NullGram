@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram 设置</string>
+    <string name="Preferences">纳尔格拉姆 设置</string>
     <string name="PreferencesInfo">exterrifying featurezzz\n置设 marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\n非常规设置\n极尽奢华的设置\n社牛客户端\n实验性功能满满\nexterial Design 3\n这里没有幽灵模式\n兜兜转转，你还是回到了这里\nCo-Authored-By: Claude\n总有地方可以折腾\n千万别点\ngetPreferencesInfo()\n后果自负\n按 F 键自定义\n原版没给的，这里全都有\n设了个置\n折腾永无止境</string>
     <!-- Main Menu -->
     <string name="Links">链接</string>
@@ -18,16 +18,16 @@
     <string name="Website">官网</string>
     <string name="SourceCode">源代码</string>
     <string name="Categories">设置分类</string>
-    <string name="Developer">**%1$s** 是 **exteraGram** 开发团队的成员。</string>
-    <string name="DeveloperCompact">**exteraGram** 开发团队的成员。</string>
-    <string name="Supporter">**%1$s** 支持 **exteraGram** 的开发并获得专属徽章。</string>
-    <string name="OfficialChannel">**%1$s** 是 **exteraGram** 的官方社群。</string>
+    <string name="Developer">**%1$s** 是 **纳尔格拉姆** 开发团队的成员。</string>
+    <string name="DeveloperCompact">**纳尔格拉姆** 开发团队的成员。</string>
+    <string name="Supporter">**%1$s** 支持 **纳尔格拉姆** 的开发并获得专属徽章。</string>
+    <string name="OfficialChannel">**%1$s** 是 **纳尔格拉姆** 的官方社群。</string>
     <string name="NoSuchSetting">似乎不存在这种设置。</string>
     <string name="OpenSetting">打开设置</string>
     <string name="OpenPluginSettings">打开插件设置</string>
     <string name="PluginNotInstalled">未安装此插件</string>
     <string name="PluginEngineDisabled">插件引擎已禁用</string>
-    <string name="PluginsLiteNotSupported">插件功能仅在 exteraGram Full 中可用</string>
+    <string name="PluginsLiteNotSupported">插件功能仅在 纳尔格拉姆 Full 中可用</string>
     <string name="SettingLinkToSavedMessages">设置链接已发送至 **我的收藏**。</string>
     <string name="SettingLinkToUser">设置链接已发送至 **%1$s**。</string>
     <string name="SettingLinkToChats">设置链接已发送至 **%1$s**。</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">天气</string>
     <string name="WeatherSettingsInfo">选择搜索栏中天气所用的位置获取方式。</string>
     <string name="WeatherLocation">位置检测</string>
-    <string name="WeatherLocationPermissionNo">exteraGram 需要访问您的位置以显示当前天气状况。</string>
+    <string name="WeatherLocationPermissionNo">纳尔格拉姆 需要访问您的位置以显示当前天气状况。</string>
     <string name="WeatherLocationPermissionGrant">授予权限</string>
     <string name="WeatherLocationServicesEnable">开启定位</string>
     <string name="WeatherPillTopInfo">堆叠胶囊中天气小部件的设置。</string>
@@ -803,7 +803,7 @@
     <string name="PauseOnMinimizeVideo">视频</string>
     <string name="PauseOnMinimizeVoice">语音</string>
     <string name="PauseOnMinimizeRound">视频消息</string>
-    <string name="PauseOnMinimizeInfo">当设备锁定或 exteraGram 应用界面最小化时暂停媒体播放。</string>
+    <string name="PauseOnMinimizeInfo">当设备锁定或 纳尔格拉姆 应用界面最小化时暂停媒体播放。</string>
     <string name="SwipeToPip">滑动至画中画</string>
     <string name="UnmuteWithVolumeButtons">使用音量按钮取消视频静音</string>
     <string name="UnmuteWithVolumeButtonsInfo">按下音量键将取消视频静音而不是更改系统音量。</string>
@@ -925,15 +925,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">删除帐户</string>
     <string name="ResetSettings">重置设置</string>
-    <string name="ResetPreferences">**exteraGram** 设置已重置。</string>
-    <string name="ResetPreferencesInfo">您确定要重置 **所有的** exteraGram 设置至默认状态吗？</string>
+    <string name="ResetPreferences">**纳尔格拉姆** 设置已重置。</string>
+    <string name="ResetPreferencesInfo">您确定要重置 **所有的** 纳尔格拉姆 设置至默认状态吗？</string>
     <!-- Donates -->
     <string name="SupportDevelopment">支持开发</string>
     <string name="SupportDevelopmentInfo">通过支持项目，您不仅可以为其开发做出贡献，还可以获得独特的徽章。</string>
     <string name="MakeDonation">捐款</string>
     <string name="DonateApp">银行卡、SBP 或加密货币</string>
     <string name="DonateAppInfo">通过银行卡、SBP 或加密货币支付 %1$s。</string>
-    <string name="SupportBannerTitle">支持 exteraGram</string>
+    <string name="SupportBannerTitle">支持 纳尔格拉姆</string>
     <string name="SupportBannerInfo">获取编号徽章及更多专属权益。</string>
     <string name="SupportBannerButton">支持</string>
     <string name="SupportBannerBadge">您的徽章编号为 %1$s。</string>
@@ -943,18 +943,18 @@
     <string name="SupporterCustomBadgeChoose">选择您的徽章</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">付款后，点击个人资料中的徽章即可设置任意 Emoji 和可选说明。</string>
     <string name="DonationIssues">付款问题</string>
-    <string name="DonationIssuesInfo">如果徽章未能显示，请联系 **@exteraOwner**。</string>
+    <string name="DonationIssuesInfo">如果徽章未能显示，请联系 **@NullGramOwner**。</string>
     <string name="SupporterBadgeEditTitle">您的徽章</string>
     <string name="SupporterBadgeEditInfo">点击徽章以选择任意 Emoji。</string>
     <string name="SupporterBadgeCaptionInfo">他人点击您的徽章时会看到此说明。{name} 会替换为您的名字；支持 **粗体**、[链接](url) 和 @username。</string>
     <string name="SupporterBadgeReset">恢复默认</string>
     <string name="SupporterBadgeName">箭头徽章 %1$s</string>
     <string name="SupporterBadgeNameCustom">徽章 %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** 支持 exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** 支持 纳尔格拉姆</string>
     <string name="SupporterOtherSubtitle">支持者可获得以下权益：</string>
     <string name="SupporterHowToGet">如何获得</string>
     <string name="SupporterPerkBadge">编号徽章</string>
-    <string name="SupporterPerkBadgeInfo">名字旁带有您编号的徽章，所有 exteraGram 用户均可见。</string>
+    <string name="SupporterPerkBadgeInfo">名字旁带有您编号的徽章，所有 纳尔格拉姆 用户均可见。</string>
     <string name="SupporterPerkNowPlaying">活动与链接</string>
     <string name="SupporterPerkNowPlayingInfo">在个人资料中展示您正在听的音乐、正在玩的 Steam 游戏，以及最多 4 个个人链接。</string>
     <string name="SupporterPerkRegDate">注册日期</string>
@@ -1016,17 +1016,17 @@
     <string name="BoostyPeopleCount_few">%1$d 人</string>
     <string name="BoostyPeopleCount_many">%1$d 人</string>
     <string name="BoostyPeopleCount_other">%1$d 人</string>
-    <string name="BoostyInfo">在 **Boosty** 上积极支持 **exteraGram**。</string>
+    <string name="BoostyInfo">在 **Boosty** 上积极支持 **纳尔格拉姆**。</string>
     <string name="BoostyInfo2">感谢您的支持！</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">插件安装功能仅在 **exteraGram** **完整**版中可用。</string>
+    <string name="PluginsNotSupported">插件安装功能仅在 **纳尔格拉姆** **完整**版中可用。</string>
     <string name="Plugins">插件</string>
     <string name="PluginsEngine">插件引擎</string>
     <string name="EnablePluginsEngine">启用插件引擎</string>
-    <string name="PluginsInfo">您可以在 @exteraPlugins 获取更多插件。</string>
+    <string name="PluginsInfo">您可以在 @Null_Plugins 获取更多插件。</string>
     <string name="PluginsNotFound">未找到插件。</string>
     <string name="PluginsEmptyTitle">暂无插件</string>
-    <string name="PluginsEmptyInfo">在插件目录中选择插件，或前往 @exteraPlugins 获取更多。</string>
+    <string name="PluginsEmptyInfo">在插件目录中选择插件，或前往 @Null_Plugins 获取更多。</string>
     <string name="PluginCatalogOpen">打开插件目录</string>
     <string name="PluginCatalog">插件目录</string>
     <string name="PluginCatalogInfo">浏览发布在 Telegram 频道和 Git 仓库中的插件，轻点即可安装。</string>
@@ -1040,7 +1040,7 @@
     <string name="PluginCatalogChannelNotFound">未找到频道。</string>
     <string name="PluginCatalogGitRepository">Git 仓库</string>
     <string name="PluginCatalogGitLoadFailed">无法加载仓库，请检查链接后重试。</string>
-    <string name="PluginCatalogGitUnsupported">此仓库需要更新版本的 exteraGram。</string>
+    <string name="PluginCatalogGitUnsupported">此仓库需要更新版本的 纳尔格拉姆。</string>
     <string name="PluginCatalogOpenRepository">打开仓库</string>
     <string name="PluginCatalogRepositoryAdded">已将 **%1$s** 添加到仓库。</string>
     <string name="PluginCatalogRepositoryRemoved">已从仓库中移除 **%1$s**。</string>
@@ -1258,7 +1258,7 @@
     <string name="PluginAnalyzerFeatureLocal">在您的设备上运行</string>
     <string name="PluginAnalyzerFeatureLocalInfo">插件代码将在本地独立进程中检查</string>
     <string name="PluginAnalyzerFeatureSeparate">独立组件</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">闭源组件，从 exteraGram 更新频道下载</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">闭源组件，从 纳尔格拉姆 更新频道下载</string>
     <string name="PluginAnalyzerUpdateReady">更新已下载，将在下次检查插件时应用。</string>
     <string name="PluginAnalyzerUpdateFailed">无法准备插件分析器更新。</string>
     <string name="PluginsPySdkUpdate">PySDK 更新</string>
@@ -1322,7 +1322,7 @@
     <string name="AreYouSureToLogin">您确定要在另一台设备上登录此帐户吗？</string>
     <!-- AdBlock -->
     <string name="PageBlocked">页面被阻止</string>
-    <string name="PageBlockedDescription">exteraGram 阻止了以下页面的加载：\n**%1$s**</string>
+    <string name="PageBlockedDescription">纳尔格拉姆 阻止了以下页面的加载：\n**%1$s**</string>
     <string name="PageBlockedGoBack">返回</string>
     <string name="BlockAds">拦截广告</string>
     <string name="BlockedRequests_one">已阻止 %1$d 个</string>
@@ -1360,7 +1360,7 @@
     <string name="EmojiSavedHint">Emoji 已保存到图库。</string>
     <string name="GifGallerySavedHint">GIF 已保存到图库。</string>
     <string name="MutualContactInfo">此为双向联系人。</string>
-    <string name="LocalPremiumEmojiHint">您没有 **Telegram Premium** 订阅，所以只有 **exteraGram** 用户可以看到此 emoji。</string>
+    <string name="LocalPremiumEmojiHint">您没有 **Telegram Premium** 订阅，所以只有 **纳尔格拉姆** 用户可以看到此 emoji。</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">隐藏联系人标签页</string>
     <string name="ShowContactsTab">显示联系人标签页</string>

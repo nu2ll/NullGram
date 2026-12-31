@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram Параметрлері</string>
+    <string name="Preferences">НуллГрам Параметрлері</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nірелртемараП marGaretxe\nэкстераОрдинарлы параметрлер\nэскетраграм\nпрмтрлр\nЭкстерименттік мүмкіндіктер\nЭкстеравагантты баптаулар\nКлиенттердің экстераверті\nexterial Design 3\nМұнда елес режимі жоқ\nБірдеңені өзгертуге болатын жер\nБаспаңыз (немесе басып көріңіз)\nБаптау үшін F басыңыз\nАртық ештеңе жоқ (дерлік)\ngetPreferencesInfo()\nӨз тәуекеліңізбен жалғастырыңыз\nСтокқа сыймай қалғанның бәрі\nҚайда барсаң да — қайта осында\nCo-Authored-By: Claude</string>
     <!-- Main Menu -->
     <string name="Links">Сілтемелер</string>
@@ -18,16 +18,16 @@
     <string name="Website">Веб-сайт</string>
     <string name="SourceCode">Бастапқы код</string>
     <string name="Categories">Санаттар</string>
-    <string name="Developer">**%1$s** — **exteraGram** әзірлеу тобының мүшесі.</string>
-    <string name="DeveloperCompact">**exteraGram** әзірлеу тобының мүшесі.</string>
-    <string name="Supporter">**%1$s** **exteraGram** әзірлеуін қолдап, эксклюзивті белгіше алды.</string>
-    <string name="OfficialChannel">**%1$s** — **exteraGram** ресми ресурсы.</string>
+    <string name="Developer">**%1$s** — **НуллГрам** әзірлеу тобының мүшесі.</string>
+    <string name="DeveloperCompact">**НуллГрам** әзірлеу тобының мүшесі.</string>
+    <string name="Supporter">**%1$s** **НуллГрам** әзірлеуін қолдап, эксклюзивті белгіше алды.</string>
+    <string name="OfficialChannel">**%1$s** — **НуллГрам** ресми ресурсы.</string>
     <string name="NoSuchSetting">Мұндай параметр жоқ сияқты.</string>
     <string name="OpenSetting">Параметрді ашу</string>
     <string name="OpenPluginSettings">Плагин параметрлері</string>
     <string name="PluginNotInstalled">Плагин орнатылмаған</string>
     <string name="PluginEngineDisabled">Плагиндер қозғалтқышы өшірулі</string>
-    <string name="PluginsLiteNotSupported">Плагиндер тек exteraGram Full нұсқасында қолжетімді</string>
+    <string name="PluginsLiteNotSupported">Плагиндер тек НуллГрам Full нұсқасында қолжетімді</string>
     <string name="SettingLinkToSavedMessages">**Сақталған хабарламаларға** сілтеме жіберілді.</string>
     <string name="SettingLinkToUser">**%1$s** пайдаланушысына сілтеме жіберілді.</string>
     <string name="SettingLinkToChats">Параметр сілтемесі жіберілді: **%1$s**.</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">Ауа райы</string>
     <string name="WeatherSettingsInfo">Іздеуде ауа райын көрсету үшін орналасуды анықтау тәсілін таңдаңыз.</string>
     <string name="WeatherLocation">Орналасуды анықтау</string>
-    <string name="WeatherLocationPermissionNo">Ағымдағы ауа райын көрсету үшін exteraGram сіздің орналасуыңызға рұқсат қажет.</string>
+    <string name="WeatherLocationPermissionNo">Ағымдағы ауа райын көрсету үшін НуллГрам сіздің орналасуыңызға рұқсат қажет.</string>
     <string name="WeatherLocationPermissionGrant">Рұқсат беру</string>
     <string name="WeatherLocationServicesEnable">Орналасуды қосу</string>
     <string name="WeatherPillTopInfo">Pill Stack үшін ауа райы виджетінің параметрлері.</string>
@@ -799,7 +799,7 @@
     <string name="PauseOnMinimizeVideo">Бейне</string>
     <string name="PauseOnMinimizeVoice">Дауыс</string>
     <string name="PauseOnMinimizeRound">Бейнехабарлама</string>
-    <string name="PauseOnMinimizeInfo">Құрылғы құлыпталғанда немесе exteraGram азайтылғанда медиа ойнатуды тоқтатады.</string>
+    <string name="PauseOnMinimizeInfo">Құрылғы құлыпталғанда немесе НуллГрам азайтылғанда медиа ойнатуды тоқтатады.</string>
     <string name="SwipeToPip">PiP-ке сырғанау</string>
     <string name="UnmuteWithVolumeButtons">Бейнені дыбыс түймелерімен дыбыстап қосу</string>
     <string name="UnmuteWithVolumeButtonsInfo">Дыбыс түймесін басқан жүйе дыбысын өзгертпей, бейнені дыбыстап қояды.</string>
@@ -921,15 +921,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Аккаунтты жою</string>
     <string name="ResetSettings">Параметрлерді қалпына келтіру</string>
-    <string name="ResetPreferences">**exteraGram** параметрлері қалпына келтірілді.</string>
-    <string name="ResetPreferencesInfo">**Барлық** exteraGram параметрлерін әдепкі күйге қалпына келтіруге сенімдісіз бе?</string>
+    <string name="ResetPreferences">**НуллГрам** параметрлері қалпына келтірілді.</string>
+    <string name="ResetPreferencesInfo">**Барлық** НуллГрам параметрлерін әдепкі күйге қалпына келтіруге сенімдісіз бе?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Әзірлеуді қолдау</string>
     <string name="SupportDevelopmentInfo">Жобаны қолдау арқылы оның дамуына үлес қосасыз және бірегей белгіше аласыз.</string>
     <string name="MakeDonation">Қайырымдылық жасау</string>
     <string name="DonateApp">Карта, SBP немесе крипто</string>
     <string name="DonateAppInfo">%1$s — карта, SBP не криптомен төлеу.</string>
-    <string name="SupportBannerTitle">exteraGram-ды қолдау</string>
+    <string name="SupportBannerTitle">НуллГрам-ды қолдау</string>
     <string name="SupportBannerInfo">Нөмірлі белгіше мен қосымша артықшылықтар алыңыз.</string>
     <string name="SupportBannerButton">Қолдау</string>
     <string name="SupportBannerBadge">Сіздің белгішеңіз — %1$s.</string>
@@ -939,18 +939,18 @@
     <string name="SupporterCustomBadgeChoose">Өз белгішеңізді таңдаңыз</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Төлемнен кейін бірден профильдегі белгішені түртіп, кез келген эмодзи мен жазу орнатыңыз.</string>
     <string name="DonationIssues">Төлем мәселелері</string>
-    <string name="DonationIssuesInfo">Белгіше пайда болмаса, **@exteraOwner** аккаунтына жазыңыз.</string>
+    <string name="DonationIssuesInfo">Белгіше пайда болмаса, **@NullGramOwner** аккаунтына жазыңыз.</string>
     <string name="SupporterBadgeEditTitle">Сіздің белгішеңіз</string>
     <string name="SupporterBadgeEditInfo">Эмодзи таңдау үшін белгішені түртіңіз.</string>
     <string name="SupporterBadgeCaptionInfo">Белгішеңізді түрткен әркім жазуды көреді. {name} орнына атыңыз қойылады; **қалың**, [сілтемелер](url) және @username қолдау табады.</string>
     <string name="SupporterBadgeReset">Әдепкі күйге қайтару</string>
     <string name="SupporterBadgeName">Жебе белгішесі %1$s</string>
     <string name="SupporterBadgeNameCustom">Белгіше %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** exteraGram-ды қолдайды</string>
+    <string name="SupporterOtherTitle">**%1$s** НуллГрам-ды қолдайды</string>
     <string name="SupporterOtherSubtitle">Қолдаушылар мына артықшылықтарды алады:</string>
     <string name="SupporterHowToGet">Қалай алуға болады</string>
     <string name="SupporterPerkBadge">Нөмірлі белгіше</string>
-    <string name="SupporterPerkBadgeInfo">Атыңыздың жанындағы нөмірлі белгіше — оны exteraGram-да бәрі көреді.</string>
+    <string name="SupporterPerkBadgeInfo">Атыңыздың жанындағы нөмірлі белгіше — оны НуллГрам-да бәрі көреді.</string>
     <string name="SupporterPerkNowPlaying">Белсенділік және сілтемелер</string>
     <string name="SupporterPerkNowPlayingInfo">Тыңдап жатқан трегіңізді, Steam ойынын және профильде 4 сілтемеге дейін көрсетіңіз.</string>
     <string name="SupporterPerkRegDate">Тіркелген күндер</string>
@@ -1012,17 +1012,17 @@
     <string name="BoostyPeopleCount_few">%1$d адам</string>
     <string name="BoostyPeopleCount_many">%1$d адам</string>
     <string name="BoostyPeopleCount_other">%1$d адам</string>
-    <string name="BoostyInfo">**exteraGram**-ды **Boosty**-де белсенді қолдайды.</string>
+    <string name="BoostyInfo">**НуллГрам**-ды **Boosty**-де белсенді қолдайды.</string>
     <string name="BoostyInfo2">Қолдауыңыз үшін рахмет!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Плагиндерді орнату тек **exteraGram** **Full** нұсқасында ғана қолжетімді.</string>
+    <string name="PluginsNotSupported">Плагиндерді орнату тек **НуллГрам** **Full** нұсқасында ғана қолжетімді.</string>
     <string name="Plugins">Плагиндер</string>
     <string name="PluginsEngine">Плагиндер қозғалтқышы</string>
     <string name="EnablePluginsEngine">Плагиндер қозғалтқышын қосу</string>
-    <string name="PluginsInfo">Плагиндерді @exteraPlugins-тен табуға болады.</string>
+    <string name="PluginsInfo">Плагиндерді @Null_Plugins-тен табуға болады.</string>
     <string name="PluginsNotFound">Плагиндер табылмады.</string>
     <string name="PluginsEmptyTitle">Плагиндер әлі жоқ</string>
-    <string name="PluginsEmptyInfo">Каталогтан плагиндер таңдаңыз немесе @exteraPlugins арнасынан табыңыз.</string>
+    <string name="PluginsEmptyInfo">Каталогтан плагиндер таңдаңыз немесе @Null_Plugins арнасынан табыңыз.</string>
     <string name="PluginCatalogOpen">Каталогты ашу</string>
     <string name="PluginCatalog">Плагиндер каталогы</string>
     <string name="PluginCatalogInfo">Telegram арналары мен Git репозиторийлеріндегі плагиндерді қарап, бір түртумен орнатыңыз.</string>
@@ -1036,7 +1036,7 @@
     <string name="PluginCatalogChannelNotFound">Арна табылмады.</string>
     <string name="PluginCatalogGitRepository">Git репозиторийі</string>
     <string name="PluginCatalogGitLoadFailed">Репозиторийді жүктеу мүмкін болмады. Сілтемені тексеріп, қайталап көріңіз.</string>
-    <string name="PluginCatalogGitUnsupported">Бұл репозиторий үшін exteraGram-ның жаңарақ нұсқасы қажет.</string>
+    <string name="PluginCatalogGitUnsupported">Бұл репозиторий үшін НуллГрам-ның жаңарақ нұсқасы қажет.</string>
     <string name="PluginCatalogOpenRepository">Репозиторийді ашу</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** репозиторийлер тізіміне қосылды.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** репозиторийлер тізімінен жойылды.</string>
@@ -1254,7 +1254,7 @@
     <string name="PluginAnalyzerFeatureLocal">Құрылғыңызда жұмыс істейді</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Плагин коды бөлек процесте жергілікті түрде тексеріледі</string>
     <string name="PluginAnalyzerFeatureSeparate">Бөлек компонент</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Жабық код, exteraGram жаңартулар арнасынан жүктеледі</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Жабық код, НуллГрам жаңартулар арнасынан жүктеледі</string>
     <string name="PluginAnalyzerUpdateReady">Жаңарту жүктелді. Келесі плагин тексерісінде қолданылады.</string>
     <string name="PluginAnalyzerUpdateFailed">Плагин талдағышының жаңартуын дайындау мүмкін болмады.</string>
     <string name="PluginsPySdkUpdate">PySDK жаңартуы</string>
@@ -1318,7 +1318,7 @@
     <string name="AreYouSureToLogin">Бұл аккаунтқа басқа құрылғыда кіруге сенімдісіз бе?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Бет бұғатталды</string>
-    <string name="PageBlockedDescription">exteraGram келесі бетті жүктеуді болдырмады:\n**%1$s**</string>
+    <string name="PageBlockedDescription">НуллГрам келесі бетті жүктеуді болдырмады:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Артқа оралу</string>
     <string name="BlockAds">Жарнаманы бұғаттау</string>
     <string name="BlockedRequests_one">%1$d бұғатталды</string>
@@ -1356,7 +1356,7 @@
     <string name="EmojiSavedHint">Эмодзи галереяға сақталды.</string>
     <string name="GifGallerySavedHint">GIF галереяға сақталды.</string>
     <string name="MutualContactInfo">Бұл контакт өзара.</string>
-    <string name="LocalPremiumEmojiHint">Сізде **Telegram Premium** жазылымы жоқ, сондықтан бұл эмодзиді тек **exteraGram** пайдаланушылары көре алады.</string>
+    <string name="LocalPremiumEmojiHint">Сізде **Telegram Premium** жазылымы жоқ, сондықтан бұл эмодзиді тек **НуллГрам** пайдаланушылары көре алады.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Контакттар қойындысын жасыру</string>
     <string name="ShowContactsTab">Контакттар қойындысын көрсету</string>

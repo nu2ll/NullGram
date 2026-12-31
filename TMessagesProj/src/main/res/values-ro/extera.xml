@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Preferințe exteraGram</string>
+    <string name="Preferences">Preferințe NullGram</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nețnireferP marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nprfrnț\nPreferințe exteraOrdinare\nFuncții exterimentale\nPreferințe exteravagante\nClient exteravertit\nexterial Design 3\nFără mod fantomă pe aici\nUnde te-a dus asta? Înapoi la mine\nCo-Authored-By: Claude\nLocul unde poți schimba ceva\nNu apăsa aici\ngetPreferencesInfo()\nContinuați pe propriul risc\nApasă F pentru personalizare\nTot ce nu a încăput în varianta stock\nNimic în plus (aproape)</string>
     <!-- Main Menu -->
     <string name="Links">Link-uri</string>
@@ -18,16 +18,16 @@
     <string name="Website">Site web</string>
     <string name="SourceCode">Cod sursă</string>
     <string name="Categories">Categorii</string>
-    <string name="Developer">**%1$s** este membru al echipei de dezvoltare **exteraGram**.</string>
-    <string name="DeveloperCompact">Membru al echipei de dezvoltare **exteraGram**.</string>
-    <string name="Supporter">**%1$s** a susținut dezvoltarea **exteraGram** și a primit o insignă exclusivă.</string>
-    <string name="OfficialChannel">**%1$s** este resursa oficială a **exteraGram**.</string>
+    <string name="Developer">**%1$s** este membru al echipei de dezvoltare **NullGram**.</string>
+    <string name="DeveloperCompact">Membru al echipei de dezvoltare **NullGram**.</string>
+    <string name="Supporter">**%1$s** a susținut dezvoltarea **NullGram** și a primit o insignă exclusivă.</string>
+    <string name="OfficialChannel">**%1$s** este resursa oficială a **NullGram**.</string>
     <string name="NoSuchSetting">Se pare că o astfel de configurație nu există.</string>
     <string name="OpenSetting">Deschide setarea</string>
     <string name="OpenPluginSettings">Deschide setările plugin-ului</string>
     <string name="PluginNotInstalled">Plugin-ul nu este instalat</string>
     <string name="PluginEngineDisabled">Motorul de plugin-uri este dezactivat</string>
-    <string name="PluginsLiteNotSupported">Plugin-urile sunt disponibile doar în exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Plugin-urile sunt disponibile doar în NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Link de setare trimis la **Mesaje salvate**.</string>
     <string name="SettingLinkToUser">Link de setare trimis la **%1$s**.</string>
     <string name="SettingLinkToChats">Link de setare trimis la **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">Vreme</string>
     <string name="WeatherSettingsInfo">Alegeți cum să determinați locația pentru afișarea vremii în căutare.</string>
     <string name="WeatherLocation">Detectarea locației</string>
-    <string name="WeatherLocationPermissionNo">exteraGram are nevoie de acces la locația dvs. pentru a afișa vremea curentă.</string>
+    <string name="WeatherLocationPermissionNo">NullGram are nevoie de acces la locația dvs. pentru a afișa vremea curentă.</string>
     <string name="WeatherLocationPermissionGrant">Acordă permisiune</string>
     <string name="WeatherLocationServicesEnable">Activează locația</string>
     <string name="WeatherPillTopInfo">Setări widget vreme pentru Stiva de pilule.</string>
@@ -780,7 +780,7 @@
     <string name="PauseOnMinimize">Auto Pauză</string>
     <string name="PauseOnMinimizeVoice">Voce</string>
     <string name="PauseOnMinimizeRound">Mesaje video</string>
-    <string name="PauseOnMinimizeInfo">Întrerupe redarea media atunci când dispozitivul este blocat sau exteraGram este minimizat.</string>
+    <string name="PauseOnMinimizeInfo">Întrerupe redarea media atunci când dispozitivul este blocat sau NullGram este minimizat.</string>
     <string name="SwipeToPip">Glisați către PiP</string>
     <string name="UnmuteWithVolumeButtons">Sunet cu tastele de volum</string>
     <string name="UnmuteWithVolumeButtonsInfo">Apăsarea unui buton de volum va activa sunetul videoclipului în loc să modifice volumul sistemului.</string>
@@ -899,15 +899,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Șterge contul</string>
     <string name="ResetSettings">Resetează setări</string>
-    <string name="ResetPreferences">Preferințele **exteraGram** au fost resetate.</string>
-    <string name="ResetPreferencesInfo">Sunteți sigur că doriți să resetați **toate** preferințele exteraGram la valorile implicite?</string>
+    <string name="ResetPreferences">Preferințele **NullGram** au fost resetate.</string>
+    <string name="ResetPreferencesInfo">Sunteți sigur că doriți să resetați **toate** preferințele NullGram la valorile implicite?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Susține dezvoltarea</string>
     <string name="SupportDevelopmentInfo">Sprijinind proiectul, nu doar contribuiți la dezvoltarea acestuia, ci primiți și o insignă unică.</string>
     <string name="MakeDonation">Fă o donație</string>
     <string name="DonateApp">Card, SBP sau cripto</string>
     <string name="DonateAppInfo">Plătiți %1$s cu cardul, prin SBP sau cripto.</string>
-    <string name="SupportBannerTitle">Susțineți exteraGram</string>
+    <string name="SupportBannerTitle">Susțineți NullGram</string>
     <string name="SupportBannerInfo">Primiți o insignă numerotată și alte beneficii.</string>
     <string name="SupportBannerButton">Susține</string>
     <string name="SupportBannerBadge">Insigna dvs. este %1$s.</string>
@@ -917,18 +917,18 @@
     <string name="SupporterCustomBadgeChoose">Alegeți insigna</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Imediat după plată, atingeți insigna din profil pentru a seta orice emoji și un text opțional.</string>
     <string name="DonationIssues">Probleme la plată</string>
-    <string name="DonationIssuesInfo">Dacă insigna nu a apărut, scrieți la **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Dacă insigna nu a apărut, scrieți la **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Insigna dvs.</string>
     <string name="SupporterBadgeEditInfo">Atingeți insigna pentru a alege orice emoji.</string>
     <string name="SupporterBadgeCaptionInfo">Toată lumea vede descrierea când atinge insigna dvs. {name} devine numele dvs.; sunt acceptate **aldin**, [link-uri](url) și @username.</string>
     <string name="SupporterBadgeReset">Resetează la implicit</string>
     <string name="SupporterBadgeName">Insigna Săgeată %1$s</string>
     <string name="SupporterBadgeNameCustom">Insigna %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** susține exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** susține NullGram</string>
     <string name="SupporterOtherSubtitle">Susținătorii primesc aceste beneficii:</string>
     <string name="SupporterHowToGet">Cum se obține</string>
     <string name="SupporterPerkBadge">Insignă numerotată</string>
-    <string name="SupporterPerkBadgeInfo">O insignă cu numărul dvs. lângă nume, vizibilă tuturor în exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">O insignă cu numărul dvs. lângă nume, vizibilă tuturor în NullGram.</string>
     <string name="SupporterPerkNowPlaying">Activitate și link-uri</string>
     <string name="SupporterPerkNowPlayingInfo">Afișați ce ascultați, ce jucați pe Steam și până la 4 link-uri în profil.</string>
     <string name="SupporterPerkRegDate">Date de înregistrare</string>
@@ -989,17 +989,17 @@
     <string name="BoostyPeopleCount_few">%1$d persoane</string>
     <string name="BoostyPeopleCount_many">%1$d de persoane</string>
     <string name="BoostyPeopleCount_other">%1$d de persoane</string>
-    <string name="BoostyInfo">Susțin activ **exteraGram** pe **Boosty**.</string>
+    <string name="BoostyInfo">Susțin activ **NullGram** pe **Boosty**.</string>
     <string name="BoostyInfo2">Vă mulțumim pentru susținere!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Instalarea pluginurilor este disponibilă doar în versiunea **Full** a **exteraGram**.</string>
+    <string name="PluginsNotSupported">Instalarea pluginurilor este disponibilă doar în versiunea **Full** a **NullGram**.</string>
     <string name="Plugins">Plugin-uri</string>
     <string name="PluginsEngine">Motor Plugin-uri</string>
     <string name="EnablePluginsEngine">Activează motorul pentru plugin-uri</string>
-    <string name="PluginsInfo">Puteți găsi plugin-uri în @exteraPlugins.</string>
+    <string name="PluginsInfo">Puteți găsi plugin-uri în @Null_Plugins.</string>
     <string name="PluginsNotFound">Niciun plugin găsit.</string>
     <string name="PluginsEmptyTitle">Încă nu există plugin-uri</string>
-    <string name="PluginsEmptyInfo">Alegeți plugin-uri din catalog sau găsiți mai multe în @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Alegeți plugin-uri din catalog sau găsiți mai multe în @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Deschide catalogul</string>
     <string name="PluginCatalog">Catalog plugin-uri</string>
     <string name="PluginCatalogInfo">Răsfoiți plugin-urile publicate în canale Telegram și depozite Git și instalați-le cu o atingere.</string>
@@ -1013,7 +1013,7 @@
     <string name="PluginCatalogChannelNotFound">Canalul nu a fost găsit.</string>
     <string name="PluginCatalogGitRepository">Depozit Git</string>
     <string name="PluginCatalogGitLoadFailed">Nu s-a putut încărca depozitul. Verificați link-ul și încercați din nou.</string>
-    <string name="PluginCatalogGitUnsupported">Acest depozit necesită o versiune mai nouă de exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Acest depozit necesită o versiune mai nouă de NullGram.</string>
     <string name="PluginCatalogOpenRepository">Deschide depozitul</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** a fost adăugat la depozite.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** a fost eliminat din depozite.</string>
@@ -1228,7 +1228,7 @@
     <string name="PluginAnalyzerFeatureLocal">Rulează pe dispozitiv</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Codul plugin-ului este verificat local, într-un proces separat</string>
     <string name="PluginAnalyzerFeatureSeparate">Componentă separată</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Cod închis, descărcat din canalul de actualizări exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Cod închis, descărcat din canalul de actualizări NullGram</string>
     <string name="PluginAnalyzerUpdateReady">Actualizare descărcată. Se va aplica la următoarea verificare a unui plugin.</string>
     <string name="PluginAnalyzerUpdateFailed">Nu s-a putut pregăti actualizarea analizorului de plugin-uri.</string>
     <string name="PluginsPySdkUpdate">Actualizare PySDK</string>
@@ -1291,7 +1291,7 @@
     <string name="AreYouSureToLogin">Sunteți sigur că doriți să vă conectați la acest cont pe un alt dispozitiv?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Pagină blocată</string>
-    <string name="PageBlockedDescription">exteraGram a împiedicat încărcarea următoarei pagini:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram a împiedicat încărcarea următoarei pagini:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Înapoi</string>
     <string name="BlockAds">Blochează reclamele</string>
     <string name="BlockedRequests_one">%1$d blocată</string>
@@ -1329,7 +1329,7 @@
     <string name="EmojiSavedHint">Emoji salvat în galerie.</string>
     <string name="GifGallerySavedHint">GIF salvat în galerie.</string>
     <string name="MutualContactInfo">Acest contact este reciproc.</string>
-    <string name="LocalPremiumEmojiHint">Nu aveți un abonament **Telegram Premium**, așa că doar utilizatorii **exteraGram** vor putea vedea acest emoji.</string>
+    <string name="LocalPremiumEmojiHint">Nu aveți un abonament **Telegram Premium**, așa că doar utilizatorii **NullGram** vor putea vedea acest emoji.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Ascunde fila Contacte</string>
     <string name="ShowContactsTab">Afișează fila Contacte</string>

@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram 설정</string>
+    <string name="Preferences">널그램 설정</string>
     <string name="PreferencesInfo">exterrifying featurezzz\n정설 marGaretxe\n엑스테라오디너리 설정\n엑스테라바간트 설정\nㅇㅅㅌㄹㄱㄹ ㅅㅈ\n엑스테리멘탈 기능\nexterial Design 3\n유령 모드는 여기 없습니다\n결국 어디로 돌아왔죠? 바로 나에게\nCo-Authored-By: Claude\n무언가를 바꿀 수 있는 곳\n누르지 마세요\nE성향 텔레그램 클라이언트\ngetPreferencesInfo()\n이후는 본인 책임입니다\nF를 눌러 커스터마이징하세요\n순정 앱에 빠진 모든 것\n쓸데없는 기능은 없습니다 (아마도)\n내일 세 시에 출시</string>
     <!-- Main Menu -->
     <string name="Links">링크</string>
@@ -18,16 +18,16 @@
     <string name="Website">웹 사이트</string>
     <string name="SourceCode">소스 코드</string>
     <string name="Categories">범주</string>
-    <string name="Developer">**%1$s**님은 **exteraGram** 개발 팀의 멤버입니다.</string>
-    <string name="DeveloperCompact">**exteraGram** 개발 팀의 멤버입니다.</string>
-    <string name="Supporter">**%1$s**님은 **exteraGram**의 개발을 지원해주셨기에 특별한 배지를 받으셨습니다.</string>
-    <string name="OfficialChannel">**%1$s**은(는) **exteraGram**의 공식 리소스입니다.</string>
+    <string name="Developer">**%1$s**님은 **널그램** 개발 팀의 멤버입니다.</string>
+    <string name="DeveloperCompact">**널그램** 개발 팀의 멤버입니다.</string>
+    <string name="Supporter">**%1$s**님은 **널그램**의 개발을 지원해주셨기에 특별한 배지를 받으셨습니다.</string>
+    <string name="OfficialChannel">**%1$s**은(는) **널그램**의 공식 리소스입니다.</string>
     <string name="NoSuchSetting">그런 설정은 없는 것 같습니다.</string>
     <string name="OpenSetting">설정 열기</string>
     <string name="OpenPluginSettings">플러그인 설정 열기</string>
     <string name="PluginNotInstalled">플러그인이 설치되지 않았습니다</string>
     <string name="PluginEngineDisabled">플러그인 엔진이 비활성화되어 있습니다</string>
-    <string name="PluginsLiteNotSupported">플러그인은 exteraGram Full에서만 사용할 수 있습니다</string>
+    <string name="PluginsLiteNotSupported">플러그인은 널그램 Full에서만 사용할 수 있습니다</string>
     <string name="SettingLinkToSavedMessages">설정 링크가 **저장한 메시지**로 전송되었습니다.</string>
     <string name="SettingLinkToUser">설정 링크가 **%1$s**로 전송되었습니다.</string>
     <string name="SettingLinkToChats">설정 링크가 **%1$s**로 전송되었습니다.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">날씨</string>
     <string name="WeatherSettingsInfo">검색에서 날씨 표시를 위한 위치 결정 방법을 선택하세요.</string>
     <string name="WeatherLocation">위치 감지</string>
-    <string name="WeatherLocationPermissionNo">현재 날씨를 표시하려면 exteraGram이 위치에 접근해야 합니다.</string>
+    <string name="WeatherLocationPermissionNo">현재 날씨를 표시하려면 널그램이 위치에 접근해야 합니다.</string>
     <string name="WeatherLocationPermissionGrant">권한 부여</string>
     <string name="WeatherLocationServicesEnable">위치 활성화</string>
     <string name="WeatherPillTopInfo">필 스택의 날씨 필 설정.</string>
@@ -797,7 +797,7 @@
     <string name="PauseOnMinimizeVideo">비디오</string>
     <string name="PauseOnMinimizeVoice">음성</string>
     <string name="PauseOnMinimizeRound">원형 비디오</string>
-    <string name="PauseOnMinimizeInfo">기기가 잠기거나 exteraGram이 최소화되면 미디어 재생을 일시 중지합니다.</string>
+    <string name="PauseOnMinimizeInfo">기기가 잠기거나 널그램이 최소화되면 미디어 재생을 일시 중지합니다.</string>
     <string name="SwipeToPip">스와이프로 PiP</string>
     <string name="UnmuteWithVolumeButtons">볼륨 버튼으로 비디오 음소거 해제</string>
     <string name="UnmuteWithVolumeButtonsInfo">볼륨 버튼을 누르면 시스템 볼륨을 변경하는 대신 비디오 음소거가 해제됩니다.</string>
@@ -919,15 +919,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">계정 삭제</string>
     <string name="ResetSettings">설정 재설정</string>
-    <string name="ResetPreferences">**exteraGram** 기본 설정이 재설정되었습니다.</string>
-    <string name="ResetPreferencesInfo">**모든** exteraGram 기본 설정을 기본값으로 재설정하시겠습니까?</string>
+    <string name="ResetPreferences">**널그램** 기본 설정이 재설정되었습니다.</string>
+    <string name="ResetPreferencesInfo">**모든** 널그램 기본 설정을 기본값으로 재설정하시겠습니까?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">개발 지원</string>
     <string name="SupportDevelopmentInfo">프로젝트를 지원하면 개발에 기여할 뿐만 아니라 고유한 배지를 받을 수 있습니다.</string>
     <string name="MakeDonation">기부하기</string>
     <string name="DonateApp">카드, SBP 또는 암호화폐</string>
     <string name="DonateAppInfo">카드, SBP 또는 암호화폐로 %1$s를 결제하세요.</string>
-    <string name="SupportBannerTitle">exteraGram 후원하기</string>
+    <string name="SupportBannerTitle">널그램 후원하기</string>
     <string name="SupportBannerInfo">고유 번호 배지와 다양한 추가 혜택을 받아보세요.</string>
     <string name="SupportBannerButton">후원하기</string>
     <string name="SupportBannerBadge">내 배지 번호는 %1$s입니다.</string>
@@ -937,18 +937,18 @@
     <string name="SupporterCustomBadgeChoose">나만의 배지 선택</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">결제 직후 프로필의 배지를 탭하여 원하는 이모지와 선택적 문구를 설정할 수 있습니다.</string>
     <string name="DonationIssues">결제 문제</string>
-    <string name="DonationIssuesInfo">배지가 표시되지 않으면 **@exteraOwner**에게 메시지를 보내주세요.</string>
+    <string name="DonationIssuesInfo">배지가 표시되지 않으면 **@NullGramOwner**에게 메시지를 보내주세요.</string>
     <string name="SupporterBadgeEditTitle">내 배지</string>
     <string name="SupporterBadgeEditInfo">배지를 탭하여 원하는 이모지를 선택하세요.</string>
     <string name="SupporterBadgeCaptionInfo">다른 사람이 내 배지를 탭하면 이 문구가 표시됩니다. {name}은(는) 내 이름으로 대체되며 **굵게**, [링크](url) 및 @사용자 이름이 지원됩니다.</string>
     <string name="SupporterBadgeReset">기본값으로 초기화</string>
     <string name="SupporterBadgeName">화살표 배지 %1$s</string>
     <string name="SupporterBadgeNameCustom">배지 %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s**님은 exteraGram을 후원하고 있습니다</string>
+    <string name="SupporterOtherTitle">**%1$s**님은 널그램을 후원하고 있습니다</string>
     <string name="SupporterOtherSubtitle">후원자는 다음 혜택을 받습니다:</string>
     <string name="SupporterHowToGet">받는 방법</string>
     <string name="SupporterPerkBadge">고유 번호 배지</string>
-    <string name="SupporterPerkBadgeInfo">이름 옆에 고유 번호가 담긴 배지가 표시되며 모든 exteraGram 사용자에게 보입니다.</string>
+    <string name="SupporterPerkBadgeInfo">이름 옆에 고유 번호가 담긴 배지가 표시되며 모든 널그램 사용자에게 보입니다.</string>
     <string name="SupporterPerkNowPlaying">활동 및 링크</string>
     <string name="SupporterPerkNowPlayingInfo">듣고 있는 음악, Steam에서 플레이 중인 게임 및 최대 4개의 프로필 링크를 표시합니다.</string>
     <string name="SupporterPerkRegDate">가입 날짜</string>
@@ -1010,17 +1010,17 @@
     <string name="BoostyPeopleCount_few">%1$d명</string>
     <string name="BoostyPeopleCount_many">%1$d명</string>
     <string name="BoostyPeopleCount_other">%1$d명</string>
-    <string name="BoostyInfo">**Boosty**에서 **exteraGram**을 적극적으로 후원하고 있습니다.</string>
+    <string name="BoostyInfo">**Boosty**에서 **널그램**을 적극적으로 후원하고 있습니다.</string>
     <string name="BoostyInfo2">지원해 주셔서 감사합니다!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">플러그인 설치는 **exteraGram**의 **풀** 버전에서만 가능합니다.</string>
+    <string name="PluginsNotSupported">플러그인 설치는 **널그램**의 **풀** 버전에서만 가능합니다.</string>
     <string name="Plugins">플러그인</string>
     <string name="PluginsEngine">플러그인 엔진</string>
     <string name="EnablePluginsEngine">플러그인 엔진 활성화</string>
-    <string name="PluginsInfo">플러그인은 @exteraPlugins에서 찾을 수 있습니다.</string>
+    <string name="PluginsInfo">플러그인은 @Null_Plugins에서 찾을 수 있습니다.</string>
     <string name="PluginsNotFound">플러그인을 찾을 수 없습니다.</string>
     <string name="PluginsEmptyTitle">아직 플러그인이 없습니다</string>
-    <string name="PluginsEmptyInfo">카탈로그에서 플러그인을 선택하거나 @exteraPlugins에서 더 찾아보세요.</string>
+    <string name="PluginsEmptyInfo">카탈로그에서 플러그인을 선택하거나 @Null_Plugins에서 더 찾아보세요.</string>
     <string name="PluginCatalogOpen">카탈로그 열기</string>
     <string name="PluginCatalog">플러그인 카탈로그</string>
     <string name="PluginCatalogInfo">Telegram 채널 및 Git 저장소에 게시된 플러그인을 탐색하고 한 번의 탭으로 설치하세요.</string>
@@ -1034,7 +1034,7 @@
     <string name="PluginCatalogChannelNotFound">채널을 찾을 수 없습니다.</string>
     <string name="PluginCatalogGitRepository">Git 저장소</string>
     <string name="PluginCatalogGitLoadFailed">저장소를 불러올 수 없습니다. 링크를 확인하고 다시 시도하세요.</string>
-    <string name="PluginCatalogGitUnsupported">이 저장소를 사용하려면 더 최신 버전의 exteraGram이 필요합니다.</string>
+    <string name="PluginCatalogGitUnsupported">이 저장소를 사용하려면 더 최신 버전의 널그램이 필요합니다.</string>
     <string name="PluginCatalogOpenRepository">저장소 열기</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s**이(가) 저장소에 추가되었습니다.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s**이(가) 저장소에서 제거되었습니다.</string>
@@ -1252,7 +1252,7 @@
     <string name="PluginAnalyzerFeatureLocal">기기에서 실행</string>
     <string name="PluginAnalyzerFeatureLocalInfo">플러그인 코드는 별도의 프로세스에서 로컬로 검사됩니다</string>
     <string name="PluginAnalyzerFeatureSeparate">별도 구성 요소</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">비공개 소스이며 exteraGram 업데이트 채널에서 다운로드됩니다</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">비공개 소스이며 널그램 업데이트 채널에서 다운로드됩니다</string>
     <string name="PluginAnalyzerUpdateReady">업데이트가 다운로드되었습니다. 다음 플러그인 검사 시 적용됩니다.</string>
     <string name="PluginAnalyzerUpdateFailed">플러그인 분석기 업데이트를 준비할 수 없습니다.</string>
     <string name="PluginsPySdkUpdate">PySDK 업데이트</string>
@@ -1316,7 +1316,7 @@
     <string name="AreYouSureToLogin">다른 기기에서 이 계정에 로그인하시겠습니까?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">페이지 차단됨</string>
-    <string name="PageBlockedDescription">exteraGram이 다음 페이지 로드를 차단했습니다:\n**%1$s**</string>
+    <string name="PageBlockedDescription">널그램이 다음 페이지 로드를 차단했습니다:\n**%1$s**</string>
     <string name="PageBlockedGoBack">뒤로 가기</string>
     <string name="BlockAds">광고 차단</string>
     <string name="BlockedRequests_one">%1$d개 차단됨</string>
@@ -1354,7 +1354,7 @@
     <string name="EmojiSavedHint">이모지가 갤러리에 저장되었습니다.</string>
     <string name="GifGallerySavedHint">GIF가 갤러리에 저장되었습니다.</string>
     <string name="MutualContactInfo">이 연락처는 상호 연락처입니다.</string>
-    <string name="LocalPremiumEmojiHint">**Telegram Premium** 구독이 없으므로 **exteraGram** 사용자만 이 이모지를 볼 수 있습니다.</string>
+    <string name="LocalPremiumEmojiHint">**Telegram Premium** 구독이 없으므로 **널그램** 사용자만 이 이모지를 볼 수 있습니다.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">연락처 탭 숨기기</string>
     <string name="ShowContactsTab">연락처 탭 표시</string>

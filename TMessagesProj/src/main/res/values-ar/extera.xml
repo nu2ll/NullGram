@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">تفضيلات exteraGram</string>
+    <string name="Preferences">تفضيلات نولغرام</string>
     <string name="PreferencesInfo">ميزات إكستيرا الخارقة\nتاليضفت marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nتفضيلات فوق العادة\nتفضلت\nميزات إكستيريمنتال\nexterial Design 3\nلا يوجد وضع الشبح هنا\nإلى أين أعادك ذلك؟ إليّ مجدداً\nCo-Authored-By: Claude\nحيث يمكنك تغيير شيء ما\nلا تضغط هنا\nتفضيلات غير عادية\nتفضيلات فاخرة\nتطبيق إكستيرافيرت\ngetPreferencesInfo()\nتقدّم على مسؤوليتك الخاصة\nاضغط F للتخصيص\nكل ما تركه التطبيق الأصلي</string>
     <!-- Main Menu -->
     <string name="Links">الروابط</string>
@@ -18,16 +18,16 @@
     <string name="Website">موقع إلكتروني</string>
     <string name="SourceCode">الكود المصدري</string>
     <string name="Categories">الفئات</string>
-    <string name="Developer">**%1$s** عضو في فريق تطوير **exteraGram**.</string>
-    <string name="DeveloperCompact">مطوّر **exteraGram**</string>
-    <string name="Supporter">دعم **%1$s** تطوير **exteraGram** وحصل على شارة فريدة.</string>
-    <string name="OfficialChannel">**%1$s** هو المصدر الرسمي لـ **exteraGram**.</string>
+    <string name="Developer">**%1$s** عضو في فريق تطوير **نولغرام**.</string>
+    <string name="DeveloperCompact">مطوّر **نولغرام**</string>
+    <string name="Supporter">دعم **%1$s** تطوير **نولغرام** وحصل على شارة فريدة.</string>
+    <string name="OfficialChannel">**%1$s** هو المصدر الرسمي لـ **نولغرام**.</string>
     <string name="NoSuchSetting">يبدو أن مثل هذا الإعداد غير موجود.</string>
     <string name="OpenSetting">فتح الإعداد</string>
     <string name="OpenPluginSettings">فتح إعدادات الإضافة</string>
     <string name="PluginNotInstalled">الإضافة غير مثبتة</string>
     <string name="PluginEngineDisabled">محرك الإضافات معطل</string>
-    <string name="PluginsLiteNotSupported">الإضافات متاحة فقط في exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">الإضافات متاحة فقط في نولغرام Full</string>
     <string name="SettingLinkToSavedMessages">تم إرسال رابط الإعداد إلى **الرسائل المحفوظة**.</string>
     <string name="SettingLinkToUser">تم إرسال رابط الإعداد إلى **%1$s**.</string>
     <string name="SettingLinkToChats">تم إرسال رابط الإعداد إلى **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">الطقس</string>
     <string name="WeatherSettingsInfo">اختر كيفية تحديد الموقع لعرض الطقس في شريط البحث.</string>
     <string name="WeatherLocation">تحديد الموقع</string>
-    <string name="WeatherLocationPermissionNo">يحتاج exteraGram إلى الوصول لموقعك لعرض الطقس الحالي.</string>
+    <string name="WeatherLocationPermissionNo">يحتاج نولغرام إلى الوصول لموقعك لعرض الطقس الحالي.</string>
     <string name="WeatherLocationPermissionGrant">منح الإذن</string>
     <string name="WeatherLocationServicesEnable">تفعيل خدمات الموقع</string>
     <string name="WeatherPillTopInfo">تخصيص عناصر شريط البحث</string>
@@ -802,7 +802,7 @@
     <string name="PauseOnMinimizeVideo">الفيديو</string>
     <string name="PauseOnMinimizeVoice">الرسائل الصوتية</string>
     <string name="PauseOnMinimizeRound">رسائل الفيديو</string>
-    <string name="PauseOnMinimizeInfo">يوقف تشغيل الوسائط مؤقتاً عند قفل الجهاز أو تصغير exteraGram.</string>
+    <string name="PauseOnMinimizeInfo">يوقف تشغيل الوسائط مؤقتاً عند قفل الجهاز أو تصغير نولغرام.</string>
     <string name="SwipeToPip">السحب لوضع صورة داخل صورة</string>
     <string name="UnmuteWithVolumeButtons">إلغاء كتم الفيديو بأزرار الصوت</string>
     <string name="UnmuteWithVolumeButtonsInfo">الضغط على زر الصوت يلغي كتم الفيديو بدلاً من تغيير مستوى صوت النظام.</string>
@@ -924,15 +924,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">حذف الحساب</string>
     <string name="ResetSettings">إعادة تعيين الإعدادات</string>
-    <string name="ResetPreferences">تمت إعادة تعيين تفضيلات **exteraGram**.</string>
-    <string name="ResetPreferencesInfo">هل أنت متأكد من إعادة تعيين **جميع** تفضيلات exteraGram إلى الوضع الافتراضي؟</string>
+    <string name="ResetPreferences">تمت إعادة تعيين تفضيلات **نولغرام**.</string>
+    <string name="ResetPreferencesInfo">هل أنت متأكد من إعادة تعيين **جميع** تفضيلات نولغرام إلى الوضع الافتراضي؟</string>
     <!-- Donates -->
     <string name="SupportDevelopment">دعم التطوير</string>
     <string name="SupportDevelopmentInfo">بدعمك للمشروع لا تساهم في تطويره فحسب، بل تحصل أيضاً على شارة فريدة.</string>
     <string name="MakeDonation">التبرع</string>
     <string name="DonateApp">بطاقة أو SBP أو عملات رقمية</string>
     <string name="DonateAppInfo">ادفع %1$s عبر البطاقة أو SBP أو العملات الرقمية.</string>
-    <string name="SupportBannerTitle">ادعم exteraGram</string>
+    <string name="SupportBannerTitle">ادعم نولغرام</string>
     <string name="SupportBannerInfo">احصل على شارة مرقّمة ومزايا إضافية.</string>
     <string name="SupportBannerButton">دعم</string>
     <string name="SupportBannerBadge">شارتك هي %1$s.</string>
@@ -942,18 +942,18 @@
     <string name="SupporterCustomBadgeChoose">اختر شارتك</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">فور الدفع، انقر على الشارة في ملفك الشخصي لاختيار أي إيموجي ووصف اختياري.</string>
     <string name="DonationIssues">مشاكل الدفع</string>
-    <string name="DonationIssuesInfo">إذا لم تظهر الشارة، راسل **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">إذا لم تظهر الشارة، راسل **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">شارتك</string>
     <string name="SupporterBadgeEditInfo">انقر على الشارة لاختيار أي إيموجي.</string>
     <string name="SupporterBadgeCaptionInfo">يرى الجميع هذا الوصف عند النقر على شارتك. يُستبدل {name} باسمك؛ ويدعم النص **العريض** و[الروابط](url) و@usernames.</string>
     <string name="SupporterBadgeReset">إعادة للافتراضي</string>
     <string name="SupporterBadgeName">شارة السهم %1$s</string>
     <string name="SupporterBadgeNameCustom">الشارة %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** يدعم exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** يدعم نولغرام</string>
     <string name="SupporterOtherSubtitle">يحصل الداعمون على هذه المزايا:</string>
     <string name="SupporterHowToGet">كيفية الحصول عليها</string>
     <string name="SupporterPerkBadge">شارة مرقّمة</string>
-    <string name="SupporterPerkBadgeInfo">شارة تحمل رقمك بجانب اسمك، ويراها الجميع في exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">شارة تحمل رقمك بجانب اسمك، ويراها الجميع في نولغرام.</string>
     <string name="SupporterPerkNowPlaying">النشاط والروابط</string>
     <string name="SupporterPerkNowPlayingInfo">أظهر ما تستمع إليه وما تلعبه على Steam وما يصل إلى 4 روابط في ملفك الشخصي.</string>
     <string name="SupporterPerkRegDate">تواريخ التسجيل</string>
@@ -1015,17 +1015,17 @@
     <string name="BoostyPeopleCount_few">%1$d أشخاص</string>
     <string name="BoostyPeopleCount_many">%1$d شخصاً</string>
     <string name="BoostyPeopleCount_other">%1$d شخص</string>
-    <string name="BoostyInfo">يدعمون **exteraGram** بنشاط على **Boosty**.</string>
+    <string name="BoostyInfo">يدعمون **نولغرام** بنشاط على **Boosty**.</string>
     <string name="BoostyInfo2">شكراً لدعمك!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">تثبيت الإضافات متاح فقط في نسخة **Full** من **exteraGram**.</string>
+    <string name="PluginsNotSupported">تثبيت الإضافات متاح فقط في نسخة **Full** من **نولغرام**.</string>
     <string name="Plugins">الإضافات</string>
     <string name="PluginsEngine">محرك الإضافات</string>
     <string name="EnablePluginsEngine">تمكين محرك الإضافات</string>
-    <string name="PluginsInfo">يمكنك العثور على الإضافات في @exteraPlugins.</string>
+    <string name="PluginsInfo">يمكنك العثور على الإضافات في @Null_Plugins.</string>
     <string name="PluginsNotFound">لم يتم العثور على إضافات.</string>
     <string name="PluginsEmptyTitle">لا توجد إضافات بعد</string>
-    <string name="PluginsEmptyInfo">اختر إضافات من الكتالوج أو اعثر على المزيد في @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">اختر إضافات من الكتالوج أو اعثر على المزيد في @Null_Plugins.</string>
     <string name="PluginCatalogOpen">فتح الكتالوج</string>
     <string name="PluginCatalog">كتالوج الإضافات</string>
     <string name="PluginCatalogInfo">تصفّح الإضافات المنشورة في قنوات Telegram ومستودعات Git وثبّتها بنقرة واحدة.</string>
@@ -1039,7 +1039,7 @@
     <string name="PluginCatalogChannelNotFound">لم يتم العثور على القناة.</string>
     <string name="PluginCatalogGitRepository">مستودع Git</string>
     <string name="PluginCatalogGitLoadFailed">تعذر تحميل المستودع. تحقق من الرابط وحاول مجدداً.</string>
-    <string name="PluginCatalogGitUnsupported">يتطلب هذا المستودع إصداراً أحدث من exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">يتطلب هذا المستودع إصداراً أحدث من نولغرام.</string>
     <string name="PluginCatalogOpenRepository">فتح المستودع</string>
     <string name="PluginCatalogRepositoryAdded">تمت إضافة **%1$s** إلى المستودعات.</string>
     <string name="PluginCatalogRepositoryRemoved">تمت إزالة **%1$s** من المستودعات.</string>
@@ -1257,7 +1257,7 @@
     <string name="PluginAnalyzerFeatureLocal">يعمل على جهازك</string>
     <string name="PluginAnalyzerFeatureLocalInfo">يُفحص كود الإضافة محلياً في عملية منفصلة</string>
     <string name="PluginAnalyzerFeatureSeparate">مكوّن منفصل</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">مغلق المصدر، يُنزَّل من قناة تحديثات exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">مغلق المصدر، يُنزَّل من قناة تحديثات نولغرام</string>
     <string name="PluginAnalyzerUpdateReady">تم تنزيل التحديث. سيُطبَّق عند فحص الإضافة التالي.</string>
     <string name="PluginAnalyzerUpdateFailed">تعذر تجهيز تحديث محلل الإضافات.</string>
     <string name="PluginsPySdkUpdate">تحديث PySDK</string>
@@ -1321,7 +1321,7 @@
     <string name="AreYouSureToLogin">هل أنت متأكد من تسجيل الدخول إلى هذا الحساب على جهاز آخر؟</string>
     <!-- AdBlock -->
     <string name="PageBlocked">الصفحة محظورة</string>
-    <string name="PageBlockedDescription">منع exteraGram تحميل الصفحة التالية:\n**%1$s**</string>
+    <string name="PageBlockedDescription">منع نولغرام تحميل الصفحة التالية:\n**%1$s**</string>
     <string name="PageBlockedGoBack">الرجوع</string>
     <string name="BlockAds">حظر الإعلانات</string>
     <string name="BlockedRequests_one">%1$d محظور</string>
@@ -1359,7 +1359,7 @@
     <string name="EmojiSavedHint">تم حفظ الإيموجي في المعرض.</string>
     <string name="GifGallerySavedHint">تم حفظ GIF في المعرض.</string>
     <string name="MutualContactInfo">جهة الاتصال هذه متبادلة.</string>
-    <string name="LocalPremiumEmojiHint">ليس لديك اشتراك **Telegram Premium**، لذلك سيتمكن مستخدمو **exteraGram** فقط من رؤية هذا الإيموجي.</string>
+    <string name="LocalPremiumEmojiHint">ليس لديك اشتراك **Telegram Premium**، لذلك سيتمكن مستخدمو **نولغرام** فقط من رؤية هذا الإيموجي.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">إخفاء علامة تبويب جهات الاتصال</string>
     <string name="ShowContactsTab">إظهار علامة تبويب جهات الاتصال</string>

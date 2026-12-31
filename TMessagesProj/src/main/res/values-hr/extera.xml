@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram Postavke</string>
+    <string name="Preferences">NullGram Postavke</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nekvatsop marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\neksteraOrdinarne postavke\npstvk\neksterimentalne značajke\nexterial Design 3\nOvdje nema načina duha\nKamo te to dovelo? Natrag k meni\nCo-Authored-By: Claude\nMjesto gdje možeš nešto promijeniti\nNe pritišći\neksteravagantne postavke\neksteravertni klijent\nNišta suvišno (skoro)\ngetPreferencesInfo()\nNa vlastitu odgovornost\nPritisni F za prilagodbu\nSve što nije stalo u obični klijent</string>
     <!-- Main Menu -->
     <string name="Links">Linkovi</string>
@@ -18,16 +18,16 @@
     <string name="Website">Web stranica</string>
     <string name="SourceCode">Izvorni kôd</string>
     <string name="Categories">Kategorije</string>
-    <string name="Developer">**%1$s** je član razvojnog tima **exteraGram**-a.</string>
-    <string name="DeveloperCompact">Član razvojnog tima **exteraGram**-a.</string>
-    <string name="Supporter">**%1$s** je podržao razvoj **exteraGram**-a i dobio jedinstvenu značku.</string>
-    <string name="OfficialChannel">**%1$s** je službeni izvor **exteraGram**-a.</string>
+    <string name="Developer">**%1$s** je član razvojnog tima **NullGram**-a.</string>
+    <string name="DeveloperCompact">Član razvojnog tima **NullGram**-a.</string>
+    <string name="Supporter">**%1$s** je podržao razvoj **NullGram**-a i dobio jedinstvenu značku.</string>
+    <string name="OfficialChannel">**%1$s** je službeni izvor **NullGram**-a.</string>
     <string name="NoSuchSetting">Čini se da takva postavka ne postoji.</string>
     <string name="OpenSetting">Otvori postavku</string>
     <string name="OpenPluginSettings">Otvori postavke dodatka</string>
     <string name="PluginNotInstalled">Dodatak nije instaliran</string>
     <string name="PluginEngineDisabled">Pogon dodataka je onemogućen</string>
-    <string name="PluginsLiteNotSupported">Dodaci su dostupni samo u exteraGram Full verziji</string>
+    <string name="PluginsLiteNotSupported">Dodaci su dostupni samo u NullGram Full verziji</string>
     <string name="SettingLinkToSavedMessages">Poveznica postavke poslana u **Spremljene poruke**.</string>
     <string name="SettingLinkToUser">Poveznica postavke poslana **%1$s**-u.</string>
     <string name="SettingLinkToChats">Poveznica postavke poslana u **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">Vrijeme</string>
     <string name="WeatherSettingsInfo">Odaberite kako odrediti lokaciju za prikaz vremena u pretrazi.</string>
     <string name="WeatherLocation">Detekcija lokacije</string>
-    <string name="WeatherLocationPermissionNo">exteraGram treba pristup vašoj lokaciji za prikaz trenutnog vremena.</string>
+    <string name="WeatherLocationPermissionNo">NullGram treba pristup vašoj lokaciji za prikaz trenutnog vremena.</string>
     <string name="WeatherLocationPermissionGrant">Dodijeli dozvolu</string>
     <string name="WeatherLocationServicesEnable">Omogući lokaciju</string>
     <string name="WeatherPillTopInfo">Postavke widgeta za vrijeme za Stog pločica.</string>
@@ -786,7 +786,7 @@
     <string name="PauseOnMinimize">Automatska pauza</string>
     <string name="PauseOnMinimizeVoice">Glas</string>
     <string name="PauseOnMinimizeRound">Video poruke</string>
-    <string name="PauseOnMinimizeInfo">Pauzira reprodukciju medija kada je uređaj zaključan ili je exteraGram minimiziran.</string>
+    <string name="PauseOnMinimizeInfo">Pauzira reprodukciju medija kada je uređaj zaključan ili je NullGram minimiziran.</string>
     <string name="SwipeToPip">Povuci za PiP</string>
     <string name="UnmuteWithVolumeButtons">Zvuk videa gumbima glasnoće</string>
     <string name="UnmuteWithVolumeButtonsInfo">Pritiskom na gumb za glasnoću uključit će se zvuk videa umjesto promjene glasnoće sustava.</string>
@@ -907,15 +907,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Izbriši račun</string>
     <string name="ResetSettings">Resetiraj postavke</string>
-    <string name="ResetPreferences">**exteraGram** postavke su resetirane.</string>
-    <string name="ResetPreferencesInfo">Jeste li sigurni da želite resetirati **sve** exteraGram postavke na zadane vrijednosti?</string>
+    <string name="ResetPreferences">**NullGram** postavke su resetirane.</string>
+    <string name="ResetPreferencesInfo">Jeste li sigurni da želite resetirati **sve** NullGram postavke na zadane vrijednosti?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Podržite razvoj</string>
     <string name="SupportDevelopmentInfo">Podržavajući projekt, ne samo da doprinosite njegovom razvoju već i dobivate jedinstvenu značku.</string>
     <string name="MakeDonation">Donirajte</string>
     <string name="DonateApp">Kartica, SBP ili kripto</string>
     <string name="DonateAppInfo">Platite %1$s karticom, SBP-om ili kriptom.</string>
-    <string name="SupportBannerTitle">Podržite exteraGram</string>
+    <string name="SupportBannerTitle">Podržite NullGram</string>
     <string name="SupportBannerInfo">Dobijte numeriranu značku i još nekoliko pogodnosti.</string>
     <string name="SupportBannerButton">Podrži</string>
     <string name="SupportBannerBadge">Vaša značka je %1$s.</string>
@@ -925,18 +925,18 @@
     <string name="SupporterCustomBadgeChoose">Odaberite svoju značku</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Odmah nakon uplate dodirnite značku na profilu da postavite bilo koji emoji i neobavezni opis.</string>
     <string name="DonationIssues">Problemi s plaćanjem</string>
-    <string name="DonationIssuesInfo">Ako se značka nije pojavila, javite se na **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Ako se značka nije pojavila, javite se na **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Vaša značka</string>
     <string name="SupporterBadgeEditInfo">Dodirnite značku za odabir bilo kojeg emojija.</string>
     <string name="SupporterBadgeCaptionInfo">Svi vide opis kada dodirnu vašu značku. {name} se zamjenjuje vašim imenom; podržani su **podebljano**, [poveznice](url) i @username.</string>
     <string name="SupporterBadgeReset">Vrati na zadano</string>
     <string name="SupporterBadgeName">Značka strelice %1$s</string>
     <string name="SupporterBadgeNameCustom">Značka %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** podržava exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** podržava NullGram</string>
     <string name="SupporterOtherSubtitle">Podržavatelji dobivaju ove pogodnosti:</string>
     <string name="SupporterHowToGet">Kako dobiti</string>
     <string name="SupporterPerkBadge">Numerirana značka</string>
-    <string name="SupporterPerkBadgeInfo">Značka s vašim brojem uz ime, vidljiva svima u exteraGramu.</string>
+    <string name="SupporterPerkBadgeInfo">Značka s vašim brojem uz ime, vidljiva svima u NullGramu.</string>
     <string name="SupporterPerkNowPlaying">Aktivnost i poveznice</string>
     <string name="SupporterPerkNowPlayingInfo">Prikažite što slušate, igrate na Steamu i do 4 poveznice na profilu.</string>
     <string name="SupporterPerkRegDate">Datumi registracije</string>
@@ -998,17 +998,17 @@
     <string name="BoostyPeopleCount_few">%1$d osobe</string>
     <string name="BoostyPeopleCount_many">%1$d osoba</string>
     <string name="BoostyPeopleCount_other">%1$d osoba</string>
-    <string name="BoostyInfo">Aktivno podržavaju **exteraGram** na **Boosty**-ju.</string>
+    <string name="BoostyInfo">Aktivno podržavaju **NullGram** na **Boosty**-ju.</string>
     <string name="BoostyInfo2">Hvala na podršci!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Instalacija dodataka dostupna je samo u **Full** verziji **exteraGram**-a.</string>
+    <string name="PluginsNotSupported">Instalacija dodataka dostupna je samo u **Full** verziji **NullGram**-a.</string>
     <string name="Plugins">Dodaci</string>
     <string name="PluginsEngine">Pogon dodataka</string>
     <string name="EnablePluginsEngine">Omogući pogon dodataka</string>
-    <string name="PluginsInfo">Dodatke možete pronaći u @exteraPlugins.</string>
+    <string name="PluginsInfo">Dodatke možete pronaći u @Null_Plugins.</string>
     <string name="PluginsNotFound">Nema pronađenih dodataka.</string>
     <string name="PluginsEmptyTitle">Još nema dodataka</string>
-    <string name="PluginsEmptyInfo">Odaberite dodatke u katalogu ili pronađite više na @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Odaberite dodatke u katalogu ili pronađite više na @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Otvori katalog</string>
     <string name="PluginCatalog">Katalog dodataka</string>
     <string name="PluginCatalogInfo">Pregledajte dodatke objavljene u Telegram kanalima i Git repozitorijima te ih instalirajte jednim dodirom.</string>
@@ -1022,7 +1022,7 @@
     <string name="PluginCatalogChannelNotFound">Kanal nije pronađen.</string>
     <string name="PluginCatalogGitRepository">Git repozitorij</string>
     <string name="PluginCatalogGitLoadFailed">Nije moguće učitati repozitorij. Provjerite poveznicu i pokušajte ponovno.</string>
-    <string name="PluginCatalogGitUnsupported">Ovom repozitoriju potrebna je novija verzija exteraGrama.</string>
+    <string name="PluginCatalogGitUnsupported">Ovom repozitoriju potrebna je novija verzija NullGrama.</string>
     <string name="PluginCatalogOpenRepository">Otvori repozitorij</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** dodan u repozitorije.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** uklonjen iz repozitorija.</string>
@@ -1239,7 +1239,7 @@
     <string name="PluginAnalyzerFeatureLocal">Radi na vašem uređaju</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Kôd dodatka provjerava se lokalno, u zasebnom procesu</string>
     <string name="PluginAnalyzerFeatureSeparate">Zasebna komponenta</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Zatvoreni kôd, preuzima se s kanala za ažuriranja exteraGrama</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Zatvoreni kôd, preuzima se s kanala za ažuriranja NullGrama</string>
     <string name="PluginAnalyzerUpdateReady">Ažuriranje preuzeto. Primijenit će se pri sljedećoj provjeri dodatka.</string>
     <string name="PluginAnalyzerUpdateFailed">Nije moguće pripremiti ažuriranje analizatora dodataka.</string>
     <string name="PluginsPySdkUpdate">Ažuriranje PySDK</string>
@@ -1302,7 +1302,7 @@
     <string name="AreYouSureToLogin">Jeste li sigurni da se želite prijaviti na ovaj račun na drugom uređaju?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Stranica blokirana</string>
-    <string name="PageBlockedDescription">exteraGram je spriječio učitavanje sljedeće stranice:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram je spriječio učitavanje sljedeće stranice:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Vrati se</string>
     <string name="BlockAds">Blokiraj oglase</string>
     <string name="BlockedRequests_one">%1$d blokiran</string>
@@ -1340,7 +1340,7 @@
     <string name="EmojiSavedHint">Emoji spremljen u galeriju.</string>
     <string name="GifGallerySavedHint">GIF spremljen u galeriju.</string>
     <string name="MutualContactInfo">Ovaj kontakt je uzajaman.</string>
-    <string name="LocalPremiumEmojiHint">Nemate **Telegram Premium** pretplatu, pa će samo **exteraGram** korisnici moći vidjeti ovaj emoji.</string>
+    <string name="LocalPremiumEmojiHint">Nemate **Telegram Premium** pretplatu, pa će samo **NullGram** korisnici moći vidjeti ovaj emoji.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Sakrij karticu Kontakti</string>
     <string name="ShowContactsTab">Prikaži karticu Kontakti</string>

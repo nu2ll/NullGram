@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Nastavenia exteraGram</string>
+    <string name="Preferences">Nastavenia NullGram</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nainevatsaN marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nnstvn\nexteraOrdinárne nastavenia\nexterimentálne funkcie\nexteravagantné nastavenia\nexteravert medzi klientmi\nexterial Design 3\nRežim ducha tu nehľadajte\nKam vás to priviedlo? Späť ku mne\nCo-Authored-By: Claude\nMiesto, kde sa dá niečo zmeniť\nNeklikať!\ngetPreferencesInfo()\nPokračujete na vlastné riziko\nStlačte F pre prispôsobenie\nVšetko, čo v základe chýbalo\nNič zbytočné (takmer)</string>
     <!-- Main Menu -->
     <string name="Links">Odkazy</string>
@@ -18,16 +18,16 @@
     <string name="Website">Webová stránka</string>
     <string name="SourceCode">Zdrojový kód</string>
     <string name="Categories">Kategórie</string>
-    <string name="Developer">**%1$s** je členom vývojového tímu **exteraGram**.</string>
-    <string name="DeveloperCompact">Člen vývojového tímu **exteraGram**.</string>
-    <string name="Supporter">**%1$s** podporil vývoj **exteraGram** a získal exkluzívny odznak.</string>
-    <string name="OfficialChannel">**%1$s** je oficiálny zdroj **exteraGram**.</string>
+    <string name="Developer">**%1$s** je členom vývojového tímu **NullGram**.</string>
+    <string name="DeveloperCompact">Člen vývojového tímu **NullGram**.</string>
+    <string name="Supporter">**%1$s** podporil vývoj **NullGram** a získal exkluzívny odznak.</string>
+    <string name="OfficialChannel">**%1$s** je oficiálny zdroj **NullGram**.</string>
     <string name="NoSuchSetting">Zdá sa, že takéto nastavenie neexistuje.</string>
     <string name="OpenSetting">Otvoriť nastavenie</string>
     <string name="OpenPluginSettings">Otvoriť nastavenia pluginu</string>
     <string name="PluginNotInstalled">Plugin nie je nainštalovaný</string>
     <string name="PluginEngineDisabled">Engine pluginov je vypnutý</string>
-    <string name="PluginsLiteNotSupported">Pluginy sú dostupné iba v exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Pluginy sú dostupné iba v NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Odkaz nastavenia odoslaný do **Uložených správ**.</string>
     <string name="SettingLinkToUser">Odkaz nastavenia odoslaný pre **%1$s**.</string>
     <string name="SettingLinkToChats">Odkaz nastavenia odoslaný do **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">Počasie</string>
     <string name="WeatherSettingsInfo">Vyberte spôsob určenia polohy pre zobrazenie počasia vo vyhľadávaní.</string>
     <string name="WeatherLocation">Detekcia polohy</string>
-    <string name="WeatherLocationPermissionNo">exteraGram potrebuje prístup k vašej polohe na zobrazenie aktuálneho počasia.</string>
+    <string name="WeatherLocationPermissionNo">NullGram potrebuje prístup k vašej polohe na zobrazenie aktuálneho počasia.</string>
     <string name="WeatherLocationPermissionGrant">Udeliť povolenie</string>
     <string name="WeatherLocationServicesEnable">Povoliť polohu</string>
     <string name="WeatherPillTopInfo">Nastavenia pilulky počasia pre Zásobník piluliek.</string>
@@ -783,7 +783,7 @@
     <string name="PauseOnMinimize">Automatická pauza</string>
     <string name="PauseOnMinimizeVoice">Hlas</string>
     <string name="PauseOnMinimizeRound">Videosprávy</string>
-    <string name="PauseOnMinimizeInfo">Pozastaví prehrávanie médií, keď je zariadenie uzamknuté alebo je exteraGram minimalizovaný.</string>
+    <string name="PauseOnMinimizeInfo">Pozastaví prehrávanie médií, keď je zariadenie uzamknuté alebo je NullGram minimalizovaný.</string>
     <string name="SwipeToPip">Potiahnutím do PiP</string>
     <string name="UnmuteWithVolumeButtons">Zvuk videa tlačidlami hlasitosti</string>
     <string name="UnmuteWithVolumeButtonsInfo">Stlačením tlačidla hlasitosti sa zruší stlmenie videa namiesto zmeny systémovej hlasitosti.</string>
@@ -905,15 +905,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Odstrániť účet</string>
     <string name="ResetSettings">Obnoviť nastavenia</string>
-    <string name="ResetPreferences">Nastavenia **exteraGram** boli obnovené.</string>
-    <string name="ResetPreferencesInfo">Naozaj chcete obnoviť **všetky** nastavenia exteraGram na predvolené hodnoty?</string>
+    <string name="ResetPreferences">Nastavenia **NullGram** boli obnovené.</string>
+    <string name="ResetPreferencesInfo">Naozaj chcete obnoviť **všetky** nastavenia NullGram na predvolené hodnoty?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Podporiť vývoj</string>
     <string name="SupportDevelopmentInfo">Podporou projektu nielen prispievate k jeho vývoju, ale získate aj jedinečný odznak.</string>
     <string name="MakeDonation">Prispieť</string>
     <string name="DonateApp">Karta, SBP alebo kryptomena</string>
     <string name="DonateAppInfo">Zaplaťte %1$s kartou, cez SBP alebo kryptomenou.</string>
-    <string name="SupportBannerTitle">Podporte exteraGram</string>
+    <string name="SupportBannerTitle">Podporte NullGram</string>
     <string name="SupportBannerInfo">Získajte číslovaný odznak a ďalšie výhody.</string>
     <string name="SupportBannerButton">Podporiť</string>
     <string name="SupportBannerBadge">Váš odznak je %1$s.</string>
@@ -923,18 +923,18 @@
     <string name="SupporterCustomBadgeChoose">Vyberte si odznak</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Hneď po platbe ťuknite na odznak vo svojom profile a nastavte ľubovoľné emodži aj voliteľný popis.</string>
     <string name="DonationIssues">Problémy s platbou</string>
-    <string name="DonationIssuesInfo">Ak sa odznak nezobrazil, napíšte na **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Ak sa odznak nezobrazil, napíšte na **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Váš odznak</string>
     <string name="SupporterBadgeEditInfo">Ťuknutím na odznak vyberiete ľubovoľné emodži.</string>
     <string name="SupporterBadgeCaptionInfo">Popis uvidia všetci po ťuknutí na váš odznak. {name} sa nahradí vaším menom; podporované je **tučné**, [odkazy](url) a @username.</string>
     <string name="SupporterBadgeReset">Obnoviť na predvolený</string>
     <string name="SupporterBadgeName">Odznak šípky %1$s</string>
     <string name="SupporterBadgeNameCustom">Odznak %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** podporuje exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** podporuje NullGram</string>
     <string name="SupporterOtherSubtitle">Podporovatelia získajú tieto výhody:</string>
     <string name="SupporterHowToGet">Ako získať</string>
     <string name="SupporterPerkBadge">Číslovaný odznak</string>
-    <string name="SupporterPerkBadgeInfo">Odznak s vaším číslom vedľa mena, viditeľný pre všetkých v exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Odznak s vaším číslom vedľa mena, viditeľný pre všetkých v NullGram.</string>
     <string name="SupporterPerkNowPlaying">Aktivita a odkazy</string>
     <string name="SupporterPerkNowPlayingInfo">Zobrazte, čo počúvate, čo hráte na Steame a až 4 odkazy v profile.</string>
     <string name="SupporterPerkRegDate">Dátumy registrácie</string>
@@ -996,17 +996,17 @@
     <string name="BoostyPeopleCount_few">%1$d ľudia</string>
     <string name="BoostyPeopleCount_many">%1$d ľudí</string>
     <string name="BoostyPeopleCount_other">%1$d ľudí</string>
-    <string name="BoostyInfo">Aktívne podporujú **exteraGram** na **Boosty**.</string>
+    <string name="BoostyInfo">Aktívne podporujú **NullGram** na **Boosty**.</string>
     <string name="BoostyInfo2">Ďakujeme za vašu podporu!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Inštalácia pluginov je dostupná iba vo verzii **Full** aplikácie **exteraGram**.</string>
+    <string name="PluginsNotSupported">Inštalácia pluginov je dostupná iba vo verzii **Full** aplikácie **NullGram**.</string>
     <string name="Plugins">Pluginy</string>
     <string name="PluginsEngine">Engine pluginov</string>
     <string name="EnablePluginsEngine">Povoliť engine pluginov</string>
-    <string name="PluginsInfo">Pluginy nájdete na @exteraPlugins.</string>
+    <string name="PluginsInfo">Pluginy nájdete na @Null_Plugins.</string>
     <string name="PluginsNotFound">Nenašli sa žiadne pluginy.</string>
     <string name="PluginsEmptyTitle">Zatiaľ žiadne pluginy</string>
-    <string name="PluginsEmptyInfo">Vyberte si pluginy v katalógu alebo nájdite ďalšie na @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Vyberte si pluginy v katalógu alebo nájdite ďalšie na @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Otvoriť katalóg</string>
     <string name="PluginCatalog">Katalóg pluginov</string>
     <string name="PluginCatalogInfo">Prehliadajte pluginy z Telegram kanálov a Git repozitárov a nainštalujte ich jediným ťuknutím.</string>
@@ -1020,7 +1020,7 @@
     <string name="PluginCatalogChannelNotFound">Kanál sa nenašiel.</string>
     <string name="PluginCatalogGitRepository">Git repozitár</string>
     <string name="PluginCatalogGitLoadFailed">Nepodarilo sa načítať repozitár. Skontrolujte odkaz a skúste to znova.</string>
-    <string name="PluginCatalogGitUnsupported">Tento repozitár vyžaduje novšiu verziu exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Tento repozitár vyžaduje novšiu verziu NullGram.</string>
     <string name="PluginCatalogOpenRepository">Otvoriť repozitár</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** pridaný medzi repozitáre.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** odstránený z repozitárov.</string>
@@ -1237,7 +1237,7 @@
     <string name="PluginAnalyzerFeatureLocal">Beží vo vašom zariadení</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Kód pluginu sa kontroluje lokálne v samostatnom procese</string>
     <string name="PluginAnalyzerFeatureSeparate">Samostatný komponent</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Uzavretý kód, sťahuje sa z aktualizačného kanála exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Uzavretý kód, sťahuje sa z aktualizačného kanála NullGram</string>
     <string name="PluginAnalyzerUpdateReady">Aktualizácia stiahnutá. Použije sa pri ďalšej kontrole pluginu.</string>
     <string name="PluginAnalyzerUpdateFailed">Nepodarilo sa pripraviť aktualizáciu analyzátora pluginov.</string>
     <string name="PluginsPySdkUpdate">Aktualizácia PySDK</string>
@@ -1301,7 +1301,7 @@
     <string name="AreYouSureToLogin">Naozaj sa chcete prihlásiť k tomuto účtu na inom zariadení?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Stránka zablokovaná</string>
-    <string name="PageBlockedDescription">exteraGram zabránil načítaniu nasledujúcej stránky:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram zabránil načítaniu nasledujúcej stránky:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Späť</string>
     <string name="BlockAds">Blokovať reklamy</string>
     <string name="BlockedRequests_one">%1$d zablokovaná</string>
@@ -1339,7 +1339,7 @@
     <string name="EmojiSavedHint">Emotikon uložený do galérie.</string>
     <string name="GifGallerySavedHint">GIF uložený do galérie.</string>
     <string name="MutualContactInfo">Tento kontakt je vzájomný.</string>
-    <string name="LocalPremiumEmojiHint">Nemáte predplatné **Telegram Premium**, takže tento emotikon uvidia iba používatelia **exteraGram**.</string>
+    <string name="LocalPremiumEmojiHint">Nemáte predplatné **Telegram Premium**, takže tento emotikon uvidia iba používatelia **NullGram**.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Skryť kartu Kontakty</string>
     <string name="ShowContactsTab">Zobraziť kartu Kontakty</string>

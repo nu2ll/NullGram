@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Preferencias de exteraGram</string>
+    <string name="Preferences">Preferencias de NullGram</string>
     <string name="PreferencesInfo">exterrificantes funcionesss\nsaicnereferP marGaretxe\nsɐᴉɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nехтеяаГяам Пяеfеяеисияs\nprfrncs\nfunciones exterimentales\nexterial Design 3\nAquí no hay modo fantasma\n¿Y a dónde te trajo eso? De vuelta a mí\nCo-Authored-By: Claude\nDonde puedes cambiar algo\nNo pulsar\npreferencias exteraOrdinarias\npreferencias exteravagantes\ncliente exteravertido\ngetPreferencesInfo()\nContinúa bajo tu propio riesgo\nPulsa F para personalizar\nTodo lo que el original dejó fuera</string>
     <!-- Main Menu -->
     <string name="Links">Enlaces</string>
@@ -18,16 +18,16 @@
     <string name="Website">Sitio web</string>
     <string name="SourceCode">Código fuente</string>
     <string name="Categories">Categorías</string>
-    <string name="Developer">**%1$s** es miembro del equipo de desarrollo de **exteraGram**.</string>
-    <string name="DeveloperCompact">Miembro del equipo de desarrollo de **exteraGram**.</string>
-    <string name="Supporter">**%1$s** apoyó el desarrollo de **exteraGram** y recibió una insignia exclusiva.</string>
-    <string name="OfficialChannel">**%1$s** es el recurso oficial de **exteraGram**.</string>
+    <string name="Developer">**%1$s** es miembro del equipo de desarrollo de **NullGram**.</string>
+    <string name="DeveloperCompact">Miembro del equipo de desarrollo de **NullGram**.</string>
+    <string name="Supporter">**%1$s** apoyó el desarrollo de **NullGram** y recibió una insignia exclusiva.</string>
+    <string name="OfficialChannel">**%1$s** es el recurso oficial de **NullGram**.</string>
     <string name="NoSuchSetting">Parece que esa configuración no existe.</string>
     <string name="OpenSetting">Abrir ajuste</string>
     <string name="OpenPluginSettings">Ajustes del complemento</string>
     <string name="PluginNotInstalled">El complemento no está instalado</string>
     <string name="PluginEngineDisabled">El motor de complementos está desactivado</string>
-    <string name="PluginsLiteNotSupported">Los complementos solo están disponibles en exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Los complementos solo están disponibles en NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Enlace de ajuste enviado a **Mensajes guardados**.</string>
     <string name="SettingLinkToUser">Enlace de configuración enviado a **%1$s**.</string>
     <string name="SettingLinkToChats">Enlace de configuración enviado a **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">Clima</string>
     <string name="WeatherSettingsInfo">Elige cómo determinar la ubicación para mostrar el clima en la búsqueda.</string>
     <string name="WeatherLocation">Detección de ubicación</string>
-    <string name="WeatherLocationPermissionNo">exteraGram necesita acceso a tu ubicación para mostrarte el clima actual.</string>
+    <string name="WeatherLocationPermissionNo">NullGram necesita acceso a tu ubicación para mostrarte el clima actual.</string>
     <string name="WeatherLocationPermissionGrant">Otorgar permiso</string>
     <string name="WeatherLocationServicesEnable">Activar ubicación</string>
     <string name="WeatherPillTopInfo">Ajustes de la píldora del clima para Pila de píldoras.</string>
@@ -781,7 +781,7 @@
     <string name="PauseOnMinimize">Pausar automáticamente</string>
     <string name="PauseOnMinimizeVoice">Voz</string>
     <string name="PauseOnMinimizeRound">Videomensajes</string>
-    <string name="PauseOnMinimizeInfo">Pausa la reproducción multimedia cuando el dispositivo está bloqueado o exteraGram está minimizado.</string>
+    <string name="PauseOnMinimizeInfo">Pausa la reproducción multimedia cuando el dispositivo está bloqueado o NullGram está minimizado.</string>
     <string name="SwipeToPip">Deslizar hacia PiP</string>
     <string name="UnmuteWithVolumeButtons">Activar sonido con volumen</string>
     <string name="UnmuteWithVolumeButtonsInfo">Al pulsar un botón de volumen, se activará el sonido del video en lugar de cambiar el volumen del sistema.</string>
@@ -901,15 +901,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Eliminar cuenta</string>
     <string name="ResetSettings">Restablecer ajustes</string>
-    <string name="ResetPreferences">Se han restablecido las preferencias de **exteraGram**.</string>
-    <string name="ResetPreferencesInfo">¿Estás seguro de que deseas restablecer **todas** las preferencias de exteraGram a sus valores predeterminados?</string>
+    <string name="ResetPreferences">Se han restablecido las preferencias de **NullGram**.</string>
+    <string name="ResetPreferencesInfo">¿Estás seguro de que deseas restablecer **todas** las preferencias de NullGram a sus valores predeterminados?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Apoya el Desarrollo</string>
     <string name="SupportDevelopmentInfo">Al apoyar el proyecto, no solo contribuyes a su desarrollo sino que también obtienes una insignia única.</string>
     <string name="MakeDonation">Hacer una Donación</string>
     <string name="DonateApp">Tarjeta, SBP o cripto</string>
     <string name="DonateAppInfo">Paga %1$s con tarjeta, SBP o cripto.</string>
-    <string name="SupportBannerTitle">Apoya a exteraGram</string>
+    <string name="SupportBannerTitle">Apoya a NullGram</string>
     <string name="SupportBannerInfo">Obtén una insignia numerada y más ventajas.</string>
     <string name="SupportBannerButton">Apoyar</string>
     <string name="SupportBannerBadge">Tu insignia es %1$s.</string>
@@ -919,18 +919,18 @@
     <string name="SupporterCustomBadgeChoose">Elige tu insignia</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Justo después del pago, toca la insignia en tu perfil para elegir cualquier emoji y una descripción opcional.</string>
     <string name="DonationIssues">Problemas con el pago</string>
-    <string name="DonationIssuesInfo">Si la insignia no apareció, escribe a **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Si la insignia no apareció, escribe a **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Tu insignia</string>
     <string name="SupporterBadgeEditInfo">Toca la insignia para elegir cualquier emoji.</string>
     <string name="SupporterBadgeCaptionInfo">Todos ven la descripción al tocar tu insignia. {name} se reemplaza por tu nombre; se admiten **negrita**, [enlaces](url) y @usuarios.</string>
     <string name="SupporterBadgeReset">Restablecer por defecto</string>
     <string name="SupporterBadgeName">Insignia de flecha %1$s</string>
     <string name="SupporterBadgeNameCustom">Insignia %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** apoya a exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** apoya a NullGram</string>
     <string name="SupporterOtherSubtitle">Quienes apoyan obtienen estas ventajas:</string>
     <string name="SupporterHowToGet">Cómo obtenerla</string>
     <string name="SupporterPerkBadge">Insignia numerada</string>
-    <string name="SupporterPerkBadgeInfo">Una insignia con tu número junto a tu nombre, visible para todos en exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Una insignia con tu número junto a tu nombre, visible para todos en NullGram.</string>
     <string name="SupporterPerkNowPlaying">Actividad y enlaces</string>
     <string name="SupporterPerkNowPlayingInfo">Muestra lo que escuchas, a qué juegas en Steam y hasta 4 enlaces en el perfil.</string>
     <string name="SupporterPerkRegDate">Fechas de registro</string>
@@ -992,17 +992,17 @@
     <string name="BoostyPeopleCount_few">%1$d personas</string>
     <string name="BoostyPeopleCount_many">%1$d personas</string>
     <string name="BoostyPeopleCount_other">%1$d personas</string>
-    <string name="BoostyInfo">Apoyan activamente a **exteraGram** en **Boosty**.</string>
+    <string name="BoostyInfo">Apoyan activamente a **NullGram** en **Boosty**.</string>
     <string name="BoostyInfo2">¡Gracias por tu apoyo!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">La instalación de complementos solo está disponible en la versión **Full** de **exteraGram**.</string>
+    <string name="PluginsNotSupported">La instalación de complementos solo está disponible en la versión **Full** de **NullGram**.</string>
     <string name="Plugins">Complementos</string>
     <string name="PluginsEngine">Motor de complementos</string>
     <string name="EnablePluginsEngine">Habilitar el motor de complementos</string>
-    <string name="PluginsInfo">Puedes encontrar complementos en @exteraPlugins.</string>
+    <string name="PluginsInfo">Puedes encontrar complementos en @Null_Plugins.</string>
     <string name="PluginsNotFound">No se encontraron complementos.</string>
     <string name="PluginsEmptyTitle">Aún no hay complementos</string>
-    <string name="PluginsEmptyInfo">Elige complementos en el catálogo o encuentra más en @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Elige complementos en el catálogo o encuentra más en @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Abrir catálogo</string>
     <string name="PluginCatalog">Catálogo de complementos</string>
     <string name="PluginCatalogInfo">Explora complementos publicados en canales de Telegram y repositorios Git e instálalos con un toque.</string>
@@ -1016,7 +1016,7 @@
     <string name="PluginCatalogChannelNotFound">Canal no encontrado.</string>
     <string name="PluginCatalogGitRepository">Repositorio Git</string>
     <string name="PluginCatalogGitLoadFailed">No se pudo cargar el repositorio. Comprueba el enlace e inténtalo de nuevo.</string>
-    <string name="PluginCatalogGitUnsupported">Este repositorio requiere una versión más reciente de exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Este repositorio requiere una versión más reciente de NullGram.</string>
     <string name="PluginCatalogOpenRepository">Abrir repositorio</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** añadido a los repositorios.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** eliminado de los repositorios.</string>
@@ -1232,7 +1232,7 @@
     <string name="PluginAnalyzerFeatureLocal">Se ejecuta en tu dispositivo</string>
     <string name="PluginAnalyzerFeatureLocalInfo">El código del complemento se analiza localmente, en un proceso separado</string>
     <string name="PluginAnalyzerFeatureSeparate">Componente independiente</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Código cerrado, descargado desde el canal de actualizaciones de exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Código cerrado, descargado desde el canal de actualizaciones de NullGram</string>
     <string name="PluginAnalyzerUpdateReady">Actualización descargada. Se aplicará en la próxima comprobación.</string>
     <string name="PluginAnalyzerUpdateFailed">No se pudo preparar la actualización del analizador de complementos.</string>
     <string name="PluginsPySdkUpdate">Actualización de PySDK</string>
@@ -1296,7 +1296,7 @@
     <string name="AreYouSureToLogin">¿Está seguro de que desea iniciar sesión en esta cuenta en otro dispositivo?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Página bloqueada</string>
-    <string name="PageBlockedDescription">exteraGram ha impedido que se cargue la siguiente página:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram ha impedido que se cargue la siguiente página:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Volver</string>
     <string name="BlockAds">Bloquear anuncios</string>
     <string name="BlockedRequests_one">%1$d bloqueada</string>
@@ -1334,7 +1334,7 @@
     <string name="EmojiSavedHint">Emoji guardado en la galería.</string>
     <string name="GifGallerySavedHint">GIF guardado en la galería.</string>
     <string name="MutualContactInfo">Este contacto es mutuo.</string>
-    <string name="LocalPremiumEmojiHint">No tienes una suscripción a **Telegram Premium**, por lo que solo los usuarios de **exteraGram** podrán ver este emoji.</string>
+    <string name="LocalPremiumEmojiHint">No tienes una suscripción a **Telegram Premium**, por lo que solo los usuarios de **NullGram** podrán ver este emoji.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Ocultar pestaña de contactos</string>
     <string name="ShowContactsTab">Mostrar pestaña de contactos</string>

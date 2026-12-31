@@ -10,24 +10,24 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram 偏好設定</string>
-    <string name="PreferencesInfo">exterrifying featurezzz\n定設好偏 marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nexterimental 實驗性功能\nexterial Design 3\n這裡沒有幽靈模式\n繞了一圈，最後還是回到我這裡吧\nCo-Authored-By: Claude\n可以在這裡調整各種東西\n千萬不要點這裡\n非比尋常的 extera 偏好設定\n奢華到不行的偏好設定\n超外向的 E 人用戶端\ngetPreferencesInfo()\n請自行承擔後果\n按 F 進行自訂\n原廠漏掉的全部都在這\n多到數不清的開關\n沒有最客製，只有更客製</string>
+    <string name="Preferences">納爾格拉姆 偏好設定</string>
+    <string name="PreferencesInfo">exterrifying featurezzz\n定設好偏 marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nexterimental 實驗性功能\nexterial Design 3\n這裡沒有幽靈模式\n繞了一圈，最後還是回到我這裡吧\nCo-Authored-By: Claude\n可以在這裡調整各種東西\n千萬不要點這裡\n非比尋常的 納爾 偏好設定\n奢華到不行的偏好設定\n超外向的 E 人用戶端\ngetPreferencesInfo()\n請自行承擔後果\n按 F 進行自訂\n原廠漏掉的全部都在這\n多到數不清的開關\n沒有最客製，只有更客製</string>
     <!-- Main Menu -->
     <string name="Links">連結</string>
     <string name="Crowdin">翻譯</string>
     <string name="Website">官方網站</string>
     <string name="SourceCode">原始碼</string>
     <string name="Categories">類別</string>
-    <string name="Developer">**%1$s** 是 **exteraGram** 開發團隊成員。</string>
-    <string name="DeveloperCompact">**exteraGram** 開發團隊成員。</string>
-    <string name="Supporter">**%1$s** 贊助了 **exteraGram** 的開發，並獲得了專屬徽章。</string>
-    <string name="OfficialChannel">**%1$s** 是 **exteraGram** 的官方資源。</string>
+    <string name="Developer">**%1$s** 是 **納爾格拉姆** 開發團隊成員。</string>
+    <string name="DeveloperCompact">**納爾格拉姆** 開發團隊成員。</string>
+    <string name="Supporter">**%1$s** 贊助了 **納爾格拉姆** 的開發，並獲得了專屬徽章。</string>
+    <string name="OfficialChannel">**%1$s** 是 **納爾格拉姆** 的官方資源。</string>
     <string name="NoSuchSetting">似乎沒有這項設定。</string>
     <string name="OpenSetting">開啟設定</string>
     <string name="OpenPluginSettings">開啟外掛設定</string>
     <string name="PluginNotInstalled">尚未安裝此外掛</string>
     <string name="PluginEngineDisabled">外掛引擎已停用</string>
-    <string name="PluginsLiteNotSupported">外掛功能僅於 exteraGram Full 提供</string>
+    <string name="PluginsLiteNotSupported">外掛功能僅於 納爾格拉姆 Full 提供</string>
     <string name="SettingLinkToSavedMessages">設定連結已傳送至**已儲存的訊息**。</string>
     <string name="SettingLinkToUser">設定連結已傳送至 **%1$s**。</string>
     <string name="SettingLinkToChats">設定連結已傳送至 **%1$s**。</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">天氣</string>
     <string name="WeatherSettingsInfo">選擇搜尋欄顯示天氣時決定位置的方式。</string>
     <string name="WeatherLocation">位置偵測</string>
-    <string name="WeatherLocationPermissionNo">exteraGram 需要存取您的位置權限才能顯示目前天氣。</string>
+    <string name="WeatherLocationPermissionNo">納爾格拉姆 需要存取您的位置權限才能顯示目前天氣。</string>
     <string name="WeatherLocationPermissionGrant">授予權限</string>
     <string name="WeatherLocationServicesEnable">開啟定位服務</string>
     <string name="WeatherPillTopInfo">Pill Stack 的天氣膠囊設定。</string>
@@ -801,7 +801,7 @@
     <string name="PauseOnMinimizeVideo">影片</string>
     <string name="PauseOnMinimizeVoice">語音</string>
     <string name="PauseOnMinimizeRound">視訊訊息</string>
-    <string name="PauseOnMinimizeInfo">當裝置鎖定或 exteraGram 最小化時自動暫停媒體播放。</string>
+    <string name="PauseOnMinimizeInfo">當裝置鎖定或 納爾格拉姆 最小化時自動暫停媒體播放。</string>
     <string name="SwipeToPip">滑動進入子母畫面</string>
     <string name="UnmuteWithVolumeButtons">使用音量鍵取消影片靜音</string>
     <string name="UnmuteWithVolumeButtonsInfo">按下音量鍵會取消影片靜音，而不是調整系統音量。</string>
@@ -923,15 +923,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">刪除帳號</string>
     <string name="ResetSettings">重設設定</string>
-    <string name="ResetPreferences">已重設 **exteraGram** 偏好設定。</string>
-    <string name="ResetPreferencesInfo">您確定要將**所有** exteraGram 偏好設定重設為預設值嗎？</string>
+    <string name="ResetPreferences">已重設 **納爾格拉姆** 偏好設定。</string>
+    <string name="ResetPreferencesInfo">您確定要將**所有** 納爾格拉姆 偏好設定重設為預設值嗎？</string>
     <!-- Donates -->
     <string name="SupportDevelopment">贊助開發</string>
     <string name="SupportDevelopmentInfo">贊助本專案不僅能支持後續開發，您還能獲得專屬徽章。</string>
     <string name="MakeDonation">進行贊助</string>
     <string name="DonateApp">信用卡、SBP 或加密貨幣</string>
     <string name="DonateAppInfo">透過信用卡、SBP 或加密貨幣支付 %1$s。</string>
-    <string name="SupportBannerTitle">贊助 exteraGram</string>
+    <string name="SupportBannerTitle">贊助 納爾格拉姆</string>
     <string name="SupportBannerInfo">獲得編號徽章與更多專屬福利。</string>
     <string name="SupportBannerButton">贊助</string>
     <string name="SupportBannerBadge">您的徽章為 %1$s。</string>
@@ -941,18 +941,18 @@
     <string name="SupporterCustomBadgeChoose">選擇您的徽章</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">付款後，立即輕觸個人檔案中的徽章即可設定任意表情符號與選填說明文字。</string>
     <string name="DonationIssues">付款問題</string>
-    <string name="DonationIssuesInfo">如果徽章尚未顯示，請聯絡 **@exteraOwner**。</string>
+    <string name="DonationIssuesInfo">如果徽章尚未顯示，請聯絡 **@NullGramOwner**。</string>
     <string name="SupporterBadgeEditTitle">您的徽章</string>
     <string name="SupporterBadgeEditInfo">輕觸徽章以選擇任意表情符號。</string>
     <string name="SupporterBadgeCaptionInfo">所有人在輕觸您的徽章時都能看到這段說明。{name} 會替換為您的名稱；支援**粗體**、[連結](url) 與 @username。</string>
     <string name="SupporterBadgeReset">重設為預設值</string>
     <string name="SupporterBadgeName">箭頭徽章 %1$s</string>
     <string name="SupporterBadgeNameCustom">徽章 %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** 正在贊助 exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** 正在贊助 納爾格拉姆</string>
     <string name="SupporterOtherSubtitle">贊助者可享有以下福利：</string>
     <string name="SupporterHowToGet">如何取得</string>
     <string name="SupporterPerkBadge">編號徽章</string>
-    <string name="SupporterPerkBadgeInfo">顯示在您名稱旁的專屬編號徽章，所有 exteraGram 使用者皆可見。</string>
+    <string name="SupporterPerkBadgeInfo">顯示在您名稱旁的專屬編號徽章，所有 納爾格拉姆 使用者皆可見。</string>
     <string name="SupporterPerkNowPlaying">動態與連結</string>
     <string name="SupporterPerkNowPlayingInfo">在個人檔案中顯示您正在聽的音樂、遊玩的 Steam 遊戲，以及最多 4 個個人檔案連結。</string>
     <string name="SupporterPerkRegDate">帳號註冊日期</string>
@@ -1014,17 +1014,17 @@
     <string name="BoostyPeopleCount_few">%1$d 人</string>
     <string name="BoostyPeopleCount_many">%1$d 人</string>
     <string name="BoostyPeopleCount_other">%1$d 人</string>
-    <string name="BoostyInfo">積極在 **Boosty** 上贊助 **exteraGram** 的支持者們。</string>
+    <string name="BoostyInfo">積極在 **Boosty** 上贊助 **納爾格拉姆** 的支持者們。</string>
     <string name="BoostyInfo2">感謝您的支持！</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">外掛安裝功能僅在 **exteraGram** 的 **Full** 版本中提供。</string>
+    <string name="PluginsNotSupported">外掛安裝功能僅在 **納爾格拉姆** 的 **Full** 版本中提供。</string>
     <string name="Plugins">外掛</string>
     <string name="PluginsEngine">外掛引擎</string>
     <string name="EnablePluginsEngine">啟用外掛引擎</string>
-    <string name="PluginsInfo">您可以在 @exteraPlugins 尋找外掛。</string>
+    <string name="PluginsInfo">您可以在 @Null_Plugins 尋找外掛。</string>
     <string name="PluginsNotFound">找不到外掛。</string>
     <string name="PluginsEmptyTitle">尚無外掛</string>
-    <string name="PluginsEmptyInfo">前往目錄挑選外掛，或在 @exteraPlugins 尋找更多外掛。</string>
+    <string name="PluginsEmptyInfo">前往目錄挑選外掛，或在 @Null_Plugins 尋找更多外掛。</string>
     <string name="PluginCatalogOpen">開啟目錄</string>
     <string name="PluginCatalog">外掛目錄</string>
     <string name="PluginCatalogInfo">瀏覽發布於 Telegram 頻道與 Git 儲存庫的外掛，輕觸一下即可安裝。</string>
@@ -1038,7 +1038,7 @@
     <string name="PluginCatalogChannelNotFound">找不到頻道。</string>
     <string name="PluginCatalogGitRepository">Git 儲存庫</string>
     <string name="PluginCatalogGitLoadFailed">無法載入儲存庫，請檢查連結後再試。</string>
-    <string name="PluginCatalogGitUnsupported">此儲存庫需要較新版本的 exteraGram。</string>
+    <string name="PluginCatalogGitUnsupported">此儲存庫需要較新版本的 納爾格拉姆。</string>
     <string name="PluginCatalogOpenRepository">開啟儲存庫</string>
     <string name="PluginCatalogRepositoryAdded">已將 **%1$s** 新增至儲存庫。</string>
     <string name="PluginCatalogRepositoryRemoved">已從儲存庫移除 **%1$s**。</string>
@@ -1256,7 +1256,7 @@
     <string name="PluginAnalyzerFeatureLocal">於您的裝置本機執行</string>
     <string name="PluginAnalyzerFeatureLocalInfo">外掛程式碼會在本機的獨立處理程序中進行檢查</string>
     <string name="PluginAnalyzerFeatureSeparate">獨立元件</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">閉源元件，從 exteraGram 更新頻道下載</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">閉源元件，從 納爾格拉姆 更新頻道下載</string>
     <string name="PluginAnalyzerUpdateReady">更新已下載，將於下次檢查外掛時生效。</string>
     <string name="PluginAnalyzerUpdateFailed">無法準備外掛分析器更新。</string>
     <string name="PluginsPySdkUpdate">PySDK 更新</string>
@@ -1320,7 +1320,7 @@
     <string name="AreYouSureToLogin">您確定要在另一部裝置上登入此帳號嗎？</string>
     <!-- AdBlock -->
     <string name="PageBlocked">頁面已封鎖</string>
-    <string name="PageBlockedDescription">exteraGram 已阻止載入以下頁面：\n**%1$s**</string>
+    <string name="PageBlockedDescription">納爾格拉姆 已阻止載入以下頁面：\n**%1$s**</string>
     <string name="PageBlockedGoBack">返回</string>
     <string name="BlockAds">封鎖廣告</string>
     <string name="BlockedRequests_one">已封鎖 %1$d 項</string>
@@ -1358,7 +1358,7 @@
     <string name="EmojiSavedHint">表情符號已儲存至相簿。</string>
     <string name="GifGallerySavedHint">GIF 已儲存至相簿。</string>
     <string name="MutualContactInfo">你們彼此有將對方加為聯絡人。</string>
-    <string name="LocalPremiumEmojiHint">您尚未訂閱 **Telegram Premium**，因此只有 **exteraGram** 使用者能看到這個表情符號。</string>
+    <string name="LocalPremiumEmojiHint">您尚未訂閱 **Telegram Premium**，因此只有 **納爾格拉姆** 使用者能看到這個表情符號。</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">隱藏聯絡人分頁</string>
     <string name="ShowContactsTab">顯示聯絡人分頁</string>

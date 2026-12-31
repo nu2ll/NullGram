@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">העדפות של exteraGram</string>
+    <string name="Preferences">העדפות של נאלגרם</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nmarGaretxe לש תופדעה\nאקסטרה-אורדינרי של הגדרות\nהגדרות אקסטרימנטליות\nאקסטרווגנזה של הגדרות\nלקוח אקסטרוורטי\nהגדרוווות\nexterial Design 3\nאין כאן מצב רוח רפאים\nלאן זה החזיר אותך? אליי\nCo-Authored-By: Claude\nהמקום שבו אפשר לשנות משהו\nנא לא ללחוץ\ngetPreferencesInfo()\nהמשך על אחריותך בלבד\nלחץ F להתאמה אישית\nכל מה שהגרסה הרשמית שכחה\nבלי שום דבר מיותר (כמעט)</string>
     <!-- Main Menu -->
     <string name="Links">קישורים</string>
@@ -18,16 +18,16 @@
     <string name="Website">אתר האינטרנט</string>
     <string name="SourceCode">קוד מקור</string>
     <string name="Categories">קטגוריות</string>
-    <string name="Developer">**%1$s** הוא חבר בצוות הפיתוח של **exteraGram**.</string>
-    <string name="DeveloperCompact">חבר בצוות הפיתוח של **exteraGram**.</string>
-    <string name="Supporter">**%1$s** תמך בפיתוח של **exteraGram** וקיבל תג בלעדי.</string>
-    <string name="OfficialChannel">**%1$s** הוא המשאב הרשמי של **exteraGram**.</string>
+    <string name="Developer">**%1$s** הוא חבר בצוות הפיתוח של **נאלגרם**.</string>
+    <string name="DeveloperCompact">חבר בצוות הפיתוח של **נאלגרם**.</string>
+    <string name="Supporter">**%1$s** תמך בפיתוח של **נאלגרם** וקיבל תג בלעדי.</string>
+    <string name="OfficialChannel">**%1$s** הוא המשאב הרשמי של **נאלגרם**.</string>
     <string name="NoSuchSetting">נראה שהגדרה כזו לא קיימת.</string>
     <string name="OpenSetting">פתח הגדרה</string>
     <string name="OpenPluginSettings">פתח הגדרות תוסף</string>
     <string name="PluginNotInstalled">התוסף אינו מותקן</string>
     <string name="PluginEngineDisabled">מנוע התוספים מושבת</string>
-    <string name="PluginsLiteNotSupported">תוספים זמינים רק ב-exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">תוספים זמינים רק ב-נאלגרם Full</string>
     <string name="SettingLinkToSavedMessages">קישור להגדרה נשלח אל **הודעות שמורות**.</string>
     <string name="SettingLinkToUser">קישור להגדרה נשלח אל **%1$s**.</string>
     <string name="SettingLinkToChats">קישור להגדרה נשלח אל **%1$s**.</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">מזג אוויר</string>
     <string name="WeatherSettingsInfo">בחר כיצד לקבוע את המיקום עבור תצוגת מזג האוויר בחיפוש.</string>
     <string name="WeatherLocation">זיהוי מיקום</string>
-    <string name="WeatherLocationPermissionNo">ל-exteraGram נדרשת גישה למיקום שלך כדי להציג את מזג האוויר הנוכחי.</string>
+    <string name="WeatherLocationPermissionNo">ל-נאלגרם נדרשת גישה למיקום שלך כדי להציג את מזג האוויר הנוכחי.</string>
     <string name="WeatherLocationPermissionGrant">הענקת הרשאה</string>
     <string name="WeatherLocationServicesEnable">הפעל מיקום</string>
     <string name="WeatherPillTopInfo">הגדרות וידג\'ט מזג האוויר עבור Pill Stack.</string>
@@ -800,7 +800,7 @@
     <string name="PauseOnMinimizeVideo">וידאו</string>
     <string name="PauseOnMinimizeVoice">קול</string>
     <string name="PauseOnMinimizeRound">הודעות וידאו</string>
-    <string name="PauseOnMinimizeInfo">משהה את הפעלת המדיה כאשר המכשיר נעול או כאשר exteraGram ממוזער.</string>
+    <string name="PauseOnMinimizeInfo">משהה את הפעלת המדיה כאשר המכשיר נעול או כאשר נאלגרם ממוזער.</string>
     <string name="SwipeToPip">החלקה ל-PiP</string>
     <string name="UnmuteWithVolumeButtons">ביטול השתקה בכפתורי העוצמה</string>
     <string name="UnmuteWithVolumeButtonsInfo">לחיצה על כפתור עוצמת קול תבטל את השתקת הווידאו במקום לשנות את עוצמת הקול של המערכת.</string>
@@ -922,15 +922,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">מחק חשבון</string>
     <string name="ResetSettings">אפס הגדרות</string>
-    <string name="ResetPreferences">העדפות **exteraGram** אופסו.</string>
-    <string name="ResetPreferencesInfo">האם אתה בטוח שברצונך לאפס את **כל** העדפות exteraGram לברירת המחדל שלהן?</string>
+    <string name="ResetPreferences">העדפות **נאלגרם** אופסו.</string>
+    <string name="ResetPreferencesInfo">האם אתה בטוח שברצונך לאפס את **כל** העדפות נאלגרם לברירת המחדל שלהן?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">תמוך בפיתוח</string>
     <string name="SupportDevelopmentInfo">על ידי תמיכה בפרויקט, אתם לא רק תורמים לפיתוחו אלא גם מקבלים תג ייחודי.</string>
     <string name="MakeDonation">תרום</string>
     <string name="DonateApp">כרטיס, SBP או קריפטו</string>
     <string name="DonateAppInfo">שלם %1$s בכרטיס, SBP או קריפטו.</string>
-    <string name="SupportBannerTitle">תמוך ב-exteraGram</string>
+    <string name="SupportBannerTitle">תמוך ב-נאלגרם</string>
     <string name="SupportBannerInfo">קבל תג ממוספר ועוד כמה הטבות.</string>
     <string name="SupportBannerButton">תמיכה</string>
     <string name="SupportBannerBadge">התג שלך הוא %1$s.</string>
@@ -940,18 +940,18 @@
     <string name="SupporterCustomBadgeChoose">בחר את התג שלך</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">מיד לאחר התשלום, הקש על התג בפרופיל כדי לבחור כל אימוג\'י וכיתוב אופציונלי.</string>
     <string name="DonationIssues">בעיות תשלום</string>
-    <string name="DonationIssuesInfo">אם התג לא הופיע, שלח הודעה ל-**@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">אם התג לא הופיע, שלח הודעה ל-**@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">התג שלך</string>
     <string name="SupporterBadgeEditInfo">הקש על התג כדי לבחור כל אימוג\'י.</string>
     <string name="SupporterBadgeCaptionInfo">כולם רואים את הכיתוב כשהם מקישים על התג שלך. {name} הופך לשם שלך; נתמכים **מודגש**, [קישורים](url) ו-@usernames.</string>
     <string name="SupporterBadgeReset">אפס לברירת מחדל</string>
     <string name="SupporterBadgeName">תג חץ %1$s</string>
     <string name="SupporterBadgeNameCustom">תג %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** תומך ב-exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** תומך ב-נאלגרם</string>
     <string name="SupporterOtherSubtitle">תומכים מקבלים את ההטבות הבאות:</string>
     <string name="SupporterHowToGet">איך לקבל</string>
     <string name="SupporterPerkBadge">תג ממוספר</string>
-    <string name="SupporterPerkBadgeInfo">תג עם המספר שלך ליד השם, הגלוי לכל המשתמשים ב-exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">תג עם המספר שלך ליד השם, הגלוי לכל המשתמשים ב-נאלגרם.</string>
     <string name="SupporterPerkNowPlaying">פעילות וקישורים</string>
     <string name="SupporterPerkNowPlayingInfo">הצג למה אתה מאזין, מה אתה משחק ב-Steam ועד 4 קישורי פרופיל.</string>
     <string name="SupporterPerkRegDate">תאריכי הרשמה</string>
@@ -1013,17 +1013,17 @@
     <string name="BoostyPeopleCount_few">%1$d אנשים</string>
     <string name="BoostyPeopleCount_many">%1$d אנשים</string>
     <string name="BoostyPeopleCount_other">%1$d אנשים</string>
-    <string name="BoostyInfo">תומכים באופן פעיל ב-**exteraGram** ב-**Boosty**.</string>
+    <string name="BoostyInfo">תומכים באופן פעיל ב-**נאלגרם** ב-**Boosty**.</string>
     <string name="BoostyInfo2">תודה על תמיכתך!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">התקנת תוספים זמינה רק בגרסת **Full** של **exteraGram**.</string>
+    <string name="PluginsNotSupported">התקנת תוספים זמינה רק בגרסת **Full** של **נאלגרם**.</string>
     <string name="Plugins">תוספים</string>
     <string name="PluginsEngine">מנוע תוספים</string>
     <string name="EnablePluginsEngine">הפעלת מנוע תוספים</string>
-    <string name="PluginsInfo">ניתן למצוא תוספים ב-@exteraPlugins.</string>
+    <string name="PluginsInfo">ניתן למצוא תוספים ב-@Null_Plugins.</string>
     <string name="PluginsNotFound">לא נמצאו תוספים.</string>
     <string name="PluginsEmptyTitle">אין עדיין תוספים</string>
-    <string name="PluginsEmptyInfo">בחר תוספים בקטלוג או מצא עוד ב-@exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">בחר תוספים בקטלוג או מצא עוד ב-@Null_Plugins.</string>
     <string name="PluginCatalogOpen">פתח קטלוג</string>
     <string name="PluginCatalog">קטלוג תוספים</string>
     <string name="PluginCatalogInfo">עיין בתוספים שפורסמו בערוצי Telegram ובמאגרי Git והתקן אותם בהקשה אחת.</string>
@@ -1037,7 +1037,7 @@
     <string name="PluginCatalogChannelNotFound">הערוץ לא נמצא.</string>
     <string name="PluginCatalogGitRepository">מאגר Git</string>
     <string name="PluginCatalogGitLoadFailed">לא ניתן לטעון את המאגר. בדוק את הקישור ונסה שוב.</string>
-    <string name="PluginCatalogGitUnsupported">מאגר זה דורש גרסה חדשה יותר של exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">מאגר זה דורש גרסה חדשה יותר של נאלגרם.</string>
     <string name="PluginCatalogOpenRepository">פתח מאגר</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** נוסף למאגרים.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** הוסר מהמאגרים.</string>
@@ -1255,7 +1255,7 @@
     <string name="PluginAnalyzerFeatureLocal">רץ על המכשיר שלך</string>
     <string name="PluginAnalyzerFeatureLocalInfo">קוד התוסף נבדק מקומית, בתהליך נפרד</string>
     <string name="PluginAnalyzerFeatureSeparate">רכיב נפרד</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">קוד סגור, יורד מערוץ העדכונים של exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">קוד סגור, יורד מערוץ העדכונים של נאלגרם</string>
     <string name="PluginAnalyzerUpdateReady">העדכון הורד. הוא יוחל בבדיקת התוסף הבאה.</string>
     <string name="PluginAnalyzerUpdateFailed">לא ניתן להכין את עדכון מנתח התוספים.</string>
     <string name="PluginsPySdkUpdate">עדכון PySDK</string>
@@ -1319,7 +1319,7 @@
     <string name="AreYouSureToLogin">האם אתה בטוח שאתה רוצה להתחבר לחשבון זה ממכשיר אחר?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">הדף חסום</string>
-    <string name="PageBlockedDescription">exteraGram מנע את טעינת הדף הבא:\n**%1$s**</string>
+    <string name="PageBlockedDescription">נאלגרם מנע את טעינת הדף הבא:\n**%1$s**</string>
     <string name="PageBlockedGoBack">חזור</string>
     <string name="BlockAds">חסום פרסומות</string>
     <string name="BlockedRequests_one">%1$d נחסם</string>
@@ -1357,7 +1357,7 @@
     <string name="EmojiSavedHint">האימוג\'י נשמר בגלריה.</string>
     <string name="GifGallerySavedHint">ה-GIF נשמר לגלריה.</string>
     <string name="MutualContactInfo">קשר זה הוא הדדי.</string>
-    <string name="LocalPremiumEmojiHint">אין לך מנוי ל-**Telegram Premium**, כך שרק משתמשי **exteraGram** יוכלו לראות את האימוג\'י הזה.</string>
+    <string name="LocalPremiumEmojiHint">אין לך מנוי ל-**Telegram Premium**, כך שרק משתמשי **נאלגרם** יוכלו לראות את האימוג\'י הזה.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">הסתר את לשונית אנשי הקשר</string>
     <string name="ShowContactsTab">הצג את לשונית אנשי הקשר</string>

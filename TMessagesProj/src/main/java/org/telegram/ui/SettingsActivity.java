@@ -881,7 +881,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             items.add(UItem.asShadow(null));
         }
 
-        items.add(SettingCell.Factory.of(-1, 0xFFE83030, 0xFFE83030, Theme.isCurrentThemeMonet() ? R.drawable.ic_foreground_solid : R.drawable.ic_foreground, getString(R.string.Preferences), getPreferencesInfo()).accent());
+        items.add(SettingCell.Factory.of(-1, 0xFF0A0A0A, 0xFF0A0A0A, Theme.isCurrentThemeMonet() ? R.drawable.ic_foreground_solid : R.drawable.ic_foreground, getString(R.string.Preferences), getPreferencesInfo()).accent());
 
         items.add(UItem.asShadow(null));
 
@@ -1457,7 +1457,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                 iconView.setColorFilter(brand ? MonetUtils.brandIconGlyph(iconColorTop, iconColorBottom) : MonetUtils.settingsIconGlyph(monetTone), PorterDuff.Mode.SRC_IN);
             } else if (hasBackground) {
                 iconBackground.setColor(iconColorTop, iconColorBottom);
-                iconView.setColorFilter(shouldApplyMonet ? monetColor : Color.WHITE, PorterDuff.Mode.SRC_IN);
+                if (Integer.valueOf(R.drawable.ic_foreground).equals(iconView.getTag())) iconView.clearColorFilter();
+                else iconView.setColorFilter(shouldApplyMonet ? monetColor : Color.WHITE, PorterDuff.Mode.SRC_IN);
             } else {
                 iconView.clearColorFilter();
                 iconBackground.updateColors();
@@ -1487,6 +1488,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
             iconBackground.setColor(iconColorTop, iconColorBottom);
             iconView.setImageResource(icon);
+            iconView.setTag(icon);
             titleView.setText(title);
             subtitleView.setText(subtitle);
             setValue(value);

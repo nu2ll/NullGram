@@ -10,22 +10,22 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram Voorkeuren</string>
+    <string name="Preferences">NullGram Voorkeuren</string>
     <string name="PreferencesInfo">exterastische functies\nneruekrooV marGaretxe\nuǝɹnǝʞɹooΛ ɯɐɹ⅁ɐɹǝʇxǝ\nvrkrn\nexterimentele functies\nexterial Design 3\nGeen spookmodus hier\nWaar bracht dat je? Terug bij mij\nCo-Authored-By: Claude\nWaar je van alles kunt veranderen\nNiet op tikken\nexteraGewone voorkeuren\nexteraVagante voorkeuren\nexteraVerte client\ngetPreferencesInfo()\nOp eigen risico verdergaan\nDruk op F om aan te passen\nAlles wat de standaardapp vergat\nGewoon lekker knutselen</string>
     <!-- Main Menu -->
     <string name="Crowdin">Vertalen</string>
     <string name="SourceCode">Broncode</string>
     <string name="Categories">Categorieën</string>
-    <string name="Developer">**%1$s** is lid van het **exteraGram**-ontwikkelingsteam.</string>
-    <string name="DeveloperCompact">Lid van het **exteraGram**-ontwikkelingsteam.</string>
-    <string name="Supporter">**%1$s** ondersteunde de ontwikkeling van **exteraGram** en ontving een unieke badge.</string>
-    <string name="OfficialChannel">**%1$s** is de officiële bron van **exteraGram**.</string>
+    <string name="Developer">**%1$s** is lid van het **NullGram**-ontwikkelingsteam.</string>
+    <string name="DeveloperCompact">Lid van het **NullGram**-ontwikkelingsteam.</string>
+    <string name="Supporter">**%1$s** ondersteunde de ontwikkeling van **NullGram** en ontving een unieke badge.</string>
+    <string name="OfficialChannel">**%1$s** is de officiële bron van **NullGram**.</string>
     <string name="NoSuchSetting">Het lijkt erop dat zo\'n instelling niet bestaat.</string>
     <string name="OpenSetting">Instelling openen</string>
     <string name="OpenPluginSettings">Plugin-instellingen openen</string>
     <string name="PluginNotInstalled">Plugin is niet geïnstalleerd</string>
     <string name="PluginEngineDisabled">Plugin-engine is uitgeschakeld</string>
-    <string name="PluginsLiteNotSupported">Plugins zijn alleen beschikbaar in exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Plugins zijn alleen beschikbaar in NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Instellingslink verzonden naar **Opgeslagen berichten**.</string>
     <string name="SettingLinkToUser">Instellingslink verzonden naar **%1$s**.</string>
     <string name="SettingLinkToChats">Instellingslink verzonden naar **%1$s**.</string>
@@ -44,7 +44,7 @@
     <string name="WeatherPill">Weer</string>
     <string name="WeatherSettingsInfo">Kies hoe de locatie voor de weergave van het weer in zoekopdrachten wordt bepaald.</string>
     <string name="WeatherLocation">Locatiedetectie</string>
-    <string name="WeatherLocationPermissionNo">exteraGram heeft toegang tot je locatie nodig om het huidige weer weer te geven.</string>
+    <string name="WeatherLocationPermissionNo">NullGram heeft toegang tot je locatie nodig om het huidige weer weer te geven.</string>
     <string name="WeatherLocationPermissionGrant">Toestemming verlenen</string>
     <string name="WeatherLocationServicesEnable">Locatie inschakelen</string>
     <string name="WeatherPillTopInfo">Instellingen voor de weerwidget voor de Pillenstack.</string>
@@ -779,7 +779,7 @@
     <string name="PauseOnMinimize">Automatisch pauzeren</string>
     <string name="PauseOnMinimizeVoice">Spraak</string>
     <string name="PauseOnMinimizeRound">Videoberichten</string>
-    <string name="PauseOnMinimizeInfo">Pauzeert media-afspelen wanneer het apparaat is vergrendeld of exteraGram is geminimaliseerd.</string>
+    <string name="PauseOnMinimizeInfo">Pauzeert media-afspelen wanneer het apparaat is vergrendeld of NullGram is geminimaliseerd.</string>
     <string name="SwipeToPip">Veeg naar PiP</string>
     <string name="UnmuteWithVolumeButtons">Geluid aan met volumeknoppen</string>
     <string name="UnmuteWithVolumeButtonsInfo">Door op een volumeknop te drukken wordt het geluid van de video ingeschakeld in plaats van het systeemvolume te wijzigen.</string>
@@ -896,15 +896,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Account verwijderen</string>
     <string name="ResetSettings">Instellingen resetten</string>
-    <string name="ResetPreferences">**exteraGram**-voorkeuren zijn gereset.</string>
-    <string name="ResetPreferencesInfo">Weet je zeker dat je **alle** exteraGram-voorkeuren wilt resetten naar de standaardwaarden?</string>
+    <string name="ResetPreferences">**NullGram**-voorkeuren zijn gereset.</string>
+    <string name="ResetPreferencesInfo">Weet je zeker dat je **alle** NullGram-voorkeuren wilt resetten naar de standaardwaarden?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Ontwikkeling ondersteunen</string>
     <string name="SupportDevelopmentInfo">Door het project te ondersteunen, draag je niet alleen bij aan de ontwikkeling, maar ontvang je ook een unieke badge.</string>
     <string name="MakeDonation">Een donatie doen</string>
     <string name="DonateApp">Kaart, SBP of crypto</string>
     <string name="DonateAppInfo">Betaal %1$s met kaart, SBP of crypto.</string>
-    <string name="SupportBannerTitle">Steun exteraGram</string>
+    <string name="SupportBannerTitle">Steun NullGram</string>
     <string name="SupportBannerInfo">Krijg een genummerde badge en nog een paar extra\'s.</string>
     <string name="SupportBannerButton">Steunen</string>
     <string name="SupportBannerBadge">Je badge is %1$s.</string>
@@ -914,17 +914,17 @@
     <string name="SupporterCustomBadgeChoose">Kies je badge</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Tik direct na betaling op de badge in je profiel om een willekeurige emoji en een optionele tekst in te stellen.</string>
     <string name="DonationIssues">Betalingsproblemen</string>
-    <string name="DonationIssuesInfo">Als de badge niet is verschenen, stuur een bericht naar **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Als de badge niet is verschenen, stuur een bericht naar **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Je badge</string>
     <string name="SupporterBadgeEditInfo">Tik op de badge om een emoji te kiezen.</string>
     <string name="SupporterBadgeCaptionInfo">Iedereen ziet de tekst wanneer ze op je badge tikken. {name} wordt je naam; **vet**, [links](url) en @gebruikersnamen worden ondersteund.</string>
     <string name="SupporterBadgeReset">Terugzetten naar standaard</string>
     <string name="SupporterBadgeName">Pijlbadge %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** steunt exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** steunt NullGram</string>
     <string name="SupporterOtherSubtitle">Supporters krijgen deze voordelen:</string>
     <string name="SupporterHowToGet">Hoe te verkrijgen</string>
     <string name="SupporterPerkBadge">Genummerde badge</string>
-    <string name="SupporterPerkBadgeInfo">Een badge met jouw nummer naast je naam, zichtbaar voor iedereen op exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Een badge met jouw nummer naast je naam, zichtbaar voor iedereen op NullGram.</string>
     <string name="SupporterPerkNowPlaying">Activiteit en links</string>
     <string name="SupporterPerkNowPlayingInfo">Toon waar je naar luistert, wat je op Steam speelt en tot 4 profiellinks.</string>
     <string name="SupporterPerkRegDate">Registratiedata</string>
@@ -979,16 +979,16 @@
     <string name="BoostyPeopleCount_few">%1$d personen</string>
     <string name="BoostyPeopleCount_many">%1$d personen</string>
     <string name="BoostyPeopleCount_other">%1$d personen</string>
-    <string name="BoostyInfo">Ondersteunen **exteraGram** actief op **Boosty**.</string>
+    <string name="BoostyInfo">Ondersteunen **NullGram** actief op **Boosty**.</string>
     <string name="BoostyInfo2">Bedankt voor je steun!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Plugin-installatie is alleen beschikbaar in de **Full**-versie van **exteraGram**.</string>
+    <string name="PluginsNotSupported">Plugin-installatie is alleen beschikbaar in de **Full**-versie van **NullGram**.</string>
     <string name="PluginsEngine">Plugin-engine</string>
     <string name="EnablePluginsEngine">Plugin-engine inschakelen</string>
-    <string name="PluginsInfo">Je kunt plugins vinden op @exteraPlugins.</string>
+    <string name="PluginsInfo">Je kunt plugins vinden op @Null_Plugins.</string>
     <string name="PluginsNotFound">Geen plugins gevonden.</string>
     <string name="PluginsEmptyTitle">Nog geen plugins</string>
-    <string name="PluginsEmptyInfo">Kies plugins in de catalogus of vind er meer in @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Kies plugins in de catalogus of vind er meer in @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Catalogus openen</string>
     <string name="PluginCatalog">Plugincatalogus</string>
     <string name="PluginCatalogInfo">Blader door plugins uit Telegram-kanalen en Git-repositories en installeer ze met één tik.</string>
@@ -1002,7 +1002,7 @@
     <string name="PluginCatalogChannelNotFound">Kanaal niet gevonden.</string>
     <string name="PluginCatalogGitRepository">Git-repository</string>
     <string name="PluginCatalogGitLoadFailed">Kon de repository niet laden. Controleer de link en probeer het opnieuw.</string>
-    <string name="PluginCatalogGitUnsupported">Deze repository vereist een nieuwere versie van exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Deze repository vereist een nieuwere versie van NullGram.</string>
     <string name="PluginCatalogOpenRepository">Repository openen</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** toegevoegd aan repositories.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** verwijderd uit repositories.</string>
@@ -1207,7 +1207,7 @@
     <string name="PluginAnalyzerFeatureLocal">Draait op je apparaat</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Plugincode wordt lokaal gecontroleerd, in een apart proces</string>
     <string name="PluginAnalyzerFeatureSeparate">Afzonderlijke component</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Gesloten broncode, gedownload uit het updatekanaal van exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Gesloten broncode, gedownload uit het updatekanaal van NullGram</string>
     <string name="PluginAnalyzerUpdateReady">Update gedownload. Deze wordt toegepast bij de volgende plugincontrole.</string>
     <string name="PluginAnalyzerUpdateFailed">Kon de update voor de plugin-analyzer niet voorbereiden.</string>
     <string name="PluginsPySdkUpdate">PySDK-update</string>
@@ -1267,7 +1267,7 @@
     <string name="AreYouSureToLogin">Weet je zeker dat je op een ander apparaat wilt inloggen op dit account?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Pagina geblokkeerd</string>
-    <string name="PageBlockedDescription">exteraGram heeft het laden van de volgende pagina voorkomen:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram heeft het laden van de volgende pagina voorkomen:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Terug</string>
     <string name="BlockAds">Advertenties blokkeren</string>
     <string name="BlockedRequests_one">%1$d geblokkeerd</string>
@@ -1305,7 +1305,7 @@
     <string name="EmojiSavedHint">Emoji opgeslagen in galerij.</string>
     <string name="GifGallerySavedHint">GIF opgeslagen in galerij.</string>
     <string name="MutualContactInfo">Dit contact is wederzijds.</string>
-    <string name="LocalPremiumEmojiHint">Je hebt geen **Telegram Premium**-abonnement, dus alleen **exteraGram**-gebruikers kunnen deze emoji zien.</string>
+    <string name="LocalPremiumEmojiHint">Je hebt geen **Telegram Premium**-abonnement, dus alleen **NullGram**-gebruikers kunnen deze emoji zien.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Tabblad Contacten verbergen</string>
     <string name="ShowContactsTab">Tabblad Contacten tonen</string>

@@ -10,24 +10,24 @@
 
 -->
 <resources>
-    <string name="Preferences">Налады exteraGram</string>
-    <string name="PreferencesInfo">exterrifying featurezzz\nыдалаН marGaretxe\nэкстэраАрдынарныя налады\nэксэтэраграм\nехтеяаГяам\nнлд\nА плюсы exteraGram пакажаце?\nРэжыму прывіда тут няма\nexterial Design 3\nЗаўтра а трэцяй\nНе націскай\nМесца, дзе можна нешта змяніць\nCo-Authored-By: Claude\nЭкстэрыментальныя функцыі\nЭкстэравагантныя налады\nЭкстэраверт сярод кліентаў\nНацісніце F для кастамізацыі\nНічога лішняга (амаль)\ngetPreferencesInfo()\nУсё, што не ўвайшло ў сток</string>
+    <string name="Preferences">Налады НулГрам</string>
+    <string name="PreferencesInfo">exterrifying featurezzz\nыдалаН marGaretxe\nэкстэраАрдынарныя налады\nэксэтэраграм\nехтеяаГяам\nнлд\nА плюсы НулГрам пакажаце?\nРэжыму прывіда тут няма\nexterial Design 3\nЗаўтра а трэцяй\nНе націскай\nМесца, дзе можна нешта змяніць\nCo-Authored-By: Claude\nЭкстэрыментальныя функцыі\nЭкстэравагантныя налады\nЭкстэраверт сярод кліентаў\nНацісніце F для кастамізацыі\nНічога лішняга (амаль)\ngetPreferencesInfo()\nУсё, што не ўвайшло ў сток</string>
     <!-- Main Menu -->
     <string name="Links">Спасылкі</string>
     <string name="Crowdin">Пераклад</string>
     <string name="Website">Вэб-сайт</string>
     <string name="SourceCode">Зыходны код</string>
     <string name="Categories">Катэгорыі</string>
-    <string name="Developer">**%1$s** з\'яўляецца членам каманды распрацоўшчыкаў **exteraGram**.</string>
-    <string name="DeveloperCompact">Член каманды распрацоўшчыкаў **exteraGram**.</string>
-    <string name="Supporter">**%1$s** падтрымаў распрацоўку **exteraGram** і атрымаў эксклюзіўны значок.</string>
-    <string name="OfficialChannel">**%1$s** — гэта афіцыйны рэсурс **exteraGram**.</string>
+    <string name="Developer">**%1$s** з\'яўляецца членам каманды распрацоўшчыкаў **НулГрам**.</string>
+    <string name="DeveloperCompact">Член каманды распрацоўшчыкаў **НулГрам**.</string>
+    <string name="Supporter">**%1$s** падтрымаў распрацоўку **НулГрам** і атрымаў эксклюзіўны значок.</string>
+    <string name="OfficialChannel">**%1$s** — гэта афіцыйны рэсурс **НулГрам**.</string>
     <string name="NoSuchSetting">Здаецца, што такой налады не існуе.</string>
     <string name="OpenSetting">Адкрыць наладу</string>
     <string name="OpenPluginSettings">Налады плагіна</string>
     <string name="PluginNotInstalled">Плагін не ўсталяваны</string>
     <string name="PluginEngineDisabled">Рухавік плагінаў адключаны</string>
-    <string name="PluginsLiteNotSupported">Плагіны даступныя толькі ў exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Плагіны даступныя толькі ў НулГрам Full</string>
     <string name="SettingLinkToSavedMessages">Спасылка на наладу адпраўлена ў **Захаванае**.</string>
     <string name="SettingLinkToUser">Спасылка на наладу адпраўлена **%1$s**.</string>
     <string name="SettingLinkToChats">Спасылка на наладу адпраўлена ў **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">Надвор\'е</string>
     <string name="WeatherSettingsInfo">Выберыце спосаб вызначэння месцазнаходжання для паказу надвор\'я ў пошуку.</string>
     <string name="WeatherLocation">Вызначэнне месцазнаходжання</string>
-    <string name="WeatherLocationPermissionNo">Для паказу надвор\'я exteraGram патрабуе доступу да вашага месцазнаходжання.</string>
+    <string name="WeatherLocationPermissionNo">Для паказу надвор\'я НулГрам патрабуе доступу да вашага месцазнаходжання.</string>
     <string name="WeatherLocationPermissionGrant">Выдаць дазвол</string>
     <string name="WeatherLocationServicesEnable">Уключыць геалакацыю</string>
     <string name="WeatherPillTopInfo">Налады плашкі надвор\'я для стоса.</string>
@@ -801,7 +801,7 @@
     <string name="PauseOnMinimizeVideo">Відэа</string>
     <string name="PauseOnMinimizeVoice">Галасавыя паведамленні</string>
     <string name="PauseOnMinimizeRound">Відэапаведамленні</string>
-    <string name="PauseOnMinimizeInfo">Прыпыняе прайграванне мультымедыя, калі прылада заблакіравана або exteraGram згорнуты.</string>
+    <string name="PauseOnMinimizeInfo">Прыпыняе прайграванне мультымедыя, калі прылада заблакіравана або НулГрам згорнуты.</string>
     <string name="SwipeToPip">Правядзіце пальцам да PiP</string>
     <string name="UnmuteWithVolumeButtons">Гук відэа кнопкамі гучнасці</string>
     <string name="UnmuteWithVolumeButtonsInfo">Націсканне кнопкі гучнасці ўключыць гук відэа замест змены сістэмнай гучнасці.</string>
@@ -923,15 +923,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Выдаліць уліковы запіс</string>
     <string name="ResetSettings">Скінуць налады</string>
-    <string name="ResetPreferences">**exteraGram** Налады былі скінуты.</string>
-    <string name="ResetPreferencesInfo">Вы ўпэўненыя, што хочаце скінуць **усе** налады exteraGram да значэнняў па змаўчанні?</string>
+    <string name="ResetPreferences">**НулГрам** Налады былі скінуты.</string>
+    <string name="ResetPreferencesInfo">Вы ўпэўненыя, што хочаце скінуць **усе** налады НулГрам да значэнняў па змаўчанні?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Падтрымаць распрацоўку</string>
     <string name="SupportDevelopmentInfo">Падтрымліваючы праект, вы не толькі спрыяеце яго развіццю, але і атрымліваеце ўнікальны значок.</string>
     <string name="MakeDonation">Зрабіць ахвяраванне</string>
     <string name="DonateApp">Картка, СБП або крыптавалюта</string>
     <string name="DonateAppInfo">Аплата %1$s карткай, СБП або крыптавалютай.</string>
-    <string name="SupportBannerTitle">Падтрымайце exteraGram</string>
+    <string name="SupportBannerTitle">Падтрымайце НулГрам</string>
     <string name="SupportBannerInfo">Атрымайце нумарны значок і іншыя бонусы.</string>
     <string name="SupportBannerButton">Падтрымаць</string>
     <string name="SupportBannerBadge">Ваш значок — %1$s.</string>
@@ -941,18 +941,18 @@
     <string name="SupporterCustomBadgeChoose">Наладзьце свой значок</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Адразу пасля аплаты націсніце на значок у профілі, каб выбраць любы эмодзі і подпіс.</string>
     <string name="DonationIssues">Праблемы з аплатай</string>
-    <string name="DonationIssuesInfo">Калі значок не з\'явіўся, напішыце **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Калі значок не з\'явіўся, напішыце **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Ваш значок</string>
     <string name="SupporterBadgeEditInfo">Націсніце на значок, каб выбраць любы эмодзі.</string>
     <string name="SupporterBadgeCaptionInfo">Усе бачаць гэты подпіс пры націску на ваш значок. {name} замяняецца на ваша імя; падтрымліваюцца **тлусты шрыфт**, [спасылкі](url) і @юзернэймы.</string>
     <string name="SupporterBadgeReset">Скінуць па змаўчанні</string>
     <string name="SupporterBadgeName">Значок са стрэлкай %1$s</string>
     <string name="SupporterBadgeNameCustom">Значок %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** падтрымлівае exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** падтрымлівае НулГрам</string>
     <string name="SupporterOtherSubtitle">Спонсары атрымліваюць гэтыя бонусы:</string>
     <string name="SupporterHowToGet">Як атрымаць</string>
     <string name="SupporterPerkBadge">Нумарны значок</string>
-    <string name="SupporterPerkBadgeInfo">Значок з вашым унікальным нумарам побач з імем, бачны ўсім карыстальнікам exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Значок з вашым унікальным нумарам побач з імем, бачны ўсім карыстальнікам НулГрам.</string>
     <string name="SupporterPerkNowPlaying">Актыўнасць і спасылкі</string>
     <string name="SupporterPerkNowPlayingInfo">Паказвайце, што вы слухаеце, у што гуляеце ў Steam, і да 4 спасылак у профілі.</string>
     <string name="SupporterPerkRegDate">Даты рэгістрацыі</string>
@@ -1014,17 +1014,17 @@
     <string name="BoostyPeopleCount_few">%1$d чалавекі</string>
     <string name="BoostyPeopleCount_many">%1$d чалавек</string>
     <string name="BoostyPeopleCount_other">%1$d чалавек</string>
-    <string name="BoostyInfo">Актыўна падтрымліваюць **exteraGram** на **Boosty**.</string>
+    <string name="BoostyInfo">Актыўна падтрымліваюць **НулГрам** на **Boosty**.</string>
     <string name="BoostyInfo2">Дзякуй за вашу падтрымку!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Плагіны падтрымліваюцца толькі ў **Full**-версіі **exteraGram**.</string>
+    <string name="PluginsNotSupported">Плагіны падтрымліваюцца толькі ў **Full**-версіі **НулГрам**.</string>
     <string name="Plugins">Плагіны</string>
     <string name="PluginsEngine">Рухавік плагінаў</string>
     <string name="EnablePluginsEngine">Уключыць рухавік плагінаў</string>
-    <string name="PluginsInfo">Вы можаце знайсці плагіны ў @exteraPlugins.</string>
+    <string name="PluginsInfo">Вы можаце знайсці плагіны ў @Null_Plugins.</string>
     <string name="PluginsNotFound">Плагіны не знойдзены.</string>
     <string name="PluginsEmptyTitle">Плагінаў пакуль няма</string>
-    <string name="PluginsEmptyInfo">Выберыце плагіны ў каталогу або знайдзіце больш у @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Выберыце плагіны ў каталогу або знайдзіце больш у @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Адкрыць каталог</string>
     <string name="PluginCatalog">Каталог плагінаў</string>
     <string name="PluginCatalogInfo">Праглядайце плагіны з Telegram-каналаў і Git-рэпазіторыяў і ўсталёўвайце іх у адзін дотык.</string>
@@ -1038,7 +1038,7 @@
     <string name="PluginCatalogChannelNotFound">Канал не знойдзены.</string>
     <string name="PluginCatalogGitRepository">Git-рэпазіторый</string>
     <string name="PluginCatalogGitLoadFailed">Не ўдалося загрузіць рэпазіторый. Праверце спасылку і паспрабуйце зноў.</string>
-    <string name="PluginCatalogGitUnsupported">Для гэтага рэпазіторыя патрабуецца больш новая версія exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Для гэтага рэпазіторыя патрабуецца больш новая версія НулГрам.</string>
     <string name="PluginCatalogOpenRepository">Адкрыць рэпазіторый</string>
     <string name="PluginCatalogRepositoryAdded">Рэпазіторый **%1$s** дададзены ў спіс.</string>
     <string name="PluginCatalogRepositoryRemoved">Рэпазіторый **%1$s** выдалены са спіса.</string>
@@ -1256,7 +1256,7 @@
     <string name="PluginAnalyzerFeatureLocal">Працуе на прыладзе</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Код плагіна правяраецца лакальна ў асобным працэсе</string>
     <string name="PluginAnalyzerFeatureSeparate">Асобны кампанент</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Закрыты код, загружаецца з канала абнаўленняў exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Закрыты код, загружаецца з канала абнаўленняў НулГрам</string>
     <string name="PluginAnalyzerUpdateReady">Абнаўленне загружана. Яно ўжывецца пры наступнай праверцы плагіна.</string>
     <string name="PluginAnalyzerUpdateFailed">Не ўдалося падрыхтаваць абнаўленне аналізатара плагінаў.</string>
     <string name="PluginsPySdkUpdate">Абнаўленне PySDK</string>
@@ -1320,7 +1320,7 @@
     <string name="AreYouSureToLogin">Вы ўпэўненыя, што жадаеце ўвайсці ў гэты ўліковы запіс на іншай прыладзе?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Старонка заблакіравана</string>
-    <string name="PageBlockedDescription">exteraGram прадухіліў загрузку наступнай старонкі:\n**%1$s**</string>
+    <string name="PageBlockedDescription">НулГрам прадухіліў загрузку наступнай старонкі:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Вярнуцца</string>
     <string name="BlockAds">Блакіраваць рэкламу</string>
     <string name="BlockedRequests_one">%1$d запыт заблакаваны</string>
@@ -1358,7 +1358,7 @@
     <string name="EmojiSavedHint">Эмодзі захавана ў галерэю.</string>
     <string name="GifGallerySavedHint">GIF дададзены ў галерэю.</string>
     <string name="MutualContactInfo">Гэты кантакт узаемны.</string>
-    <string name="LocalPremiumEmojiHint">У вас няма падпіскі **Telegram Premium**, таму гэты эмодзі змогуць убачыць толькі карыстальнікі **exteraGram**.</string>
+    <string name="LocalPremiumEmojiHint">У вас няма падпіскі **Telegram Premium**, таму гэты эмодзі змогуць убачыць толькі карыстальнікі **НулГрам**.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Схаваць укладку «Кантакты»</string>
     <string name="ShowContactsTab">Паказаць укладку «Кантакты»</string>

@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram inställningar</string>
+    <string name="Preferences">NullGram inställningar</string>
     <string name="PreferencesInfo">exterifierande funktioner\nragnillätsni marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nnstllngr\nexterimentella funktioner\nexterial Design 3\nInget spökläge här\nVart förde det dig? Tillbaka till mig\nLagom med inställningar (inte riktigt)\nHär kan du ändra något\nTryck inte här\nexteraOrdinära inställningar\nexteravaganta inställningar\nEn exteravert klient\ngetPreferencesInfo()\nFortsätt på egen risk\nTryck F för att anpassa\nAllt som standardappen glömde\nBättre än fika (nästan)\nInga onödiga funktioner (typ)</string>
     <!-- Main Menu -->
     <string name="Links">Länkar</string>
@@ -18,16 +18,16 @@
     <string name="Website">Webbplats</string>
     <string name="SourceCode">Källkod</string>
     <string name="Categories">Kategorier</string>
-    <string name="Developer">**%1$s** är medlem i **exteraGram**s utvecklingsteam.</string>
-    <string name="DeveloperCompact">Medlem i **exteraGram**s utvecklingsteam.</string>
-    <string name="Supporter">**%1$s** stödde utvecklingen av **exteraGram** och fick ett unikt märke.</string>
-    <string name="OfficialChannel">**%1$s** är den officiella resursen för **exteraGram**.</string>
+    <string name="Developer">**%1$s** är medlem i **NullGram**s utvecklingsteam.</string>
+    <string name="DeveloperCompact">Medlem i **NullGram**s utvecklingsteam.</string>
+    <string name="Supporter">**%1$s** stödde utvecklingen av **NullGram** och fick ett unikt märke.</string>
+    <string name="OfficialChannel">**%1$s** är den officiella resursen för **NullGram**.</string>
     <string name="NoSuchSetting">Det verkar som att en sådan inställning inte finns.</string>
     <string name="OpenSetting">Öppna inställning</string>
     <string name="OpenPluginSettings">Öppna plugininställningar</string>
     <string name="PluginNotInstalled">Pluginet är inte installerat</string>
     <string name="PluginEngineDisabled">Pluginmotorn är inaktiverad</string>
-    <string name="PluginsLiteNotSupported">Plugin är endast tillgängliga i exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Plugin är endast tillgängliga i NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Inställningslänk skickad till **Sparade meddelanden**.</string>
     <string name="SettingLinkToUser">Inställningslänk skickad till **%1$s**.</string>
     <string name="SettingLinkToChats">Inställningslänk skickad till **%1$s**.</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">Väder</string>
     <string name="WeatherSettingsInfo">Välj hur platsen för vädervisningen i sökningen ska bestämmas.</string>
     <string name="WeatherLocation">Platsdetektering</string>
-    <string name="WeatherLocationPermissionNo">exteraGram behöver åtkomst till din plats för att visa aktuellt väder.</string>
+    <string name="WeatherLocationPermissionNo">NullGram behöver åtkomst till din plats för att visa aktuellt väder.</string>
     <string name="WeatherLocationPermissionGrant">Bevilja behörighet</string>
     <string name="WeatherLocationServicesEnable">Aktivera plats</string>
     <string name="WeatherPillTopInfo">Väderwidgetinställningar för Pillerstack.</string>
@@ -783,7 +783,7 @@
     <string name="PauseOnMinimize">Autopaus</string>
     <string name="PauseOnMinimizeVoice">Röst</string>
     <string name="PauseOnMinimizeRound">Videomeddelanden</string>
-    <string name="PauseOnMinimizeInfo">Pausar mediauppspelning när enheten låses eller exteraGram minimeras.</string>
+    <string name="PauseOnMinimizeInfo">Pausar mediauppspelning när enheten låses eller NullGram minimeras.</string>
     <string name="SwipeToPip">Svep för bild-i-bild</string>
     <string name="UnmuteWithVolumeButtons">Ljud på videor med volymknappar</string>
     <string name="UnmuteWithVolumeButtonsInfo">Att trycka på en volymknapp aktiverar ljudet på videon istället för att ändra systemvolymen.</string>
@@ -902,15 +902,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Ta bort konto</string>
     <string name="ResetSettings">Återställ inställningar</string>
-    <string name="ResetPreferences">**exteraGram**-inställningar har återställts.</string>
-    <string name="ResetPreferencesInfo">Är du säker på att du vill återställa **alla** exteraGram-inställningar till standardvärden?</string>
+    <string name="ResetPreferences">**NullGram**-inställningar har återställts.</string>
+    <string name="ResetPreferencesInfo">Är du säker på att du vill återställa **alla** NullGram-inställningar till standardvärden?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Stöd utvecklingen</string>
     <string name="SupportDevelopmentInfo">Genom att stödja projektet bidrar du inte bara till dess utveckling utan får också ett unikt märke.</string>
     <string name="MakeDonation">Gör en donation</string>
     <string name="DonateApp">Kort, SBP eller krypto</string>
     <string name="DonateAppInfo">Betala %1$s med kort, SBP eller krypto.</string>
-    <string name="SupportBannerTitle">Stöd exteraGram</string>
+    <string name="SupportBannerTitle">Stöd NullGram</string>
     <string name="SupportBannerInfo">Få ett numrerat märke och fler förmåner.</string>
     <string name="SupportBannerButton">Stöd</string>
     <string name="SupportBannerBadge">Ditt märke är %1$s.</string>
@@ -920,18 +920,18 @@
     <string name="SupporterCustomBadgeChoose">Välj ditt märke</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Direkt efter betalning kan du trycka på märket i din profil för att välja valfri emoji och en valfri text.</string>
     <string name="DonationIssues">Betalningsproblem</string>
-    <string name="DonationIssuesInfo">Om märket inte dök upp, skriv till **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Om märket inte dök upp, skriv till **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Ditt märke</string>
     <string name="SupporterBadgeEditInfo">Tryck på märket för att välja valfri emoji.</string>
     <string name="SupporterBadgeCaptionInfo">Alla ser texten när de trycker på ditt märke. {name} blir ditt namn; **fet**, [länkar](url) och @användarnamn stöds.</string>
     <string name="SupporterBadgeReset">Återställ till standard</string>
     <string name="SupporterBadgeName">Pilmärke %1$s</string>
     <string name="SupporterBadgeNameCustom">Märke %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** stöder exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** stöder NullGram</string>
     <string name="SupporterOtherSubtitle">De som stöder projektet får:</string>
     <string name="SupporterHowToGet">Så får du det</string>
     <string name="SupporterPerkBadge">Numrerat märke</string>
-    <string name="SupporterPerkBadgeInfo">Ett märke med ditt nummer bredvid ditt namn, synligt för alla i exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Ett märke med ditt nummer bredvid ditt namn, synligt för alla i NullGram.</string>
     <string name="SupporterPerkNowPlaying">Aktivitet och länkar</string>
     <string name="SupporterPerkNowPlayingInfo">Visa vad du lyssnar på, spelar på Steam och upp till 4 profillänkar.</string>
     <string name="SupporterPerkRegDate">Registreringsdatum</string>
@@ -992,17 +992,17 @@
     <string name="BoostyPeopleCount_few">%1$d personer</string>
     <string name="BoostyPeopleCount_many">%1$d personer</string>
     <string name="BoostyPeopleCount_other">%1$d personer</string>
-    <string name="BoostyInfo">Stöder **exteraGram** aktivt på **Boosty**.</string>
+    <string name="BoostyInfo">Stöder **NullGram** aktivt på **Boosty**.</string>
     <string name="BoostyInfo2">Tack för ditt stöd!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Plugininstallation är endast tillgänglig i **Full**-versionen av **exteraGram**.</string>
+    <string name="PluginsNotSupported">Plugininstallation är endast tillgänglig i **Full**-versionen av **NullGram**.</string>
     <string name="Plugins">Plugin</string>
     <string name="PluginsEngine">Pluginmotor</string>
     <string name="EnablePluginsEngine">Aktivera pluginmotor</string>
-    <string name="PluginsInfo">Du hittar plugins i @exteraPlugins.</string>
+    <string name="PluginsInfo">Du hittar plugins i @Null_Plugins.</string>
     <string name="PluginsNotFound">Inga plugins hittades.</string>
     <string name="PluginsEmptyTitle">Inga plugin ännu</string>
-    <string name="PluginsEmptyInfo">Välj plugin i katalogen eller hitta fler i @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Välj plugin i katalogen eller hitta fler i @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Öppna katalog</string>
     <string name="PluginCatalog">Pluginkatalog</string>
     <string name="PluginCatalogInfo">Bläddra bland plugin publicerade i Telegram-kanaler och Git-repositorier och installera dem med ett tryck.</string>
@@ -1016,7 +1016,7 @@
     <string name="PluginCatalogChannelNotFound">Kanalen hittades inte.</string>
     <string name="PluginCatalogGitRepository">Git-repositorium</string>
     <string name="PluginCatalogGitLoadFailed">Kunde inte läsa in repositoriet. Kontrollera länken och försök igen.</string>
-    <string name="PluginCatalogGitUnsupported">Det här repositoriet kräver en nyare version av exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Det här repositoriet kräver en nyare version av NullGram.</string>
     <string name="PluginCatalogOpenRepository">Öppna repositorium</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** lades till i repositorier.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** togs bort från repositorier.</string>
@@ -1228,7 +1228,7 @@
     <string name="PluginAnalyzerFeatureLocal">Körs på din enhet</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Pluginkod kontrolleras lokalt i en separat process</string>
     <string name="PluginAnalyzerFeatureSeparate">Separat komponent</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Sluten källkod, laddas ned från exteraGrams uppdateringskanal</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Sluten källkod, laddas ned från NullGrams uppdateringskanal</string>
     <string name="PluginAnalyzerUpdateReady">Uppdatering nedladdad. Den börjar användas vid nästa pluginkontroll.</string>
     <string name="PluginAnalyzerUpdateFailed">Kunde inte förbereda uppdateringen av pluginanalyseraren.</string>
     <string name="PluginsPySdkUpdate">PySDK-uppdatering</string>
@@ -1290,7 +1290,7 @@
     <string name="AreYouSureToLogin">Är du säker på att du vill logga in på detta konto på en annan enhet?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Sida blockerad</string>
-    <string name="PageBlockedDescription">exteraGram har förhindrat att följande sida laddas:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram har förhindrat att följande sida laddas:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Gå tillbaka</string>
     <string name="BlockAds">Blockera annonser</string>
     <string name="BlockedRequests_one">%1$d blockerad</string>
@@ -1328,7 +1328,7 @@
     <string name="EmojiSavedHint">Emoji sparad i galleriet.</string>
     <string name="GifGallerySavedHint">GIF sparad i galleriet.</string>
     <string name="MutualContactInfo">Denna kontakt är ömsesidig.</string>
-    <string name="LocalPremiumEmojiHint">Du har inte ett **Telegram Premium**-abonnemang, så endast **exteraGram**-användare kommer att kunna se denna emoji.</string>
+    <string name="LocalPremiumEmojiHint">Du har inte ett **Telegram Premium**-abonnemang, så endast **NullGram**-användare kommer att kunna se denna emoji.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Dölj kontakter-flik</string>
     <string name="ShowContactsTab">Visa kontakter-flik</string>

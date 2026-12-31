@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram Innstillinger</string>
+    <string name="Preferences">NullGram Innstillinger</string>
     <string name="PreferencesInfo">exteraskremmende funksjonerrr\nregnillitsnnI marGaretxe\nɹǝƃuᴉllᴉʇsuuI ɯɐɹ⅁ɐɹǝʇxǝ\nnnstllngr\nexterimentelle funksjoner\nexterial Design 3\nIngen spøkelsesmodus her\nHvor førte det deg? Tilbake til meg\nCo-Authored-By: Claude\nHer kan du endre på noe\nIkke trykk her\nexteraOrdinære innstillinger\nexteravagante innstillinger\nexteravert klient\ngetPreferencesInfo()\nFortsett på eget ansvar\nTrykk F for å tilpasse\nAlt standardversjonen glemte\nNesten ingenting unødvendig</string>
     <!-- Main Menu -->
     <string name="Links">Lenker</string>
@@ -18,16 +18,16 @@
     <string name="Website">Nettside</string>
     <string name="SourceCode">Kildekode</string>
     <string name="Categories">Kategorier</string>
-    <string name="Developer">**%1$s** er medlem av utviklingsteamet **exteraGram**.</string>
-    <string name="DeveloperCompact">Medlem av utviklingsteamet til **exteraGram**.</string>
-    <string name="Supporter">**%1$s** støttet utviklingen av **exteraGram** og mottok et unikt merke.</string>
-    <string name="OfficialChannel">**%1$s** er den offisielle ressursen til **exteraGram**.</string>
+    <string name="Developer">**%1$s** er medlem av utviklingsteamet **NullGram**.</string>
+    <string name="DeveloperCompact">Medlem av utviklingsteamet til **NullGram**.</string>
+    <string name="Supporter">**%1$s** støttet utviklingen av **NullGram** og mottok et unikt merke.</string>
+    <string name="OfficialChannel">**%1$s** er den offisielle ressursen til **NullGram**.</string>
     <string name="NoSuchSetting">Det ser ut til at en slik innstilling ikke finnes.</string>
     <string name="OpenSetting">Åpne innstilling</string>
     <string name="OpenPluginSettings">Åpne plugin-innstillinger</string>
     <string name="PluginNotInstalled">Programtillegget er ikke installert</string>
     <string name="PluginEngineDisabled">Plugin-motoren er deaktivert</string>
-    <string name="PluginsLiteNotSupported">Programtillegg er kun tilgjengelig i exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Programtillegg er kun tilgjengelig i NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Innstillingslenke sendt til **Lagrede meldinger**.</string>
     <string name="SettingLinkToUser">Innstillingslenke sendt til **%1$s**.</string>
     <string name="SettingLinkToChats">Innstillingslenke sendt til **%1$s**.</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">Vær</string>
     <string name="WeatherSettingsInfo">Velg hvordan du vil bestemme plasseringen for værmeldingen i søket.</string>
     <string name="WeatherLocation">Posisjonsdeteksjon</string>
-    <string name="WeatherLocationPermissionNo">exteraGram trenger tilgang til posisjonen din for å vise gjeldende vær.</string>
+    <string name="WeatherLocationPermissionNo">NullGram trenger tilgang til posisjonen din for å vise gjeldende vær.</string>
     <string name="WeatherLocationPermissionGrant">Gi tillatelse</string>
     <string name="WeatherLocationServicesEnable">Aktiver plassering</string>
     <string name="WeatherPillTopInfo">Innstillinger for vær-widget for Pill Stack.</string>
@@ -785,7 +785,7 @@
     <string name="PauseOnMinimize">Automatisk pause</string>
     <string name="PauseOnMinimizeVoice">Tale</string>
     <string name="PauseOnMinimizeRound">Videomeldinger</string>
-    <string name="PauseOnMinimizeInfo">Setter avspillingen av media på pause når enheten er låst eller exteraGram er minimert.</string>
+    <string name="PauseOnMinimizeInfo">Setter avspillingen av media på pause når enheten er låst eller NullGram er minimert.</string>
     <string name="SwipeToPip">Sveip til PiP</string>
     <string name="UnmuteWithVolumeButtons">Slå på lyd med volumknappene</string>
     <string name="UnmuteWithVolumeButtonsInfo">Trykk på en volumknapp for å slå på lyden i videoen i stedet for å endre systemvolumet.</string>
@@ -906,15 +906,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Slett konto</string>
     <string name="ResetSettings">Tilbakestill innstillinger</string>
-    <string name="ResetPreferences">**exteraGram**-innstillingene er tilbakestilt.</string>
-    <string name="ResetPreferencesInfo">Er du sikker på at du vil tilbakestille **alle** exteraGram-innstillingene til standardinnstillingene?</string>
+    <string name="ResetPreferences">**NullGram**-innstillingene er tilbakestilt.</string>
+    <string name="ResetPreferencesInfo">Er du sikker på at du vil tilbakestille **alle** NullGram-innstillingene til standardinnstillingene?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Støtt utviklingen</string>
     <string name="SupportDevelopmentInfo">Ved å støtte prosjektet bidrar du ikke bare til utviklingen, men får også et unikt merke.</string>
     <string name="MakeDonation">Gi en donasjon</string>
     <string name="DonateApp">Kort, SBP eller krypto</string>
     <string name="DonateAppInfo">Betal %1$s med kort, SBP eller krypto.</string>
-    <string name="SupportBannerTitle">Støtt exteraGram</string>
+    <string name="SupportBannerTitle">Støtt NullGram</string>
     <string name="SupportBannerInfo">Få et nummerert merke og flere fordeler.</string>
     <string name="SupportBannerButton">Støtt</string>
     <string name="SupportBannerBadge">Merket ditt er %1$s.</string>
@@ -924,18 +924,18 @@
     <string name="SupporterCustomBadgeChoose">Velg merket ditt</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Rett etter betaling kan du trykke på merket i profilen din for å velge en valgfri emoji og tekst.</string>
     <string name="DonationIssues">Betalingsproblemer</string>
-    <string name="DonationIssuesInfo">Hvis merket ikke dukket opp, send en melding til **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Hvis merket ikke dukket opp, send en melding til **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Merket ditt</string>
     <string name="SupporterBadgeEditInfo">Trykk på merket for å velge en valgfri emoji.</string>
     <string name="SupporterBadgeCaptionInfo">Alle ser teksten når de trykker på merket ditt. {name} blir navnet ditt; **fet**, [lenker](url) og @brukernavn støttes.</string>
     <string name="SupporterBadgeReset">Tilbakestill til standard</string>
     <string name="SupporterBadgeName">Pilmerke %1$s</string>
     <string name="SupporterBadgeNameCustom">Merke %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** støtter exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** støtter NullGram</string>
     <string name="SupporterOtherSubtitle">Støttespillere får disse fordelene:</string>
     <string name="SupporterHowToGet">Slik får du det</string>
     <string name="SupporterPerkBadge">Nummerert merke</string>
-    <string name="SupporterPerkBadgeInfo">Et merke med nummeret ditt ved siden av navnet ditt, synlig for alle på exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Et merke med nummeret ditt ved siden av navnet ditt, synlig for alle på NullGram.</string>
     <string name="SupporterPerkNowPlaying">Aktivitet og lenker</string>
     <string name="SupporterPerkNowPlayingInfo">Vis hva du lytter til, spiller på Steam og opptil 4 profillenker.</string>
     <string name="SupporterPerkRegDate">Registreringsdatoer</string>
@@ -996,17 +996,17 @@
     <string name="BoostyPeopleCount_few">%1$d personer</string>
     <string name="BoostyPeopleCount_many">%1$d personer</string>
     <string name="BoostyPeopleCount_other">%1$d personer</string>
-    <string name="BoostyInfo">Støtter **exteraGram** aktivt på **Boosty**.</string>
+    <string name="BoostyInfo">Støtter **NullGram** aktivt på **Boosty**.</string>
     <string name="BoostyInfo2">Takk for støtten!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Installasjon av programtillegg er bare tilgjengelig i **Full**-versjonen av **exteraGram**.</string>
+    <string name="PluginsNotSupported">Installasjon av programtillegg er bare tilgjengelig i **Full**-versjonen av **NullGram**.</string>
     <string name="Plugins">Programtillegg</string>
     <string name="PluginsEngine">Plugin-motor</string>
     <string name="EnablePluginsEngine">Aktiver plugin-motor</string>
-    <string name="PluginsInfo">Du finner programtillegg i @exteraPlugins.</string>
+    <string name="PluginsInfo">Du finner programtillegg i @Null_Plugins.</string>
     <string name="PluginsNotFound">Ingen programtillegg funnet.</string>
     <string name="PluginsEmptyTitle">Ingen programtillegg ennå</string>
-    <string name="PluginsEmptyInfo">Velg programtillegg i katalogen eller finn flere i @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Velg programtillegg i katalogen eller finn flere i @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Åpne katalog</string>
     <string name="PluginCatalog">Plugin-katalog</string>
     <string name="PluginCatalogInfo">Utforsk programtillegg publisert i Telegram-kanaler og Git-repositorier, og installer dem med ett trykk.</string>
@@ -1020,7 +1020,7 @@
     <string name="PluginCatalogChannelNotFound">Kanal ikke funnet.</string>
     <string name="PluginCatalogGitRepository">Git-repositorium</string>
     <string name="PluginCatalogGitLoadFailed">Kunne ikke laste inn repositoriet. Sjekk lenken og prøv igjen.</string>
-    <string name="PluginCatalogGitUnsupported">Dette repositoriet krever en nyere versjon av exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">Dette repositoriet krever en nyere versjon av NullGram.</string>
     <string name="PluginCatalogOpenRepository">Åpne repositorium</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** lagt til i repositorier.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** fjernet fra repositorier.</string>
@@ -1236,7 +1236,7 @@
     <string name="PluginAnalyzerFeatureLocal">Kjører på enheten din</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Koden til programtillegget kontrolleres lokalt i en egen prosess</string>
     <string name="PluginAnalyzerFeatureSeparate">Egen komponent</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Lukket kildekode, lastes ned fra exteraGrams oppdateringskanal</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Lukket kildekode, lastes ned fra NullGrams oppdateringskanal</string>
     <string name="PluginAnalyzerUpdateReady">Oppdatering lastet ned. Den tas i bruk ved neste plugin-kontroll.</string>
     <string name="PluginAnalyzerUpdateFailed">Kunne ikke klargjøre oppdateringen for plugin-analysatoren.</string>
     <string name="PluginsPySdkUpdate">PySDK-oppdatering</string>
@@ -1299,7 +1299,7 @@
     <string name="AreYouSureToLogin">Er du sikker på at du vil logge på denne kontoen på en annen enhet?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Side blokkert</string>
-    <string name="PageBlockedDescription">exteraGram har forhindret at følgende side lastes inn:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram har forhindret at følgende side lastes inn:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Gå tilbake</string>
     <string name="BlockAds">Blokker annonser</string>
     <string name="BlockedRequests_one">%1$d blokkert</string>
@@ -1337,7 +1337,7 @@
     <string name="EmojiSavedHint">Emojien er lagret i galleriet.</string>
     <string name="GifGallerySavedHint">GIF lagret i galleriet.</string>
     <string name="MutualContactInfo">Denne kontakten er gjensidig.</string>
-    <string name="LocalPremiumEmojiHint">Du har ikke et **Telegram Premium**-abonnement, så bare **exteraGram**-brukere vil kunne se denne emojien.</string>
+    <string name="LocalPremiumEmojiHint">Du har ikke et **Telegram Premium**-abonnement, så bare **NullGram**-brukere vil kunne se denne emojien.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Skjul Kontakter-fanen</string>
     <string name="ShowContactsTab">Vis Kontakter-fanen</string>

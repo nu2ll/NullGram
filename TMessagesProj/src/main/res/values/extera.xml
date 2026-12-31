@@ -12,8 +12,8 @@
 -->
 
 <resources>
-    <string name="exteraAppName" translatable="false">exteraGram</string>
-    <string name="Preferences">exteraGram Preferences</string>
+    <string name="exteraAppName" translatable="false">NullGram</string>
+    <string name="Preferences">NullGram Preferences</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nsecnereferP marGaretxe\nsǝɔuǝɹǝɟǝɹԀ ɯɐɹ⅁ɐɹǝʇxǝ\nехтеяаГяам Пяеfеяеисеs\nprfrncs\nexterimental features\nexterial Design 3\nNo ghost mode here\nWhere did that bring you? Back to me\nCo-Authored-By: Claude\nWhere you can change something\nDo not press\nexteraOrdinary preferences\nexteravagant preferences\nexteravert client\ngetPreferencesInfo()\nProceed at your own risk\nPress F to customize\nEverything stock left out</string>
 
     <!-- Main Menu -->
@@ -22,16 +22,16 @@
     <string name="Website">Website</string>
     <string name="SourceCode">Source Code</string>
     <string name="Categories">Categories</string>
-    <string name="Developer">**%1$s** is a member of the **exteraGram** development team.</string>
-    <string name="DeveloperCompact">Member of the **exteraGram** development team.</string>
-    <string name="Supporter">**%1$s** supported the development of **exteraGram** and received an unique badge.</string>
-    <string name="OfficialChannel">**%1$s** is the official resource of **exteraGram**.</string>
+    <string name="Developer">**%1$s** is a member of the **NullGram** development team.</string>
+    <string name="DeveloperCompact">Member of the **NullGram** development team.</string>
+    <string name="Supporter">**%1$s** supported the development of **NullGram** and received an unique badge.</string>
+    <string name="OfficialChannel">**%1$s** is the official resource of **NullGram**.</string>
     <string name="NoSuchSetting">It seems that such a setting does not exist.</string>
     <string name="OpenSetting">Open Setting</string>
     <string name="OpenPluginSettings">Open Plugin Settings</string>
     <string name="PluginNotInstalled">Plugin is not installed</string>
     <string name="PluginEngineDisabled">Plugins Engine is disabled</string>
-    <string name="PluginsLiteNotSupported">Plugins are only available in exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Plugins are only available in NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Setting link sent to **Saved Messages**.</string>
     <string name="SettingLinkToUser">Setting link sent to **%1$s**.</string>
     <string name="SettingLinkToChats">Setting link sent to **%1$s**.</string>
@@ -51,7 +51,7 @@
     <string name="WeatherPill">Weather</string>
     <string name="WeatherSettingsInfo">Choose how to determine the location for the weather display in search.</string>
     <string name="WeatherLocation">Location Detection</string>
-    <string name="WeatherLocationPermissionNo">exteraGram needs access to your location to display the current weather.</string>
+    <string name="WeatherLocationPermissionNo">NullGram needs access to your location to display the current weather.</string>
     <string name="WeatherLocationPermissionGrant">Grant Permission</string>
     <string name="WeatherLocationServicesEnable">Enable Location</string>
     <string name="WeatherPillTopInfo">Weather widget settings for Pill Stack.</string>
@@ -868,7 +868,7 @@
     <string name="PauseOnMinimizeVideo">Video</string>
     <string name="PauseOnMinimizeVoice">Voice</string>
     <string name="PauseOnMinimizeRound">Round</string>
-    <string name="PauseOnMinimizeInfo">Pauses media playback when the device is locked or exteraGram is minimized.</string>
+    <string name="PauseOnMinimizeInfo">Pauses media playback when the device is locked or NullGram is minimized.</string>
     <string name="SwipeToPip">Swipe to PiP</string>
     <string name="UnmuteWithVolumeButtons">Unmute Videos with Volume Buttons</string>
     <string name="UnmuteWithVolumeButtonsInfo">Pressing a volume button will unmute the video instead of changing the system volume.</string>
@@ -997,8 +997,8 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Delete Account</string>
     <string name="ResetSettings">Reset Settings</string>
-    <string name="ResetPreferences">**exteraGram** preferences have been reset.</string>
-    <string name="ResetPreferencesInfo">Are you sure you want to reset **all** exteraGram preferences to their defaults?</string>
+    <string name="ResetPreferences">**NullGram** preferences have been reset.</string>
+    <string name="ResetPreferencesInfo">Are you sure you want to reset **all** NullGram preferences to their defaults?</string>
 
     <!-- Donates -->
     <string name="SupportDevelopment">Support Development</string>
@@ -1006,7 +1006,7 @@
     <string name="MakeDonation">Make a Donation</string>
     <string name="DonateApp">Card, SBP or Crypto</string>
     <string name="DonateAppInfo">Pay %1$s by card, SBP or crypto.</string>
-    <string name="SupportBannerTitle">Support exteraGram</string>
+    <string name="SupportBannerTitle">Support NullGram</string>
     <string name="SupportBannerInfo">Get a numbered badge and a few more perks.</string>
     <string name="SupportBannerButton">Support</string>
     <string name="SupportBannerBadge">Your badge is %1$s.</string>
@@ -1016,18 +1016,18 @@
     <string name="SupporterCustomBadgeChoose">Choose Your Badge</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Right after payment, tap the badge in your profile to set any emoji and an optional caption.</string>
     <string name="DonationIssues">Payment Issues</string>
-    <string name="DonationIssuesInfo">If the badge didn\'t appear, message **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">If the badge didn\'t appear, message **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Your Badge</string>
     <string name="SupporterBadgeEditInfo">Tap the badge to choose any emoji.</string>
     <string name="SupporterBadgeCaptionInfo">Everyone sees the caption when they tap your badge. {name} becomes your name; **bold**, [links](url) and @usernames are supported.</string>
     <string name="SupporterBadgeReset">Reset to Default</string>
     <string name="SupporterBadgeName">Arrow Badge %1$s</string>
     <string name="SupporterBadgeNameCustom">Badge %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** supports exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** supports NullGram</string>
     <string name="SupporterOtherSubtitle">Supporters get these perks:</string>
     <string name="SupporterHowToGet">How to Get</string>
     <string name="SupporterPerkBadge">Numbered Badge</string>
-    <string name="SupporterPerkBadgeInfo">A badge with your number next to your name, visible to everyone on exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">A badge with your number next to your name, visible to everyone on NullGram.</string>
     <string name="SupporterPerkNowPlaying">Activity &amp; Links</string>
     <string name="SupporterPerkNowPlayingInfo">Show what you listen to, play on Steam, and up to 4 profile links.</string>
     <string name="SupporterPerkRegDate">Registration Dates</string>
@@ -1090,18 +1090,18 @@
     <string name="BoostyPeopleCount_few">%1$d people</string>
     <string name="BoostyPeopleCount_many">%1$d people</string>
     <string name="BoostyPeopleCount_other">%1$d people</string>
-    <string name="BoostyInfo">Actively support the **exteraGram** on **Boosty**.</string>
+    <string name="BoostyInfo">Actively support the **NullGram** on **Boosty**.</string>
     <string name="BoostyInfo2">Thank you for your support!</string>
 
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Plugin installation is available only in the **Full** version of the **exteraGram**.</string>
+    <string name="PluginsNotSupported">Plugin installation is available only in the **Full** version of the **NullGram**.</string>
     <string name="Plugins">Plugins</string>
     <string name="PluginsEngine">Plugins Engine</string>
     <string name="EnablePluginsEngine">Enable Plugins Engine</string>
-    <string name="PluginsInfo">You can find plugins in @exteraPlugins.</string>
+    <string name="PluginsInfo">You can find plugins in @Null_Plugins.</string>
     <string name="PluginsNotFound">No plugins found.</string>
     <string name="PluginsEmptyTitle">No Plugins Yet</string>
-    <string name="PluginsEmptyInfo">Pick plugins in the catalog or find more in @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Pick plugins in the catalog or find more in @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Open Catalog</string>
     <string name="PluginCatalog">Plugin Catalog</string>
     <string name="PluginCatalogInfo">Browse plugins published in Telegram channels and Git repositories and install them in a tap.</string>
@@ -1116,7 +1116,7 @@
     <string name="PluginCatalogGitRepository">Git Repository</string>
     <string name="PluginCatalogGitLinkHint">github.com/user/repo</string>
     <string name="PluginCatalogGitLoadFailed">Couldn\'t load the repository. Check the link and try again.</string>
-    <string name="PluginCatalogGitUnsupported">This repository needs a newer version of exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">This repository needs a newer version of NullGram.</string>
     <string name="PluginCatalogOpenRepository">Open Repository</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** added to repositories.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** removed from repositories.</string>
@@ -1335,7 +1335,7 @@
     <string name="PluginAnalyzerFeatureLocal">Runs on Your Device</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Plugin code is checked locally, in a separate process</string>
     <string name="PluginAnalyzerFeatureSeparate">Separate Component</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Closed source, downloaded from the exteraGram update channel</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Closed source, downloaded from the NullGram update channel</string>
     <string name="PluginAnalyzerUpdateReady">Update downloaded. It will apply on the next plugin check.</string>
     <string name="PluginAnalyzerUpdateFailed">Couldn\'t prepare the plugin analyzer update.</string>
     <string name="PluginsPySdkUpdate">PySDK Update</string>
@@ -1404,7 +1404,7 @@
 
     <!-- AdBlock -->
     <string name="PageBlocked">Page blocked</string>
-    <string name="PageBlockedDescription">exteraGram has prevented the following page from loading:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram has prevented the following page from loading:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Go back</string>
     <string name="BlockAds">Block Ads</string>
     <string name="BlockedRequests_one">%1$d blocked</string>
@@ -1445,7 +1445,7 @@
     <string name="EmojiSavedHint">Emoji saved to gallery.</string>
     <string name="GifGallerySavedHint">GIF saved to gallery.</string>
     <string name="MutualContactInfo">This contact is mutual.</string>
-    <string name="LocalPremiumEmojiHint">You do not have a **Telegram Premium** subscription, so only **exteraGram** users will be able to see this emoji.</string>
+    <string name="LocalPremiumEmojiHint">You do not have a **Telegram Premium** subscription, so only **NullGram** users will be able to see this emoji.</string>
 
     <!-- Main Tabs -->
     <string name="HideContactsTab">Hide Contacts Tab</string>
@@ -1717,4 +1717,5 @@
 
     <string name="LiveTransferUpload">Uploading</string>
     <string name="LiveTransferSpeed">%1$s/s</string>
+    <string name="AppIconNullInfo" translatable="false">Nothing but Null</string>
 </resources>

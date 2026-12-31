@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Pengaturan exteraGram</string>
+    <string name="Preferences">Pengaturan NullGram</string>
     <string name="PreferencesInfo">fitur yang eks-terorrr\nnaratugneP marGaretxe\nɯɐɹ⅁ɐɹǝʇxǝ uɐɹnʇɐƃuǝԀ\neksteraOrdinari\npgtrn\nfitur eksterimental\nexterial Design 3\nTidak ada mode hantu di sini\nUjung-ujungnya balik ke sini lagi\nCo-Authored-By: Claude\nTempat mengubah sesuatu\nJangan ditekan\npengaturan ekstravagan\nklien ekstrover\ngetPreferencesInfo()\nLanjutkan dengan risiko sendiri\nTekan F untuk kustomisasi\nSemua yang ketinggalan di versi bawaan</string>
     <!-- Main Menu -->
     <string name="Links">Tautan</string>
@@ -18,16 +18,16 @@
     <string name="Website">Situs web</string>
     <string name="SourceCode">Kode Sumber</string>
     <string name="Categories">Kategori</string>
-    <string name="Developer">**%1$s** adalah anggota tim pengembang **exteraGram**.</string>
-    <string name="DeveloperCompact">Anggota tim pengembang **exteraGram**.</string>
-    <string name="Supporter">**%1$s** mendukung pengembangan **exteraGram** dan menerima lencana unik.</string>
-    <string name="OfficialChannel">**%1$s** adalah sumber resmi **exteraGram**.</string>
+    <string name="Developer">**%1$s** adalah anggota tim pengembang **NullGram**.</string>
+    <string name="DeveloperCompact">Anggota tim pengembang **NullGram**.</string>
+    <string name="Supporter">**%1$s** mendukung pengembangan **NullGram** dan menerima lencana unik.</string>
+    <string name="OfficialChannel">**%1$s** adalah sumber resmi **NullGram**.</string>
     <string name="NoSuchSetting">Sepertinya pengaturan seperti itu tidak ada.</string>
     <string name="OpenSetting">Buka Pengaturan</string>
     <string name="OpenPluginSettings">Buka Pengaturan Plugin</string>
     <string name="PluginNotInstalled">Plugin belum terinstal</string>
     <string name="PluginEngineDisabled">Mesin Plugin dinonaktifkan</string>
-    <string name="PluginsLiteNotSupported">Plugin hanya tersedia di exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Plugin hanya tersedia di NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Tautan pengaturan dikirim ke **Pesan Tersimpan**.</string>
     <string name="SettingLinkToUser">Tautan pengaturan dikirim ke **%1$s**.</string>
     <string name="SettingLinkToChats">Tautan pengaturan dikirim ke **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">Cuaca</string>
     <string name="WeatherSettingsInfo">Pilih cara menentukan lokasi untuk tampilan cuaca di pencarian.</string>
     <string name="WeatherLocation">Deteksi Lokasi</string>
-    <string name="WeatherLocationPermissionNo">exteraGram memerlukan akses ke lokasi Anda untuk menampilkan cuaca saat ini.</string>
+    <string name="WeatherLocationPermissionNo">NullGram memerlukan akses ke lokasi Anda untuk menampilkan cuaca saat ini.</string>
     <string name="WeatherLocationPermissionGrant">Berikan Izin</string>
     <string name="WeatherLocationServicesEnable">Aktifkan Lokasi</string>
     <string name="WeatherPillTopInfo">Pengaturan widget Cuaca untuk Tumpukan Pil.</string>
@@ -782,7 +782,7 @@
     <string name="PauseOnMinimize">Jeda Otomatis</string>
     <string name="PauseOnMinimizeVoice">Suara</string>
     <string name="PauseOnMinimizeRound">Pesan Video</string>
-    <string name="PauseOnMinimizeInfo">Menjeda pemutaran media saat perangkat dikunci atau exteraGram diminimalkan.</string>
+    <string name="PauseOnMinimizeInfo">Menjeda pemutaran media saat perangkat dikunci atau NullGram diminimalkan.</string>
     <string name="SwipeToPip">Geser ke PiP</string>
     <string name="UnmuteWithVolumeButtons">Nyalakan Suara Video dengan Tombol Volume</string>
     <string name="UnmuteWithVolumeButtonsInfo">Menekan tombol volume akan menyalakan suara video, bukan mengubah volume sistem.</string>
@@ -900,15 +900,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Hapus Akun</string>
     <string name="ResetSettings">Atur Ulang Pengaturan</string>
-    <string name="ResetPreferences">Preferensi **exteraGram** telah direset.</string>
-    <string name="ResetPreferencesInfo">Apakah Anda yakin ingin mereset **semua** preferensi exteraGram ke default?</string>
+    <string name="ResetPreferences">Preferensi **NullGram** telah direset.</string>
+    <string name="ResetPreferencesInfo">Apakah Anda yakin ingin mereset **semua** preferensi NullGram ke default?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Dukung Pengembangan</string>
     <string name="SupportDevelopmentInfo">Dengan mendukung proyek ini, Anda tidak hanya berkontribusi pada pengembangannya tetapi juga mendapatkan lencana unik.</string>
     <string name="MakeDonation">Buat Donasi</string>
     <string name="DonateApp">Kartu, SBP, atau Kripto</string>
     <string name="DonateAppInfo">Bayar %1$s dengan kartu, SBP, atau kripto.</string>
-    <string name="SupportBannerTitle">Dukung exteraGram</string>
+    <string name="SupportBannerTitle">Dukung NullGram</string>
     <string name="SupportBannerInfo">Dapatkan lencana bernomor dan beberapa bonus lainnya.</string>
     <string name="SupportBannerButton">Dukung</string>
     <string name="SupportBannerBadge">Lencana Anda adalah %1$s.</string>
@@ -918,18 +918,18 @@
     <string name="SupporterCustomBadgeChoose">Pilih Lencana Anda</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Segera setelah pembayaran, ketuk lencana di profil Anda untuk memilih emoji dan keterangan opsional.</string>
     <string name="DonationIssues">Masalah Pembayaran</string>
-    <string name="DonationIssuesInfo">Jika lencana tidak muncul, kirim pesan ke **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Jika lencana tidak muncul, kirim pesan ke **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Lencana Anda</string>
     <string name="SupporterBadgeEditInfo">Ketuk lencana untuk memilih emoji apa pun.</string>
     <string name="SupporterBadgeCaptionInfo">Semua orang melihat keterangan ini saat mengetuk lencana Anda. {name} menjadi nama Anda; **tebal**, [tautan](url), dan @username didukung.</string>
     <string name="SupporterBadgeReset">Atur Ulang ke Default</string>
     <string name="SupporterBadgeName">Lencana Panah %1$s</string>
     <string name="SupporterBadgeNameCustom">Lencana %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** mendukung exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** mendukung NullGram</string>
     <string name="SupporterOtherSubtitle">Pendukung mendapatkan keuntungan berikut:</string>
     <string name="SupporterHowToGet">Cara Mendapatkan</string>
     <string name="SupporterPerkBadge">Lencana Bernomor</string>
-    <string name="SupporterPerkBadgeInfo">Lencana dengan nomor Anda di samping nama, terlihat oleh semua pengguna exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Lencana dengan nomor Anda di samping nama, terlihat oleh semua pengguna NullGram.</string>
     <string name="SupporterPerkNowPlaying">Aktivitas &amp; Tautan</string>
     <string name="SupporterPerkNowPlayingInfo">Tampilkan musik yang Anda dengarkan, game di Steam, dan hingga 4 tautan profil.</string>
     <string name="SupporterPerkRegDate">Tanggal Registrasi</string>
@@ -991,17 +991,17 @@
     <string name="BoostyPeopleCount_few">%1$d orang</string>
     <string name="BoostyPeopleCount_many">%1$d orang</string>
     <string name="BoostyPeopleCount_other">%1$d orang</string>
-    <string name="BoostyInfo">Aktif mendukung **exteraGram** di **Boosty**.</string>
+    <string name="BoostyInfo">Aktif mendukung **NullGram** di **Boosty**.</string>
     <string name="BoostyInfo2">Terima kasih atas dukungan Anda!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Instalasi plugin hanya tersedia pada versi **Full** dari **exteraGram**.</string>
+    <string name="PluginsNotSupported">Instalasi plugin hanya tersedia pada versi **Full** dari **NullGram**.</string>
     <string name="Plugins">Plugin</string>
     <string name="PluginsEngine">Mesin Plugin</string>
     <string name="EnablePluginsEngine">Aktifkan Mesin Plugin</string>
-    <string name="PluginsInfo">Anda dapat menemukan plugin di @exteraPlugins.</string>
+    <string name="PluginsInfo">Anda dapat menemukan plugin di @Null_Plugins.</string>
     <string name="PluginsNotFound">Tidak ada plugin ditemukan.</string>
     <string name="PluginsEmptyTitle">Belum Ada Plugin</string>
-    <string name="PluginsEmptyInfo">Pilih plugin di katalog atau temukan lebih banyak di @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Pilih plugin di katalog atau temukan lebih banyak di @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Buka Katalog</string>
     <string name="PluginCatalog">Katalog Plugin</string>
     <string name="PluginCatalogInfo">Jelajahi plugin yang dipublikasikan di saluran Telegram dan repositori Git lalu instal dalam satu ketukan.</string>
@@ -1015,7 +1015,7 @@
     <string name="PluginCatalogChannelNotFound">Saluran tidak ditemukan.</string>
     <string name="PluginCatalogGitRepository">Repositori Git</string>
     <string name="PluginCatalogGitLoadFailed">Tidak dapat memuat repositori. Periksa tautan lalu coba lagi.</string>
-    <string name="PluginCatalogGitUnsupported">Repositori ini memerlukan versi exteraGram yang lebih baru.</string>
+    <string name="PluginCatalogGitUnsupported">Repositori ini memerlukan versi NullGram yang lebih baru.</string>
     <string name="PluginCatalogOpenRepository">Buka Repositori</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** ditambahkan ke repositori.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** dihapus dari repositori.</string>
@@ -1230,7 +1230,7 @@
     <string name="PluginAnalyzerFeatureLocal">Berjalan di Perangkat Anda</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Kode plugin diperiksa secara lokal dalam proses terpisah</string>
     <string name="PluginAnalyzerFeatureSeparate">Komponen Terpisah</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Sumber tertutup, diunduh dari saluran pembaruan exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Sumber tertutup, diunduh dari saluran pembaruan NullGram</string>
     <string name="PluginAnalyzerUpdateReady">Pembaruan diunduh. Akan diterapkan pada pemeriksaan plugin berikutnya.</string>
     <string name="PluginAnalyzerUpdateFailed">Tidak dapat menyiapkan pembaruan penganalisis plugin.</string>
     <string name="PluginsPySdkUpdate">Pembaruan PySDK</string>
@@ -1291,7 +1291,7 @@
     <string name="AreYouSureToLogin">Apakah Anda yakin ingin masuk ke akun ini di perangkat lain?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Halaman diblokir</string>
-    <string name="PageBlockedDescription">exteraGram telah mencegah pemuatan halaman berikut:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram telah mencegah pemuatan halaman berikut:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Kembali</string>
     <string name="BlockAds">Blokir Iklan</string>
     <string name="BlockedRequests_one">%1$d diblokir</string>
@@ -1329,7 +1329,7 @@
     <string name="EmojiSavedHint">Emoji disimpan ke galeri.</string>
     <string name="GifGallerySavedHint">GIF disimpan ke galeri.</string>
     <string name="MutualContactInfo">Kontak ini saling mengenal.</string>
-    <string name="LocalPremiumEmojiHint">Anda tidak memiliki langganan **Telegram Premium**, sehingga hanya pengguna **exteraGram** yang dapat melihat emoji ini.</string>
+    <string name="LocalPremiumEmojiHint">Anda tidak memiliki langganan **Telegram Premium**, sehingga hanya pengguna **NullGram** yang dapat melihat emoji ini.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Sembunyikan Tab Kontak</string>
     <string name="ShowContactsTab">Tampilkan Tab Kontak</string>

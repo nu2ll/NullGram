@@ -418,12 +418,12 @@ public class SessionCell extends FrameLayout {
             colorKey = Theme.key_avatar_backgroundPink;
             colorKey2 = Theme.key_avatar_background2Pink;
         }
-        boolean isExtera = session.app_name.toLowerCase().contains("exteragram");
+        boolean isExtera = session.app_name.toLowerCase().contains("nullgram");
         Drawable iconDrawable = ContextCompat.getDrawable(ApplicationLoader.applicationContext, isExtera ? R.drawable.ic_foreground : iconId).mutate();
         if (!isExtera) {
             iconDrawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(Theme.key_avatar_text), PorterDuff.Mode.SRC_IN));
         }
-        Drawable bgDrawable = new CircleGradientDrawable(dp(sz), isExtera ? ContextCompat.getColor(ApplicationLoader.applicationContext, R.color.ic_background) : colorKey == -1 ? 0xFF000000 : Theme.getColor(colorKey), isExtera ? ContextCompat.getColor(ApplicationLoader.applicationContext, R.color.ic_background) : colorKey2 == -1 ? 0xFF000000 : Theme.getColor(colorKey2));
+        Drawable bgDrawable = new CircleGradientDrawable(dp(sz), isExtera ? 0xFF0A0A0A : colorKey == -1 ? 0xFF000000 : Theme.getColor(colorKey), isExtera ? 0xFF0A0A0A : colorKey2 == -1 ? 0xFF000000 : Theme.getColor(colorKey2));
         CombinedDrawable combinedDrawable = new CombinedDrawable(bgDrawable, iconDrawable);
         if (platform.contains("fragment")) {
             combinedDrawable.setIconSize((int) (iconDrawable.getIntrinsicWidth() / 44.0f * sz), (int) (iconDrawable.getIntrinsicHeight() / 44.0f * sz));

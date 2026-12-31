@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">Ustawienia exteraGram</string>
+    <string name="Preferences">Ustawienia NullGram</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nmarGaretxe ainiewatsU\neksteraOrdynarne ustawienia\neksteraWaganckie opcje\neksteraWertyczny klient\neksterymentalne funkcje\nexterial Design 3\nustwn\nTrybu ducha tu nie ma\nI gdzie cię to zaprowadziło? Z powrotem do mnie\nCo-Authored-By: Claude\nTu można coś pozmieniać\nNie klikać\ngetPreferencesInfo()\nWchodzisz na własne ryzyko\nWciśnij F, aby dostosować\nWszystko, czego zabrakło w oryginale\nNic zbędnego (prawie)\nUstawienia dla koneserów</string>
     <!-- Main Menu -->
     <string name="Links">Linki</string>
@@ -18,16 +18,16 @@
     <string name="Website">Strona</string>
     <string name="SourceCode">Kod źródłowy</string>
     <string name="Categories">Kategorie</string>
-    <string name="Developer">**%1$s** jest członkiem zespołu deweloperskiego **exteraGram**.</string>
-    <string name="DeveloperCompact">Członek zespołu deweloperskiego **exteraGram**.</string>
-    <string name="Supporter">**%1$s** wsparł rozwój **exteraGram** i otrzymał ekskluzywną odznakę.</string>
-    <string name="OfficialChannel">**%1$s** jest oficjalnym źródłem informacji o **exteraGram**.</string>
+    <string name="Developer">**%1$s** jest członkiem zespołu deweloperskiego **NullGram**.</string>
+    <string name="DeveloperCompact">Członek zespołu deweloperskiego **NullGram**.</string>
+    <string name="Supporter">**%1$s** wsparł rozwój **NullGram** i otrzymał ekskluzywną odznakę.</string>
+    <string name="OfficialChannel">**%1$s** jest oficjalnym źródłem informacji o **NullGram**.</string>
     <string name="NoSuchSetting">Wydaje się, że takie ustawienie nie istnieje.</string>
     <string name="OpenSetting">Otwórz ustawienie</string>
     <string name="OpenPluginSettings">Ustawienia wtyczki</string>
     <string name="PluginNotInstalled">Wtyczka nie jest zainstalowana</string>
     <string name="PluginEngineDisabled">Silnik wtyczek jest wyłączony</string>
-    <string name="PluginsLiteNotSupported">Wtyczki są dostępne tylko w exteraGram Full</string>
+    <string name="PluginsLiteNotSupported">Wtyczki są dostępne tylko w NullGram Full</string>
     <string name="SettingLinkToSavedMessages">Link ustawień wysłany do **Zapisanych wiadomości**.</string>
     <string name="SettingLinkToUser">Link ustawień wysłany do **%1$s**.</string>
     <string name="SettingLinkToChats">Link ustawień wysłany do **%1$s**.</string>
@@ -46,7 +46,7 @@
     <string name="WeatherPill">Pogoda</string>
     <string name="WeatherSettingsInfo">Wybierz sposób ustalania lokalizacji dla pogody wyświetlanej w wyszukiwarce.</string>
     <string name="WeatherLocation">Wykrywanie lokalizacji</string>
-    <string name="WeatherLocationPermissionNo">exteraGram potrzebuje dostępu do Twojej lokalizacji, aby wyświetlać aktualną pogodę.</string>
+    <string name="WeatherLocationPermissionNo">NullGram potrzebuje dostępu do Twojej lokalizacji, aby wyświetlać aktualną pogodę.</string>
     <string name="WeatherLocationPermissionGrant">Przyznaj uprawnienia</string>
     <string name="WeatherLocationServicesEnable">Włącz usługi lokalizacyjne</string>
     <string name="WeatherPillTopInfo">Ustawienia widżetu pogody w stosie pigułek.</string>
@@ -791,7 +791,7 @@
     <string name="PauseOnMinimizeVideo">Wideo</string>
     <string name="PauseOnMinimizeVoice">Głos</string>
     <string name="PauseOnMinimizeRound">Wiadomości wideo</string>
-    <string name="PauseOnMinimizeInfo">Odtwarzanie multimediów zostanie wstrzymane, gdy urządzenie zostanie zablokowane lub exteraGram zminimalizowany.</string>
+    <string name="PauseOnMinimizeInfo">Odtwarzanie multimediów zostanie wstrzymane, gdy urządzenie zostanie zablokowane lub NullGram zminimalizowany.</string>
     <string name="SwipeToPip">Przesuń do PiP</string>
     <string name="UnmuteWithVolumeButtons">Odcisz przyciskami głośności</string>
     <string name="UnmuteWithVolumeButtonsInfo">Naciśnięcie przycisku głośności spowoduje wyłączenie wyciszenia wideo zamiast zmiany głośności systemu.</string>
@@ -911,15 +911,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Usuń konto</string>
     <string name="ResetSettings">Zresetuj ustawienia</string>
-    <string name="ResetPreferences">Ustawienia **exteraGram** zostały zresetowane.</string>
-    <string name="ResetPreferencesInfo">Czy na pewno chcesz przywrócić **wszystkie** ustawienia exteraGram do wartości domyślnych?</string>
+    <string name="ResetPreferences">Ustawienia **NullGram** zostały zresetowane.</string>
+    <string name="ResetPreferencesInfo">Czy na pewno chcesz przywrócić **wszystkie** ustawienia NullGram do wartości domyślnych?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">Wspieraj rozwój</string>
     <string name="SupportDevelopmentInfo">Poprzez wsparcie projektu, nie tylko przyczyniasz się do jego rozwoju, ale także otrzymujesz unikalną odznakę.</string>
     <string name="MakeDonation">Wesprzyj darowizną</string>
     <string name="DonateApp">Karta, SBP lub krypto</string>
     <string name="DonateAppInfo">Zapłać %1$s kartą, przez SBP lub kryptowalutą.</string>
-    <string name="SupportBannerTitle">Wesprzyj exteraGram</string>
+    <string name="SupportBannerTitle">Wesprzyj NullGram</string>
     <string name="SupportBannerInfo">Otrzymaj numerowaną odznakę i kilka dodatkowych korzyści.</string>
     <string name="SupportBannerButton">Wesprzyj</string>
     <string name="SupportBannerBadge">Twoja odznaka to %1$s.</string>
@@ -929,18 +929,18 @@
     <string name="SupporterCustomBadgeChoose">Wybierz swoją odznakę</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Zaraz po płatności dotknij odznaki w swoim profilu, aby ustawić dowolne emoji i opcjonalny podpis.</string>
     <string name="DonationIssues">Problemy z płatnością</string>
-    <string name="DonationIssuesInfo">Jeśli odznaka się nie pojawiła, napisz do **@exteraOwner**.</string>
+    <string name="DonationIssuesInfo">Jeśli odznaka się nie pojawiła, napisz do **@NullGramOwner**.</string>
     <string name="SupporterBadgeEditTitle">Twoja odznaka</string>
     <string name="SupporterBadgeEditInfo">Dotknij odznaki, aby wybrać dowolne emoji.</string>
     <string name="SupporterBadgeCaptionInfo">Podpis widzą wszyscy po dotknięciu Twojej odznaki. {name} zamienia się w Twoje imię; obsługiwane są **pogrubienie**, [linki](url) oraz @username.</string>
     <string name="SupporterBadgeReset">Przywróć domyślną</string>
     <string name="SupporterBadgeName">Odznaka strzałki %1$s</string>
     <string name="SupporterBadgeNameCustom">Odznaka %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** wspiera exteraGram</string>
+    <string name="SupporterOtherTitle">**%1$s** wspiera NullGram</string>
     <string name="SupporterOtherSubtitle">Wspierający otrzymują następujące korzyści:</string>
     <string name="SupporterHowToGet">Jak otrzymać</string>
     <string name="SupporterPerkBadge">Numerowana odznaka</string>
-    <string name="SupporterPerkBadgeInfo">Odznaka z Twoim numerem obok nazwy, widoczna dla wszystkich w exteraGram.</string>
+    <string name="SupporterPerkBadgeInfo">Odznaka z Twoim numerem obok nazwy, widoczna dla wszystkich w NullGram.</string>
     <string name="SupporterPerkNowPlaying">Aktywność i linki</string>
     <string name="SupporterPerkNowPlayingInfo">Pokazuj, czego słuchasz, w co grasz na Steam, oraz do 4 linków w profilu.</string>
     <string name="SupporterPerkRegDate">Daty rejestracji</string>
@@ -1001,17 +1001,17 @@
     <string name="BoostyPeopleCount_few">%1$d osoby</string>
     <string name="BoostyPeopleCount_many">%1$d osób</string>
     <string name="BoostyPeopleCount_other">%1$d osób</string>
-    <string name="BoostyInfo">Aktywnie wspierają **exteraGram** na **Boosty**.</string>
+    <string name="BoostyInfo">Aktywnie wspierają **NullGram** na **Boosty**.</string>
     <string name="BoostyInfo2">Dziękujemy za wsparcie!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Wtyczki są obsługiwane tylko w wersji **Full** aplikacji **exteraGram**.</string>
+    <string name="PluginsNotSupported">Wtyczki są obsługiwane tylko w wersji **Full** aplikacji **NullGram**.</string>
     <string name="Plugins">Wtyczki</string>
     <string name="PluginsEngine">Silnik wtyczek</string>
     <string name="EnablePluginsEngine">Włącz silnik wtyczek</string>
-    <string name="PluginsInfo">Wtyczki znajdziesz na @exteraPlugins.</string>
+    <string name="PluginsInfo">Wtyczki znajdziesz na @Null_Plugins.</string>
     <string name="PluginsNotFound">Nie znaleziono wtyczek.</string>
     <string name="PluginsEmptyTitle">Brak wtyczek</string>
-    <string name="PluginsEmptyInfo">Wybierz wtyczki z katalogu lub znajdź więcej na @exteraPlugins.</string>
+    <string name="PluginsEmptyInfo">Wybierz wtyczki z katalogu lub znajdź więcej na @Null_Plugins.</string>
     <string name="PluginCatalogOpen">Otwórz katalog</string>
     <string name="PluginCatalog">Katalog wtyczek</string>
     <string name="PluginCatalogInfo">Przeglądaj wtyczki z kanałów Telegrama i repozytoriów Git oraz instaluj je jednym dotknięciem.</string>
@@ -1025,7 +1025,7 @@
     <string name="PluginCatalogChannelNotFound">Nie znaleziono kanału.</string>
     <string name="PluginCatalogGitRepository">Repozytorium Git</string>
     <string name="PluginCatalogGitLoadFailed">Nie udało się wczytać repozytorium. Sprawdź link i spróbuj ponownie.</string>
-    <string name="PluginCatalogGitUnsupported">To repozytorium wymaga nowszej wersji exteraGram.</string>
+    <string name="PluginCatalogGitUnsupported">To repozytorium wymaga nowszej wersji NullGram.</string>
     <string name="PluginCatalogOpenRepository">Otwórz repozytorium</string>
     <string name="PluginCatalogRepositoryAdded">Dodano **%1$s** do repozytoriów.</string>
     <string name="PluginCatalogRepositoryRemoved">Usunięto **%1$s** z repozytoriów.</string>
@@ -1242,7 +1242,7 @@
     <string name="PluginAnalyzerFeatureLocal">Działa na urządzeniu</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Kod wtyczki jest sprawdzany lokalnie w osobnym procesie</string>
     <string name="PluginAnalyzerFeatureSeparate">Osobny komponent</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Zamknięty kod źródłowy, pobierany z kanału aktualizacji exteraGram</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Zamknięty kod źródłowy, pobierany z kanału aktualizacji NullGram</string>
     <string name="PluginAnalyzerUpdateReady">Pobrano aktualizację. Zacznie działać przy następnym sprawdzaniu wtyczki.</string>
     <string name="PluginAnalyzerUpdateFailed">Nie udało się przygotować aktualizacji analizatora wtyczek.</string>
     <string name="PluginsPySdkUpdate">Aktualizacja PySDK</string>
@@ -1305,7 +1305,7 @@
     <string name="AreYouSureToLogin">Czy na pewno chcesz się zalogować na to konto na innym urządzeniu?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Strona zablokowana</string>
-    <string name="PageBlockedDescription">exteraGram zablokował ładowanie następującej strony:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram zablokował ładowanie następującej strony:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Wróć</string>
     <string name="BlockAds">Blokuj reklamy</string>
     <string name="BlockedRequests_one">%1$d zablokowane</string>
@@ -1343,7 +1343,7 @@
     <string name="EmojiSavedHint">Emoji zostało zapisane w galerii.</string>
     <string name="GifGallerySavedHint">GIF został zapisany w galerii.</string>
     <string name="MutualContactInfo">Ten kontakt jest wzajemny.</string>
-    <string name="LocalPremiumEmojiHint">Nie masz subskrypcji **Telegram Premium**, więc tylko użytkownicy **exteraGram** będą mogli zobaczyć tę emotikonę.</string>
+    <string name="LocalPremiumEmojiHint">Nie masz subskrypcji **Telegram Premium**, więc tylko użytkownicy **NullGram** będą mogli zobaczyć tę emotikonę.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Ukryj zakładkę Kontakty</string>
     <string name="ShowContactsTab">Pokaż zakładkę Kontakty</string>

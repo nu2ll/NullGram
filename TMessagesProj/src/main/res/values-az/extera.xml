@@ -10,7 +10,7 @@
 
 -->
 <resources>
-    <string name="Preferences">exteraGram tənzimləmələri</string>
+    <string name="Preferences">NullGram tənzimləmələri</string>
     <string name="PreferencesInfo">exterrifying featurezzz\nirələməlmiznət marGaretxe\neksteraOrdinar tənzimləmələr\neksteravaqant tənzimləmələr\neksterimental funksiyalar\neksteravert müştəri\ntnzmlmlr\nexterial Design 3\nBurada kabus rejimi yoxdur\nSəni bura nə gətirdi? Yenə mənim yanıma\nCo-Authored-By: Claude\nNəyisə dəyişə biləcəyin yer\nToxunma dedim\ngetPreferencesInfo()\nBütün məsuliyyət öz üzərindədir\nFərdiləşdirmək üçün F bas\nOrijinal tətbiqə sığmayan hər şey\nArtıq heç nə yoxdur (demək olar)\nSabah saat üçdə</string>
     <!-- Main Menu -->
     <string name="Links">Bağlantılar</string>
@@ -18,16 +18,16 @@
     <string name="Website">Veb-sayt</string>
     <string name="SourceCode">Mənbə kodu</string>
     <string name="Categories">Kateqoriyalar</string>
-    <string name="Developer">**%1$s** **exteraGram** tərtibatçı komandasının üzvüdür.</string>
-    <string name="DeveloperCompact">**exteraGram** tərtibatçı komandasının üzvü.</string>
-    <string name="Supporter">**%1$s** **exteraGram**-ın inkişafına dəstək oldu və unikal nişan qazandı.</string>
-    <string name="OfficialChannel">**%1$s** **exteraGram**-ın rəsmi resursudur.</string>
+    <string name="Developer">**%1$s** **NullGram** tərtibatçı komandasının üzvüdür.</string>
+    <string name="DeveloperCompact">**NullGram** tərtibatçı komandasının üzvü.</string>
+    <string name="Supporter">**%1$s** **NullGram**-ın inkişafına dəstək oldu və unikal nişan qazandı.</string>
+    <string name="OfficialChannel">**%1$s** **NullGram**-ın rəsmi resursudur.</string>
     <string name="NoSuchSetting">Görünür, belə bir tənzimləmə mövcud deyil.</string>
     <string name="OpenSetting">Tənzimləməni aç</string>
     <string name="OpenPluginSettings">Plagin tənzimləmələri</string>
     <string name="PluginNotInstalled">Plagin quraşdırılmayıb</string>
     <string name="PluginEngineDisabled">Plagin sistemi söndürülüb</string>
-    <string name="PluginsLiteNotSupported">Plaginlər yalnız exteraGram Full versiyasında mövcuddur</string>
+    <string name="PluginsLiteNotSupported">Plaginlər yalnız NullGram Full versiyasında mövcuddur</string>
     <string name="SettingLinkToSavedMessages">Tənzimləmə bağlantısı **Saxlanmış mesajlar**-a göndərildi.</string>
     <string name="SettingLinkToUser">Tənzimləmə bağlantısı göndərildi: **%1$s**.</string>
     <string name="SettingLinkToChats">Tənzimləmə bağlantısı göndərildi: **%1$s**.</string>
@@ -45,7 +45,7 @@
     <string name="WeatherPill">Hava</string>
     <string name="WeatherSettingsInfo">Axtarışda hava məlumatını göstərmək üçün məkanın necə müəyyən ediləcəyini seçin.</string>
     <string name="WeatherLocation">Məkanın müəyyən edilməsi</string>
-    <string name="WeatherLocationPermissionNo">Cari hava məlumatını göstərmək üçün exteraGram-ın məkanınıza giriş icazəsi lazımdır.</string>
+    <string name="WeatherLocationPermissionNo">Cari hava məlumatını göstərmək üçün NullGram-ın məkanınıza giriş icazəsi lazımdır.</string>
     <string name="WeatherLocationPermissionGrant">İcazə ver</string>
     <string name="WeatherLocationServicesEnable">Məkanı aktivləşdir</string>
     <string name="WeatherPillTopInfo">Pill Stack üçün hava vidceti tənzimləmələri.</string>
@@ -793,7 +793,7 @@
     <string name="PauseOnMinimize">Avtomatik-Fasilə</string>
     <string name="PauseOnMinimizeVoice">Səsli</string>
     <string name="PauseOnMinimizeRound">Video mesajlar</string>
-    <string name="PauseOnMinimizeInfo">Cihaz kilidləndikdə və ya exteraGram kiçildildikdə media oxudulmasını dayandırır.</string>
+    <string name="PauseOnMinimizeInfo">Cihaz kilidləndikdə və ya NullGram kiçildildikdə media oxudulmasını dayandırır.</string>
     <string name="SwipeToPip">PiP-ə sürüşdür</string>
     <string name="UnmuteWithVolumeButtons">Səs düymələri ilə səsi aç</string>
     <string name="UnmuteWithVolumeButtonsInfo">Səs düyməsinə basmaq sistem səsini dəyişmək əvəzinə videonun səsini açacaq.</string>
@@ -913,15 +913,15 @@
     <!-- Settings Management -->
     <string name="DeleteAccount">Hesabı sil</string>
     <string name="ResetSettings">Tənzimləmələri sıfırla</string>
-    <string name="ResetPreferences">**exteraGram** tənzimləmələri sıfırlandı.</string>
-    <string name="ResetPreferencesInfo">**Bütün** exteraGram tənzimləmələrini sıfırlamaq istədiyinizə əminsiniz?</string>
+    <string name="ResetPreferences">**NullGram** tənzimləmələri sıfırlandı.</string>
+    <string name="ResetPreferencesInfo">**Bütün** NullGram tənzimləmələrini sıfırlamaq istədiyinizə əminsiniz?</string>
     <!-- Donates -->
     <string name="SupportDevelopment">İnkişafa dəstək ol</string>
     <string name="SupportDevelopmentInfo">Layihəni dəstəkləməklə siz təkcə onun inkişafına töhfə vermir, həm də unikal nişan qazanırsınız.</string>
     <string name="MakeDonation">İanə et</string>
     <string name="DonateApp">Kart, SBP və ya kriptovalyuta</string>
     <string name="DonateAppInfo">%1$s: kart, SBP və ya kripto ilə ödəyin.</string>
-    <string name="SupportBannerTitle">exteraGram-ı dəstəkləyin</string>
+    <string name="SupportBannerTitle">NullGram-ı dəstəkləyin</string>
     <string name="SupportBannerInfo">Nömrəli nişan və digər üstünlüklər qazanın.</string>
     <string name="SupportBannerButton">Dəstəklə</string>
     <string name="SupportBannerBadge">Sizin nişanınız: %1$s.</string>
@@ -931,18 +931,18 @@
     <string name="SupporterCustomBadgeChoose">Nişanınızı seçin</string>
     <string name="SupporterCustomBadgeChooseInstantInfo">Ödənişdən dərhal sonra istənilən emoji və yazını təyin etmək üçün profilinizdəki nişana toxunun.</string>
     <string name="DonationIssues">Ödəniş problemləri</string>
-    <string name="DonationIssuesInfo">Nişan görünmədisə, **@exteraOwner** ünvanına yazın.</string>
+    <string name="DonationIssuesInfo">Nişan görünmədisə, **@NullGramOwner** ünvanına yazın.</string>
     <string name="SupporterBadgeEditTitle">Sizin nişanınız</string>
     <string name="SupporterBadgeEditInfo">İstənilən emojini seçmək üçün nişana toxunun.</string>
     <string name="SupporterBadgeCaptionInfo">Nişanınıza toxunan hər kəs bu yazını görür. {name} adınızla əvəz olunur; **qalın**, [bağlantılar](url) və @username dəstəklənir.</string>
     <string name="SupporterBadgeReset">Standarta sıfırla</string>
     <string name="SupporterBadgeName">Ox nişanı %1$s</string>
     <string name="SupporterBadgeNameCustom">Nişan %1$s</string>
-    <string name="SupporterOtherTitle">**%1$s** exteraGram-ı dəstəkləyir</string>
+    <string name="SupporterOtherTitle">**%1$s** NullGram-ı dəstəkləyir</string>
     <string name="SupporterOtherSubtitle">Dəstəkçilər bu üstünlükləri əldə edir:</string>
     <string name="SupporterHowToGet">Necə əldə etməli</string>
     <string name="SupporterPerkBadge">Nömrəli nişan</string>
-    <string name="SupporterPerkBadgeInfo">Adınızın yanında nömrəniz olan və exteraGram-da hər kəsə görünən nişan.</string>
+    <string name="SupporterPerkBadgeInfo">Adınızın yanında nömrəniz olan və NullGram-da hər kəsə görünən nişan.</string>
     <string name="SupporterPerkNowPlaying">Aktivlik və bağlantılar</string>
     <string name="SupporterPerkNowPlayingInfo">Nə dinlədiyinizi, Steam-də nə oynadığınızı və 4-ə qədər profil bağlantısını göstərin.</string>
     <string name="SupporterPerkRegDate">Qeydiyyat tarixləri</string>
@@ -1004,17 +1004,17 @@
     <string name="BoostyPeopleCount_few">%1$d nəfər</string>
     <string name="BoostyPeopleCount_many">%1$d nəfər</string>
     <string name="BoostyPeopleCount_other">%1$d nəfər</string>
-    <string name="BoostyInfo">**Boosty**-də **exteraGram**-ı aktiv şəkildə dəstəkləyirlər.</string>
+    <string name="BoostyInfo">**Boosty**-də **NullGram**-ı aktiv şəkildə dəstəkləyirlər.</string>
     <string name="BoostyInfo2">Dəstəyiniz üçün təşəkkürlər!</string>
     <!-- Plugins -->
-    <string name="PluginsNotSupported">Plaginlərin quraşdırılması yalnız **exteraGram**-ın **Full** versiyasında mümkündür.</string>
+    <string name="PluginsNotSupported">Plaginlərin quraşdırılması yalnız **NullGram**-ın **Full** versiyasında mümkündür.</string>
     <string name="Plugins">Plaginlər</string>
     <string name="PluginsEngine">Plagin sistemi</string>
     <string name="EnablePluginsEngine">Plagin sistemini aktivləşdir</string>
-    <string name="PluginsInfo">Plaginləri @exteraPlugins kanalında tapa bilərsiniz.</string>
+    <string name="PluginsInfo">Plaginləri @Null_Plugins kanalında tapa bilərsiniz.</string>
     <string name="PluginsNotFound">Plagin tapılmadı.</string>
     <string name="PluginsEmptyTitle">Hələ plagin yoxdur</string>
-    <string name="PluginsEmptyInfo">Kataloqdan plaginlər seçin və ya @exteraPlugins kanalında daha çoxunu tapın.</string>
+    <string name="PluginsEmptyInfo">Kataloqdan plaginlər seçin və ya @Null_Plugins kanalında daha çoxunu tapın.</string>
     <string name="PluginCatalogOpen">Kataloqu aç</string>
     <string name="PluginCatalog">Plagin kataloqu</string>
     <string name="PluginCatalogInfo">Telegram kanallarında və Git repozitoriyalarında paylaşılan plaginlərə baxın və bir toxunuşla quraşdırın.</string>
@@ -1028,7 +1028,7 @@
     <string name="PluginCatalogChannelNotFound">Kanal tapılmadı.</string>
     <string name="PluginCatalogGitRepository">Git repozitoriyası</string>
     <string name="PluginCatalogGitLoadFailed">Repozitoriya yüklənə bilmədi. Bağlantını yoxlayın və yenidən cəhd edin.</string>
-    <string name="PluginCatalogGitUnsupported">Bu repozitoriya üçün exteraGram-ın daha yeni versiyası lazımdır.</string>
+    <string name="PluginCatalogGitUnsupported">Bu repozitoriya üçün NullGram-ın daha yeni versiyası lazımdır.</string>
     <string name="PluginCatalogOpenRepository">Repozitoriyanı aç</string>
     <string name="PluginCatalogRepositoryAdded">**%1$s** repozitoriyalara əlavə edildi.</string>
     <string name="PluginCatalogRepositoryRemoved">**%1$s** repozitoriyalardan silindi.</string>
@@ -1244,7 +1244,7 @@
     <string name="PluginAnalyzerFeatureLocal">Cihazınızda işləyir</string>
     <string name="PluginAnalyzerFeatureLocalInfo">Plagin kodu lokal olaraq, ayrıca prosesdə yoxlanılır</string>
     <string name="PluginAnalyzerFeatureSeparate">Ayrı komponent</string>
-    <string name="PluginAnalyzerFeatureSeparateInfo">Qapalı mənbəli kod, exteraGram yeniləmə kanalından endirilir</string>
+    <string name="PluginAnalyzerFeatureSeparateInfo">Qapalı mənbəli kod, NullGram yeniləmə kanalından endirilir</string>
     <string name="PluginAnalyzerUpdateReady">Yeniləmə endirildi. Növbəti plagin yoxlanışında tətbiq olunacaq.</string>
     <string name="PluginAnalyzerUpdateFailed">Plagin analizatoru yeniləməsi hazırlana bilmədi.</string>
     <string name="PluginsPySdkUpdate">PySDK yeniləməsi</string>
@@ -1307,7 +1307,7 @@
     <string name="AreYouSureToLogin">Başqa cihazda bu hesaba daxil olmaq istədiyinizə əminsiniz?</string>
     <!-- AdBlock -->
     <string name="PageBlocked">Səhifə bloklandı</string>
-    <string name="PageBlockedDescription">exteraGram aşağıdakı səhifənin yüklənməsinin qarşısını aldı:\n**%1$s**</string>
+    <string name="PageBlockedDescription">NullGram aşağıdakı səhifənin yüklənməsinin qarşısını aldı:\n**%1$s**</string>
     <string name="PageBlockedGoBack">Geri qayıt</string>
     <string name="BlockAds">Reklamları blokla</string>
     <string name="BlockedRequests_one">%1$d bloklandı</string>
@@ -1345,7 +1345,7 @@
     <string name="EmojiSavedHint">Emoji qalereyada yadda saxlanıldı.</string>
     <string name="GifGallerySavedHint">GIF qalereyada yadda saxlanıldı.</string>
     <string name="MutualContactInfo">Bu əlaqə qarşılıqlıdır.</string>
-    <string name="LocalPremiumEmojiHint">**Telegram Premium** abunəliyiniz yoxdur, ona görə də bu emojini yalnız **exteraGram** istifadəçiləri görə biləcək.</string>
+    <string name="LocalPremiumEmojiHint">**Telegram Premium** abunəliyiniz yoxdur, ona görə də bu emojini yalnız **NullGram** istifadəçiləri görə biləcək.</string>
     <!-- Main Tabs -->
     <string name="HideContactsTab">Kontaktlar vərəqini gizlət</string>
     <string name="ShowContactsTab">Kontaktlar vərəqini göstər</string>
