@@ -1255,7 +1255,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                     buttonState.subText = null;
                 }
             } else {
-                buttonState.text = !getUserConfig().isPremium() && !isChannel ? buttonLocked : (selectedEmojiCollectible != null ? buttonCollectible : buttonUnlocked);
+                buttonState.text = !getUserConfig().isPremium() && !isChannel && !canUseNullStyle() ? buttonLocked : (selectedEmojiCollectible != null ? buttonCollectible : buttonUnlocked);
                 buttonState.subText = null;
             }
             if (getButtonPage() == this) {
@@ -1583,6 +1583,9 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
 
     @Override
     public boolean onFragmentCreate() {
+        if (!isChannel && !getUserConfig().isPremium() && com.exteragram.messenger.badges.BadgesController.isStyleDenied(getUserConfig().getClientUserId())) {
+            return false;
+        }
         getNotificationCenter().addWeakObserver(this, NotificationCenter.currentUserPremiumStatusChanged);
         getNotificationCenter().addWeakObserver(this, NotificationCenter.starUserGiftsLoaded);
         getNotificationCenter().addWeakObserver(this, NotificationCenter.starGiftsLoaded);
@@ -1886,6 +1889,11 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             finishFragment();
         } else {
             if (!getUserConfig().isPremium()) {
+                if (canUseNullStyle() && getButtonPage().selectedResaleGift == null && getButtonPage().selectedEmojiCollectible == null && getButtonPage().selectedPeerCollectible == null) {
+                    applyNullStyle();
+                    finishFragment();
+                    return;
+                }
                 showDialog(new PremiumFeatureBottomSheet(PeerColorActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_NAME_COLOR, true));
                 return;
             }
@@ -1947,6 +1955,23 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             });
             sheet.show();
         });
+    }
+
+    private boolean canUseNullStyle() {
+        return com.exteragram.messenger.badges.BadgesController.canUseStyle(getUserConfig().getClientUserId());
+    }
+
+    private void applyNullStyle() {
+        final TLGen_User me = getUserConfig().getCurrentUser();
+        if (me == null) {
+            return;
+        }
+        if (namePage.selectedPeerCollectible == null && (namePage.selectedColor != UserObject.getColorId(me) || namePage.selectedEmoji != UserObject.getEmojiId(me))) {
+            com.exteragram.messenger.badges.BadgesController.updateStyle(false, namePage.selectedColor, namePage.selectedEmoji);
+        }
+        if (profilePage.selectedEmojiCollectible == null && (profilePage.selectedColor != UserObject.getProfileColorId(me) || profilePage.selectedEmoji != UserObject.getOnlyProfileEmojiId(me))) {
+            com.exteragram.messenger.badges.BadgesController.updateStyle(true, profilePage.selectedColor, profilePage.selectedEmoji);
+        }
     }
 
     private boolean applyingName, applyingProfile;

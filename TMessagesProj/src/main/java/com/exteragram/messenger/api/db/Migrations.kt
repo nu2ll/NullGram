@@ -45,3 +45,11 @@ val MIGRATION_5_6 = object : Migration(5, 6) {
         db.execSQL("ALTER TABLE `ProfileDTO` ADD COLUMN `number` INTEGER")
     }
 }
+
+val MIGRATION_6_7 = object : Migration(6, 7) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `ProfileDTO` ADD COLUMN `nameColor` TEXT")
+        db.execSQL("ALTER TABLE `ProfileDTO` ADD COLUMN `profileColor` TEXT")
+        db.execSQL("ALTER TABLE `ProfileDTO` ADD COLUMN `canChangeStyle` INTEGER")
+    }
+}

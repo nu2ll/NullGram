@@ -18,13 +18,17 @@ import com.exteragram.messenger.api.db.ProfileDao
 import com.exteragram.messenger.api.dto.BadgeDTO
 import com.exteragram.messenger.api.dto.ProfileDTO
 import com.exteragram.messenger.api.model.ProfileStatus
+import com.exteragram.messenger.api.dto.PeerColorDTO
 import java.util.concurrent.ConcurrentHashMap
 
 private data class BadgeInfo(
     val badge: BadgeDTO?,
     val status: ProfileStatus,
     val canChangeBadge: Boolean,
-    val number: Int?
+    val number: Int?,
+    val nameColor: PeerColorDTO?,
+    val profileColor: PeerColorDTO?,
+    val canChangeStyle: Boolean
 )
 
 class ApiBadgeSource(private val profileDao: ProfileDao) : BadgeSource {
@@ -51,6 +55,29 @@ class ApiBadgeSource(private val profileDao: ProfileDao) : BadgeSource {
         return cache[id]?.canChangeBadge == true || isDeveloper(id)
     }
 
+    fun canUseStyle(id: Long): Boolean {
+        val info = cache[id] ?: return false
+        return info.status != ProfileStatus.DEFAULT && info.canChangeStyle
+    }
+
+    fun isStyleDenied(id: Long): Boolean {
+        val info = cache[id] ?: return false
+        return info.status != ProfileStatus.DEFAULT && !info.canChangeStyle
+    }
+
+    fun getNameColor(id: Long): PeerColorDTO? = cache[id]?.nameColor
+
+    fun getProfileColor(id: Long): PeerColorDTO? = cache[id]?.profileColor
+
+    fun cachedIds(): List<Long> = cache.keys.toList()
+
+    suspend fun updateLocalColor(id: Long, forProfile: Boolean, color: PeerColorDTO?) {
+        cache.computeIfPresent(id) { _, info ->
+            if (forProfile) info.copy(profileColor = color) else info.copy(nameColor = color)
+        }
+        if (forProfile) profileDao.updateProfileColor(id, color) else profileDao.updateNameColor(id, color)
+    }
+
     suspend fun updateLocalBadge(id: Long, badge: BadgeDTO?) {
         cache.computeIfPresent(id) { _, info ->
             info.copy(badge = badge)
@@ -74,7 +101,7 @@ class ApiBadgeSource(private val profileDao: ProfileDao) : BadgeSource {
         }
     }
 
-    private fun ProfileDTO.toBadgeInfo() = BadgeInfo(badge, status, canChangeBadge == true, number)
+    private fun ProfileDTO.toBadgeInfo() = BadgeInfo(badge, status, canChangeBadge == true, number, nameColor, profileColor, canChangeStyle == true)
 
     fun invalidateCache() {
         cache.clear()

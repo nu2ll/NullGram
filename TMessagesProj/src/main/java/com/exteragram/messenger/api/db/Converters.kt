@@ -17,6 +17,7 @@ package com.exteragram.messenger.api.db
 import androidx.room.TypeConverter
 import com.exteragram.messenger.api.dto.BadgeDTO
 import com.exteragram.messenger.api.dto.NowPlayingInfoDTO
+import com.exteragram.messenger.api.dto.PeerColorDTO
 import com.google.gson.Gson
 import java.math.BigDecimal
 
@@ -31,6 +32,16 @@ class Converters {
     @TypeConverter
     fun toBadgeDTO(json: String?): BadgeDTO? {
         return gson.fromJson(json, BadgeDTO::class.java)
+    }
+
+    @TypeConverter
+    fun fromPeerColorDTO(peerColorDTO: PeerColorDTO?): String? {
+        return gson.toJson(peerColorDTO)
+    }
+
+    @TypeConverter
+    fun toPeerColorDTO(json: String?): PeerColorDTO? {
+        return gson.fromJson(json, PeerColorDTO::class.java)
     }
 
     @TypeConverter

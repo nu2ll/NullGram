@@ -1,0 +1,249 @@
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "Build variant"
+        type: choice
+        default: FullArm64Release
+        options:
+          - FullArm64Release
+          - FullArm64Debug
+          - FullArmv7Release
+          - FullArmv7Debug
+          - FullAfatRelease
+          - FullAfatDebug
+          - FullBetaDebug
+          - LiteArm64Release
+          - LiteArm64Debug
+          - LiteArmv7Release
+          - LiteArmv7Debug
+          - LiteAfatRelease
+          - LiteAfatDebug
+          - LiteX86Release
+          - LiteX86Debug
+          - LiteX64Release
+          - LiteX64Debug
+          - LiteBetaDebug
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /opt/hostedtoolcache/CodeQL
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
+          gradle-version: "9.4.1"
+          validate-wrappers: false
+
+      - name: Install ccache
+        run: sudo apt-get update && sudo apt-get install -y ccache
+
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ github.run_id }}
+          restore-keys: ccache-
+
+      - name: Install Android SDK and NDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "ndk;29.0.14206865" > /dev/null
+
+      - name: Write keys
+        env:
+          APP_ID: ${{ secrets.APP_ID }}
+          APP_HASH: ${{ secrets.APP_HASH }}
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          MAPS_V2_API: ${{ secrets.MAPS_V2_API }}
+        run: |
+          for name in APP_ID APP_HASH KEYSTORE_B64 KEY_ALIAS KEY_PASSWORD STORE_PASSWORD MAPS_V2_API; do
+            if [ -z "${!name}" ]; then echo "::error::Secret $name is empty"; exit 1; fi
+          done
+          mkdir -p TMessagesProj/config
+          echo "$KEYSTORE_B64" | base64 -d > TMessagesProj/config/exteraGram.jks
+          {
+            echo "APP_ID = $APP_ID"
+            echo "APP_HASH = \"$APP_HASH\""
+            echo "MAPS_V2_API = $MAPS_V2_API"
+            echo "SIGNING_KEY_PASSWORD = $KEY_PASSWORD"
+            echo "SIGNING_KEY_ALIAS = $KEY_ALIAS"
+            echo "SIGNING_KEY_STORE_PASSWORD = $STORE_PASSWORD"
+          } > API_KEYS
+
+      - name: Rename app texts
+        run: |
+          python3 - <<'EOF'
+          import re
+          from collections import Counter
+          from pathlib import Path
+
+          LATIN = re.compile(
+              r"(?<![\w./@])(?:(?P<full>(?i:exteragramm(?![a-z])|exteragram)|NullGram)(?![A-Z0-9_]|\.[A-Za-z0-9_])"
+              r"|(?:(?i:extera)|Null)(?![A-Za-z0-9_]|\.[A-Za-z0-9_]))", re.A)
+
+          NAMES = {}
+          for codes, full, short in (
+              ("fa", "نالگرام", "نال"),
+              ("ar", "نولغرام", "نول"),
+              ("ur ps sd", "نل گرام", "نل"),
+              ("ug", "نۇلگرام", "نۇل"),
+              ("ckb", "نوڵگرام", "نوڵ"),
+              ("ru uk kk ky tg tt ba mn bg", "НуллГрам", "Нулл"),
+              ("be", "НулГрам", "Нул"),
+              ("mk", "НулГрам", "Нул"),
+              ("cv", "НуллГрам", "Нулл"),
+              ("he iw yi ji", "נאלגרם", "נאל"),
+              ("hi mr ne", "नलग्राम", "नल"),
+              ("bn as", "নালগ্রাম", "নাল"),
+              ("pa", "ਨਲਗ੍ਰਾਮ", "ਨਲ"),
+              ("gu", "નલગ્રામ", "નલ"),
+              ("or", "ନଲଗ୍ରାମ", "ନଲ"),
+              ("ta", "நல்கிராம்", "நல்"),
+              ("te", "నల్‌గ్రామ్", "నల్"),
+              ("kn", "ನಲ್‌ಗ್ರಾಮ್", "ನಲ್"),
+              ("ml", "നൾഗ്രാം", "നൾ"),
+              ("si", "නල්ග්‍රෑම්", "නල්"),
+              ("th", "นัลแกรม", "นัล"),
+              ("lo", "ນັລແກຣມ", "ນັລ"),
+              ("my", "နားလ်ဂရမ်", "နားလ်"),
+              ("km", "ណាល់ក្រាម", "ណាល់"),
+              ("ka", "ნალგრამი", "ნალ"),
+              ("hy", "ՆուլԳրամ", "Նուլ"),
+              ("am ti", "ናልግራም", "ናል"),
+              ("el", "ΝαλΓκραμ", "Ναλ"),
+              ("ja", "ヌルグラム", "ヌル"),
+              ("ko", "널그램", "널"),
+              ("zh", "纳尔格拉姆", "纳尔"),
+              ("zht", "納爾格拉姆", "納爾"),
+          ):
+              for code in codes.split():
+                  NAMES[code] = (full, short)
+          LOCAL = re.compile(
+              r"(?:[اإ][کك]ستر[اه][\s\u200c]*[گجغك]رام|[эе]кстер[аa][\s-]*грам)", re.I)
+          TOKEN = re.compile(r"(<!--.*?-->|<!\[CDATA\[.*?\]\]>|<[^>]*>)", re.S)
+          LEFT = re.compile(r"extera|[اإ][کك]ستر|[эе]кстер", re.I)
+
+
+          def rename(text, lang):
+              full, short = NAMES.get(lang, ("NullGram", "Null"))
+              text = LATIN.sub(lambda m: full if m["full"] else short, text)
+              if lang == "sr":
+                  text = re.sub(r"\bНулГрам", "NullGram", text)
+                  text = re.sub(r"\bНул\b", "Null", text)
+              if lang == "zht":
+                  text = text.replace("纳尔格拉姆", full).replace("纳尔", short)
+              text = text.replace("@exteraPlugins", "@Null_Plugins")
+              return LOCAL.sub(full, text)
+
+
+          changed = Counter()
+          left = []
+          for path in Path("TMessagesProj").rglob("*.xml"):
+              folder = path.parent.name
+              if "build" in path.parts or not folder.startswith("values"):
+                  continue
+              qualifier = (folder.split("-") + [""])[1]
+              tags = qualifier[2:].split("+") if qualifier.startswith("b+") else [qualifier]
+              lang = "" if "Latn" in folder else tags[0]
+              if lang == "zh" and folder.endswith(("rTW", "rHK")):
+                  lang = "zht"
+              old = path.read_text(encoding="utf-8")
+              parts = TOKEN.split(old)
+              for i, part in enumerate(parts):
+                  if i % 2 == 0 or part.startswith("<![CDATA["):
+                      parts[i] = rename(part, lang)
+                      if LEFT.search(parts[i]):
+                          left.append(f"{path}: {parts[i].strip()[:100]}")
+              new = "".join(parts)
+              changed[folder] += 0
+              if new != old:
+                  path.write_text(new, encoding="utf-8")
+                  changed[folder] += 1
+
+          print("Changed files per folder:")
+          for folder, count in sorted(changed.items()):
+              print(f"  {folder}: {count}")
+          print(f"Leftovers: {len(left)}")
+          print("\n".join(left[:80]))
+          EOF
+
+      - name: Replace session name
+        run: |
+          ui=TMessagesProj/src/main/java/org/telegram/ui
+          sed -i 's/app_name\.toLowerCase()\.contains("exteragram")/app_name.toLowerCase().contains("nullgram")/g' "$ui/Cells/SessionCell.java" "$ui/SessionBottomSheet.java"
+
+      - name: Replace support username
+        run: |
+          grep -rlI 'exteraOwner' TMessagesProj/src | xargs -r sed -i 's/exteraOwner/NullGramOwner/g'
+
+      - name: Apply NullGram icons
+        run: |
+          sudo apt-get install -y webp librsvg2-bin
+          python3 nullicons/apply.py
+          gradle :TMessagesProj:generateAppIcons
+          git add TMessagesProj/appicons TMessagesProj/src/main/res-appicons \
+            TMessagesProj/src/main/AndroidManifest-appicons.xml \
+            TMessagesProj/src/main/java/com/exteragram/messenger/appicons/GeneratedAppIcons.java
+          git add -u TMessagesProj/src
+          if ! git diff --cached --quiet; then
+            git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -m "Apply NullGram branding"
+            git push
+          fi
+
+      - name: Build
+        env:
+          VARIANT: ${{ inputs.variant }}
+          CCACHE_DIR: /home/runner/.cache/ccache
+          CCACHE_MAXSIZE: 2G
+          CCACHE_COMPILERCHECK: content
+          CMAKE_C_COMPILER_LAUNCHER: ccache
+          CMAKE_CXX_COMPILER_LAUNCHER: ccache
+          NDK_CCACHE: /usr/bin/ccache
+        run: |
+          gradle ":TMessagesProj:assemble${VARIANT}" --build-cache --stacktrace
+          ccache -s
+
+      - name: Rename APK to NullGram
+        run: |
+          find TMessagesProj/build/outputs/apk -name '*.apk' -print0 |
+            while IFS= read -r -d '' apk; do
+              name=$(basename "$apk")
+              new=$(echo "$name" | sed 's/exteragram/NullGram/Ig; s/extera/Null/Ig')
+              if [ "$name" != "$new" ]; then mv "$apk" "$(dirname "$apk")/$new"; fi
+              echo "APK: $new"
+            done
+
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ github.run_id }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NullGram-${{ inputs.variant }}
+          path: TMessagesProj/build/outputs/apk/**/*.apk

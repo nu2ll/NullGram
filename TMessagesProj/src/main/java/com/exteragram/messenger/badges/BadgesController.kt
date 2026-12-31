@@ -29,6 +29,10 @@ import com.exteragram.messenger.utils.network.RemoteUtils
 import com.exteragram.messenger.utils.text.LocaleUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import android.widget.Toast
+import org.telegram.messenger.ApplicationLoader
+import java.util.concurrent.ConcurrentHashMap
+import com.exteragram.messenger.api.dto.PeerColorDTO
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.LocaleController
@@ -38,6 +42,7 @@ import org.telegram.messenger.R
 import org.telegram.messenger.UserConfig
 import org.telegram.messenger.UserObject
 import org.telegram.tgnet.TLObject
+import org.telegram.tgnet.TLRPC
 import org.telegram.tlgen.*
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.ActionBar.Theme
@@ -50,7 +55,7 @@ object BadgesController {
     private val scope = backgroundScope()
     private val apiBadgeSource: ApiBadgeSource
 
-    private val trustedPluginsCache = CachedRemoteSet(RemoteUtils.TRUSTED_PLUGINS, setOf(2562664432L))
+    private val trustedPluginsCache = CachedRemoteSet(RemoteUtils.TRUSTED_PLUGINS, emptySet())
 
     private const val NAME_PLACEHOLDER = "{name}"
 
@@ -73,7 +78,120 @@ object BadgesController {
             val schemaStale = ApiController.isProfilesSchemaStale()
             AndroidUtilities.runOnUIThread {
                 notifyBadgesChanged()
+                refreshStyles()
                 if (!schemaStale) SupporterWelcomeController.check()
+            }
+        }
+    }
+
+    private val styledNames = ConcurrentHashMap.newKeySet<Long>()
+    private val styledProfiles = ConcurrentHashMap.newKeySet<Long>()
+
+    @JvmStatic
+    fun canUseStyle(id: Long): Boolean = apiBadgeSource.canUseStyle(id)
+
+    @JvmStatic
+    fun isStyleDenied(id: Long): Boolean = apiBadgeSource.isStyleDenied(id)
+
+    @JvmStatic
+    fun applyStyle(user: TLGen_User?) {
+        if (user == null) return
+        val name = apiBadgeSource.getNameColor(user.id)
+        if (name != null) {
+            user.color = peerColor(name)
+            user.flags2 = user.flags2 or 256
+            styledNames.add(user.id)
+        } else if (styledNames.remove(user.id)) {
+            user.color = null
+            user.flags2 = user.flags2 and 256.inv()
+        }
+        val profile = apiBadgeSource.getProfileColor(user.id)
+        if (profile != null) {
+            user.profile_color = peerColor(profile)
+            user.flags2 = user.flags2 or 512
+            styledProfiles.add(user.id)
+        } else if (styledProfiles.remove(user.id)) {
+            user.profile_color = null
+            user.flags2 = user.flags2 and 512.inv()
+        }
+    }
+
+    private val styledChatNames = ConcurrentHashMap.newKeySet<Long>()
+    private val styledChatProfiles = ConcurrentHashMap.newKeySet<Long>()
+
+    @JvmStatic
+    fun applyStyle(chat: TLGen_Chat?) {
+        if (chat == null) return
+        val name = apiBadgeSource.getNameColor(chat.id)
+        if (name != null) {
+            chat.color = peerColor(name)
+            chat.flags2 = chat.flags2 or 128
+            styledChatNames.add(chat.id)
+        } else if (styledChatNames.remove(chat.id)) {
+            chat.color = null
+            chat.flags2 = chat.flags2 and 128.inv()
+        }
+        val profile = apiBadgeSource.getProfileColor(chat.id)
+        if (profile != null) {
+            chat.profile_color = peerColor(profile)
+            chat.flags2 = chat.flags2 or 256
+            styledChatProfiles.add(chat.id)
+        } else if (styledChatProfiles.remove(chat.id)) {
+            chat.profile_color = null
+            chat.flags2 = chat.flags2 and 256.inv()
+        }
+    }
+
+    private fun peerColor(value: PeerColorDTO): TLRPC.TL_peerColor {
+        val result = TLRPC.TL_peerColor()
+        value.color?.let {
+            result.flags = result.flags or 1
+            result.color = it
+        }
+        value.backgroundEmojiId?.let {
+            result.flags = result.flags or 2
+            result.background_emoji_id = it
+        }
+        return result
+    }
+
+    private fun refreshStyles() {
+        val ids = (apiBadgeSource.cachedIds() + styledNames + styledProfiles + styledChatNames + styledChatProfiles).toSet()
+        for (account in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
+            if (!UserConfig.getInstance(account).isClientActivated) continue
+            val controller = MessagesController.getInstance(account)
+            val me = UserConfig.getInstance(account).currentUser
+            applyStyle(me)
+            for (id in ids) {
+                val user = controller.getUser(id)
+                if (user !== me) applyStyle(user)
+                applyStyle(controller.getChat(id))
+            }
+            NotificationCenter.getInstance(account).postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_ALL)
+        }
+    }
+
+    @JvmStatic
+    fun updateStyle(forProfile: Boolean, color: Int, emojiId: Long) {
+        val section = if (forProfile) "profile" else "name"
+        val value = if (color < 0 && emojiId == 0L) null else PeerColorDTO(color.takeIf { it >= 0 }, emojiId.takeIf { it != 0L })
+        val query = if (value == null && forProfile) {
+            "clear_profile_color"
+        } else {
+            "set_${section}_color ${value?.color ?: "-"} ${value?.backgroundEmojiId ?: "-"}"
+        }
+        val account = UserConfig.selectedAccount
+        val userId = UserConfig.getInstance(account).clientUserId
+        ChatUtils.getInstance(account).sendBotRequest(query, false) { response ->
+            if ("ok" == response) {
+                scope.launch {
+                    apiBadgeSource.updateLocalColor(userId, forProfile, value)
+                    AndroidUtilities.runOnUIThread { refreshStyles() }
+                }
+            } else {
+                AndroidUtilities.runOnUIThread {
+                    Toast.makeText(ApplicationLoader.applicationContext, "NullGram: ${response ?: "failed"}", Toast.LENGTH_LONG).show()
+                }
             }
         }
     }
@@ -81,6 +199,7 @@ object BadgesController {
     fun onProfilesSynced(idsToDelete: List<Long>, profilesToInsert: List<ProfileDTO>) {
         apiBadgeSource.applySync(idsToDelete, profilesToInsert)
         AndroidUtilities.runOnUIThread {
+            refreshStyles()
             notifyBadgesChanged()
             SupporterWelcomeController.check()
         }

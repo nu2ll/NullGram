@@ -109,7 +109,6 @@ public class HeaderSettingsCell extends LinearLayout implements CustomPreference
         }
         var sb = new StringBuilder(BuildVars.BUILD_VERSION_STRING);
         if (info != null) {
-            sb.append(" (").append(PackageInfoCompat.getLongVersionCode(info)).append(")");
         }
         subtitleTextView.setText(sb);
         subtitleTextView.setGravity(Gravity.CENTER);

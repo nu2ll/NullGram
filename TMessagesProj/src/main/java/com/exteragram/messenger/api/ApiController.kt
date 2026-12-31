@@ -55,7 +55,7 @@ object ApiController {
     private const val BOOSTY_SYNC_TIME_KEY = "lastBoostySyncTime"
     private const val SYNC_FAILURE_TIME_KEY = "lastSyncFailureTime"
     private const val PROFILES_SCHEMA_KEY = "profilesSchema"
-    private const val PROFILES_SCHEMA = 2
+    private const val PROFILES_SCHEMA = 3
 
     private val PROFILES_SYNC_INTERVAL = Duration.ofMinutes(10).toMillis()
     private val BOOSTY_SYNC_INTERVAL = Duration.ofMinutes(40).toMillis()

@@ -21,6 +21,7 @@ import androidx.room.Query
 import androidx.room.Transaction
 import com.exteragram.messenger.api.dto.BadgeDTO
 import com.exteragram.messenger.api.dto.NowPlayingInfoDTO
+import com.exteragram.messenger.api.dto.PeerColorDTO
 import com.exteragram.messenger.api.dto.ProfileDTO
 
 @Dao
@@ -52,4 +53,10 @@ interface ProfileDao {
 
     @Query("UPDATE ProfileDTO SET badge = :badge WHERE id = :id")
     suspend fun updateBadge(id: Long, badge: BadgeDTO?): Int
+
+    @Query("UPDATE ProfileDTO SET nameColor = :color WHERE id = :id")
+    suspend fun updateNameColor(id: Long, color: PeerColorDTO?): Int
+
+    @Query("UPDATE ProfileDTO SET profileColor = :color WHERE id = :id")
+    suspend fun updateProfileColor(id: Long, color: PeerColorDTO?): Int
 }

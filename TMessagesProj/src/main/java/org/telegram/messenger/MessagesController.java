@@ -4923,6 +4923,7 @@ public class MessagesController extends BaseController implements NotificationCe
             return false;
         }
         fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
+        com.exteragram.messenger.badges.BadgesController.applyStyle(user);
         TLGen_User oldUser = users.get(user.id);
         if (oldUser == user && !force) {
             return false;
@@ -5077,6 +5078,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (chat == null) {
             return;
         }
+        com.exteragram.messenger.badges.BadgesController.applyStyle(chat);
         TLGen_Chat oldChat = chats.get(chat.id);
         if (oldChat == chat) {
             return;

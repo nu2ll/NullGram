@@ -29,5 +29,8 @@ data class ProfileDTO(
     val nowPlaying: NowPlayingInfoDTO?,
     val deleted: Boolean?,
     val canChangeBadge: Boolean?,
-    val number: Int? = null
+    val number: Int? = null,
+    val nameColor: PeerColorDTO? = null,
+    val profileColor: PeerColorDTO? = null,
+    val canChangeStyle: Boolean? = null
 )

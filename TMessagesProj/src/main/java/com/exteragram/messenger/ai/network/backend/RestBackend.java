@@ -267,11 +267,11 @@ public class RestBackend implements Backend {
                 .addHeader("Content-Type", "application/json")
                 .addHeader("Authorization", "Bearer " + selectedService.getKey())
                 .addHeader("User-Agent", formatUserAgent())
-                .addHeader("HTTP-Referer", "exteragram.app")
-                .addHeader("X-Title", "exteraGram");
+                .addHeader("HTTP-Referer", "api.nullgram.workers.dev")
+                .addHeader("X-Title", "NullGram");
 
         if (isPerplexityService(endpoint.url().toLowerCase(Locale.ROOT))) {
-            requestBuilder.addHeader("X-Pplx-Integration", "exteragram");
+            requestBuilder.addHeader("X-Pplx-Integration", "nullgram");
         }
 
         return requestBuilder.post(body).build();

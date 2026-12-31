@@ -26,7 +26,6 @@ import com.exteragram.messenger.components.supporter.SupporterFeatureCell;
 import com.exteragram.messenger.components.supporter.SupporterEnterFrom;
 import com.exteragram.messenger.components.supporter.SupporterPerks;
 import com.exteragram.messenger.components.supporter.SupporterSheet;
-import com.exteragram.messenger.preferences.OtherPreferencesActivity;
 import com.exteragram.messenger.utils.network.ExchangeRates;
 import com.exteragram.messenger.utils.network.RemoteUtils;
 
@@ -105,11 +104,7 @@ public class SupporterBottomSheet extends SupporterSheet {
 
     private void openDonations(BaseFragment baseFragment, boolean customBadge) {
         dismiss();
-        if (DonationLauncher.isEnabled()) {
-            DonationLauncher.open(baseFragment, customBadge);
-        } else if (!(baseFragment instanceof OtherPreferencesActivity)) {
-            baseFragment.presentFragment(new OtherPreferencesActivity());
-        }
+        MessagesController.getInstance(currentAccount).openByUserName("NullGramOwner", baseFragment, 1);
     }
 
     private void addHowToGet(BaseFragment baseFragment, boolean customBadge) {
@@ -124,7 +119,7 @@ public class SupporterBottomSheet extends SupporterSheet {
         addView(new SupporterFeatureCell(context, R.drawable.menu_feature_reactions, getString(customBadge ? R.string.SupporterCustomBadgeChoose : R.string.ReceiveBadge), getString(customBadge ? R.string.SupporterCustomBadgeChooseInstantInfo : R.string.ReceiveBadgeInstantInfo), resourcesProvider));
         SpannableStringBuilder issuesDescription = AndroidUtilities.replaceSingleTag(getString(R.string.DonationIssuesInfo), Theme.key_chat_messageLinkIn, 0, () -> {
             dismiss();
-            MessagesController.getInstance(currentAccount).openByUserName("exteraOwner", baseFragment, 1);
+            MessagesController.getInstance(currentAccount).openByUserName("NullGramOwner", baseFragment, 1);
         });
         addView(new SupporterFeatureCell(context, R.drawable.msg_psa, getString(R.string.DonationIssues), issuesDescription, resourcesProvider));
     }

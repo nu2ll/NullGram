@@ -93,7 +93,10 @@ data class ProfilesV2Response(
                         nowPlaying = null,
                         deleted = false,
                         canChangeBadge = entry.canChangeBadge == 1,
-                        number = entry.number
+                        number = entry.number,
+                        nameColor = entry.nameColor,
+                        profileColor = entry.profileColor,
+                        canChangeStyle = entry.canChangeStyle
                     )
                 )
             }
@@ -131,5 +134,11 @@ data class CompactProfileV2(
     @SerializedName("b")
     val badgeDocumentId: Long? = null,
     @SerializedName("x")
-    val badgeText: String? = null
+    val badgeText: String? = null,
+    @SerializedName("nameColor")
+    val nameColor: PeerColorDTO? = null,
+    @SerializedName("profileColor")
+    val profileColor: PeerColorDTO? = null,
+    @SerializedName("canChangeStyle")
+    val canChangeStyle: Boolean? = null
 )
