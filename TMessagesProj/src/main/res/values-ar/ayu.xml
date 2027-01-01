@@ -78,9 +78,6 @@
   <string name="ExportDatabaseButton">تصدير بياناتك الحالية</string>
   <string name="ImportDatabaseButton">أستيراد بيانات محفوظة</string>
   <string name="QoLTogglesHeader">ميزات مفيدة</string>
-  <string name="KeepAliveService">خدمة دفع ايوجرام</string>
-  <string name="KeepAliveServiceNote">نوصي بالانتقال إلى إصدار FCM ‏(Firebase Cloud Messaging).
-*نظام إشعارات من Google يرسل التنبيهات للتطبيق حتى وهو مغلق.</string>
   <string name="DisableAds">الغاء الاعلانات</string>
   <string name="DisableStories">تعطيل القصص</string>
   <string name="DisableOpenLinkWarning">تعطيل التحذير عند فتح الروابط</string>

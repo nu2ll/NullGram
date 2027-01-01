@@ -78,8 +78,6 @@
   <string name="ExportDatabaseButton">データベースをエクスポート</string>
   <string name="ImportDatabaseButton">データベースをインポート</string>
   <string name="QoLTogglesHeader">便利な機能</string>
-  <string name="KeepAliveService">ヌルグラム通知サービス</string>
-  <string name="KeepAliveServiceNote">We recommend migrating to **FCM** version.</string>
   <string name="DisableAds">広告を無効化</string>
   <string name="DisableStories">ストーリー機能を無効化</string>
   <string name="DisableOpenLinkWarning">リンクを開く際の警告を無効化</string>

@@ -77,8 +77,6 @@
   <string name="ExportDatabaseButton">Eksporto de datumbazo</string>
   <string name="ImportDatabaseButton">Importo de datumbazo</string>
   <string name="QoLTogglesHeader">Utilaj funkciaroj</string>
-  <string name="KeepAliveService">Puŝ-servo de Ayugram</string>
-  <string name="KeepAliveServiceNote">Ni rekomendas migri al **FCM** versio.</string>
   <string name="DisableAds">Malŝalti reklamon</string>
   <string name="DisableStories">Malŝalti rakontojn</string>
   <string name="DisableOpenLinkWarning">Disable Open Link Warning</string>

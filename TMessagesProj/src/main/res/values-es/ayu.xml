@@ -78,8 +78,6 @@ Evita usarla en redes poco confiables.</string>
   <string name="ExportDatabaseButton">Exportar base de datos</string>
   <string name="ImportDatabaseButton">Importar base de datos</string>
   <string name="QoLTogglesHeader">Funciones útiles</string>
-  <string name="KeepAliveService">Servicio de NullGram Push</string>
-  <string name="KeepAliveServiceNote">Recomendamos migrar a la versión **FCM**.</string>
   <string name="DisableAds">Desactivar anuncios</string>
   <string name="DisableStories">Deshabilitar historias</string>
   <string name="DisableOpenLinkWarning">Desactivar la advertencia de enlace abierto</string>

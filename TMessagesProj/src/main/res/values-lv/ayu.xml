@@ -78,8 +78,6 @@ Avoid using on unreliable networks.</string>
   <string name="ExportDatabaseButton">Izgūt datubāzi</string>
   <string name="ImportDatabaseButton">Ievietot datubāzi</string>
   <string name="QoLTogglesHeader">Useful features</string>
-  <string name="KeepAliveService">NullGram Push Service</string>
-  <string name="KeepAliveServiceNote">We recommend migrating to **FCM** version.</string>
   <string name="DisableAds">Disable Ads</string>
   <string name="DisableStories">Disable Stories</string>
   <string name="DisableOpenLinkWarning">Disable Open Link Warning</string>

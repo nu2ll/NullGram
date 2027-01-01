@@ -78,8 +78,6 @@
   <string name="ExportDatabaseButton">导出数据库</string>
   <string name="ImportDatabaseButton">导入数据库</string>
   <string name="QoLTogglesHeader">实用功能</string>
-  <string name="KeepAliveService">纳尔格拉姆 推送服务</string>
-  <string name="KeepAliveServiceNote">我们建议您迁移到 **FCM** 版本。</string>
   <string name="DisableAds">禁用广告</string>
   <string name="DisableStories">禁用动态</string>
   <string name="DisableOpenLinkWarning">关闭链接跳转确认</string>

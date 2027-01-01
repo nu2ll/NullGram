@@ -78,8 +78,6 @@ Evita di usarla su reti inaffidabili.</string>
   <string name="ExportDatabaseButton">Esporta database</string>
   <string name="ImportDatabaseButton">Importa database</string>
   <string name="QoLTogglesHeader">Funzionalità utili</string>
-  <string name="KeepAliveService">Servizio Push NullGram</string>
-  <string name="KeepAliveServiceNote">Ti consigliamo di passare alla versione **FCM**.</string>
   <string name="DisableAds">Disattiva Annunci</string>
   <string name="DisableStories">Disattiva Storie</string>
   <string name="DisableOpenLinkWarning">Disabilita avviso apertura link</string>

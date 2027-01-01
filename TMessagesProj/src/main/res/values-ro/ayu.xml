@@ -77,8 +77,6 @@
   <string name="ExportDatabaseButton">Exportați baza de date</string>
   <string name="ImportDatabaseButton">Importați baza de date</string>
   <string name="QoLTogglesHeader">Caracteristici utile</string>
-  <string name="KeepAliveService">Serviciul NullGram Push</string>
-  <string name="KeepAliveServiceNote">Vă recomandăm să migrați la versiunea **FCM**.</string>
   <string name="DisableAds">Dezactivați reclamele</string>
   <string name="DisableStories">Dezactivați povestirile</string>
   <string name="DisableOpenLinkWarning">Dezactivați avertizarea pentru link-uri</string>

@@ -78,8 +78,6 @@
   <string name="ExportDatabaseButton">Экспорт базы данных</string>
   <string name="ImportDatabaseButton">Импорт базы данных</string>
   <string name="QoLTogglesHeader">Полезные функции</string>
-  <string name="KeepAliveService">Работать в фоне</string>
-  <string name="KeepAliveServiceNote">Мы рекомендуем перейти на **FCM** версию.</string>
   <string name="DisableAds">Отключить рекламу</string>
   <string name="DisableStories">Скрыть сторис</string>
   <string name="DisableOpenLinkWarning">Отключить предупреждение при открытии ссылок</string>

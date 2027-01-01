@@ -67,7 +67,6 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
-import com.radolyn.ayugram.AyuConfig;
 
 import com.radolyn.ayugram.AyuInfra;
 import org.json.JSONObject;
@@ -554,25 +553,11 @@ public class ApplicationLoader extends Application implements Provider {
 
         if (enabled) {
             try {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && AyuConfig.getKeepAliveService()) {
-                    applicationContext.startForegroundService(new Intent(applicationContext, NotificationsService.class));
-                } else {
-                    applicationContext.startService(new Intent(applicationContext, NotificationsService.class));
-                }
+                applicationContext.startService(new Intent(applicationContext, NotificationsService.class));
             } catch (Throwable ex) {
             }
         } else {
             applicationContext.stopService(new Intent(applicationContext, NotificationsService.class));
-
-            if (AyuConfig.getKeepAliveService()) {
-                try {
-                    PendingIntent pintent = PendingIntent.getService(applicationContext, 0, new Intent(applicationContext, NotificationsService.class), PendingIntent.FLAG_MUTABLE);
-                    AlarmManager alarm = (AlarmManager) applicationContext.getSystemService(Context.ALARM_SERVICE);
-                    alarm.cancel(pintent);
-                } catch (Throwable e) {
-
-                }
-            }
         }
     }
 

@@ -78,8 +78,6 @@
   <string name="ExportDatabaseButton">Експорт бази даних</string>
   <string name="ImportDatabaseButton">Імпорт бази даних</string>
   <string name="QoLTogglesHeader">Корисні функції</string>
-  <string name="KeepAliveService">Push-сервіс НуллГрам</string>
-  <string name="KeepAliveServiceNote">Ми рекомендуємо перейти на **FCM** версію.</string>
   <string name="DisableAds">Вимкнути рекламу</string>
   <string name="DisableStories">Вимкнути історії</string>
   <string name="DisableOpenLinkWarning">Не попереджати при відкритті посилання</string>

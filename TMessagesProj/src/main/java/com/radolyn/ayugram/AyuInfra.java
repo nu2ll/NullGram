@@ -61,12 +61,7 @@ public class AyuInfra {
             builder.append(" Lite");
         }
 
-        builder.append(' ').append(BuildVars.AYU_VERSION);
-
-
-        if (isModified()) {
-            builder.append(" mod \uD83D\uDC80");
-        }
+        builder.append(' ').append(BuildVars.BUILD_VERSION_STRING);
 
         return builder.toString();
     }

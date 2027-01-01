@@ -77,8 +77,6 @@
   <string name="ExportDatabaseButton">Eksportuj bazę danych</string>
   <string name="ImportDatabaseButton">Importuj bazę danych</string>
   <string name="QoLTogglesHeader">Przydatne funkcje</string>
-  <string name="KeepAliveService">Usługa powiadomień NullGram</string>
-  <string name="KeepAliveServiceNote">Zalecamy migrację do wersji **FCM**.</string>
   <string name="DisableAds">Wyłącz reklamy</string>
   <string name="DisableStories">Wyłącz relacje</string>
   <string name="DisableOpenLinkWarning">Wyłącz ostrzeżenie przed otwarciem linku</string>

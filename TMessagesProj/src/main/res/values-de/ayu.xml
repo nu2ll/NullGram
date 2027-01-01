@@ -78,8 +78,6 @@ Vermeide den Einsatz in instabilen Netzwerken.</string>
   <string name="ExportDatabaseButton">Datenbank exportieren</string>
   <string name="ImportDatabaseButton">Datenbank importieren</string>
   <string name="QoLTogglesHeader">Nützliche Funktionen</string>
-  <string name="KeepAliveService">Im Hintergrund laufen lassen</string>
-  <string name="KeepAliveServiceNote">We recommend migrating to **FCM** version.</string>
   <string name="DisableAds">Werbung Deaktivieren</string>
   <string name="DisableStories">Story deaktivieren</string>
   <string name="DisableOpenLinkWarning">Link-Warnungen beim Öffnen deaktivieren</string>

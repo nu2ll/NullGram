@@ -77,8 +77,6 @@
   <string name="ExportDatabaseButton">خروجی گرفتن دیتابیس</string>
   <string name="ImportDatabaseButton">وارد کردن دیتابیس</string>
   <string name="QoLTogglesHeader">قابلیت های بدرد بخور</string>
-  <string name="KeepAliveService">سرویس اطلاع‌رسان نالگرام</string>
-  <string name="KeepAliveServiceNote">توصیه می‌کنیم به نسخه **FCM** مهاجرت کنید.</string>
   <string name="DisableAds">تبلیغات را غیر فعال کنید</string>
   <string name="DisableStories">استوری ها را غیر فعال کنید</string>
   <string name="DisableOpenLinkWarning">غیرفعال سازی هشدار باز کردن لینک</string>

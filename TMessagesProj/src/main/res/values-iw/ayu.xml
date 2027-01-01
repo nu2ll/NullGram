@@ -77,8 +77,6 @@
   <string name="ExportDatabaseButton">יצוא מסד נתונים</string>
   <string name="ImportDatabaseButton">ייבוא מסד נתונים</string>
   <string name="QoLTogglesHeader">תכונות שימושיות</string>
-  <string name="KeepAliveService">שירות דחיפה של נאלגרם</string>
-  <string name="KeepAliveServiceNote">אנו ממליצים לעבור לגרסת **FCM**.</string>
   <string name="DisableAds">כבה פרסומות</string>
   <string name="DisableStories">השבת סיפורים</string>
   <string name="DisableOpenLinkWarning">Disable Open Link Warning</string>

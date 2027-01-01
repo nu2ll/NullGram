@@ -86,7 +86,6 @@ var displayGhostStatus by BooleanPref(false)
 var deletedIcon by IntegerPref(1) { it in 0..3 }
 var deletedIconColor by IntegerPref(0) { it in 0..7 }
 
-var keepAliveService by BooleanPref(true)
 var disableAds by BooleanPref(true)
 var localPremium by BooleanPref(false)
 

@@ -15,7 +15,6 @@ package com.radolyn.ayugram.preferences
 import android.content.Context
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
-import android.text.Layout
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.TextUtils
@@ -26,7 +25,6 @@ import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.recyclerview.widget.RecyclerView
 import com.exteragram.messenger.pillstack.ui.PillStackPreferencesActivity
 import com.exteragram.messenger.preferences.chats.ChatsPreferencesActivity
 import com.exteragram.messenger.preferences.BasePreferencesActivity
@@ -36,7 +34,6 @@ import com.radolyn.ayugram.deletedIcon
 import com.radolyn.ayugram.deletedIconColor
 import com.radolyn.ayugram.disableAds
 import com.radolyn.ayugram.displayGhostStatus
-import com.radolyn.ayugram.keepAliveService
 import com.radolyn.ayugram.localPremium
 import com.radolyn.ayugram.preferences.components.DeletedMessagePreviewCell
 import com.radolyn.ayugram.sawLocalPremiumAlert
@@ -44,7 +41,6 @@ import com.radolyn.ayugram.semiTransparentDeletedMessages
 import com.radolyn.ayugram.ui.AlertUtils
 import com.radolyn.ayugram.utils.AyuMessageUtils
 import org.telegram.messenger.AndroidUtilities
-import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.LocaleController
 import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.NotificationCenter
@@ -53,14 +49,12 @@ import org.telegram.messenger.UserConfig
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.Theme
 import org.telegram.ui.Cells.TextCell
-import org.telegram.ui.Cells.TextCheckCell
 import org.telegram.ui.Components.ColoredImageSpan
 import org.telegram.ui.Components.LayoutHelper
 import org.telegram.ui.Components.UItem
 import org.telegram.ui.Components.UniversalAdapter
 import org.telegram.ui.LaunchActivity
 import org.telegram.ui.PeerColorActivity
-import org.telegram.ui.Stories.recorder.HintView2
 import java.util.ArrayList
 
 class CustomizationPreferencesActivity : BasePreferencesActivity() {
@@ -82,7 +76,6 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
         APP_NAVIGATION_SETTINGS,
         PILL_STACK,
         GESTURES,
-        KEEP_ALIVE,
         LOCAL_PREMIUM,
         DISPLAY_GHOST_STATUS,
         DISABLE_ADS;
@@ -95,7 +88,6 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
     private var deletedMessagesCell: DeletedMessagesCell? = null
     private var colorPicker: PeerColorActivity.PeerColorGrid? = null
 
-    private var keepAliveServiceHint: HintView2? = null
 
     override fun initializeOptionStrings() {
         deletedMarks = arrayOf(
@@ -104,55 +96,6 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
             getString(R.string.DeletedMarkCross),
             getString(R.string.DeletedMarkEyeCrossed)
         )
-    }
-
-    override fun createView(context: Context): View {
-        val contentView = super.createView(context)
-        val frameLayout = contentView as FrameLayout
-
-        val hint = HintView2(getContext(), HintView2.DIRECTION_TOP)
-            .setMultilineText(true)
-            .setTextAlign(Layout.Alignment.ALIGN_NORMAL)
-            .setDuration(3500)
-            .setHideByTouch(true)
-            .useScale(true)
-            .setCloseButton(false)
-            .setRounding(8f)
-        keepAliveServiceHint = hint
-
-        var text: CharSequence = ""
-        if (true) {
-            text = getString(R.string.KeepAliveServiceNote).replace("*", "")
-        }
-        hint.setText(text)
-        hint.setMaxWidthPx(HintView2.measureCorrectly(hint.text, hint.textPaint).toInt())
-        frameLayout.addView(hint, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 120f, Gravity.TOP or Gravity.FILL_HORIZONTAL, 16f, 0f, 0f, 0f))
-
-        listView.addOnScrollListener(object : RecyclerView.OnScrollListener() {
-            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                val hintView = keepAliveServiceHint
-                if (hintView != null && hintView.isShown) {
-                    hintView.translationY = maxOf(0f, hintView.translationY - dy)
-                    hideKeepAliveServiceHint()
-                }
-            }
-        })
-
-        return contentView
-    }
-
-    private fun hideKeepAliveServiceHint() {
-        keepAliveServiceHint?.let { if (it.shown()) it.hide() }
-    }
-
-    override fun onPause() {
-        super.onPause()
-        hideKeepAliveServiceHint()
-    }
-
-    override fun onFragmentDestroy() {
-        super.onFragmentDestroy()
-        hideKeepAliveServiceHint()
     }
 
     override fun fillItems(items: ArrayList<UItem>, adapter: UniversalAdapter) {
@@ -205,7 +148,6 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
         items.add(UItem.asShadow(getString(R.string.CustomizationOtherSectionsInfo)))
 
         items.add(UItem.asHeader(getString(R.string.QoLTogglesHeader)))
-        items.add(uCheck(ItemId.KEEP_ALIVE, getString(R.string.KeepAliveService), keepAliveService, linkAlias = "keepAliveService"))
         items.add(uCheck(ItemId.LOCAL_PREMIUM, getString(R.string.LocalPremium), localPremium, linkAlias = "localPremium"))
         items.add(uCheck(ItemId.DISABLE_ADS, getString(R.string.DisableAds), disableAds, linkAlias = "disableAds"))
         items.add(uCheck(ItemId.DISPLAY_GHOST_STATUS, getString(R.string.DisplayGhostStatus), displayGhostStatus, linkAlias = "displayGhostStatus"))
@@ -261,28 +203,6 @@ class CustomizationPreferencesActivity : BasePreferencesActivity() {
                 val fragment = ChatsPreferencesActivity()
                 presentFragment(fragment)
                 AndroidUtilities.runOnUIThread { fragment.scrollToItem(ChatsPreferencesActivity.ChatsItem.DOUBLE_TAP_ACTION.id) }
-            }
-            ItemId.KEEP_ALIVE -> {
-                toggleBooleanSettingAndRefresh(item) { keepAliveService = it }
-                // let the running service promote or demote itself right away
-                ApplicationLoader.startPushService()
-                if (keepAliveServiceHint?.shown() == false) {
-                    val checkBox = (view as TextCheckCell).checkBox
-                    val loc = IntArray(2)
-                    checkBox.getLocationInWindow(loc)
-                    val checkBoxCenterX = loc[0] + checkBox.width / 2f
-                    if (AndroidUtilities.isTablet()) {
-                        val pv = parentLayout.view
-                        loc[1] -= (pv.y + pv.paddingTop).toInt()
-                    }
-                    keepAliveServiceHint?.apply {
-                        val hintLoc = IntArray(2)
-                        getLocationInWindow(hintLoc)
-                        translationY = (loc[1] + checkBox.height - fragmentView.top + AndroidUtilities.dp(4f)).toFloat()
-                        setJointPx(0f, checkBoxCenterX - hintLoc[0])
-                        show()
-                    }
-                }
             }
             ItemId.LOCAL_PREMIUM -> toggleLocalPremium(item, view, x, y)
             ItemId.DISPLAY_GHOST_STATUS -> {

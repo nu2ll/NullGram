@@ -78,8 +78,6 @@ Vältä käyttöä epäluotettavissa verkoissa.</string>
   <string name="ExportDatabaseButton">Vie tietokanta</string>
   <string name="ImportDatabaseButton">Tuo tietokanta</string>
   <string name="QoLTogglesHeader">Hyödylliset toiminnot</string>
-  <string name="KeepAliveService">NullGram ilmoituspavelu</string>
-  <string name="KeepAliveServiceNote">Suosittelemme siirtymistä **FCM**-versioon.</string>
   <string name="DisableAds">Poista mainokset käytöstä</string>
   <string name="DisableStories">Poista tarinat käytöstä</string>
   <string name="DisableOpenLinkWarning">Disable Open Link Warning</string>

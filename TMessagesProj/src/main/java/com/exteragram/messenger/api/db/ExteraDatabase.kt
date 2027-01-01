@@ -24,7 +24,7 @@ import com.exteragram.messenger.api.dto.AddedRegDateDTO
 import com.exteragram.messenger.api.dto.ProfileDTO
 import org.telegram.messenger.ApplicationLoader
 
-@Database(entities = [ProfileDTO::class, AddedRegDateDTO::class], version = 7)
+@Database(entities = [ProfileDTO::class, AddedRegDateDTO::class], version = 8)
 @TypeConverters(Converters::class)
 abstract class ExteraDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
@@ -49,7 +49,7 @@ abstract class ExteraDatabase : RoomDatabase() {
                     "extera-database"
                 ).fallbackToDestructiveMigration(true)
                     .addCallback(Callback())
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_5_6, MIGRATION_6_7)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8)
                     .build()
                 INSTANCE = instance
                 instance

@@ -77,8 +77,6 @@
   <string name="ExportDatabaseButton">Εξαγωγή Βάσης Δεδομένων</string>
   <string name="ImportDatabaseButton">Εισαγωγή Βάσης Δεδομένων</string>
   <string name="QoLTogglesHeader">Χρήσιμες λειτουργίες</string>
-  <string name="KeepAliveService">Υπηρεσία Ειδοποιήσεων ΝαλΓκραμ</string>
-  <string name="KeepAliveServiceNote">Σας συνιστούμε να μεταναστεύσετε στην έκδοση **FCM** .</string>
   <string name="DisableAds">Απενεργοποίηση διαφημίσεων</string>
   <string name="DisableStories">Απενεργοποίηση Ιστοριών</string>
   <string name="DisableOpenLinkWarning">Απενεργοποίηση Προειδοποίησης Ανοίγματος Συνδέσμου</string>

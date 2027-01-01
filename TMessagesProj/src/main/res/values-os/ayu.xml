@@ -78,8 +78,6 @@ Avoid using on unreliable networks.</string>
   <string name="ExportDatabaseButton">Export Database</string>
   <string name="ImportDatabaseButton">Import Database</string>
   <string name="QoLTogglesHeader">Пайдаджын функцитӕ</string>
-  <string name="KeepAliveService">Хъусинӕгтӕм фоны кӕс</string>
-  <string name="KeepAliveServiceNote">We recommend migrating to **FCM** version.</string>
   <string name="DisableAds">Ахуыссын кӕн ӕппӕлдытӕ</string>
   <string name="DisableStories">Ахуыссын кӕн историтӕ</string>
   <string name="DisableOpenLinkWarning">Disable Open Link Warning</string>

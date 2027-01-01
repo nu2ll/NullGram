@@ -78,8 +78,6 @@ Khi bật tính năng này, bạn sẽ không hiển thị là đang trực tuy�
   <string name="ExportDatabaseButton">Xuất cơ sở dữ liệu</string>
   <string name="ImportDatabaseButton">Nhập cơ sở dữ liệu</string>
   <string name="QoLTogglesHeader">Các tính năng hữu ích</string>
-  <string name="KeepAliveService">Dịch vụ đẩy NullGram</string>
-  <string name="KeepAliveServiceNote">Chúng tôi khuyến nghị chuyển sang phiên bản **FCM**.</string>
   <string name="DisableAds">Tắt quảng cáo</string>
   <string name="DisableStories">Tắt Stories</string>
   <string name="DisableOpenLinkWarning">Tắt cảnh báo khi mở liên kết</string>

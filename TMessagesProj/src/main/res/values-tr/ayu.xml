@@ -78,8 +78,6 @@ Güvenilir olmayan ağlarda kullanmaktan kaçının.</string>
   <string name="ExportDatabaseButton">Veritabanını Dışa Aktar</string>
   <string name="ImportDatabaseButton">Veritabanını İçe Aktar</string>
   <string name="QoLTogglesHeader">Kullanışlı özellikler</string>
-  <string name="KeepAliveService">NullGram Push Servisi</string>
-  <string name="KeepAliveServiceNote">FCM sürümüne geçmenizi öneririz.</string>
   <string name="DisableAds">Reklamları Devre Dışı Bırak</string>
   <string name="DisableStories">Hikayeleri Devre Dışı Bırak</string>
   <string name="DisableOpenLinkWarning">Bağlantı Açma Uyarısını Kapat</string>
