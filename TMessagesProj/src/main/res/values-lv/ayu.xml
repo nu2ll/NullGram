@@ -272,7 +272,7 @@ Avoid using on unreliable networks.</string>
   <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">extera</string>
+  <string name="IconExtera">Null</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
@@ -362,7 +362,7 @@ Avoid using on unreliable networks.</string>
   <string name="SuggestGhostModeStoryActionTextNo">Nē</string>
   <string name="FirstLaunchAlert">NullGram is **free** software and should only be obtained from our **official sources**. You assume **full responsibility** for using this application with your account.</string>
   <string name="LocalPremiumAlert">With local Telegram Premium, you won\'t get increased limits or be able to send animated emojis. Other users won\'t see your premium emoji and quote color.</string>
-  <string name="ExteraChatsAlert">Don\'t ask questions related to **NullGram** in **exteraGram** chats. If you need help, ask in the official **NullGram** chat.</string>
+  <string name="ExteraChatsAlert">Don\'t ask questions related to **NullGram** in **NullGram** chats. If you need help, ask in the official **NullGram** chat.</string>
   <string name="HideNextViewsDescriptionAyu">Hide my views forever, until Ghost Mode is disabled.</string>
   <string name="EnableGhostModeStories">Iespējot spoku režīmu 👻</string>
   <string name="GhostModeIsActive">Ghost Mode is Active</string>
@@ -430,11 +430,11 @@ You may use it for a rate-limited translator and some **local** Telegram Premium
   <string name="DonateInfoV0">Buy us a coffee or keep our update server running. If you need a badge, look above — we don\'t give it at the moment.</string>
   <string name="DonateInfoV1">Buy us a coffee or keep our update server running.</string>
   <string name="DonateInfoV2">Buy us a coffee or keep our update server running. Write to **%1$s** after **donation**.</string>
-  <string name="DeveloperPopup">**{item}** is a member of the **exteraGram** development team.</string>
-  <string name="SupporterPopup">**{item}** supported the development of **exteraGram** or **NullGram** and received an unique badge.</string>
-  <string name="OfficialResourcePopup">**{item}** is the official resource of **exteraGram** or **NullGram**.</string>
+  <string name="DeveloperPopup">**{item}** is a member of the **NullGram** development team.</string>
+  <string name="SupporterPopup">**{item}** supported the development of **NullGram** or **NullGram** and received an unique badge.</string>
+  <string name="OfficialResourcePopup">**{item}** is the official resource of **NullGram** or **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Official app</string>
-  <string name="SettingsDescription">Just an exteraGram based client with ToS-breaking features in mind.</string>
+  <string name="SettingsDescription">Just an NullGram based client with ToS-breaking features in mind.</string>
   <string name="SecretMessageTecno">Tecno phones are the best.</string>
   <string name="SecretMessageXiaomiSuccess">You\'re using a good phone.</string>
   <string name="SecretMessageXiaomiWarning">Buy Pixel, don\'t mess with Xiaomi.</string>

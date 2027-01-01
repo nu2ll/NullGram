@@ -272,7 +272,7 @@ Khi bật tính năng này, bạn sẽ không hiển thị là đang trực tuy�
   <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">extera</string>
+  <string name="IconExtera">Null</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
@@ -363,7 +363,7 @@ Khi bật tính năng này, bạn sẽ không hiển thị là đang trực tuy�
   <string name="FirstLaunchAlert">NullGram là phần mềm **miễn phí** và chỉ nên được tải xuống từ **nguồn chính thức** của chúng tôi. Bạn chịu **toàn bộ trách nhiệm** khi sử dụng ứng dụng này với tài khoản của mình.</string>
   <string name="LocalPremiumAlert">Với Telegram Premium cục bộ, bạn sẽ không có giới hạn được tăng và không thể gửi emoji động.
 Những người dùng khác sẽ không thấy emoji Premium và màu trích dẫn của bạn.</string>
-  <string name="ExteraChatsAlert">Đừng đặt câu hỏi liên quan đến **NullGram** trong các nhóm **exteraGram**. Nếu bạn cần hỗ trợ, hãy hỏi trong nhóm **NullGram** chính thức.</string>
+  <string name="ExteraChatsAlert">Đừng đặt câu hỏi liên quan đến **NullGram** trong các nhóm **NullGram**. Nếu bạn cần hỗ trợ, hãy hỏi trong nhóm **NullGram** chính thức.</string>
   <string name="HideNextViewsDescriptionAyu">Ẩn chế độ xem của tôi mãi mãi cho đến khi Chế độ ma bị tắt.</string>
   <string name="EnableGhostModeStories">Bật chế độ ma</string>
   <string name="GhostModeIsActive">Chế độ ma đang hoạt động</string>
@@ -431,11 +431,11 @@ Bạn có thể dùng nó cho trình dịch có giới hạn tần suất và m�
   <string name="DonateInfoV0">Mua cho chúng tôi một ly cà phê hoặc giúp duy trì máy chủ cập nhật. Nếu bạn cần huy hiệu, hãy xem phía trên — hiện tại chúng tôi không cấp huy hiệu.</string>
   <string name="DonateInfoV1">Mua cho chúng tôi một ly cà phê hoặc giúp duy trì máy chủ cập nhật hoạt động.</string>
   <string name="DonateInfoV2">Mua cho chúng tôi một ly cà phê hoặc giúp duy trì máy chủ cập nhật. Liên hệ tại **%1$s** sau **ủng hộ**.</string>
-  <string name="DeveloperPopup">**{item}** là thành viên của **exteraGram** đội ngũ phát triển.</string>
-  <string name="SupporterPopup">**{item}** đã hỗ trợ cho sự phát triển của **exteraGram** hoặc **NullGram** và nhận được một huy hiệu độc nhất.</string>
-  <string name="OfficialResourcePopup">**{item}** là nguồn chính thức của **exteraGram** hoặc **NullGram**.</string>
+  <string name="DeveloperPopup">**{item}** là thành viên của **NullGram** đội ngũ phát triển.</string>
+  <string name="SupporterPopup">**{item}** đã hỗ trợ cho sự phát triển của **NullGram** hoặc **NullGram** và nhận được một huy hiệu độc nhất.</string>
+  <string name="OfficialResourcePopup">**{item}** là nguồn chính thức của **NullGram** hoặc **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Ứng dụng chính thức</string>
-  <string name="SettingsDescription">Chỉ là một ứng dụng khách dựa trên exteraGram, được phát triển với mục tiêu hướng đến các tính năng vi phạm ToS.</string>
+  <string name="SettingsDescription">Chỉ là một ứng dụng khách dựa trên NullGram, được phát triển với mục tiêu hướng đến các tính năng vi phạm ToS.</string>
   <string name="SecretMessageTecno">Điện thoại Tecno là tốt nhất.</string>
   <string name="SecretMessageXiaomiSuccess">Bạn đang sử dụng một chiếc điện thoại tốt.</string>
   <string name="SecretMessageXiaomiWarning">Hãy mua Pixel, đừng gây rối với Xiaomi.</string>

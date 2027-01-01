@@ -5,7 +5,7 @@
     <application>
 
         <activity-alias
-            android:name="com.nullgram.messenger.DefaultIcon"
+            android:name="com.exteragram.messenger.DefaultIcon"
             android:enabled="true"
             android:exported="true"
             android:targetActivity="org.telegram.ui.LaunchActivity">
@@ -23,7 +23,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.ClassicIcon"
+            android:name="com.exteragram.messenger.ClassicIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_extera"
@@ -43,7 +43,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.WinterIcon"
+            android:name="com.exteragram.messenger.WinterIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_winter"
@@ -63,7 +63,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.MonetIcon"
+            android:name="com.exteragram.messenger.MonetIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_monet"
@@ -83,7 +83,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.OrbitIcon"
+            android:name="com.exteragram.messenger.OrbitIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_orbit"
@@ -103,7 +103,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.EditorIcon"
+            android:name="com.exteragram.messenger.EditorIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_editor"
@@ -123,7 +123,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.MoleIcon"
+            android:name="com.exteragram.messenger.MoleIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_mole"
@@ -143,7 +143,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.EchpochmakIcon"
+            android:name="com.exteragram.messenger.EchpochmakIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_echpochmak"
@@ -163,7 +163,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.AvatarIcon"
+            android:name="com.exteragram.messenger.AvatarIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_avatar"
@@ -183,7 +183,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.CandyIcon"
+            android:name="com.exteragram.messenger.CandyIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_candy"
@@ -203,7 +203,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.GuitarIcon"
+            android:name="com.exteragram.messenger.GuitarIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_guitar"
@@ -223,7 +223,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.SusIcon"
+            android:name="com.exteragram.messenger.SusIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_sus"
@@ -243,7 +243,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.FrogIcon"
+            android:name="com.exteragram.messenger.FrogIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_frog"
@@ -263,7 +263,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.HamsterIcon"
+            android:name="com.exteragram.messenger.HamsterIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_hamster"
@@ -283,7 +283,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.SpongeIcon"
+            android:name="com.exteragram.messenger.SpongeIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_sponge"
@@ -303,7 +303,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.InvincibleIcon"
+            android:name="com.exteragram.messenger.InvincibleIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_invincible"
@@ -323,7 +323,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.FlappyIcon"
+            android:name="com.exteragram.messenger.FlappyIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_flappy"
@@ -343,7 +343,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.NyanCatIcon"
+            android:name="com.exteragram.messenger.NyanCatIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_nyan_cat"
@@ -363,7 +363,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.IceAgeIcon"
+            android:name="com.exteragram.messenger.IceAgeIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_ice_age"
@@ -383,7 +383,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.FishIcon"
+            android:name="com.exteragram.messenger.FishIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_fish"
@@ -403,7 +403,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.PsychosisIcon"
+            android:name="com.exteragram.messenger.PsychosisIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_psychosis"
@@ -423,7 +423,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.XpIcon"
+            android:name="com.exteragram.messenger.XpIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_xp"
@@ -443,7 +443,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.NasaIcon"
+            android:name="com.exteragram.messenger.NasaIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_nasa"
@@ -463,7 +463,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.CyberpunkIcon"
+            android:name="com.exteragram.messenger.CyberpunkIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_cyberpunk"
@@ -483,7 +483,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.SpaceIcon"
+            android:name="com.exteragram.messenger.SpaceIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_space"
@@ -503,7 +503,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.JellyfishIcon"
+            android:name="com.exteragram.messenger.JellyfishIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_jellyfish"
@@ -523,7 +523,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.HumanIcon"
+            android:name="com.exteragram.messenger.HumanIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_human"
@@ -543,7 +543,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.SunsetIcon"
+            android:name="com.exteragram.messenger.SunsetIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_sunset"
@@ -563,7 +563,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.AmethystIcon"
+            android:name="com.exteragram.messenger.AmethystIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_amethyst"
@@ -583,7 +583,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.AuroraIcon"
+            android:name="com.exteragram.messenger.AuroraIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_aurora"
@@ -603,7 +603,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.OsuIcon"
+            android:name="com.exteragram.messenger.OsuIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_osu"
@@ -623,7 +623,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.GoogleIcon"
+            android:name="com.exteragram.messenger.GoogleIcon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_google"
@@ -643,7 +643,7 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.nullgram.messenger.Google26Icon"
+            android:name="com.exteragram.messenger.Google26Icon"
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/ic_launcher_google26"
