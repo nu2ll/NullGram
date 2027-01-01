@@ -272,7 +272,7 @@ Vältä käyttöä epäluotettavissa verkoissa.</string>
   <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">Null</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
@@ -362,7 +362,7 @@ Vältä käyttöä epäluotettavissa verkoissa.</string>
   <string name="SuggestGhostModeStoryActionTextNo">Ei</string>
   <string name="FirstLaunchAlert">NullGram on **ilmainen** ohjelmisto, joka tulee hankkia vain **virallisista lähteistä**. Otat **täyden vastuun** tämän sovelluksen käytöstä omalla tililläsi.</string>
   <string name="LocalPremiumAlert">Paikallisella Telegram Premiumilla et saa korotettuja rajoja tai voi lähettää animoituja emojeja. Muut käyttäjät eivät näe premium-emojeitasi tai lainausväriäsi.</string>
-  <string name="ExteraChatsAlert">Älä esitä **NullGram**-palveluun liittyviä kysymyksiä **NullGram**-keskusteluissa. Jos tarvitset apua, kysy virallisessa **NullGram**-keskustelussa.</string>
+  <string name="ExteraChatsAlert">Älä esitä **NullGram**-palveluun liittyviä kysymyksiä **exteraGram**-keskusteluissa. Jos tarvitset apua, kysy virallisessa **NullGram**-keskustelussa.</string>
   <string name="HideNextViewsDescriptionAyu">Piilota näkymiseni pysyvästi, kunnes Ghost Mode on poistettu käytöstä.</string>
   <string name="EnableGhostModeStories">Laita haamutila päälle</string>
   <string name="GhostModeIsActive">Haamutila on käytössä</string>
@@ -430,11 +430,11 @@ Voit käyttää sitä nopeusrajoitetulle kääntäjälle ja joihinkin **paikalli
   <string name="DonateInfoV0">Osta meille kahvi tai pidä päivityspalvelimemme toiminnassa. Jos tarvitset tunnuksen, katso yläpuolelta — emme anna sitä tällä hetkellä.</string>
   <string name="DonateInfoV1">Osta meille kahvi tai pidä päivityspalvelimemme toiminnassa.</string>
   <string name="DonateInfoV2">Osta meille kahvi tai pidä päivityspalvelimemme toiminnassa. Kirjoita **%1$s**:lle **lahjoituksen** jälkeen.</string>
-  <string name="DeveloperPopup">**{item}** on **NullGram**-kehitystiimin jäsen.</string>
-  <string name="SupporterPopup">**{item}** tuki **NullGram**- tai **NullGram**-sovelluksen kehittämistä ja sai ainutlaatuisen merkin.</string>
-  <string name="OfficialResourcePopup">**{item}** on **NullGram**- tai **NullGram**-palvelun virallinen resurssi.</string>
+  <string name="DeveloperPopup">**{item}** on **exteraGram**-kehitystiimin jäsen.</string>
+  <string name="SupporterPopup">**{item}** tuki **exteraGram**- tai **NullGram**-sovelluksen kehittämistä ja sai ainutlaatuisen merkin.</string>
+  <string name="OfficialResourcePopup">**{item}** on **exteraGram**- tai **NullGram**-palvelun virallinen resurssi.</string>
   <string name="SessionInfoOfficialApp">Virallinen sovellus</string>
-  <string name="SettingsDescription">Vain NullGram-pohjainen asiakasohjelma, jossa on ToS-sopimuksen vastaisia ominaisuuksia.</string>
+  <string name="SettingsDescription">Vain exteraGram-pohjainen asiakasohjelma, jossa on ToS-sopimuksen vastaisia ominaisuuksia.</string>
   <string name="SecretMessageTecno">Tecno-puhelimet ovat parhaita.</string>
   <string name="SecretMessageXiaomiSuccess">Käytät hyvää puhelinta.</string>
   <string name="SecretMessageXiaomiWarning">Osta Pixel, älä sekaannu Xiaomiin.</string>

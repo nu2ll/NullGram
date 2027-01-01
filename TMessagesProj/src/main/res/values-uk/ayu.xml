@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">Налаштування НуллГрам</string>
+  <string name="AyuPreferences">Налаштування NullGram</string>
   <string name="AyuPreferencesInfo">Режим привида, шпигунство та фільтри</string>
   <string name="DocsText">Документація</string>
   <string name="CategoryGeneral">Загальне</string>
@@ -78,7 +78,7 @@
   <string name="ExportDatabaseButton">Експорт бази даних</string>
   <string name="ImportDatabaseButton">Імпорт бази даних</string>
   <string name="QoLTogglesHeader">Корисні функції</string>
-  <string name="KeepAliveService">Push-сервіс НуллГрам</string>
+  <string name="KeepAliveService">Push-сервіс NullGram</string>
   <string name="KeepAliveServiceNote">Ми рекомендуємо перейти на **FCM** версію.</string>
   <string name="DisableAds">Вимкнути рекламу</string>
   <string name="DisableStories">Вимкнути історії</string>
@@ -155,7 +155,7 @@
   <string name="SettingsBiggerWindow">Збільшене вікно</string>
   <string name="SettingsIncreaseWebviewHeight">Збільшити висоту контенту</string>
   <string name="SettingsIncreaseWebviewWidth">Збільшити ширину контенту</string>
-  <string name="ExportDataTitle">Експортувати базу даних НуллГрам?</string>
+  <string name="ExportDataTitle">Експортувати базу даних NullGram?</string>
   <string name="ExportDataDescription">Виберіть версію сумісності, а потім виберіть, де зберегти експортовану базу даних.</string>
   <string name="ExportDataConfirm">Оберіть папку</string>
   <string name="ExportDataCancel">Ні, закрити вікно</string>
@@ -163,7 +163,7 @@
   <string name="ExportDataFailure">Не вдалося експортувати базу даних.</string>
   <string name="ExportDataCompatHeader">Версія сумісності</string>
   <string name="ImportDataNotFound">Немає бази даних для імпорту.</string>
-  <string name="ImportDataTitle">Імпортувати базу даних НуллГрам?</string>
+  <string name="ImportDataTitle">Імпортувати базу даних NullGram?</string>
   <string name="ImportDataDescription">Виберіть спосіб імпортування, а потім виберіть файл бази даних.</string>
   <string name="ImportDataConfirm">Обрати файл</string>
   <string name="ImportDataCancel">Ні, закрити вікно</string>
@@ -269,18 +269,18 @@
   <string name="FiltersClearPopupAltActionText">Очистити невідомі</string>
   <string name="AppIconHeader">Іконка додатку</string>
   <string name="IconDefault">За замовчуванням</string>
-  <string name="IconAlternative">НуллГрам Alt</string>
+  <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">Нулл</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">Увімкнути режим WAL</string>
   <string name="PushNotificationCount">Повідомлень отримано через FCM</string>
-  <string name="AyuAttachments">Тека вкладень НуллГрам</string>
-  <string name="AyuDatabase">База даних НуллГрам</string>
+  <string name="AyuAttachments">Тека вкладень NullGram</string>
+  <string name="AyuDatabase">База даних NullGram</string>
   <string name="TelegramCacheDatabase">База даних Telegram</string>
   <string name="ConfirmationsTitle">Підтвердження надсилання</string>
   <string name="StickerConfirmation">Наліпки</string>
@@ -360,9 +360,9 @@
   <string name="SuggestGhostModeStoryText">Увімкнути режим привида перед переглядом історії?</string>
   <string name="SuggestGhostModeStoryActionTextYes">Так</string>
   <string name="SuggestGhostModeStoryActionTextNo">Ні</string>
-  <string name="FirstLaunchAlert">НуллГрам - **безплатний** клієнт і повинен бути отриманий тільки з наших **офіційних джерел**. Ви приймаєте **повну відповідальність** за використання цього додатку зі своїм акаунтом.</string>
+  <string name="FirstLaunchAlert">NullGram - **безплатний** клієнт і повинен бути отриманий тільки з наших **офіційних джерел**. Ви приймаєте **повну відповідальність** за використання цього додатку зі своїм акаунтом.</string>
   <string name="LocalPremiumAlert">З локальним Telegram Premium ви не матимете збільшених лімітів і не зможете надсилати анімовані емодзі. Інші користувачі не бачитимуть ваш преміум емодзі та колір цитат.</string>
-  <string name="ExteraChatsAlert">Не ставте запитання, пов’язані з **НуллГрам** у **НуллГрам** чатах. Якщо вам потрібна допомога, запитайте в офіційному **НуллГрам** чаті.</string>
+  <string name="ExteraChatsAlert">Не ставте запитання, пов’язані з **NullGram** у **exteraGram** чатах. Якщо вам потрібна допомога, запитайте в офіційному **NullGram** чаті.</string>
   <string name="HideNextViewsDescriptionAyu">Приховувати мої перегляди назавжди, доки не буде вимкнено режим привида.</string>
   <string name="EnableGhostModeStories">Увімкнути режим привида</string>
   <string name="GhostModeIsActive">Режим привида ввімкнено</string>
@@ -422,7 +422,7 @@
   <string name="SearchByIDResults">Знайдено за ID</string>
   <string name="ContextCopyCallbackData">Копіювати callback-дані</string>
   <string name="RepeatMessage">Повторити повідомлення</string>
-  <string name="RegisterURLScheme">Асоціювати посилання з НуллГрам</string>
+  <string name="RegisterURLScheme">Асоціювати посилання з NullGram</string>
   <string name="SessionTerminated">Сесію **%1$s** було припинено. Ви все ще можете переглядати кешовані повідомлення.</string>
   <string name="InvalidConnectionLayerNote">Під час оновлення сталася помилка. Будь ласка, увійдіть ще раз.</string>
   <string name="LocalPremiumNotice">Ви використовуєте **локальний** Telegram Premium.
@@ -430,11 +430,11 @@
   <string name="DonateInfoV0">Пригостіть нас кавою або допоможіть продовжувати роботу нашого сервера для оновлень. Якщо вам потрібен значок, подивіться вище - ми поки що не видаємо їх.</string>
   <string name="DonateInfoV1">Пригостіть нас кавою або допоможіть продовжувати роботу нашого сервера для оновлень.</string>
   <string name="DonateInfoV2">Пригостіть нас кавою або допоможіть продовжувати роботу нашого сервера для оновлень. Напишіть до **%1$s** після **пожертвування**.</string>
-  <string name="DeveloperPopup">**{item}** є членом команди розробників **НуллГрам**.</string>
-  <string name="SupporterPopup">**{item}** підтримав розробку **НуллГрам** або **НуллГрам** і отримав ексклюзивний значок.</string>
-  <string name="OfficialResourcePopup">**{item}** є офіційним ресурсом **НуллГрам** або **НуллГрам**.</string>
+  <string name="DeveloperPopup">**{item}** є членом команди розробників **exteraGram**.</string>
+  <string name="SupporterPopup">**{item}** підтримав розробку **exteraGram** або **NullGram** і отримав ексклюзивний значок.</string>
+  <string name="OfficialResourcePopup">**{item}** є офіційним ресурсом **exteraGram** або **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Офіційний додаток</string>
-  <string name="SettingsDescription">Просто клієнт на основі НуллГрам з функціями, які порушують ToS.</string>
+  <string name="SettingsDescription">Просто клієнт на основі exteraGram з функціями, які порушують ToS.</string>
   <string name="SecretMessageTecno">Телефони Tecno найкращі.</string>
   <string name="SecretMessageXiaomiSuccess">Ви використовуєте гарний телефон.</string>
   <string name="SecretMessageXiaomiWarning">Купуйте Pixel, не возіться з Xiaomi.</string>
@@ -447,11 +447,11 @@
   <string name="LoginCompat">Режим сумісності</string>
   <string name="LoginCompatInfo">Може допомогти вам увійти, якщо у вас не виходить. Не вмикайте його, доки не знадобиться.</string>
   <string name="LoginCompatFailed">Режим сумісності не працює</string>
-  <string name="IntroAbout">Вітаю в НуллГрам Desktop.
+  <string name="IntroAbout">Вітаю в NullGram Desktop.
 Зробіть свій власний Telegram.</string>
   <string name="AboutText1">Клієнт Telegram з забороненим функціоналом був створений на основі {api_link}.</string>
-  <string name="UpdateAyuGram">Оновити НуллГрам</string>
+  <string name="UpdateAyuGram">Оновити NullGram</string>
   <string name="UtilityRestartRequired">Додаток закриється через 5 секунд.</string>
   <string name="GesturesInfo">Подвійний дотик та дії по свайпу повідомлень</string>
-  <string name="CustomizationOtherSectionsInfo">Більше функцій НуллГрам можна знайти у секціях зверху.</string>
+  <string name="CustomizationOtherSectionsInfo">Більше функцій NullGram можна знайти у секціях зверху.</string>
 </resources>

@@ -271,7 +271,7 @@
   <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">Null</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
@@ -361,7 +361,7 @@
   <string name="SuggestGhostModeStoryActionTextNo">Nie</string>
   <string name="FirstLaunchAlert">NullGram to oprogramowanie **darmowe** i powinno być pobierane wyłącznie z naszych **oficjalnych źródeł**. Korzystając z aplikacji na swoim koncie, bierzesz na siebie **pełną odpowiedzialność**.</string>
   <string name="LocalPremiumAlert">Korzystając z lokalnego Telegram Premium, nie otrzymasz zwiększonych limitów ani możliwości wysyłania animowanych emoji. Inni użytkownicy nie zobaczą Twoich emoji premium ani koloru cytatu.</string>
-  <string name="ExteraChatsAlert">Nie zadawaj pytań związanych z **NullGram** na czatach **NullGram**. Jeśli potrzebujesz pomocy, zapytaj na oficjalnym czacie **NullGram**.</string>
+  <string name="ExteraChatsAlert">Nie zadawaj pytań związanych z **NullGram** na czatach **exteraGram**. Jeśli potrzebujesz pomocy, zapytaj na oficjalnym czacie **NullGram**.</string>
   <string name="HideNextViewsDescriptionAyu">Ukrywaj moje wyświetlenia na stałe, dopóki tryb ducha nie zostanie wyłączony.</string>
   <string name="EnableGhostModeStories">Włącz tryb ducha</string>
   <string name="GhostModeIsActive">Tryb ducha jest aktywny</string>
@@ -429,11 +429,11 @@ Możesz korzystać z niego do tłumacza z limitem i kilku **lokalnych** funkcji 
   <string name="DonateInfoV0">Postaw nam kawę lub pomóż utrzymać serwer aktualizacji. Jeśli chcesz odznakę, spójrz wyżej — na razie jej nie przyznajemy.</string>
   <string name="DonateInfoV1">Postaw nam kawę lub pomóż utrzymać serwer aktualizacji.</string>
   <string name="DonateInfoV2">Postaw nam kawę lub pomóż utrzymać serwer aktualizacji. Napisz do **%1$s** po dokonaniu **wpłaty**.</string>
-  <string name="DeveloperPopup">**{item}** jest członkiem zespołu deweloperskiego **NullGram**.</string>
-  <string name="SupporterPopup">**{item}** wsparł rozwój **NullGram** lub **NullGram** i otrzymał unikalną odznakę.</string>
-  <string name="OfficialResourcePopup">**{item}** jest oficjalnym źródłem informacji o **NullGram** lub **NullGram**.</string>
+  <string name="DeveloperPopup">**{item}** jest członkiem zespołu deweloperskiego **exteraGram**.</string>
+  <string name="SupporterPopup">**{item}** wsparł rozwój **exteraGram** lub **NullGram** i otrzymał unikalną odznakę.</string>
+  <string name="OfficialResourcePopup">**{item}** jest oficjalnym źródłem informacji o **exteraGram** lub **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Oficjalna aplikacja</string>
-  <string name="SettingsDescription">Po prostu klient oparty na NullGram z funkcjami łamiącymi ToS.</string>
+  <string name="SettingsDescription">Po prostu klient oparty na exteraGram z funkcjami łamiącymi ToS.</string>
   <string name="SecretMessageTecno">Telefony Tecno są najlepsze.</string>
   <string name="SecretMessageXiaomiSuccess">Używasz dobrego telefonu.</string>
   <string name="SecretMessageXiaomiWarning">Kup Pixela, daj spokój z Xiaomi.</string>

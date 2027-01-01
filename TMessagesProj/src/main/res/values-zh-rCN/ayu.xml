@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">纳尔格拉姆 设置</string>
+  <string name="AyuPreferences">NullGram 设置</string>
   <string name="AyuPreferencesInfo">隐身模式，防撤回，过滤器</string>
   <string name="DocsText">文档</string>
   <string name="CategoryGeneral">通用</string>
@@ -78,7 +78,7 @@
   <string name="ExportDatabaseButton">导出数据库</string>
   <string name="ImportDatabaseButton">导入数据库</string>
   <string name="QoLTogglesHeader">实用功能</string>
-  <string name="KeepAliveService">纳尔格拉姆 推送服务</string>
+  <string name="KeepAliveService">NullGram 推送服务</string>
   <string name="KeepAliveServiceNote">我们建议您迁移到 **FCM** 版本。</string>
   <string name="DisableAds">禁用广告</string>
   <string name="DisableStories">禁用动态</string>
@@ -155,7 +155,7 @@
   <string name="SettingsBiggerWindow">放大窗口</string>
   <string name="SettingsIncreaseWebviewHeight">增加内容高度</string>
   <string name="SettingsIncreaseWebviewWidth">增加内容宽度</string>
-  <string name="ExportDataTitle">导出 纳尔格拉姆 数据库？</string>
+  <string name="ExportDataTitle">导出 NullGram 数据库？</string>
   <string name="ExportDataDescription">选择兼容版本，然后选择导出数据库的保存位置。</string>
   <string name="ExportDataConfirm">选择保存位置</string>
   <string name="ExportDataCancel">取消并关闭</string>
@@ -163,7 +163,7 @@
   <string name="ExportDataFailure">数据库导出失败。</string>
   <string name="ExportDataCompatHeader">兼容版本</string>
   <string name="ImportDataNotFound">没有可导入的数据库。</string>
-  <string name="ImportDataTitle">导入 纳尔格拉姆 数据库？</string>
+  <string name="ImportDataTitle">导入 NullGram 数据库？</string>
   <string name="ImportDataDescription">选择导入方式，然后选择数据库文件。</string>
   <string name="ImportDataConfirm">选择文件</string>
   <string name="ImportDataCancel">取消并关闭</string>
@@ -269,18 +269,18 @@
   <string name="FiltersClearPopupAltActionText">清除未知项</string>
   <string name="AppIconHeader">应用图标</string>
   <string name="IconDefault">默认</string>
-  <string name="IconAlternative">纳尔格拉姆 替代图标</string>
+  <string name="IconAlternative">NullGram 替代图标</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">纳尔</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">启用 WAL 模式</string>
   <string name="PushNotificationCount">接收到 FCM 通知</string>
-  <string name="AyuAttachments">纳尔格拉姆 附件文件夹</string>
-  <string name="AyuDatabase">纳尔格拉姆 消息数据库</string>
+  <string name="AyuAttachments">NullGram 附件文件夹</string>
+  <string name="AyuDatabase">NullGram 消息数据库</string>
   <string name="TelegramCacheDatabase">Telegram 消息数据库</string>
   <string name="ConfirmationsTitle">发送前确认</string>
   <string name="StickerConfirmation">贴纸</string>
@@ -360,9 +360,9 @@
   <string name="SuggestGhostModeStoryText">要在查看动态前启用**隐身模式**吗？</string>
   <string name="SuggestGhostModeStoryActionTextYes">是</string>
   <string name="SuggestGhostModeStoryActionTextNo">否</string>
-  <string name="FirstLaunchAlert">纳尔格拉姆 是一款**免费**软件，请仅通过我们的**官方渠道**获取。使用本应用登录您的账号所产生的一切后果，均由您**自行承担**。</string>
+  <string name="FirstLaunchAlert">NullGram 是一款**免费**软件，请仅通过我们的**官方渠道**获取。使用本应用登录您的账号所产生的一切后果，均由您**自行承担**。</string>
   <string name="LocalPremiumAlert">使用本地 Telegram Premium 时，您不会获得更高的使用上限，也无法发送动态表情。您的 Premium 专属表情和引用颜色不会对其他用户显示。</string>
-  <string name="ExteraChatsAlert">请勿在 **纳尔格拉姆** 群组中询问与 **纳尔格拉姆** 有关的问题。如需帮助，请前往 **纳尔格拉姆** 官方群组。</string>
+  <string name="ExteraChatsAlert">请勿在 **exteraGram** 群组中询问与 **NullGram** 有关的问题。如需帮助，请前往 **NullGram** 官方群组。</string>
   <string name="HideNextViewsDescriptionAyu">关闭隐身模式前，将持续隐藏您查看动态的记录。</string>
   <string name="EnableGhostModeStories">启用隐身模式</string>
   <string name="GhostModeIsActive">隐身模式已启用</string>
@@ -430,11 +430,11 @@
   <string name="DonateInfoV0">请我们喝杯咖啡，或支持我们继续提供应用更新。如果您希望获得徽章，请查看上方的捐赠方式——此方式暂不提供徽章。</string>
   <string name="DonateInfoV1">请我们喝杯咖啡，或支持我们继续提供应用更新。</string>
   <string name="DonateInfoV2">请我们喝杯咖啡，或支持我们继续提供应用更新。**捐赠**后，请联系**%1$s**。</string>
-  <string name="DeveloperPopup">**{item}** 是 **纳尔格拉姆** 开发团队的成员。</string>
-  <string name="SupporterPopup">**{item}** 支持 **纳尔格拉姆** 或 **纳尔格拉姆** 的开发并获得了专属徽章。</string>
-  <string name="OfficialResourcePopup">**{item}** 是 **纳尔格拉姆** 或 **纳尔格拉姆** 的官方渠道。</string>
+  <string name="DeveloperPopup">**{item}** 是 **exteraGram** 开发团队的成员。</string>
+  <string name="SupporterPopup">**{item}** 支持 **exteraGram** 或 **NullGram** 的开发并获得了专属徽章。</string>
+  <string name="OfficialResourcePopup">**{item}** 是 **exteraGram** 或 **NullGram** 的官方渠道。</string>
   <string name="SessionInfoOfficialApp">官方应用</string>
-  <string name="SettingsDescription">一款基于 纳尔格拉姆 的客户端，主要提供违反 Telegram 服务条款的功能。</string>
+  <string name="SettingsDescription">一款基于 exteraGram 的客户端，主要提供违反 Telegram 服务条款的功能。</string>
   <string name="SecretMessageTecno">Tecno 手机是最好的。</string>
   <string name="SecretMessageXiaomiSuccess">您用的是一部好手机。</string>
   <string name="SecretMessageXiaomiWarning">买 Pixel 吧，别折腾小米了。</string>
@@ -447,11 +447,11 @@
   <string name="LoginCompat">兼容模式</string>
   <string name="LoginCompatInfo">如果您在登录时遇到问题，此模式可能会有所帮助。请仅在需要时启用。</string>
   <string name="LoginCompatFailed">兼容模式未能解决问题</string>
-  <string name="IntroAbout">欢迎使用 纳尔格拉姆 桌面版。
+  <string name="IntroAbout">欢迎使用 NullGram 桌面版。
 打造属于您自己的 Telegram。</string>
   <string name="AboutText1">一款基于 {api_link} 的 Telegram 客户端，提供违反 Telegram 服务条款的功能。</string>
-  <string name="UpdateAyuGram">更新 纳尔格拉姆</string>
+  <string name="UpdateAyuGram">更新 NullGram</string>
   <string name="UtilityRestartRequired">应用将在 5 秒后关闭。</string>
   <string name="GesturesInfo">双击或滑动消息时执行的操作</string>
-  <string name="CustomizationOtherSectionsInfo">您可以在上方各设置分类中找到更多 纳尔格拉姆 功能。</string>
+  <string name="CustomizationOtherSectionsInfo">您可以在上方各设置分类中找到更多 NullGram 功能。</string>
 </resources>

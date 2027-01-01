@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">ترجیحات نالگرام</string>
+  <string name="AyuPreferences">ترجیحات NullGram</string>
   <string name="AyuPreferencesInfo">Ghost Mode, Spy, Filters</string>
   <string name="DocsText">مستندات</string>
   <string name="CategoryGeneral">عمومی</string>
@@ -77,7 +77,7 @@
   <string name="ExportDatabaseButton">خروجی گرفتن دیتابیس</string>
   <string name="ImportDatabaseButton">وارد کردن دیتابیس</string>
   <string name="QoLTogglesHeader">قابلیت های بدرد بخور</string>
-  <string name="KeepAliveService">سرویس اطلاع‌رسان نالگرام</string>
+  <string name="KeepAliveService">سرویس اطلاع‌رسان NullGram</string>
   <string name="KeepAliveServiceNote">توصیه می‌کنیم به نسخه **FCM** مهاجرت کنید.</string>
   <string name="DisableAds">تبلیغات را غیر فعال کنید</string>
   <string name="DisableStories">استوری ها را غیر فعال کنید</string>
@@ -268,18 +268,18 @@
   <string name="FiltersClearPopupAltActionText">پاک کردن ناشناخته</string>
   <string name="AppIconHeader">آیکون برنامه</string>
   <string name="IconDefault">پیش فرض</string>
-  <string name="IconAlternative">نالگرام Alt</string>
+  <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">نال</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">فعال کردن حالت WAL</string>
   <string name="PushNotificationCount">اعلان FCM دریافت شد</string>
-  <string name="AyuAttachments">پوشه پیوست های نالگرام</string>
-  <string name="AyuDatabase">دیتابیس پیام های نالگرام</string>
+  <string name="AyuAttachments">پوشه پیوست های NullGram</string>
+  <string name="AyuDatabase">دیتابیس پیام های NullGram</string>
   <string name="TelegramCacheDatabase">دیتابیس پیام های تلگرام</string>
   <string name="ConfirmationsTitle">ارسال تاییدیه</string>
   <string name="StickerConfirmation">استیکر ها</string>
@@ -359,9 +359,9 @@
   <string name="SuggestGhostModeStoryText">آیا می‌خواهید حالت «روح» را قبل از دیدن استوری فعال کنید؟</string>
   <string name="SuggestGhostModeStoryActionTextYes">بله</string>
   <string name="SuggestGhostModeStoryActionTextNo">خیر</string>
-  <string name="FirstLaunchAlert">نالگرام یک نرم‌افزار **رایگان** هستش که فقط باید از **منابع رسمی** گرفته بشه. شما **مسئولیت کامل**برای استفاده از این برنامه با حساب خود را بر عهده می گیرید.</string>
+  <string name="FirstLaunchAlert">NullGram یک نرم‌افزار **رایگان** هستش که فقط باید از **منابع رسمی** گرفته بشه. شما **مسئولیت کامل**برای استفاده از این برنامه با حساب خود را بر عهده می گیرید.</string>
   <string name="LocalPremiumAlert">با تلگرام پریمیوم محلی، محدودیت‌های بیشتری دریافت نخواهید کرد و امکان ارسال ایموجی‌های متحرک را نیز **نخواهید** داشت. سایر کاربران ایموجی پریمیوم و رنگ نقل‌قول شما را نخواهند دید.</string>
-  <string name="ExteraChatsAlert">در گفتگوهای **نالگرام**، پرسش‌های مرتبط با **نالگرام** را مطرح نکنید. اگر به کمک نیاز دارید، در گفتگوی رسمی **نالگرام** سؤال خود را مطرح کنید.</string>
+  <string name="ExteraChatsAlert">در گفتگوهای **exteraGram**، پرسش‌های مرتبط با **NullGram** را مطرح نکنید. اگر به کمک نیاز دارید، در گفتگوی رسمی **NullGram** سؤال خود را مطرح کنید.</string>
   <string name="HideNextViewsDescriptionAyu">بازدیدهای من را تا زمانی که حالت روح غیرفعال شود، برای همیشه پنهان کن.</string>
   <string name="EnableGhostModeStories">فعال کردن حالت روح</string>
   <string name="GhostModeIsActive">حالت روح فعال است</string>
@@ -429,11 +429,11 @@
   <string name="DonateInfoV0">برای ما قهوه بخرید یا سرور به‌روزرسانی‌مان را فعال نگه دارید. اگر به نشان نیاز دارید، بالا را نگاه کنید — در حال حاضر آن را نمی‌دهیم.</string>
   <string name="DonateInfoV1">برای ما قهوه بخرید یا سرور به‌روزرسانی‌مان را فعال نگه دارید.</string>
   <string name="DonateInfoV2">برای ما قهوه بخرید یا سرور به‌روزرسانی‌مان را فعال نگه دارید. پس از **اهدا** به **%1$s** بنویسید.</string>
-  <string name="DeveloperPopup">**{item}** عضوی از تیم توسعهٔ **نالگرام** است.</string>
-  <string name="SupporterPopup">**{item}** از توسعهٔ **نالگرام** یا **نالگرام** حمایت کرده و نشان منحصربه‌فردی دریافت کرده است.</string>
-  <string name="OfficialResourcePopup">**{item}** منبع رسمی **نالگرام** یا **نالگرام** است.</string>
+  <string name="DeveloperPopup">**{item}** عضوی از تیم توسعهٔ **exteraGram** است.</string>
+  <string name="SupporterPopup">**{item}** از توسعهٔ **exteraGram** یا **NullGram** حمایت کرده و نشان منحصربه‌فردی دریافت کرده است.</string>
+  <string name="OfficialResourcePopup">**{item}** منبع رسمی **exteraGram** یا **NullGram** است.</string>
   <string name="SessionInfoOfficialApp">برنامه رسمی</string>
-  <string name="SettingsDescription">فقط یکی از کلاینت های مبتنی بر نالگرام با قابلیت دور زننده شرایط خدمات در فکر.</string>
+  <string name="SettingsDescription">فقط یکی از کلاینت های مبتنی بر exteraGram با قابلیت دور زننده شرایط خدمات در فکر.</string>
   <string name="SecretMessageTecno">تلفن های Tecno بهترین هستن.</string>
   <string name="SecretMessageXiaomiSuccess">شما از گوشی خوبی استفاده میکنید.</string>
   <string name="SecretMessageXiaomiWarning">پیکسل بخرید، با شیائومی ور نروید.</string>
@@ -452,5 +452,5 @@
   <string name="UpdateAyuGram">بروزرسانی آیوگرام</string>
   <string name="UtilityRestartRequired">برنامه بسته میشود در 5 ثانیه دیگر.</string>
   <string name="GesturesInfo">اقدامات دوبار ضربه زدن و کشیدن روی پیام‌ها</string>
-  <string name="CustomizationOtherSectionsInfo">ویژگی‌های بیشتر نالگرام را می‌توانید در بخش‌های بالا پیدا کنید.</string>
+  <string name="CustomizationOtherSectionsInfo">ویژگی‌های بیشتر NullGram را می‌توانید در بخش‌های بالا پیدا کنید.</string>
 </resources>
