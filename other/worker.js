@@ -27,6 +27,10 @@ const COMMANDS = {
   nobadge: ["holder", "", "Reset badge emoji"],
   nobadgetext: ["holder", "", "Remove badge text"],
   nomusic: ["holder", "", "Remove music"],
+  link: ["holder", "URL [TITLE]", "Add link"],
+  nolink: ["holder", "[NUMBER|URL]", "Remove links"],
+  steam: ["holder", "STEAMID|URL", "Connect Steam"],
+  nosteam: ["holder", "", "Remove Steam"],
   namecolor: ["holder", "COLOR [EMOJI]", "Name color (- clears)"],
   nameemoji: ["holder", "EMOJI_ID", "Name emoji (- clears)"],
   nonamecolor: ["holder", "", "Remove name color"],
@@ -50,6 +54,14 @@ const COMMANDS = {
   setprofilecolor: ["owner", "ID COLOR [EMOJI]", "Profile color (- clears)"],
   setprofileemoji: ["owner", "ID EMOJI_ID", "Profile emoji (- clears)"],
   delprofilecolor: ["owner", "ID", "Remove profile color"],
+  setbadge: ["owner", "ID EMOJI", "Badge emoji"],
+  delbadge: ["owner", "ID", "Reset badge emoji"],
+  setmusic: ["owner", "ID lastfm|statsfm|listenbrainz USERNAME", "Music"],
+  delmusic: ["owner", "ID", "Remove music"],
+  setlink: ["owner", "ID URL [TITLE]", "Add link"],
+  dellink: ["owner", "ID [NUMBER|URL]", "Remove links"],
+  setsteam: ["owner", "ID STEAMID|URL", "Steam"],
+  delsteam: ["owner", "ID", "Remove Steam"],
   info: ["owner", "ID", "Info"],
   remove: ["owner", "ID", "Remove"],
   restore: ["owner", "ID", "Restore"],
@@ -100,6 +112,8 @@ function profile(p) {
     nameColor: p.status === "DEFAULT" ? null : p.nameColor || null,
     profileColor: p.status === "DEFAULT" ? null : p.profileColor || null,
     number: p.number,
+    gamePresence: p.status !== "DEFAULT" && p.game ? { serviceType: "STEAM", identifier: p.game } : null,
+    links: p.status === "DEFAULT" ? [] : p.links ?? [],
   };
 }
 
@@ -243,6 +257,27 @@ async function checkSteam(env, value) {
     };
   } catch {
     return { status: "ERROR" };
+  }
+}
+
+async function checkMusic(env, service, username) {
+  const user = encodeURIComponent(username);
+  try {
+    if (service === SERVICES.lastfm) {
+      if (!env.LASTFM_KEY) return "NO_API_KEY";
+      const query = new URLSearchParams({ method: "user.getinfo", user: username, api_key: env.LASTFM_KEY, format: "json" });
+      const data = await (await fetch(`https://ws.audioscrobbler.com/2.0/?${query}`)).json();
+      if (data.error === 6) return "NOT_FOUND";
+      return data.user ? "OK" : "ERROR";
+    }
+    const url = service === SERVICES.statsfm
+      ? `https://api.stats.fm/api/v1/users/${user}`
+      : `https://api.listenbrainz.org/1/user/${user}/playing-now`;
+    const response = await fetch(url);
+    if (response.status === 404) return "NOT_FOUND";
+    return response.ok ? "OK" : "ERROR";
+  } catch {
+    return "ERROR";
   }
 }
 
@@ -468,7 +503,7 @@ function card(p) {
     `Profile emoji: <code>${p.profileColor?.backgroundEmojiId ?? "-"}</code>`,
     `Style changes: ${p.canChangeStyle !== false ? "allowed" : "blocked"}`,
     `Music: ${p.music ? `${p.service} · ${escape(p.music)}` : "-"}`,
-    `Links: ${p.links?.length ? p.links.map((l) => escape(l.url)).join(", ") : "-"}`,
+    `Links: ${p.links?.length ? p.links.map((l, i) => `${i + 1}. ${escape(l.url)}`).join(", ") : "-"}`,
     `Steam: ${p.game ? escape(p.game) : "-"}`,
     `Removed: ${p.deleted ? "yes" : "no"}`,
   ].join("\n");
@@ -478,11 +513,10 @@ function help(can, page) {
   const rows = Object.entries(COMMANDS)
     .filter(([, [role]]) => can(role))
     .map(([key, [, args, about]]) => row(`/${key}<br>${args ? `<code>${args}</code><br>` : ""}${about}`));
-  const pages = can("owner") && can("holder") ? 4 : rows.length > 1 ? 2 : 1;
-  const size = Math.ceil(rows.length / pages);
+  const pages = can("owner") ? (can("holder") ? 6 : 4) : can("holder") ? 4 : 1;
   const index = page >= 0 && page < pages ? page : 0;
   const title = `◈ <b>NullGram</b> · Commands${pages > 1 ? ` ${index + 1}/${pages}` : ""}`;
-  const text = table(row(title) + rows.slice(index * size, (index + 1) * size).join(""));
+  const text = table(row(title) + rows.slice(Math.floor((index * rows.length) / pages), Math.floor(((index + 1) * rows.length) / pages)).join(""));
   if (pages === 1) return text;
   const button = (text, target) => ({ text, callback_data: `help:${target}`, style: "primary" });
   const buttons = [];
@@ -494,6 +528,19 @@ function help(can, page) {
       inline_keyboard: [buttons],
     },
   };
+}
+
+async function menu(message, env) {
+  if (message.chat.type !== "private" || !message.text?.startsWith("/")) return null;
+  const sender = String(message.from.id);
+  const list = await load(env);
+  const holder = list.some((p) => p.id === sender && !p.deleted && p.status !== "DEFAULT");
+  const owner = sender === String(env.OWNER_ID);
+  const can = (role) => role === "user" || (role === "holder" && holder) || (role === "owner" && owner);
+  const commands = Object.entries(COMMANDS)
+    .filter(([, [role]]) => can(role))
+    .map(([command, [, , description]]) => ({ command, description }));
+  return { commands: [{ command: "help", description: "Commands" }, ...commands], scope: { type: "chat", chat_id: message.chat.id } };
 }
 
 async function helpButton(query, env) {
@@ -549,7 +596,7 @@ async function command(message, env) {
       }
     } else if (name === "nameemoji" || name === "profileemoji") {
       if (own.canChangeStyle === false) return fail("Edits blocked.");
-      const id = emoji || (/^\d{15,20}$/.test(args[0] || "") ? args[0] : null);
+      const id = emoji || (/^\d{14,20}$/.test(args[0] || "") ? args[0] : null);
       if (!id && args[0] !== "-") return usage(name);
       const key = name === "nameemoji" ? "nameColor" : "profileColor";
       const color = own[key]?.color ?? null;
@@ -565,8 +612,40 @@ async function command(message, env) {
     } else if (name === "music") {
       const service = SERVICES[(args[0] || "").toLowerCase()];
       if (!service || !args[1]) return usage(name);
+      const status = await checkMusic(env, service, args[1]);
+      if (status === "NOT_FOUND") return fail("Not found.");
       own.service = service;
       own.music = args[1];
+    } else if (name === "link") {
+      if (!args[0]) return usage(name);
+      const url = /^https?:\/\//i.test(args[0]) ? args[0] : `https://${args[0]}`;
+      const link = cleanLink({ url, title: rest(1) });
+      if (!link || !new URL(url).hostname.includes(".")) return usage(name);
+      const links = own.links ?? [];
+      const index = links.findIndex((l) => l.url.toLowerCase() === url.toLowerCase());
+      if (index < 0 && links.length >= MAX_LINKS) return fail(`Limit: ${MAX_LINKS} links. Use /nolink.`);
+      if (index < 0) links.push(link);
+      else links[index] = link;
+      own.links = links;
+    } else if (name === "nolink") {
+      const plain = (value) => value.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
+      const links = own.links ?? [];
+      const index = /^\d+$/.test(args[0] || "") ? Number(args[0]) - 1 : links.findIndex((l) => plain(l.url) === plain(args[0] || ""));
+      if (!args[0]) own.links = [];
+      else if (links[index]) links.splice(index, 1);
+      else return usage(name);
+    } else if (name === "steam") {
+      const id = steamIdentifier(args[0]);
+      if (!id) return usage(name);
+      const { status } = await checkSteam(env, id);
+      if (status === "NOT_FOUND") return fail("Not found.");
+      own.game = id;
+      if (status === "PRIVATE") {
+        await save(own);
+        return ok("Saved. Private profile.");
+      }
+    } else if (name === "nosteam") {
+      own.game = null;
     } else if (name === "nobadge" || name === "nobadgetext") {
       if (!own.canChange) return fail("Edits blocked.");
       if (name === "nobadge") own.emoji = null;
@@ -632,11 +711,55 @@ async function command(message, env) {
     target[name === "setnamecolor" ? "nameColor" : "profileColor"] = color === null && !emoji ? null : { color, backgroundEmojiId: emoji || null };
   } else if (name === "setnameemoji" || name === "setprofileemoji") {
     if (target.status === "DEFAULT") return fail("No badge yet.");
-    const id = emoji || (/^\d{15,20}$/.test(value || "") ? value : null);
+    const id = emoji || (/^\d{14,20}$/.test(value || "") ? value : null);
     if (!id && value !== "-") return usage(name);
     const key = name === "setnameemoji" ? "nameColor" : "profileColor";
     const color = target[key]?.color ?? null;
     target[key] = color === null && !id ? null : { color, backgroundEmojiId: id };
+  } else if (name === "setbadge") {
+    if (target.status === "DEFAULT") return fail("No badge yet.");
+    if (!emoji) return usage(name);
+    target.emoji = emoji;
+  } else if (name === "delbadge") {
+    target.emoji = null;
+  } else if (name === "setmusic") {
+    if (target.status === "DEFAULT") return fail("No badge yet.");
+    const service = SERVICES[(value || "").toLowerCase()];
+    if (!service || !args[2]) return usage(name);
+    if ((await checkMusic(env, service, args[2])) === "NOT_FOUND") return fail("Not found.");
+    target.service = service;
+    target.music = args[2];
+  } else if (name === "delmusic") {
+    target.music = null;
+  } else if (name === "setlink") {
+    if (target.status === "DEFAULT") return fail("No badge yet.");
+    if (!value) return usage(name);
+    const url = /^https?:\/\//i.test(value) ? value : `https://${value}`;
+    const link = cleanLink({ url, title: rest(2) });
+    if (!link || !new URL(url).hostname.includes(".")) return usage(name);
+    const links = target.links ?? [];
+    const index = links.findIndex((l) => l.url.toLowerCase() === url.toLowerCase());
+    if (index < 0 && links.length >= MAX_LINKS) return fail(`Limit: ${MAX_LINKS} links. Use /dellink.`);
+    if (index < 0) links.push(link);
+    else links[index] = link;
+    target.links = links;
+  } else if (name === "dellink") {
+    const links = target.links ?? [];
+    if (!value) target.links = [];
+    else {
+      const plain = (text) => text.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").replace(/\/+$/, "");
+      const index = /^\d+$/.test(value) ? Number(value) - 1 : links.findIndex((l) => plain(l.url) === plain(value));
+      if (!links[index]) return usage(name);
+      links.splice(index, 1);
+    }
+  } else if (name === "setsteam") {
+    if (target.status === "DEFAULT") return fail("No badge yet.");
+    const game = steamIdentifier(value);
+    if (!game) return usage(name);
+    if ((await checkSteam(env, game)).status === "NOT_FOUND") return fail("Not found.");
+    target.game = game;
+  } else if (name === "delsteam") {
+    target.game = null;
   } else if (name === "delnamecolor") {
     target.nameColor = null;
   } else if (name === "delprofilecolor") {
@@ -727,6 +850,8 @@ export default {
         const { text, reply_markup } = typeof result === "string" ? { text: result } : result;
         await send("sendRichMessage", { chat_id: message.chat.id, rich_message: rich(text), reply_markup });
       }
+      const commandMenu = message && (await menu(message, env));
+      if (commandMenu) await send("setMyCommands", commandMenu);
       return reply({});
     }
 

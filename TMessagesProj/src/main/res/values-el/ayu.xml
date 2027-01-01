@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">Ρυθμίσεις ΝαλΓκραμ</string>
+  <string name="AyuPreferences">Ρυθμίσεις NullGram</string>
   <string name="AyuPreferencesInfo">Ghost Mode, Spy, Filters</string>
   <string name="DocsText">Οδηγίες</string>
   <string name="CategoryGeneral">Γενικά</string>
@@ -77,7 +77,7 @@
   <string name="ExportDatabaseButton">Εξαγωγή Βάσης Δεδομένων</string>
   <string name="ImportDatabaseButton">Εισαγωγή Βάσης Δεδομένων</string>
   <string name="QoLTogglesHeader">Χρήσιμες λειτουργίες</string>
-  <string name="KeepAliveService">Υπηρεσία Ειδοποιήσεων ΝαλΓκραμ</string>
+  <string name="KeepAliveService">Υπηρεσία Ειδοποιήσεων NullGram</string>
   <string name="KeepAliveServiceNote">Σας συνιστούμε να μεταναστεύσετε στην έκδοση **FCM** .</string>
   <string name="DisableAds">Απενεργοποίηση διαφημίσεων</string>
   <string name="DisableStories">Απενεργοποίηση Ιστοριών</string>
@@ -154,7 +154,7 @@
   <string name="SettingsBiggerWindow">Μεγαλύτερο παράθυρο</string>
   <string name="SettingsIncreaseWebviewHeight">Αύξηση Ύψους Περιεχομένου</string>
   <string name="SettingsIncreaseWebviewWidth">Αύξηση Πλάτους Περιεχομένου</string>
-  <string name="ExportDataTitle">Εξαγωγή Βάσης Δεδομένων ΝαλΓκραμ;</string>
+  <string name="ExportDataTitle">Εξαγωγή Βάσης Δεδομένων NullGram;</string>
   <string name="ExportDataDescription">Επιλέξτε μια έκδοση συμβατότητας και, στη συνέχεια, επιλέξτε πού θέλετε να αποθηκεύσετε την εξαγόμενη βάση δεδομένων.</string>
   <string name="ExportDataConfirm">Επιλογή τοποθεσίας</string>
   <string name="ExportDataCancel">Όχι, κλείσιμο παραθύρου</string>
@@ -162,7 +162,7 @@
   <string name="ExportDataFailure">Αποτυχία εξαγωγής βάσης δεδομένων.</string>
   <string name="ExportDataCompatHeader">Έκδοση συμβατότητας</string>
   <string name="ImportDataNotFound">Δεν υπάρχει βάση δεδομένων για εισαγωγή.</string>
-  <string name="ImportDataTitle">Εισαγωγή Βάσης Δεδομένων ΝαλΓκραμ;</string>
+  <string name="ImportDataTitle">Εισαγωγή Βάσης Δεδομένων NullGram;</string>
   <string name="ImportDataDescription">Επιλέξτε τον τρόπο εισαγωγής και, στη συνέχεια, επιλέξτε ένα αρχείο βάσης δεδομένων.</string>
   <string name="ImportDataConfirm">Επιλογή αρχείου</string>
   <string name="ImportDataCancel">Όχι, κλείσιμο παραθύρου</string>
@@ -268,18 +268,18 @@
   <string name="FiltersClearPopupAltActionText">Εκκαθάριση άγνωστων</string>
   <string name="AppIconHeader">Εικονίδιο Εφαρμογής</string>
   <string name="IconDefault">Προεπιλογή</string>
-  <string name="IconAlternative">ΝαλΓκραμ Alt</string>
+  <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">Ναλ</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">Ενεργοποίηση λειτουργίας WAL</string>
   <string name="PushNotificationCount">Ειδοποιήσεις FCM που λήφθηκαν</string>
-  <string name="AyuAttachments">Φάκελος Συνημμένων του ΝαλΓκραμ</string>
-  <string name="AyuDatabase">Βάση Δεδομένων Μηνυμάτων Του ΝαλΓκραμ</string>
+  <string name="AyuAttachments">Φάκελος Συνημμένων του NullGram</string>
+  <string name="AyuDatabase">Βάση Δεδομένων Μηνυμάτων Του NullGram</string>
   <string name="TelegramCacheDatabase">Βάση Δεδομένων Μηνυμάτων Του Telegram</string>
   <string name="ConfirmationsTitle">Επιβεβαιώσεις Αποστολής</string>
   <string name="StickerConfirmation">Αυτοκόλλητα</string>
@@ -359,9 +359,9 @@
   <string name="SuggestGhostModeStoryText">Θέλετε να ενεργοποιήσετε την **Αόρατη Λειτουργία** πριν την προβολή της ιστορίας;</string>
   <string name="SuggestGhostModeStoryActionTextYes">Ναι</string>
   <string name="SuggestGhostModeStoryActionTextNo">Όχι</string>
-  <string name="FirstLaunchAlert">Το ΝαλΓκραμ είναι **δωρεάν** λογισμικό και θα πρέπει να αποκτάται μόνο από τις **επίσημες πηγές** μας. Αναλαμβάνετε **πλήρη ευθύνη** για τη χρήση αυτής της εφαρμογής με τον λογαριασμό σας.</string>
+  <string name="FirstLaunchAlert">Το NullGram είναι **δωρεάν** λογισμικό και θα πρέπει να αποκτάται μόνο από τις **επίσημες πηγές** μας. Αναλαμβάνετε **πλήρη ευθύνη** για τη χρήση αυτής της εφαρμογής με τον λογαριασμό σας.</string>
   <string name="LocalPremiumAlert">Με το τοπικό Telegram Premium, δεν θα έχετε αυξημένα όρια ούτε θα μπορείτε να στέλνετε κινούμενα emoji. Οι άλλοι χρήστες δεν θα βλέπουν το premium emoji και το χρώμα των quotes σας.</string>
-  <string name="ExteraChatsAlert">Μην κάνετε ερωτήσεις σχετικά με το **ΝαλΓκραμ** στις συνομιλίες του **ΝαλΓκραμ**. Αν χρειάζεστε βοήθεια, ρωτήστε στην επίσημη συνομιλία του **ΝαλΓκραμ**.</string>
+  <string name="ExteraChatsAlert">Μην κάνετε ερωτήσεις σχετικά με το **NullGram** στις συνομιλίες του **exteraGram**. Αν χρειάζεστε βοήθεια, ρωτήστε στην επίσημη συνομιλία του **NullGram**.</string>
   <string name="HideNextViewsDescriptionAyu">Απόκρυψη των προβολών μου για πάντα, μέχρι να απενεργοποιηθεί η Αόρατη Λειτουργία.</string>
   <string name="EnableGhostModeStories">Ενεργοποίηση Αόρατης Λειτουργίας</string>
   <string name="GhostModeIsActive">Η Αόρατη Λειτουργία Είναι Ενεργή</string>
@@ -429,11 +429,11 @@
   <string name="DonateInfoV0">Κεράστε μας έναν καφέ ή βοηθήστε να παραμείνει ενεργός ο διακομιστής ενημερώσεων μας. Αν θέλετε έμβλημα, κοιτάξτε παραπάνω — προς το παρόν δεν το παρέχουμε.</string>
   <string name="DonateInfoV1">Κεράστε μας έναν καφέ ή βοηθήστε να παραμείνει ενεργός ο διακομιστής ενημερώσεων μας.</string>
   <string name="DonateInfoV2">Κεράστε μας έναν καφέ ή βοηθήστε να παραμείνει ενεργός ο διακομιστής ενημερώσεων μας. Γράψτε προς **%1$s** μετά τη **δωρεά**.</string>
-  <string name="DeveloperPopup">**{item}** είναι μέλος της ομάδας ανάπτυξης του **ΝαλΓκραμ**.</string>
-  <string name="SupporterPopup">**{item}** υποστήριξε την ανάπτυξη του **ΝαλΓκραμ** ή του **ΝαλΓκραμ** και έλαβε ένα αποκλειστικό έμβλημα.</string>
-  <string name="OfficialResourcePopup">**{item}** είναι ο επίσημος πόρος του **ΝαλΓκραμ** ή του **ΝαλΓκραμ**.</string>
+  <string name="DeveloperPopup">**{item}** είναι μέλος της ομάδας ανάπτυξης του **exteraGram**.</string>
+  <string name="SupporterPopup">**{item}** υποστήριξε την ανάπτυξη του **exteraGram** ή του **NullGram** και έλαβε ένα αποκλειστικό έμβλημα.</string>
+  <string name="OfficialResourcePopup">**{item}** είναι ο επίσημος πόρος του **exteraGram** ή του **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Επίσημη εφαρμογή</string>
-  <string name="SettingsDescription">Απλώς ένα πρόγραμμα βασισμένο στο ΝαλΓκραμ, με λειτουργίες που παραβιάζουν τους Όρους Χρήσης.</string>
+  <string name="SettingsDescription">Απλώς ένα πρόγραμμα βασισμένο στο exteraGram, με λειτουργίες που παραβιάζουν τους Όρους Χρήσης.</string>
   <string name="SecretMessageTecno">Τα τηλέφωνα Tecno είναι τα καλύτερα.</string>
   <string name="SecretMessageXiaomiSuccess">Χρησιμοποιείτε καλό τηλέφωνο.</string>
   <string name="SecretMessageXiaomiWarning">Αγοράστε Pixel, μην ασχολείστε με Xiaomi.</string>
@@ -446,11 +446,11 @@
   <string name="LoginCompat">Λειτουργία συμβατότητας</string>
   <string name="LoginCompatInfo">Μπορεί να σας βοηθήσει να συνδεθείτε αν αντιμετωπίζετε προβλήματα. Μην το ενεργοποιήσετε εκτός αν χρειάζεται.</string>
   <string name="LoginCompatFailed">Η λειτουργία συμβατότητας δεν λειτούργησε</string>
-  <string name="IntroAbout">Καλώς ήρθατε στο ΝαλΓκραμ Desktop.
+  <string name="IntroAbout">Καλώς ήρθατε στο NullGram Desktop.
 Κάντε το Telegram δικό σας.</string>
   <string name="AboutText1">Πρόγραμμα Telegram με λειτουργίες που παραβιάζουν τους Όρους Χρήσης βασισμένο στο {api_link}.</string>
-  <string name="UpdateAyuGram">Ενημέρωση του ΝαλΓκραμ</string>
+  <string name="UpdateAyuGram">Ενημέρωση του NullGram</string>
   <string name="UtilityRestartRequired">Η εφαρμογή θα κλείσει σε 5 δευτερόλεπτα.</string>
   <string name="GesturesInfo">Ενέργειες διπλού πατήματος και συρσίματος στα μηνύματα</string>
-  <string name="CustomizationOtherSectionsInfo">Μπορείτε να βρείτε περισσότερες λειτουργίες του ΝαλΓκραμ στις παραπάνω ενότητες.</string>
+  <string name="CustomizationOtherSectionsInfo">Μπορείτε να βρείτε περισσότερες λειτουργίες του NullGram στις παραπάνω ενότητες.</string>
 </resources>

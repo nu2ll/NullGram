@@ -119,6 +119,7 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
                 .setLinkAlias("channel", this)
                 .setLinkAlias("chat", this)
         )
+        items.add(uButton(PreferenceItem.CROWDIN, getString(R.string.Crowdin), R.drawable.msg_translate, "Crowdin", showDivider = false, linkAlias = "crowdin"))
         items.add(UItem.asShadow())
     }
 

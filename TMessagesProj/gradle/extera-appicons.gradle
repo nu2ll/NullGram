@@ -41,7 +41,6 @@ androidComponents {
     onVariants(selector().all()) { variant ->
         def splashes = tasks.register("generate${variant.name.capitalize()}AppIconSplashes", GenerateAppIconSplashesTask) {
             sourceDir.set(file("$projectDir/appicons"))
-            ayuSplashTemplate.set(file("$projectDir/src/main/res/drawable/ayu_splash.xml"))
             monochromeDrawables.from(
                     fileTree("$projectDir/src/main/res/drawable") { include "ic_monochrome*.xml" },
                     fileTree("$projectDir/src/main/res-appicons/drawable") { include "ic_monochrome*.xml" }

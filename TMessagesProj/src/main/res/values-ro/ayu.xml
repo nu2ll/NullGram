@@ -271,7 +271,7 @@
   <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">Null</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
@@ -361,7 +361,7 @@
   <string name="SuggestGhostModeStoryActionTextNo">Nu</string>
   <string name="FirstLaunchAlert">NullGram este un program **gratuit** și ar trebui obținut numai din **sursele oficiale**. **Vă asumați responsabilitatea totală** pentru utilizarea acestei aplicații cu contul dumneavoastră.</string>
   <string name="LocalPremiumAlert">Cu Telegram Premium local, nu veți obține limite crescute sau nu veți putea trimite emoji animate. Alți utilizatori nu vor vedea emoji-ul premium și nu vor cita culoarea.</string>
-  <string name="ExteraChatsAlert">Nu puneți întrebări despre **NullGram** în afara grupului **NullGram**. Pentru asistență, contactați grupul oficial **NullGram**.</string>
+  <string name="ExteraChatsAlert">Nu puneți întrebări despre **NullGram** în afara grupului **exteraGram**. Pentru asistență, contactați grupul oficial **NullGram**.</string>
   <string name="HideNextViewsDescriptionAyu">Ascunde-mi opiniile pentru totdeauna, până când modul Ghost este dezactivat.</string>
   <string name="EnableGhostModeStories">Activați modul fantomă</string>
   <string name="GhostModeIsActive">Modul fantomă este activat</string>
@@ -428,11 +428,11 @@
   <string name="DonateInfoV0">Cumpărați-ne o cafea pentru a păstra serverul nostru de actualizare în funcțiune. Dacă aveți nevoie de o insignă, uitați-vă mai sus - noi nu oferim momentan.</string>
   <string name="DonateInfoV1">Cumpărați-ne o cafea pentru a păstra serverul nostru de actualizare în funcțiune.</string>
   <string name="DonateInfoV2">Cumpărați-ne o cafea pentru a păstra serverul de actualizare în funcțiune. Scrieți la **%1$s** după **donație**.</string>
-  <string name="DeveloperPopup">**{item}** este membru al echipei de dezvoltare **NullGram**.</string>
-  <string name="SupporterPopup">*{item}** a sprijinit dezvoltarea **NullGram** sau **NullGram** și a primit o insignă unică.</string>
-  <string name="OfficialResourcePopup">**{item}** este resursa oficială a **NullGram** sau **NullGram**.</string>
+  <string name="DeveloperPopup">**{item}** este membru al echipei de dezvoltare **exteraGram**.</string>
+  <string name="SupporterPopup">*{item}** a sprijinit dezvoltarea **exteraGram** sau **NullGram** și a primit o insignă unică.</string>
+  <string name="OfficialResourcePopup">**{item}** este resursa oficială a **exteraGram** sau **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Aplicație oficială</string>
-  <string name="SettingsDescription">Doar un client bazat pe NullGram, cu caracteristici de încălcare a ToS în minte.</string>
+  <string name="SettingsDescription">Doar un client bazat pe exteraGram, cu caracteristici de încălcare a ToS în minte.</string>
   <string name="SecretMessageTecno">Telefoanele Tecno sunt cele mai bune.</string>
   <string name="SecretMessageXiaomiSuccess">Folosiți un telefon bun.</string>
   <string name="SecretMessageXiaomiWarning">Cumpărați Pixel, nu vă încurcați cu Xiaomi.</string>

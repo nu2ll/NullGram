@@ -1,3 +1,5 @@
 TMessagesProj/src/main/java/com/exteragram/messenger/api/db/BoostySubscriberDao.kt
 TMessagesProj/src/main/java/com/exteragram/messenger/api/dto/BoostySubscriberDTO.kt
 TMessagesProj/src/main/java/com/exteragram/messenger/components/BoostyBottomSheet.java
+buildSrc/src/main/kotlin/com/exteragram/appicons/AyuSplash.kt
+

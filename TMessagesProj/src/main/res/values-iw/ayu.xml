@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">העדפות נאלגרם</string>
+  <string name="AyuPreferences">העדפות NullGram</string>
   <string name="AyuPreferencesInfo">Ghost Mode, Spy, Filters</string>
   <string name="DocsText">מסמכים</string>
   <string name="CategoryGeneral">כללי</string>
@@ -77,7 +77,7 @@
   <string name="ExportDatabaseButton">יצוא מסד נתונים</string>
   <string name="ImportDatabaseButton">ייבוא מסד נתונים</string>
   <string name="QoLTogglesHeader">תכונות שימושיות</string>
-  <string name="KeepAliveService">שירות דחיפה של נאלגרם</string>
+  <string name="KeepAliveService">שירות דחיפה של NullGram</string>
   <string name="KeepAliveServiceNote">אנו ממליצים לעבור לגרסת **FCM**.</string>
   <string name="DisableAds">כבה פרסומות</string>
   <string name="DisableStories">השבת סיפורים</string>
@@ -154,7 +154,7 @@
   <string name="SettingsBiggerWindow">חלון גדול יותר</string>
   <string name="SettingsIncreaseWebviewHeight">הגדל את גובה התוכן</string>
   <string name="SettingsIncreaseWebviewWidth">הגדל את רוחב התוכן</string>
-  <string name="ExportDataTitle">לייצא את מסד הנתונים של נאלגרם?</string>
+  <string name="ExportDataTitle">לייצא את מסד הנתונים של NullGram?</string>
   <string name="ExportDataDescription">בחר גרסת תאימות, ולאחר מכן בחר היכן לשמור את מסד הנתונים המיוצא.</string>
   <string name="ExportDataConfirm">בחר מיקום</string>
   <string name="ExportDataCancel">לא, סגור חלון</string>
@@ -162,7 +162,7 @@
   <string name="ExportDataFailure">שחזור מסד הנתונים נכשל.</string>
   <string name="ExportDataCompatHeader">גרסת תאימות</string>
   <string name="ImportDataNotFound">אין מסד נתונים לייבא.</string>
-  <string name="ImportDataTitle">לייצא את מסד הנתונים של נאלגרם?</string>
+  <string name="ImportDataTitle">לייצא את מסד הנתונים של NullGram?</string>
   <string name="ImportDataDescription">בחר כיצד לייבא, ולאחר מכן בחר קובץ מסד נתונים.</string>
   <string name="ImportDataConfirm">בחר קובץ</string>
   <string name="ImportDataCancel">לא, סגור חלון</string>
@@ -268,18 +268,18 @@
   <string name="FiltersClearPopupAltActionText">נקה "לא ידוע"</string>
   <string name="AppIconHeader">סמל האפליקציה</string>
   <string name="IconDefault">ברירת מחדל</string>
-  <string name="IconAlternative">נאלגרם Alt</string>
+  <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">נאל</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">הפעל מצב WAL</string>
   <string name="PushNotificationCount">הודעות FCM התקבלו</string>
-  <string name="AyuAttachments">תיקיית קבצים מצורפים של נאלגרם</string>
-  <string name="AyuDatabase">מסד נתונים של הודעות נאלגרם</string>
+  <string name="AyuAttachments">תיקיית קבצים מצורפים של NullGram</string>
+  <string name="AyuDatabase">מסד נתונים של הודעות NullGram</string>
   <string name="TelegramCacheDatabase">מאגר ההודעות של טלגרם</string>
   <string name="ConfirmationsTitle">שלח אישורים</string>
   <string name="StickerConfirmation">מדבקות</string>
@@ -359,9 +359,9 @@
   <string name="SuggestGhostModeStoryText">האם אתה רוצה להפעיל את **מצב רוח רפאים** לפני הצפייה בסיפור?</string>
   <string name="SuggestGhostModeStoryActionTextYes">כן</string>
   <string name="SuggestGhostModeStoryActionTextNo">לא</string>
-  <string name="FirstLaunchAlert">נאלגרם היא תוכנה **חינם** ויש להשיגה רק מ**המקורות הרשמיים** שלנו.  אתה לוקח על עצמו את **האחריות המלאה** לשימוש באפליקציה זו עם החשבון שלך.</string>
+  <string name="FirstLaunchAlert">NullGram היא תוכנה **חינם** ויש להשיגה רק מ**המקורות הרשמיים** שלנו.  אתה לוקח על עצמו את **האחריות המלאה** לשימוש באפליקציה זו עם החשבון שלך.</string>
   <string name="LocalPremiumAlert">עם טלגרם פרימיום מקומי, לא תקבלו מגבלות מוגדלות או שתוכלו לשלוח אימוג\'ים מונפשים. משתמשים אחרים לא יראו את האימוג\'י הפרימיום שלכם ואת צבע הציטוט, רק אתם תראו את זה.</string>
-  <string name="ExteraChatsAlert">אל תשאל שאלות הקשורות ל-**נאלגרם** בצ\'אטים של **נאלגרם**.  אם אתה צריך עזרה, שאל בצ\'אט הרשמי של **נאלגרם**.</string>
+  <string name="ExteraChatsAlert">אל תשאל שאלות הקשורות ל-**NullGram** בצ\'אטים של **exteraGram**.  אם אתה צריך עזרה, שאל בצ\'אט הרשמי של **NullGram**.</string>
   <string name="HideNextViewsDescriptionAyu">הסתר את הצפיות שלי לתמיד, עד שמצב רפאים יושבת.</string>
   <string name="EnableGhostModeStories">הפעל מצב רוח רפאים</string>
   <string name="GhostModeIsActive">מצב רוח רפאים פעיל</string>
@@ -429,11 +429,11 @@
   <string name="DonateInfoV0">קנה לנו קפה או השאר את שרת העדכונים שלנו פועל. אם אתה צריך תג, הסתכל למעלה - אנחנו לא נותנים אותו כרגע.</string>
   <string name="DonateInfoV1">קנה לנו קפה או השאר את שרת העדכונים שלנו פועל.</string>
   <string name="DonateInfoV2">קנה לנו קפה או השאר את שרת העדכונים שלנו פועל. כתוב ל**%1$s** לאחר **תרומה**.</string>
-  <string name="DeveloperPopup">**{item}** חבר בצוות הפיתוח של **נאלגרם**.</string>
-  <string name="SupporterPopup">**{item}** תמך בפיתוח של **נאלגרם** או **נאלגרם** וקיבל תג ייחודי.</string>
-  <string name="OfficialResourcePopup">**{item}** הוא המשאב הרשמי של **נאלגרם** או **נאלגרם**.</string>
+  <string name="DeveloperPopup">**{item}** חבר בצוות הפיתוח של **exteraGram**.</string>
+  <string name="SupporterPopup">**{item}** תמך בפיתוח של **exteraGram** או **NullGram** וקיבל תג ייחודי.</string>
+  <string name="OfficialResourcePopup">**{item}** הוא המשאב הרשמי של **exteraGram** או **NullGram**.</string>
   <string name="SessionInfoOfficialApp">אפליקציה רשמית</string>
-  <string name="SettingsDescription">סתם לקוח מבוסס נאלגרם עם מחשבה על תכונות פורצות דרך לתנאי השימוש.</string>
+  <string name="SettingsDescription">סתם לקוח מבוסס exteraGram עם מחשבה על תכונות פורצות דרך לתנאי השימוש.</string>
   <string name="SecretMessageTecno">טלפונים של Tecno הם הטובים ביותר.</string>
   <string name="SecretMessageXiaomiSuccess">אתה משתמש בטלפון טוב.</string>
   <string name="SecretMessageXiaomiWarning">קנה פיקסל, אל תתעסק עם Xiaomi.</string>
@@ -446,11 +446,11 @@
   <string name="LoginCompat">מצב תאימות</string>
   <string name="LoginCompatInfo">עשוי לסייע לך להתחבר אם אתה נתקל בבעיות. אל תפעיל אפשרות זו אלא אם כן יש בכך צורך.</string>
   <string name="LoginCompatFailed">מצב התאימות לא עבד</string>
-  <string name="IntroAbout">ברוכים הבאים לשולחן העבודה של נאלגרם.
+  <string name="IntroAbout">ברוכים הבאים לשולחן העבודה של NullGram.
  הפוך את טלגרם לשלך.</string>
   <string name="AboutText1">לקוח Telegram פורץ תנאים והגבלות מבוסס על {api_link}.</string>
-  <string name="UpdateAyuGram">עדכן את נאלגרם</string>
+  <string name="UpdateAyuGram">עדכן את NullGram</string>
   <string name="UtilityRestartRequired">האפליקציה תיסגר תוך 5 שניות.</string>
   <string name="GesturesInfo">פעולות הקשה כפולה והחלקה על הודעות</string>
-  <string name="CustomizationOtherSectionsInfo">תוכלו למצוא תכונות נוספות של נאלגרם בסעיפים שלעיל.</string>
+  <string name="CustomizationOtherSectionsInfo">תוכלו למצוא תכונות נוספות של NullGram בסעיפים שלעיל.</string>
 </resources>

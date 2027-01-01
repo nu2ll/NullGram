@@ -272,7 +272,7 @@ Vermeide den Einsatz in instabilen Netzwerken.</string>
   <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">Null</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
@@ -362,7 +362,7 @@ Vermeide den Einsatz in instabilen Netzwerken.</string>
   <string name="SuggestGhostModeStoryActionTextNo">Nein</string>
   <string name="FirstLaunchAlert">NullGram ist eine **kostenlose** Software und sollte nur von unseren **offiziellen Quellen** heruntergeladen werden. Du übernimmst **volle Verantwortung** für die Verwendung dieser Anwendung mit deinem Account.</string>
   <string name="LocalPremiumAlert">With local Telegram Premium, you won\'t get increased limits or be able to send animated emojis. Other users won\'t see your premium emoji and quote color.</string>
-  <string name="ExteraChatsAlert">Don\'t ask questions related to **NullGram** in **NullGram** chats. If you need help, ask in the official **NullGram** chat.</string>
+  <string name="ExteraChatsAlert">Don\'t ask questions related to **NullGram** in **exteraGram** chats. If you need help, ask in the official **NullGram** chat.</string>
   <string name="HideNextViewsDescriptionAyu">Hide my views forever, until Ghost Mode is disabled.</string>
   <string name="EnableGhostModeStories">Geistmodus aktivieren</string>
   <string name="GhostModeIsActive">Geistermodus ist aktiv</string>
@@ -430,11 +430,11 @@ Du kannst es für einen begrenzten Übersetzer und einige **lokale** Premium-Fun
   <string name="DonateInfoV0">Buy us a coffee or keep our update server running. If you need a badge, look above — we don\'t give it at the moment.</string>
   <string name="DonateInfoV1">Kauf uns einen Kaffee oder halte unseren Update-Server am Laufen.</string>
   <string name="DonateInfoV2">Kauf uns einen Kaffee oder halte unseren Update-Server am Laufen. Schreibe nach **Deiner Spende** an **%1$s**.</string>
-  <string name="DeveloperPopup">**{item}** ist ein Mitglied des **NullGram**-Entwicklungsteams.</string>
-  <string name="SupporterPopup">**{item}** hat die Entwicklung von **NullGram** oder **NullGram** unterstützt und ein einzigartiges Abzeichen erhalten.</string>
-  <string name="OfficialResourcePopup">**{item}** ist die offizielle Ressource von **NullGram** oder **NullGram**.</string>
+  <string name="DeveloperPopup">**{item}** ist ein Mitglied des **exteraGram**-Entwicklungsteams.</string>
+  <string name="SupporterPopup">**{item}** hat die Entwicklung von **exteraGram** oder **NullGram** unterstützt und ein einzigartiges Abzeichen erhalten.</string>
+  <string name="OfficialResourcePopup">**{item}** ist die offizielle Ressource von **exteraGram** oder **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Offizielle App</string>
-  <string name="SettingsDescription">Nur ein NullGram-basierter Client mit gegen AGBs verstoßenden Funktionen im Blick.</string>
+  <string name="SettingsDescription">Nur ein exteraGram-basierter Client mit gegen AGBs verstoßenden Funktionen im Blick.</string>
   <string name="SecretMessageTecno">Tecno phones are the best.</string>
   <string name="SecretMessageXiaomiSuccess">Du verwendest ein gutes Telefon.</string>
   <string name="SecretMessageXiaomiWarning">Kaufe ein Pixel und brich dir den Kopf mit Xiaomi nicht.</string>

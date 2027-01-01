@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">納爾格拉姆 設定</string>
+  <string name="AyuPreferences">NullGram 設定</string>
   <string name="AyuPreferencesInfo">Ghost Mode, Spy, Filters</string>
   <string name="DocsText">文檔</string>
   <string name="CategoryGeneral">General</string>
@@ -78,7 +78,7 @@ Avoid using on unreliable networks.</string>
   <string name="ExportDatabaseButton">Export Database</string>
   <string name="ImportDatabaseButton">Import Database</string>
   <string name="QoLTogglesHeader">有用特性</string>
-  <string name="KeepAliveService">納爾格拉姆 推送服務</string>
+  <string name="KeepAliveService">NullGram 推送服務</string>
   <string name="KeepAliveServiceNote">We recommend migrating to **FCM** version.</string>
   <string name="DisableAds">Disable Ads</string>
   <string name="DisableStories">Disable Stories</string>
@@ -155,7 +155,7 @@ Avoid using on unreliable networks.</string>
   <string name="SettingsBiggerWindow">Bigger Window</string>
   <string name="SettingsIncreaseWebviewHeight">Increase Content Height</string>
   <string name="SettingsIncreaseWebviewWidth">Increase Content Width</string>
-  <string name="ExportDataTitle">Export 納爾格拉姆 Database?</string>
+  <string name="ExportDataTitle">Export NullGram Database?</string>
   <string name="ExportDataDescription">Pick a compatibility version, then choose where to save the exported database.</string>
   <string name="ExportDataConfirm">Choose location</string>
   <string name="ExportDataCancel">No, close window</string>
@@ -163,7 +163,7 @@ Avoid using on unreliable networks.</string>
   <string name="ExportDataFailure">Failed to export database.</string>
   <string name="ExportDataCompatHeader">Compatibility version</string>
   <string name="ImportDataNotFound">No database to import.</string>
-  <string name="ImportDataTitle">Import 納爾格拉姆 Database?</string>
+  <string name="ImportDataTitle">Import NullGram Database?</string>
   <string name="ImportDataDescription">Choose how to import, then pick a database file.</string>
   <string name="ImportDataConfirm">Choose file</string>
   <string name="ImportDataCancel">No, close window</string>
@@ -269,18 +269,18 @@ Avoid using on unreliable networks.</string>
   <string name="FiltersClearPopupAltActionText">Clear unknown</string>
   <string name="AppIconHeader">App Icon</string>
   <string name="IconDefault">預設值</string>
-  <string name="IconAlternative">納爾格拉姆 Alt</string>
+  <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">納爾</string>
+  <string name="IconExtera">extera</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">啟用 WAL 模式</string>
   <string name="PushNotificationCount">接收到 FCM 通知</string>
-  <string name="AyuAttachments">納爾格拉姆 Attachments Folder</string>
-  <string name="AyuDatabase">納爾格拉姆 Messages Database</string>
+  <string name="AyuAttachments">NullGram Attachments Folder</string>
+  <string name="AyuDatabase">NullGram Messages Database</string>
   <string name="TelegramCacheDatabase">Telegram Messages Database</string>
   <string name="ConfirmationsTitle">Send Confirmations</string>
   <string name="StickerConfirmation">Stickers</string>
@@ -360,9 +360,9 @@ Avoid using on unreliable networks.</string>
   <string name="SuggestGhostModeStoryText">您想在查看動態之前啟用 **幽靈模式** 嗎？</string>
   <string name="SuggestGhostModeStoryActionTextYes">是</string>
   <string name="SuggestGhostModeStoryActionTextNo">否</string>
-  <string name="FirstLaunchAlert">納爾格拉姆 is **free** software and should only be obtained from our **official sources**. You assume **full responsibility** for using this application with your account.</string>
+  <string name="FirstLaunchAlert">NullGram is **free** software and should only be obtained from our **official sources**. You assume **full responsibility** for using this application with your account.</string>
   <string name="LocalPremiumAlert">With local Telegram Premium, you won\'t get increased limits or be able to send animated emojis. Other users won\'t see your premium emoji and quote color.</string>
-  <string name="ExteraChatsAlert">Don\'t ask questions related to **納爾格拉姆** in **納爾格拉姆** chats. If you need help, ask in the official **納爾格拉姆** chat.</string>
+  <string name="ExteraChatsAlert">Don\'t ask questions related to **NullGram** in **exteraGram** chats. If you need help, ask in the official **NullGram** chat.</string>
   <string name="HideNextViewsDescriptionAyu">Hide my views forever, until Ghost Mode is disabled.</string>
   <string name="EnableGhostModeStories">啟用幽靈模式</string>
   <string name="GhostModeIsActive">Ghost Mode is Active</string>
@@ -430,11 +430,11 @@ You may use it for a rate-limited translator and some **local** Telegram Premium
   <string name="DonateInfoV0">Buy us a coffee or keep our update server running. If you need a badge, look above — we don\'t give it at the moment.</string>
   <string name="DonateInfoV1">Buy us a coffee or keep our update server running.</string>
   <string name="DonateInfoV2">Buy us a coffee or keep our update server running. Write to **%1$s** after **donation**.</string>
-  <string name="DeveloperPopup">**{item}** is a member of the **納爾格拉姆** development team.</string>
-  <string name="SupporterPopup">**{item}** supported the development of **納爾格拉姆** or **納爾格拉姆** and received an unique badge.</string>
-  <string name="OfficialResourcePopup">**{item}** is the official resource of **納爾格拉姆** or **納爾格拉姆**.</string>
+  <string name="DeveloperPopup">**{item}** is a member of the **exteraGram** development team.</string>
+  <string name="SupporterPopup">**{item}** supported the development of **exteraGram** or **NullGram** and received an unique badge.</string>
+  <string name="OfficialResourcePopup">**{item}** is the official resource of **exteraGram** or **NullGram**.</string>
   <string name="SessionInfoOfficialApp">Official app</string>
-  <string name="SettingsDescription">Just an 納爾格拉姆 based client with ToS-breaking features in mind.</string>
+  <string name="SettingsDescription">Just an exteraGram based client with ToS-breaking features in mind.</string>
   <string name="SecretMessageTecno">Tecno 手機好好好。</string>
   <string name="SecretMessageXiaomiSuccess">您在用好好好手機。</string>
   <string name="SecretMessageXiaomiWarning">買 Pixel，小米壞壞壞。</string>
@@ -447,11 +447,11 @@ You may use it for a rate-limited translator and some **local** Telegram Premium
   <string name="LoginCompat">Compatibility mode</string>
   <string name="LoginCompatInfo">May help you sign in if you\'re having issues. Don\'t enable it unless you need to.</string>
   <string name="LoginCompatFailed">Compatibility mode didn\'t work</string>
-  <string name="IntroAbout">Welcome to the 納爾格拉姆 Desktop.
+  <string name="IntroAbout">Welcome to the NullGram Desktop.
 Make Telegram your own.</string>
   <string name="AboutText1">ToS breaking Telegram client based on {api_link}.</string>
-  <string name="UpdateAyuGram">更新 納爾格拉姆</string>
+  <string name="UpdateAyuGram">更新 NullGram</string>
   <string name="UtilityRestartRequired">The app will close in 5 seconds.</string>
   <string name="GesturesInfo">Double-tap and swipe actions on messages</string>
-  <string name="CustomizationOtherSectionsInfo">You can find more 納爾格拉姆 features in the sections above.</string>
+  <string name="CustomizationOtherSectionsInfo">You can find more NullGram features in the sections above.</string>
 </resources>
