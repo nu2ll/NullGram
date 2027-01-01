@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "Run ID (number after /actions/runs/ in the URL)"
-        required: true
+        description: "Run ID (leave empty for the last failed build)"
+        required: false
 
 permissions:
   actions: read
@@ -24,6 +24,9 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RUN_ID: ${{ inputs.run_id || github.event.workflow_run.id }}
         run: |
+          if [ -z "$RUN_ID" ]; then
+            RUN_ID=$(gh run list --workflow "Build APK" --status failure --limit 1 --json databaseId --jq '.[0].databaseId')
+          fi
           gh run view "$RUN_ID" --log-failed > full.log
           # drop the job/step columns and timestamps
           cut -f3- full.log | sed -E 's/^.?[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+Z //' > clean.log
