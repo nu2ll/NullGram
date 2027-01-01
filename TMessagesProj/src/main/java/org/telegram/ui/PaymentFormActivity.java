@@ -3783,7 +3783,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
                 String secondPassword = inputFields[FIELD_REENTERPASSWORD].getText().toString();
                 if (!firstPassword.equals(secondPassword)) {
                     try {
-                        Toast.makeText(getParentActivity(), LocaleController.getString(R.string.PasswordDoNotMatch), Toast.LENGTH_SHORT).show();
+                        try { Toast.makeText(getParentActivity(), LocaleController.getString(R.string.PasswordDoNotMatch), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                     } catch (Exception e) {
                         FileLog.e(e);
                     }
@@ -4414,7 +4414,7 @@ public class PaymentFormActivity extends BaseFragment implements NotificationCen
                         INavigationLayout parentLayout = getParentLayout();
                         Activity parentActivity = getParentActivity();
                         getMessagesController().newMessageCallback = message -> {
-                            if (MessageObject.getPeerId(message.peer_id) == botUser.id && message.action instanceof TLGen_MessageAction_messageActionPaymentSent) {
+                            if (botUser != null && MessageObject.getPeerId(message.peer_id) == botUser.id && message.action instanceof TLGen_MessageAction_messageActionPaymentSent) {
                                 AndroidUtilities.runOnUIThread(() -> {
 
                                     paymentStatusSent = true;

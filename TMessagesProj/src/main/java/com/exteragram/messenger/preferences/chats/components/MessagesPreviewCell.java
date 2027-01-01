@@ -55,7 +55,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
     public static final int TYPE_SINGLE = 1;
     public static final int TYPE_FONT = 2;
 
-    private static final String FONT_PREVIEW_LINK = "exteragram.app";
+    private static final String FONT_PREVIEW_LINK = "t.me/NullGramNews";
 
     private ChatMessageCell[] cells;
     private final BubblePreviewMessageCell.BubbleResourcesProvider bubbleResourcesProvider;
@@ -128,6 +128,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.peer_id.user_id = 0;
             messageObjects[0] = BubblePreviewMessageCell.createMessageObject(UserConfig.selectedAccount, message);
             messageObjects[0].useCustomPhoto = true;
+            messageObjects[0].skipAyuFiltering = true;
 
             message = new TLRPC.TL_message();
             message.message = LocaleController.getString(R.string.StickerSizeDialogMessageReplyTo);
@@ -141,6 +142,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.peer_id.user_id = 1;
             messageObjects[0].customReplyName = "immat0x1";
             messageObjects[0].replyMessageObject = BubblePreviewMessageCell.createMessageObject(UserConfig.selectedAccount, message);
+            messageObjects[0].replyMessageObject.skipAyuFiltering = true;
 
             message = new TLRPC.TL_message();
             message.message = LocaleController.getString(R.string.StickerSizeDialogMessage);
@@ -157,6 +159,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.reply_to.flags |= 16;
             message.reply_to.reply_to_msg_id = 5;
             messageObjects[1] = BubblePreviewMessageCell.createMessageObject(UserConfig.selectedAccount, message);
+            messageObjects[1].skipAyuFiltering = true;
             messageObjects[1].customReplyName = "8055";
             messageObjects[1].replyMessageObject = messageObjects[0];
         } else if (type == TYPE_SINGLE) {
@@ -184,6 +187,7 @@ public class MessagesPreviewCell extends LinearLayout implements CustomPreferenc
             message.peer_id.user_id = 0;
 
             messageObjects[0] = BubblePreviewMessageCell.createMessageObject(UserConfig.selectedAccount, message);
+            messageObjects[0].skipAyuFiltering = true;
             messageObjects[0].viewsReloaded = true;
             messageObjects[0].forceAvatar = true;
             messageObjects[0].eventId = 1;

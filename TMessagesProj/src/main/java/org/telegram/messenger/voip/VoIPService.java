@@ -3806,7 +3806,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 				}
 			}
 			if (forceTcp) {
-				AndroidUtilities.runOnUIThread(() -> Toast.makeText(VoIPService.this, "This call uses TCP which will degrade its quality.", Toast.LENGTH_SHORT).show());
+				AndroidUtilities.runOnUIThread(() -> {
+					try { Toast.makeText(VoIPService.this, "This call uses TCP which will degrade its quality.", Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
+				});
 			}
 
 			// encryption key

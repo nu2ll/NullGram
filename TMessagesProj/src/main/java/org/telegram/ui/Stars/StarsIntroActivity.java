@@ -6010,6 +6010,9 @@ public class StarsIntroActivity extends GradientHeaderActivity implements Notifi
     public static CharSequence formatStarsAmount(TL_stars.StarsAmount starsAmount, float relativeSize, char symbol) {
         if (floatFormat == null)
             floatFormat = new DecimalFormat("0.###", new DecimalFormatSymbols(Locale.US));
+        if (starsAmount == null) {
+            return "";
+        }
         SpannableStringBuilder ssb = new SpannableStringBuilder();
         if (starsAmount instanceof TL_stars.TL_starsTonAmount) {
             if (starsAmount.amount % 1_000_000_000 != 0) {

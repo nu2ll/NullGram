@@ -1059,7 +1059,7 @@ class ChatMessagePoll {
                     PollButton button = cell.pollButtons.get(cell.pressedVoteButton);
                     cell.didClickedPollImage(cell, button.pollButtonDrawable.getImageReceiver(), button.answer, button.answer.media, event.getX(), event.getY(), button.answer.unshuffled_index);
                 } else if (cell.currentMessageObject.scheduled) {
-                    Toast.makeText(cell.getContext(), getString(cell.currentMessageObject.isTodo() ? R.string.MessageScheduledTodo : R.string.MessageScheduledVote), Toast.LENGTH_LONG).show();
+                    try { Toast.makeText(cell.getContext(), getString(cell.currentMessageObject.isTodo() ? R.string.MessageScheduledTodo : R.string.MessageScheduledVote), Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
                 } else {
                     PollButton button = cell.pollButtons.get(cell.pressedVoteButton);
                     TLRPC.PollAnswer answer = button.answer;

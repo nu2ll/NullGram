@@ -1146,9 +1146,17 @@ public class EmbedBottomSheet extends BottomSheet {
         }
 
         if (orientationEventListener.canDetectOrientation()) {
-            orientationEventListener.enable();
+            try {
+                orientationEventListener.enable();
+            } catch (Throwable e) {
+                // throws on some devices
+            }
         } else {
-            orientationEventListener.disable();
+            try {
+                orientationEventListener.disable();
+            } catch (Throwable e) {
+                // throws on some devices
+            }
             orientationEventListener = null;
         }
         instance = this;
@@ -1201,7 +1209,11 @@ public class EmbedBottomSheet extends BottomSheet {
     public void dismissInternal() {
         super.dismissInternal();
         if (orientationEventListener != null) {
-            orientationEventListener.disable();
+            try {
+                orientationEventListener.disable();
+            } catch (Throwable e) {
+                // throws on some devices
+            }
             orientationEventListener = null;
         }
     }

@@ -4,6 +4,7 @@ import android.os.SystemClock;
 import android.util.Pair;
 
 import com.exteragram.messenger.updater.UpdaterUtils;
+import com.radolyn.ayugram.AyuConstants;
 
 import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLMethod;
@@ -650,6 +651,11 @@ public class FileRefController extends BaseController {
                 favStickersWaiter.add(new Waiter(locationKey, parentKey));
             } else if ("update".equals(string)) {
                 UpdaterUtils.getAppUpdate((response, error) -> onRequestComplete(locationKey, parentKey, response, error, true, false));
+
+                // official behavior
+                TLMethod_help_getAppUpdate req = new TLMethod_help_getAppUpdate();
+                req.source = AyuConstants.BUILD_STORE_PACKAGE;
+                getConnectionsManager().sendRequest(req, null);
             } else if ("speech_model".equals(string)) {
                 // [DICTATION] a speech model (or the VAD) from messages.getTranscriptionModels: the list again, fresh references
                 TLMethod_messages_getTranscriptionModels req = new TLMethod_messages_getTranscriptionModels();

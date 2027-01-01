@@ -180,7 +180,15 @@ import com.exteragram.messenger.utils.chats.ChatUtils;
 import com.exteragram.messenger.translator.TranslatorUtils;
 import com.exteragram.messenger.utils.network.RemoteUtils;
 import com.exteragram.messenger.utils.system.VibratorUtils;
+import com.radolyn.ayugram.AyuConfig;
 
+import com.radolyn.ayugram.AyuConstants;
+import com.radolyn.ayugram.AyuInfra;
+import com.radolyn.ayugram.controllers.AyuSpyController;
+import com.radolyn.ayugram.utils.filters.AyuFilterUtils;
+import com.radolyn.ayugram.utils.network.AyuRequestUtils;
+
+import com.radolyn.ayugram.AyuLocalPremiumConfig;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AgentController;
@@ -548,6 +556,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private long dialogId;
     private boolean creatingChat;
     private boolean userBlocked;
+    private boolean shadowBanned;
     private boolean reportSpam;
     private long mergeDialogId;
     private boolean expandPhoto;
@@ -651,6 +660,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private TLRPC.FileLocation avatarBig;
     private ImageLocation uploadingImageLocation;
 
+    private long lastStatusUpdate;
+
     private final static int add_contact = 1;
     private final static int block_contact = 2;
     private final static int share_contact = 3;
@@ -727,6 +738,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private int settingsSectionRow;
     private int settingsSectionRow2;
     private int exteraRow;
+    private int ayuRow;
     private int notificationRow;
     private int languageRow;
     private int privacyRow;
@@ -2530,6 +2542,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
 
             wasContact = getContactsController().isContact(userId);
+            if (AyuSpyController.isBadStatus(user.status)) {
+                getAyuSpyController().loadLastSeen(userId);
+            }
+
             getNotificationCenter().addWeakObserver(this, NotificationCenter.contactsDidLoad);
             getNotificationCenter().addWeakObserver(this, NotificationCenter.newSuggestionsAvailable);
             getNotificationCenter().addWeakObserver(this, NotificationCenter.encryptedChatCreated);
@@ -2542,6 +2558,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.reloadInterface);
 
             userBlocked = getMessagesController().blockePeers.indexOfKey(userId) >= 0;
+            shadowBanned = AyuFilterUtils.isShadowBanned(userId);
             if (user.bot) {
                 isBot = true;
                 getMediaDataController().loadBotInfo(user.id, user.id, true, classGuid);
@@ -2563,6 +2580,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
             actionBarAnimationColorFrom = arguments.getInt("actionBarColor", 0);
         } else if (chatId != 0) {
+            shadowBanned = AyuFilterUtils.isShadowBanned(-chatId);
             currentChat = getMessagesController().getChat(chatId);
             if (currentChat == null) {
                 final CountDownLatch countDownLatch = new CountDownLatch(1);
@@ -2789,6 +2807,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     @Override
     public void onFragmentDestroy() {
+        AndroidUtilities.cancelRunOnUIThread(selfLastOnlineRetry);
         if (viewPositionWatcher != null) {
             viewPositionWatcher.shutdown();
             viewPositionWatcher = null;
@@ -3066,7 +3085,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else if (id == delete_group) {
                     leaveChatPressed(true);
                 } else if (id == enable_no_forwards) {
-                    if (!getUserConfig().isPremium()) {
+                    if (!getUserConfig().isPremiumReal()) {
                         new PremiumFeatureBottomSheet(ProfileActivity.this, getContext(), currentAccount, false, PremiumPreviewFragment.PREMIUM_FEATURE_SHARING_DISABLE, false, null).show();
                         return;
                     }
@@ -3455,6 +3474,41 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else if (id == export_history) {
                     TLRPC.TL_forumTopic topic = isTopic ? getMessagesController().getTopicsController().findTopic(chatId, topicId) : null;
                     ExportActivity.open(ProfileActivity.this, getMessagesController().getInputPeer(getDialogId()), isTopic ? (int) topicId : 0, topic != null ? topic.title : null);
+                }
+
+                if (id == AyuConstants.PEEK_ONLINE_ITEM) {
+                    var realUser = userInfo != null ? userInfo.user : getMessagesController().getUser(userId);
+                    if (realUser != null) {
+                        AyuRequestUtils.probeOnline(realUser, (probedUser, viaAccountNum) -> {
+                            if (probedUser == null) {
+                                BulletinFactory.of(ProfileActivity.this).createErrorBulletin(LocaleController.getString(R.string.PeekOnlineFailed)).show();
+                                return;
+                            }
+
+                            onlineOverride = LocaleController.formatUserStatus(viaAccountNum, probedUser);
+                            getAyuSpyController().saveProbedOnline(probedUser.id, probedUser.status.expires);
+                            updateProfileData(false);
+
+                            var successText =
+                                    LocaleController.getString(R.string.PeekOnlineSuccess) +
+                                            " " +
+                                            ContactsController.formatName(UserConfig.getInstance(viaAccountNum).getCurrentUser());
+                            BulletinFactory.of(ProfileActivity.this).createSimpleBulletin(R.raw.info, successText).show();
+                        });
+                    } else {
+                        BulletinFactory.of(ProfileActivity.this).createErrorBulletin(LocaleController.getString(R.string.PeekOnlineFailed)).show();
+                    }
+                } else if (id == AyuConstants.SHADOW_BAN_ITEM) {
+                    long targetDialogId = userId != 0 ? userId : -chatId;
+                    var wasShadowBanned = AyuFilterUtils.isShadowBanned(targetDialogId);
+                    if (wasShadowBanned) {
+                        AyuFilterUtils.removeShadowBan(targetDialogId);
+                    } else {
+                        AyuFilterUtils.addShadowBan(targetDialogId);
+                    }
+
+                    shadowBanned = !wasShadowBanned;
+                    AndroidUtilities.runOnUIThread(() -> createActionBarMenu(true), 500);
                 }
             }
         });
@@ -4790,7 +4844,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (dy > 0 && view != null && bottomPaddingRow >= 0 && banFromGroup == 0 && listView.getPaddingBottom() > 0) {
                     dy = ProfileUiHelper.limitScrollForShortProfile(this, view, bottomPaddingRow, getHeaderExtraHeight(), dy);
                 }
-                return super.scrollVerticallyBy(dy, recycler, state);
+                try {
+                    return super.scrollVerticallyBy(dy, recycler, state);
+                } catch (NullPointerException e) {
+                    return 0;
+                }
             }
         };
         layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
@@ -5033,6 +5091,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 presentFragment(fragment);
             } else if (position == exteraRow) {
                 presentFragment(new MainPreferencesActivity());
+            } else if (position == ayuRow) {
+                presentFragment(new MainPreferencesActivity());
             } else if (position == notificationRow) {
                 presentFragment(new NotificationsSettingsActivity());
             } else if (position == privacyRow) {
@@ -5194,7 +5254,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                 null,
                                 "Check App Update",
                                 getString("DebugMenuReadAllDialogs", R.string.DebugMenuReadAllDialogs),
-                                BuildVars.DEBUG_PRIVATE_VERSION ? SharedConfig.disableVoiceAudioEffects ? "Enable voip audio effects" : "Disable voip audio effects" : null,
+                                true ? SharedConfig.disableVoiceAudioEffects ? "Enable voip audio effects" : "Disable voip audio effects" : null,
                                 BuildVars.DEBUG_PRIVATE_VERSION ? "Clean app update" : null,
                                 BuildVars.DEBUG_PRIVATE_VERSION ? "Reset suggestions" : null,
                                 BuildVars.DEBUG_PRIVATE_VERSION ? getString(R.string.DebugMenuClearWebViewCache) : null,
@@ -5202,15 +5262,15 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                 getString(SharedConfig.debugWebView ? R.string.DebugMenuDisableWebViewDebug : R.string.DebugMenuEnableWebViewDebug),
                                 AndroidUtilities.isTabletInternal() && BuildVars.DEBUG_PRIVATE_VERSION ? SharedConfig.forceDisableTabletMode ? "Enable tablet mode" : "Disable tablet mode" : null,
                                 BuildVars.DEBUG_PRIVATE_VERSION ? getString(SharedConfig.isFloatingDebugActive ? R.string.FloatingDebugDisable : R.string.FloatingDebugEnable) : null,
-                                BuildVars.DEBUG_PRIVATE_VERSION ? "Force remove premium suggestions" : null,
+                                true ? "Force remove premium suggestions" : null,
                                 BuildVars.DEBUG_PRIVATE_VERSION ? "Share device info" : null,
-                                BuildVars.DEBUG_PRIVATE_VERSION ? "Force performance class" : null,
+                                true ? "Force performance class" : null,
                                 null,
                                 getString(DualCameraView.dualAvailableStatic(getContext()) ? "DebugMenuDualOff" : "DebugMenuDualOn"),
-                                BuildVars.DEBUG_VERSION ? SharedConfig.useSurfaceInStories ? "back to TextureView in stories" : "use SurfaceView in stories" : null,
-                                BuildVars.DEBUG_PRIVATE_VERSION ? SharedConfig.photoViewerBlur ? "do not blur in photoviewer" : "blur in photoviewer" : null,
+                                true ? SharedConfig.useSurfaceInStories ? "back to TextureView in stories" : "use SurfaceView in stories" : null,
+                                true ? SharedConfig.photoViewerBlur ? "do not blur in photoviewer" : "blur in photoviewer" : null,
                                 !SharedConfig.payByInvoice ? "Enable Invoice Payment" : "Disable Invoice Payment",
-                                BuildVars.DEBUG_PRIVATE_VERSION ? "Update Attach Bots" : null,
+                                true ? "Update Attach Bots" : null,
                                 null,
                                 BuildVars.DEBUG_VERSION ? "Clear Mini Apps Permissions and Files" : null,
                                 BuildVars.DEBUG_PRIVATE_VERSION ? "Clear all login tokens" : null,
@@ -5329,7 +5389,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                 cookieManager.flush();
                             } else if (which == 16) { // WebView debug
                                 SharedConfig.toggleDebugWebView();
-                                Toast.makeText(getParentActivity(), getString(SharedConfig.debugWebView ? R.string.DebugMenuWebViewDebugEnabled : R.string.DebugMenuWebViewDebugDisabled), Toast.LENGTH_SHORT).show();
+                                try { Toast.makeText(getParentActivity(), getString(SharedConfig.debugWebView ? R.string.DebugMenuWebViewDebugEnabled : R.string.DebugMenuWebViewDebugDisabled), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                             } else if (which == 17) { // Tablet mode
                                 SharedConfig.toggleForceDisableTabletMode();
 
@@ -5479,7 +5539,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                 boolean enabled = DualCameraView.dualAvailableStatic(getContext());
                                 MessagesController.getGlobalMainSettings().edit().putBoolean("dual_available", !enabled).apply();
                                 try {
-                                    Toast.makeText(getParentActivity(), getString(!enabled ? R.string.DebugMenuDualOnToast : R.string.DebugMenuDualOffToast), Toast.LENGTH_SHORT).show();
+                                    try { Toast.makeText(getParentActivity(), getString(!enabled ? R.string.DebugMenuDualOnToast : R.string.DebugMenuDualOffToast), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                                 } catch (Exception e) {
                                 }
                             } else if (which == 24) {
@@ -5526,7 +5586,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         showDialog(builder.create());
                     } else {
                         try {
-                            Toast.makeText(getParentActivity(), getString("DebugMenuLongPress", R.string.DebugMenuLongPress), Toast.LENGTH_SHORT).show();
+                            try { Toast.makeText(getParentActivity(), getString("DebugMenuLongPress", R.string.DebugMenuLongPress), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                         } catch (Exception e) {
                             FileLog.e(e);
                         }
@@ -10431,7 +10491,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         otherItem.hideSubItem(bot_privacy);
                     }
 
-                    final boolean forwardsAllowed = !userInfo.noforwards_my_enabled && !userInfo.noforwards_peer_enabled;
+                    final boolean forwardsAllowed = !userInfo.ayuNoforwards_my_enabled && !userInfo.ayuNoforwards_peer_enabled;
                     otherItem.setSubItemShown(enable_no_forwards, forwardsAllowed);
                     otherItem.setSubItemShown(disable_no_forwards, !forwardsAllowed);
                 }
@@ -11900,6 +11960,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         settingsSectionRow = -1;
         settingsSectionRow2 = -1;
         exteraRow = -1;
+        ayuRow = -1;
         notificationRow = -1;
         languageRow = -1;
         premiumRow = -1;
@@ -12087,6 +12148,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
                 settingsSectionRow2 = rowCount++;
                 exteraRow = rowCount++;
+                ayuRow = rowCount++;
                 chatRow = rowCount++;
                 privacyRow = rowCount++;
                 notificationRow = rowCount++;
@@ -12106,7 +12168,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     starsRow = rowCount++;
                 }
                 StarsController.getInstance(currentAccount, true).getBalance();
-                if (BuildVars.isBetaApp() || (StarsController.getInstance(currentAccount, true).balanceAvailable() && (StarsController.getInstance(currentAccount, true).hasTransactions() || StarsController.getInstance(currentAccount, true).getBalance().positive()))) {
+                if (BuildVars.isBetaApp() || (StarsController.getInstance(currentAccount, true).balanceAvailable() && (StarsController.getInstance(currentAccount, true).hasTransactions() || StarsController.getInstance(currentAccount, true).getBalance() != null && StarsController.getInstance(currentAccount, true).getBalance().positive()))) {
                     tonRow = rowCount++;
                 }
                 if (!getMessagesController().premiumFeaturesBlocked()) {
@@ -12656,6 +12718,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private Drawable getEmojiStatusDrawable(TLRPC.EmojiStatus emojiStatus, boolean switchable, boolean animated) {
+        if (currentChat == null && userId == getUserConfig().getClientUserId() && !getUserConfig().isPremiumReal() && AyuConfig.getLocalPremium()) {
+            emojiStatus = AyuLocalPremiumConfig.getFakePremiumEmojiStatus(userId);
+        }
         if (emojiStatusDrawable == null) {
             emojiStatusDrawable = new AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable(nameTextView, AndroidUtilities.dp(24), AnimatedEmojiDrawable.CACHE_TYPE_KEYBOARD);
             if (fragmentViewAttached) {
@@ -12788,6 +12853,57 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private MessagesController.PeerColor peerColor;
 
+    private String onlineOverride;
+    private String selfLastOnlineText;
+    private String selfOnlineStatusShown;
+    private int selfLastOnlineRetries;
+    private final Runnable selfLastOnlineRetry = () -> updateSelfLastOnline(true);
+
+    private String getSelfOnlineStatus() {
+        if (!getAyuGhostController().showLastOnline()) {
+            return selfOnlineStatusShown = LocaleController.getString(R.string.Online);
+        }
+        updateSelfLastOnline(false);
+        return selfOnlineStatusShown = TextUtils.isEmpty(selfLastOnlineText) ? LocaleController.getString(R.string.LikelyOfflineStatus) : selfLastOnlineText;
+    }
+
+    private void updateSelfLastOnline(boolean force) {
+        if (System.currentTimeMillis() - lastStatusUpdate > 10000 || force) {
+            lastStatusUpdate = System.currentTimeMillis();
+            if (!force) {
+                selfLastOnlineRetries = 0;
+            }
+            getAyuGhostController().refreshSelfLastOnline(true, reqUser -> {
+                if (isFinished || reqUser == null || reqUser.status == null) {
+                    return;
+                }
+                int currentTime = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
+
+                try {
+                    String text;
+                    if (reqUser.status.expires > currentTime) {
+                        AyuRequestUtils.sendOffline(currentAccount);
+                        if (selfLastOnlineRetries++ < 5) {
+                            AndroidUtilities.runOnUIThread(selfLastOnlineRetry, 1800);
+                        }
+
+                        text = LocaleController.getString(R.string.Online);
+                    } else {
+                        text = LocaleController.formatDateTime(reqUser.status.expires, true);
+                    }
+
+                    selfLastOnlineText = text;
+                    if (selfOnlineStatusShown != null && TextUtils.equals(profileStatusText, selfOnlineStatusShown)) {
+                        profileStatusText = selfOnlineStatusShown = text;
+                        updateOnlineText(true);
+                    }
+                    needLayout(true);
+                } catch (Exception e) {
+                }
+            });
+        }
+    }
+
     private void updateProfileData(boolean reload) {
         if (avatarContainer == null || nameTextView == null || getParentActivity() == null) {
             return;
@@ -12899,7 +13015,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
-                        newString2 = LocaleController.getString(R.string.Online);
+                        newString2 = getSelfOnlineStatus();
                     }
                 }
             } else if (user.id == UserObject.VERIFY) {
@@ -12916,7 +13032,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
             } else {
                 isOnline[0] = false;
-                newString2 = LocaleController.formatUserStatus(currentAccount, user, isOnline, shortStatus ? new boolean[1] : null);
+                newString2 = !TextUtils.isEmpty(onlineOverride) ? onlineOverride : LocaleController.formatUserStatus(currentAccount, user, isOnline, shortStatus ? new boolean[1] : null);
                 hiddenStatusButton = user != null && !isOnline[0] && !getUserConfig().isPremium() && user.status != null && (user.status instanceof TLGen_UserStatus_userStatusRecently || user.status instanceof TLGen_UserStatus_userStatusLastMonth || user.status instanceof TLGen_UserStatus_userStatusLastWeek) && user.status.by_me;
                 if (onlineTextView != null && !mediaHeaderVisible) {
                     int key = isOnline[0] && peerColor == null ? Theme.key_profile_status : Theme.key_actionBarDefaultSubtitle;
@@ -12961,7 +13077,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 Drawable rightDrawable1 = null;
                 Drawable rightDrawable2 = null;
 
-                boolean hasStatus = !MessagesController.isSupportUser(user) && DialogObject.getEmojiStatusDocumentId(emojiStatus) != 0;
+                boolean hasStatus = !MessagesController.isSupportUser(user) && DialogObject.getEmojiStatusDocumentId(user, emojiStatus) != 0;
                 boolean isPremium = getMessagesController().isPremiumUser(user);
 
                 ArrayList<Drawable> statusIcons = new ArrayList<>();
@@ -13115,7 +13231,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
-                        newString2 = LocaleController.getString(R.string.Online);
+                        newString2 = getSelfOnlineStatus();
                     }
                 }
                 photoDescriptionText = LocaleController.getString(R.string.FallbackTooltip);
@@ -13687,6 +13803,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         } else {
                             otherItem.addSubItem(block_contact, !userBlocked ? R.drawable.msg_block : R.drawable.msg_block, !userBlocked ? LocaleController.getString(R.string.BlockContact) : LocaleController.getString(R.string.Unblock));
                         }
+                        if (AyuConfig.getFiltersEnabled()) {
+                            otherItem.addSubItem(AyuConstants.SHADOW_BAN_ITEM, R.drawable.msg_user_remove, !shadowBanned ? LocaleController.getString(R.string.FiltersQuickShadowBan) : LocaleController.getString(R.string.FiltersQuickUnshadowBan));
+                        }
                     }
                 } else {
                     if (currentEncryptedChat == null) {
@@ -13696,6 +13815,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         otherItem.addSubItem(share_contact, R.drawable.msg_share, LocaleController.getString(R.string.ShareContact));
                     }
                     otherItem.addSubItem(block_contact, !userBlocked ? R.drawable.msg_block : R.drawable.msg_block, !userBlocked ? LocaleController.getString(R.string.BlockContact) : LocaleController.getString(R.string.Unblock));
+                    if (AyuConfig.getFiltersEnabled()) {
+                        otherItem.addSubItem(AyuConstants.SHADOW_BAN_ITEM, R.drawable.msg_user_remove, !shadowBanned ? LocaleController.getString(R.string.FiltersQuickShadowBan) : LocaleController.getString(R.string.FiltersQuickUnshadowBan));
+                    }
                     otherItem.addSubItem(edit_contact, R.drawable.msg_edit, LocaleController.getString(R.string.EditContact));
                     otherItem.addSubItem(delete_contact, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteContact));
                 }
@@ -13715,11 +13837,16 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         otherItem.addSubItem(enable_no_forwards, R.drawable.menu_share_off_24, getString(R.string.DisableSharing));
                         otherItem.addSubItem(disable_no_forwards, R.drawable.menu_share_on_24, getString(R.string.EnableSharing));
 
-                        final boolean forwardsAllowed = !userInfo.noforwards_my_enabled && !userInfo.noforwards_peer_enabled;
+                        final boolean forwardsAllowed = !userInfo.ayuNoforwards_my_enabled && !userInfo.ayuNoforwards_peer_enabled;
                         otherItem.setSubItemShown(enable_no_forwards, forwardsAllowed);
                         otherItem.setSubItemShown(disable_no_forwards, !forwardsAllowed);
                     }
                 }
+
+                if (!user.self && !isBot && !AyuRequestUtils.isKnownOnline(user) && (AyuConfig.getProbeUsingOtherAccounts() && UserConfig.getActivatedAccountsCount() > 1 || !UserConfig.getInstance(currentAccount).isPremiumReal())) {
+                    otherItem.addSubItem(AyuConstants.PEEK_ONLINE_ITEM, ExteraConfig.getIconPack() == IconPackType.REMIX ? R.drawable.msg_stories_stealth_remix :  R.drawable.msg_stories_stealth_solar, LocaleController.getString(R.string.PeekOnlineMenuText));
+                }
+
 
                 if (!isBot && !MessagesController.isSupportUser(user) && getContactsController().contactsDict.get(userId) == null && getDialogId() != 0 && getDialogId() != UserObject.VERIFY && FiltersListBottomSheet.hasCustomDialogFilters(this) && !FiltersListBottomSheet.getCanAddDialogFilters(this, getDialogId()).isEmpty()) {
                     otherItem.addSubItem(add_to_folder, R.drawable.msg_folders, LocaleController.getString(R.string.FilterAddTo));
@@ -13827,6 +13954,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         if (ChatObject.isInChat(chat) && FiltersListBottomSheet.hasCustomDialogFilters(this) && !FiltersListBottomSheet.getCanAddDialogFilters(this, getDialogId()).isEmpty()) {
                             otherItem.addSubItem(add_to_folder, R.drawable.msg_folders, LocaleController.getString(R.string.FilterAddTo));
                         }
+                    }
+                    if (AyuConfig.getFiltersEnabled()) {
+                        otherItem.addSubItem(AyuConstants.SHADOW_BAN_ITEM, R.drawable.msg_user_remove,
+                            !shadowBanned ? LocaleController.getString(R.string.FiltersQuickShadowBan)
+                                          : LocaleController.getString(R.string.FiltersQuickUnshadowBan));
                     }
                     if (currentChat.creator) {
                         otherItem.addColoredGap();
@@ -14608,7 +14740,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         }
                     } else {
                         if (activity != null) {
-                            Toast.makeText(activity, LocaleController.getString(R.string.ErrorOccurred), Toast.LENGTH_SHORT).show();
+                            try { Toast.makeText(activity, LocaleController.getString(R.string.ErrorOccurred), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                         }
                     }
                 });
@@ -14869,7 +15001,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     cell.getTextView().setGravity(Gravity.CENTER_HORIZONTAL);
                     ThemeBind.textColor(cell.getTextView(), Theme.key_windowBackgroundWhiteGrayText3, resourcesProvider);
                     cell.getTextView().setMovementMethod(null);
-                    cell.setText(AppUtils.getVersionText());
+                    cell.setText(AyuInfra.getVersionString());
                     cell.getTextView().setPadding(0, AndroidUtilities.dp(14), 0, AndroidUtilities.dp(14));
                     view = cell;
                     break;
@@ -15464,6 +15596,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             textCell.setImageLeft(23);
                     } else if (position == exteraRow) {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.Preferences), R.drawable.extera_outline, true);
+                    } else if (position == ayuRow) {
+                        textCell.setTextAndIcon(LocaleController.getString(R.string.AyuPreferences), R.drawable.msg2_reactions2, true);
                     } else if (position == notificationRow) {
                         textCell.setTextAndIcon(LocaleController.getString(R.string.NotificationsAndSounds), R.drawable.msg2_notifications, true);
                     } else if (position == privacyRow) {
@@ -15512,7 +15646,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         textCell.setImageLeft(23);
                     } else if (position == starsRow) {
                         StarsController c = StarsController.getInstance(currentAccount);
-                        long balance = c.getBalance().amount;
+                        var b = c.getBalance();
+                        long balance = b != null ? b.amount : 0;
                         textCell.setTextAndValueAndIcon(LocaleController.getString(R.string.MenuTelegramStars), c.balanceAvailable() && balance > 0 ? StarsIntroActivity.formatStarsAmount(c.getBalance(), 0.85f, ' ') : "", new AnimatedEmojiDrawable.WrapSizeDrawable(PremiumGradient.getInstance().goldenStarMenuDrawable, dp(24), dp(24)), true);
                         textCell.setImageLeft(23);
                     } else if (position == tonRow) {
@@ -15978,7 +16113,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         position == languageRow || position == setUsernameRow || position == idDcRow || position == bioRow ||
                         position == versionRow || position == dataRow || position == chatRow ||
                         position == questionRow || position == devicesRow || position == filtersRow || position == stickersRow ||
-                        position == policyRow || position == sendLogsRow || position == sendLastLogsRow || position == exteraRow ||
+                        position == policyRow || position == sendLogsRow || position == sendLastLogsRow || position == exteraRow || position == ayuRow ||
                         position == clearLogsRow || position == updateRemoteConfigRow || position == switchBackendRow || position == setAvatarRow ||
                         position == addToGroupButtonRow || position == premiumRow || position == premiumGiftingRow ||
                         position == businessRow || position == liteModeRow || position == birthdayRow || position == channelRow ||
@@ -16021,7 +16156,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             } else if (position == settingsTimerRow || position == settingsKeyRow || position == reportRow || position == reportReactionRow || position == deleteReactionRow ||
                     position == subscribersRow || position == subscribersRequestsRow || position == administratorsRow || position == settingsRow || position == blockedUsersRow ||
                     position == addMemberRow || position == joinRow || position == unblockRow ||
-                    position == sendMessageRow || position == notificationRow || position == exteraRow || position == privacyRow ||
+                    position == sendMessageRow || position == notificationRow || position == exteraRow || position == ayuRow || position == privacyRow ||
                     position == languageRow || position == dataRow || position == chatRow ||
                     position == questionRow || position == devicesRow || position == filtersRow || position == stickersRow ||
                     position == policyRow || position == sendLogsRow || position == sendLastLogsRow ||
@@ -17453,6 +17588,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             put(++pointer, settingsSectionRow, sparseIntArray);
             put(++pointer, settingsSectionRow2, sparseIntArray);
             put(++pointer, exteraRow, sparseIntArray);
+            put(++pointer, ayuRow, sparseIntArray);
             put(++pointer, notificationRow, sparseIntArray);
             put(++pointer, languageRow, sparseIntArray);
             put(++pointer, premiumRow, sparseIntArray);

@@ -47,7 +47,7 @@ public class UItem extends AdapterWithDiffUtils.Item {
     public CharSequence text, subtext, textValue;
     public CharSequence animatedText;
     public String[] texts;
-    public boolean accent, red, transparent, locked;
+    public boolean accent, red, transparent, locked, gray;
     public int spanCount = MAX_SPAN_COUNT;
     public int parentSpanCount;
 
@@ -658,6 +658,15 @@ public class UItem extends AdapterWithDiffUtils.Item {
         return item;
     }
 
+    public static UItem asAyuPeerCell(int id, long dialogId, CharSequence text, CharSequence subtext) {
+        UItem item = new UItem(UniversalAdapter.VIEW_TYPE_AYU_PEER_CELL, false);
+        item.id = id;
+        item.dialogId = dialogId;
+        item.text = text;
+        item.subtext = subtext;
+        return item;
+    }
+
     public UItem withOpenButton(Utilities.Callback<TLGen_User> onOpenButton) {
         this.locked = true;
         this.object2 = onOpenButton;
@@ -788,6 +797,11 @@ public class UItem extends AdapterWithDiffUtils.Item {
         return this;
     }
 
+    public UItem gray() {
+        this.gray = true;
+        return this;
+    }
+
     public UItem setSpanCount(int spanCount) {
         this.spanCount = spanCount;
         return this;
@@ -884,7 +898,7 @@ public class UItem extends AdapterWithDiffUtils.Item {
         if (viewType == UniversalAdapter.VIEW_TYPE_USER_GROUP_CHECKBOX ||
                 viewType == UniversalAdapter.VIEW_TYPE_ROUND_CHECKBOX ||
                 viewType == UniversalAdapter.VIEW_TYPE_CHECK) {
-            return id == item.id;
+            return id == item.id && (viewType == UniversalAdapter.VIEW_TYPE_USER_GROUP_CHECKBOX || enabled == item.enabled);
         }
         if (viewType == UniversalAdapter.VIEW_TYPE_SPACE) {
             return id == item.id;
@@ -941,6 +955,7 @@ public class UItem extends AdapterWithDiffUtils.Item {
             red == item.red &&
             locked == item.locked &&
             accent == item.accent &&
+            gray == item.gray &&
             view == item.view &&
             TextUtils.equals(text, item.text) &&
             TextUtils.equals(subtext, item.subtext) &&

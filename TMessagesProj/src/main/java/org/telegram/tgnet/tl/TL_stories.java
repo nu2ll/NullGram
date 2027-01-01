@@ -213,6 +213,7 @@ public class TL_stories {
         public boolean contacts;
         public boolean selected_contacts;
         public boolean noforwards;
+        public boolean ayuNoforwards;
         public boolean min;
         public boolean out;
         public int id;
@@ -285,7 +286,8 @@ public class TL_stories {
             isPublic = hasFlag(flags, FLAG_7);
             close_friends = hasFlag(flags, FLAG_8);
             min = hasFlag(flags, FLAG_9);
-            noforwards = hasFlag(flags, FLAG_10);
+            noforwards = false;
+            ayuNoforwards = hasFlag(flags, FLAG_10);
             edited = hasFlag(flags, FLAG_11);
             contacts = hasFlag(flags, FLAG_12);
             selected_contacts = hasFlag(flags, FLAG_13);
@@ -332,7 +334,7 @@ public class TL_stories {
             flags = setFlag(flags, FLAG_7, isPublic);
             flags = setFlag(flags, FLAG_8, close_friends);
             flags = setFlag(flags, FLAG_9, min);
-            flags = setFlag(flags, FLAG_10, noforwards);
+            flags = setFlag(flags, FLAG_10, ayuNoforwards);
             flags = setFlag(flags, FLAG_11, edited);
             flags = setFlag(flags, FLAG_12, contacts);
             flags = setFlag(flags, FLAG_13, selected_contacts);
@@ -385,7 +387,8 @@ public class TL_stories {
             isPublic = hasFlag(flags, FLAG_7);
             close_friends = hasFlag(flags, FLAG_8);
             min = hasFlag(flags, FLAG_9);
-            noforwards = hasFlag(flags, FLAG_10);
+            noforwards = false;
+            ayuNoforwards = hasFlag(flags, FLAG_10);
             edited = hasFlag(flags, FLAG_11);
             contacts = hasFlag(flags, FLAG_12);
             selected_contacts = hasFlag(flags, FLAG_13);
@@ -429,7 +432,7 @@ public class TL_stories {
             flags = setFlag(flags, FLAG_7, isPublic);
             flags = setFlag(flags, FLAG_8, close_friends);
             flags = setFlag(flags, FLAG_9, min);
-            flags = setFlag(flags, FLAG_10, noforwards);
+            flags = setFlag(flags, FLAG_10, ayuNoforwards);
             flags = setFlag(flags, FLAG_11, edited);
             flags = setFlag(flags, FLAG_12, contacts);
             flags = setFlag(flags, FLAG_13, selected_contacts);
@@ -479,7 +482,8 @@ public class TL_stories {
             isPublic = hasFlag(flags, FLAG_7);
             close_friends = hasFlag(flags, FLAG_8);
             min = hasFlag(flags, FLAG_9);
-            noforwards = hasFlag(flags, FLAG_10);
+            noforwards = false;
+            ayuNoforwards = hasFlag(flags, FLAG_10);
             edited = hasFlag(flags, FLAG_11);
             contacts = hasFlag(flags, FLAG_12);
             selected_contacts = hasFlag(flags, FLAG_13);
@@ -520,7 +524,7 @@ public class TL_stories {
             flags = setFlag(flags, FLAG_7, isPublic);
             flags = setFlag(flags, FLAG_8, close_friends);
             flags = setFlag(flags, FLAG_9, min);
-            flags = setFlag(flags, FLAG_10, noforwards);
+            flags = setFlag(flags, FLAG_10, ayuNoforwards);
             flags = setFlag(flags, FLAG_11, edited);
             flags = setFlag(flags, FLAG_12, contacts);
             flags = setFlag(flags, FLAG_13, selected_contacts);
@@ -566,7 +570,8 @@ public class TL_stories {
             isPublic = hasFlag(flags, FLAG_7);
             close_friends = hasFlag(flags, FLAG_8);
             min = hasFlag(flags, FLAG_9);
-            noforwards = hasFlag(flags, FLAG_10);
+            noforwards = false;
+            ayuNoforwards = hasFlag(flags, FLAG_10);
             edited = hasFlag(flags, FLAG_11);
             contacts = hasFlag(flags, FLAG_12);
             selected_contacts = hasFlag(flags, FLAG_13);
@@ -604,7 +609,7 @@ public class TL_stories {
             flags = setFlag(flags, FLAG_7, isPublic);
             flags = setFlag(flags, FLAG_8, close_friends);
             flags = setFlag(flags, FLAG_9, min);
-            flags = setFlag(flags, FLAG_10, noforwards);
+            flags = setFlag(flags, FLAG_10, ayuNoforwards);
             flags = setFlag(flags, FLAG_11, edited);
             flags = setFlag(flags, FLAG_12, contacts);
             flags = setFlag(flags, FLAG_13, selected_contacts);
@@ -647,7 +652,8 @@ public class TL_stories {
             isPublic = hasFlag(flags, FLAG_7);
             close_friends = hasFlag(flags, FLAG_8);
             min = hasFlag(flags, FLAG_9);
-            noforwards = hasFlag(flags, FLAG_10);
+            noforwards = false;
+            ayuNoforwards = hasFlag(flags, FLAG_10);
             edited = hasFlag(flags, FLAG_11);
             contacts = hasFlag(flags, FLAG_12);
             selected_contacts = hasFlag(flags, FLAG_13);
@@ -682,7 +688,7 @@ public class TL_stories {
             flags = setFlag(flags, FLAG_7, isPublic);
             flags = setFlag(flags, FLAG_8, close_friends);
             flags = setFlag(flags, FLAG_9, min);
-            flags = setFlag(flags, FLAG_10, noforwards);
+            flags = setFlag(flags, FLAG_10, ayuNoforwards);
             flags = setFlag(flags, FLAG_11, edited);
             flags = setFlag(flags, FLAG_12, contacts);
             flags = setFlag(flags, FLAG_13, selected_contacts);
@@ -722,7 +728,8 @@ public class TL_stories {
             isPublic = hasFlag(flags, FLAG_7);
             close_friends = hasFlag(flags, FLAG_8);
             min = hasFlag(flags, FLAG_9);
-            noforwards = hasFlag(flags, FLAG_10);
+            noforwards = false;
+            ayuNoforwards = hasFlag(flags, FLAG_10);
             edited = hasFlag(flags, FLAG_11);
             contacts = hasFlag(flags, FLAG_12);
             selected_contacts = hasFlag(flags, FLAG_13);
@@ -750,7 +757,7 @@ public class TL_stories {
             flags = setFlag(flags, FLAG_7, isPublic);
             flags = setFlag(flags, FLAG_8, close_friends);
             flags = setFlag(flags, FLAG_9, min);
-            flags = setFlag(flags, FLAG_10, noforwards);
+            flags = setFlag(flags, FLAG_10, ayuNoforwards);
             flags = setFlag(flags, FLAG_11, edited);
             flags = setFlag(flags, FLAG_12, contacts);
             flags = setFlag(flags, FLAG_13, selected_contacts);

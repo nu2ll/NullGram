@@ -29,6 +29,8 @@ import org.telegram.ui.recyclerview.ChatListItemAnimator;
 
 import com.exteragram.messenger.ExteraConfig;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.AyuFilterController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.ChatObject;
@@ -184,6 +186,19 @@ public class ReactionsLayoutInBubble {
         return false;
     }
 
+    public static int countBlockedReactionsForType(int currentAccount, TLRPC.Reaction reaction, ArrayList<TLGen_MessagePeerReaction> recentReactions) {
+        if (recentReactions == null || !AyuConfig.getFiltersEnabled()) return 0;
+        int blocked = 0;
+        for (int i = 0; i < recentReactions.size(); i++) {
+            TLGen_MessagePeerReaction recent = recentReactions.get(i);
+            if (equalsTLReaction(reaction, recent.reaction)
+                    && AyuFilterController.getInstance(currentAccount).isBlocked(MessageObject.getPeerId(recent.peer_id))) {
+                blocked++;
+            }
+        }
+        return blocked;
+    }
+
     public void setMessage(MessageObject messageObject, boolean isSmall, boolean isTag, Theme.ResourcesProvider resourcesProvider) {
         this.resourcesProvider = resourcesProvider;
         this.isSmall = isSmall;
@@ -208,6 +223,15 @@ public class ReactionsLayoutInBubble {
                 int totalCount = 0;
                 for (int i = 0; i < messageObject.messageOwner.reactions.results.size(); i++) {
                     totalCount += messageObject.messageOwner.reactions.results.get(i).count;
+                }
+                if (AyuConfig.getFiltersEnabled() && messageObject.messageOwner.reactions.recent_reactions != null) {
+                    for (int i = 0; i < messageObject.messageOwner.reactions.recent_reactions.size(); i++) {
+                        TLGen_MessagePeerReaction recent = messageObject.messageOwner.reactions.recent_reactions.get(i);
+                        if (AyuFilterController.getInstance(currentAccount).isBlocked(MessageObject.getPeerId(recent.peer_id))) {
+                            totalCount--;
+                        }
+                    }
+                    if (totalCount < 0) totalCount = 0;
                 }
                 boolean includeEmptyStarButton = false;
                 boolean includeEmptyLikeButton = forceLikeDislikeReactions;
@@ -270,6 +294,20 @@ public class ReactionsLayoutInBubble {
                         }
                     }
                     ReactionButton button = new ReactionLayoutButton(old, reactionCount, isSmall, isTag);
+                    if (AyuConfig.getFiltersEnabled() && i >= 0 && messageObject.messageOwner.reactions.recent_reactions != null) {
+                        int blockedCount = countBlockedReactionsForType(currentAccount, reactionCount.reaction, messageObject.messageOwner.reactions.recent_reactions);
+                        if (blockedCount > 0) {
+                            int adjusted = reactionCount.count - blockedCount;
+                            if (adjusted <= 0 && !reactionCount.chosen) {
+                                continue;
+                            }
+                            adjusted = Math.max(adjusted, reactionCount.chosen ? 1 : 0);
+                            button.count = adjusted;
+                            button.realCount = adjusted;
+                            button.countText = Integer.toString(adjusted);
+                            button.counterDrawable.setCount(adjusted, false);
+                        }
+                    }
                     button.inGroup = messageObject.hasValidGroupId();
                     reactionButtons.add(button);
                     hasPaidReaction = hasPaidReaction || button.paid;
@@ -310,6 +348,10 @@ public class ReactionsLayoutInBubble {
                                 VisibleReaction visibleReactionCount = VisibleReaction.fromTL(reactionCount.reaction);
                                 TLObject object = MessagesController.getInstance(currentAccount).getUserOrChat(MessageObject.getPeerId(recent.peer_id));
                                 if (visibleReactionPeer.equals(visibleReactionCount) && object != null) {
+                                    if (AyuFilterController.getInstance(currentAccount).isBlocked(MessageObject.getPeerId(recent.peer_id))) {
+                                        continue;
+                                    }
+
                                     if (users == null) {
                                         users = new ArrayList<>();
                                     }

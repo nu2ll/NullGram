@@ -57,6 +57,7 @@ import com.exteragram.messenger.badges.BadgesController;
 import com.exteragram.messenger.utils.chats.ChatUtils;
 import com.exteragram.messenger.utils.system.VibratorUtils;
 
+import com.radolyn.ayugram.controllers.AyuGhostController;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DocumentObject;
@@ -746,8 +747,8 @@ public class ContentPreviewViewer {
                         actions.add(0);
                     }
                     if (delegate.needSend(currentContentType) && !delegate.isInScheduleMode()) {
-                        items.add(LocaleController.getString(R.string.SendWithoutSound));
-                        icons.add(R.drawable.input_notify_off);
+                        items.add(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundString());
+                        icons.add(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundIcon());
                         actions.add(6);
                     }
                     if (delegate.canSchedule()) {
@@ -1076,8 +1077,8 @@ public class ContentPreviewViewer {
                     actions.add(0);
                 }
                 if (delegate.needSend(currentContentType) && !delegate.isInScheduleMode()) {
-                    items.add(LocaleController.getString(R.string.SendWithoutSound));
-                    icons.add(R.drawable.input_notify_off);
+                    items.add(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundString());
+                    icons.add(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundIcon());
                     actions.add(4);
                 }
                 if (delegate.canSchedule()) {

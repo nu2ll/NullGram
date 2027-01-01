@@ -121,6 +121,9 @@ class AppNavigationPreferencesActivity : BasePreferencesActivity() {
     }
 
     private fun initItemDetails() {
+        itemDetails[MainMenuItem.GHOST_MODE.id] = ItemInfo(getString(R.string.EnableGhostMode), R.drawable.ayu_ghost)
+        itemDetails[MainMenuItem.KILL_APP.id] = ItemInfo(getString(R.string.KillApp), if (iconPack == IconPackType.REMIX) R.drawable.msg_block_remix else R.drawable.msg_disable)
+
         itemDetails[MainMenuItem.PROFILE.id] = ItemInfo(getString(R.string.MyProfile), R.drawable.left_status_profile)
         itemDetails[MainMenuItem.ARCHIVE.id] = ItemInfo(getString(R.string.ArchivedChats), R.drawable.msg_archive)
 

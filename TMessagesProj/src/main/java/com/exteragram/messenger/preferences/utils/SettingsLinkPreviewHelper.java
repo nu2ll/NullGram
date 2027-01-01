@@ -73,6 +73,8 @@ public final class SettingsLinkPreviewHelper {
     private record PendingCell(WeakReference<ChatMessageCell> cellRef, MessageObject messageObject) {
     }
 
+    private static final String EXTERA_SITE_NAME = "NullGram";
+
     private static final ArrayList<PendingCell> pendingPluginCells = new ArrayList<>();
     private static boolean pluginObserverRegistered;
     private static final NotificationCenter.NotificationCenterDelegate pluginObserver = (id, account, args) -> {
@@ -96,10 +98,11 @@ public final class SettingsLinkPreviewHelper {
             return null;
         }
 
+        String siteName = isAyuSettingsUri(uri) ? LocaleController.getString(R.string.exteraAppName) : EXTERA_SITE_NAME;
         if (!TextUtils.isEmpty(pluginId)) {
-            return resolvePluginPreview(pluginId, alias);
+            return resolvePluginPreview(siteName, pluginId, alias);
         }
-        return resolveSettingPreview(alias);
+        return resolveSettingPreview(siteName, alias);
     }
 
     public static void open(@Nullable MessageObject messageObject) {
@@ -217,8 +220,7 @@ public final class SettingsLinkPreviewHelper {
         return locale != null ? locale : Locale.getDefault();
     }
 
-    private static PreviewData resolveSettingPreview(String alias) {
-        String siteName = LocaleController.getString(R.string.exteraAppName);
+    private static PreviewData resolveSettingPreview(String siteName, String alias) {
         String buttonText = LocaleController.getString(R.string.OpenSetting).toUpperCase(getAppLocale());
         SettingsRegistry registry = SettingsRegistry.getInstance();
         if (!registry.isSearchIndexReady()) {
@@ -260,7 +262,7 @@ public final class SettingsLinkPreviewHelper {
         return new PreviewData(siteName, title, description, buttonText, iconRes, 0L, false, false);
     }
 
-    private static PreviewData resolvePluginPreview(String pluginId, @Nullable String alias) {
+    private static PreviewData resolvePluginPreview(String siteName, String pluginId, @Nullable String alias) {
         String pluginsLabel = LocaleController.getString(R.string.Plugins);
         String buttonText = LocaleController.getString(R.string.OpenPluginSettings).toUpperCase(getAppLocale());
 
@@ -268,7 +270,7 @@ public final class SettingsLinkPreviewHelper {
             return new PreviewData(
                     pluginsLabel,
                     pluginId,
-                    LocaleController.getString(R.string.PluginsLiteNotSupported),
+                    LocaleController.getString(R.string.PluginsLiteNotSupported).replace("exteraGram", "NullGram"),
                     buttonText,
                     R.drawable.msg_plugins,
                     0L,
@@ -306,7 +308,7 @@ public final class SettingsLinkPreviewHelper {
             CharSequence description = buildBreadcrumb(pluginsLabel, pluginName);
             boolean needsRefresh = TextUtils.isEmpty(settingTitle) && pluginsPending;
             return new PreviewData(
-                    LocaleController.getString(R.string.exteraAppName),
+                    siteName,
                     title,
                     description,
                     buttonText,
@@ -364,7 +366,7 @@ public final class SettingsLinkPreviewHelper {
 
     @Nullable
     private static Uri extractUri(@Nullable MessageObject messageObject, @Nullable TLGen_WebPage webpage) {
-        if (webpage == null || TextUtils.isEmpty(webpage.url) || !containsIgnoreCase(webpage.url, SettingsRegistry.deeplinkPrefix)) {
+        if (webpage == null || TextUtils.isEmpty(webpage.url) || !containsSettingsPrefix(webpage.url)) {
             return null;
         }
 
@@ -394,9 +396,9 @@ public final class SettingsLinkPreviewHelper {
                     candidate = text.substring(start, end);
                 }
             }
-            if (candidate != null && containsIgnoreCase(candidate, SettingsRegistry.deeplinkPrefix)) {
+            if (candidate != null && containsSettingsPrefix(candidate)) {
                 Uri entityUri = parseSettingsUri(candidate);
-                if (entityUri != null && hasSettingsQuery(entityUri)) {
+                if (entityUri != null && hasSettingsQuery(entityUri) && isAyuSettingsUri(entityUri) == isAyuSettingsUri(parsed)) {
                     return entityUri;
                 }
             }
@@ -421,16 +423,27 @@ public final class SettingsLinkPreviewHelper {
         if (scheme == null || host == null) {
             return null;
         }
-        if ("tg".equalsIgnoreCase(scheme)) {
-            return SettingsRegistry.deeplinkPrefix.equalsIgnoreCase(host) ? uri : null;
+        if (!"tg".equalsIgnoreCase(scheme) && !isTelegramHost(host)) {
+            return null;
         }
-        if (isTelegramHost(host)) {
-            List<String> segments = uri.getPathSegments();
-            if (segments != null && !segments.isEmpty() && SettingsRegistry.deeplinkPrefix.equalsIgnoreCase(segments.get(0))) {
-                return uri;
-            }
+        return SettingsRegistry.deeplinkPrefix.equalsIgnoreCase(getUriPrefix(uri)) || isAyuSettingsUri(uri) ? uri : null;
+    }
+
+    @Nullable
+    private static String getUriPrefix(Uri uri) {
+        if ("tg".equalsIgnoreCase(uri.getScheme())) {
+            return uri.getHost();
         }
-        return null;
+        List<String> segments = uri.getPathSegments();
+        return segments != null && !segments.isEmpty() ? segments.get(0) : null;
+    }
+
+    private static boolean isAyuSettingsUri(Uri uri) {
+        return SettingsRegistry.deeplinkPrefix.equalsIgnoreCase(getUriPrefix(uri));
+    }
+
+    private static boolean containsSettingsPrefix(String url) {
+        return containsIgnoreCase(url, SettingsRegistry.deeplinkPrefix);
     }
 
     private static boolean hasSettingsQuery(Uri uri) {

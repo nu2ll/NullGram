@@ -58,6 +58,7 @@ import androidx.core.graphics.ColorUtils;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.camera.InstantCameraZoomSlider;
 import com.exteragram.messenger.camera.RoundVideoUiHelper;
+import com.radolyn.ayugram.controllers.AyuGhostController;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -2399,6 +2400,9 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
                 false,
                 options.stars
         );
+        if (!delegate.isInScheduleMode() && AyuGhostController.getInstance(currentAccount).isUseScheduledMessages()) {
+            startAnimation(false, false);
+        }
         if (upload != null) upload.release(false);
         upload = null;
         MediaController.getInstance().requestRecordAudioFocus(false);

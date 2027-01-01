@@ -433,7 +433,9 @@ public final class MessageExportDocument {
             if (service == null) {
                 service = source.messageOwner;
             }
+            service.ayuDeleted = source.messageOwner.ayuDeleted;
             MessageObject copy = new MessageObject(account, service, source.replyMessageObject, null, null, null, null, true, true, 0, false, false, false);
+            copy.skipAyuFiltering = source.skipAyuFiltering;
             copy.copyStableParams(source);
             if (copy.stableId == 0) {
                 copy.stableId = ChatActivity.lastStableId++;
@@ -442,6 +444,7 @@ public final class MessageExportDocument {
             return copy;
         }
         TLRPC.TL_message owner = MessageCopyUtils.copyMessage(source.messageOwner);
+        owner.ayuDeleted = source.messageOwner.ayuDeleted;
         owner.entities = new ArrayList<>(source.messageOwner.entities);
         owner.voiceTranscriptionOpen = false;
         if (owner.rich_message != null) {
@@ -460,6 +463,7 @@ public final class MessageExportDocument {
         owner.summaryText = copyText(owner.summaryText);
         owner.translatedSummaryText = copyText(owner.translatedSummaryText);
         MessageObject copy = new MessageObject(account, owner, source.replyMessageObject, null, null, null, null, true, true, 0, false, false, false);
+        copy.skipAyuFiltering = source.skipAyuFiltering;
         copy.copyStableParams(source);
         if (copy.stableId == 0) {
             copy.stableId = ChatActivity.lastStableId++;

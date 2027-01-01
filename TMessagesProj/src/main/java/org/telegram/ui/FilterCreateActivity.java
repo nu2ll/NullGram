@@ -47,6 +47,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.exteragram.messenger.components.IconSelectorAlert;
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuLocalPremiumConfig;
 import com.exteragram.messenger.utils.folders.FolderRoles;
 import com.exteragram.messenger.utils.folders.FolderUiHelper;
 
@@ -1086,6 +1088,9 @@ public class FilterCreateActivity extends BaseFragment {
         filter.emoticon = newFilterEmoticon;
         filter.entities = newFilterNameEntities;
         filter.color = newFilterColor;
+        if (AyuConfig.getLocalPremium() && !fragment.getUserConfig().isPremiumReal()) {
+            AyuLocalPremiumConfig.setLocalFolderColor(fragment.getUserConfig().getClientUserId(), filter.id, newFilterColor);
+        }
         filter.neverShow = newNeverShow;
         filter.alwaysShow = newAlwaysShow;
         filter.title_noanimate = newFilterNoanimate;

@@ -609,6 +609,7 @@ public class MessagePreviewParams {
         }
 //        previewMessage.forceAvatar = msgtype == 1 && !message.out;
         previewMessage.preview = true;
+        previewMessage.skipAyuFiltering = messageObject.skipAyuFiltering;
         return previewMessage;
     }
 

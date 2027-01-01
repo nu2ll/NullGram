@@ -57,6 +57,8 @@ import org.telegram.ui.Components.StatusBadgeComponent;
 import java.util.ArrayList;
 import java.util.HashMap;
 
+import com.radolyn.ayugram.controllers.AyuFilterController;
+
 public class MessageSeenView extends FrameLayout implements Theme.Colorable {
 
     ArrayList<Long> peerIds = new ArrayList<>();
@@ -161,9 +163,7 @@ public class MessageSeenView extends FrameLayout implements Theme.Colorable {
                 if (unknownUsers.isEmpty()) {
                     for (int i = 0; i < allPeers.size(); i++) {
                         Pair<Long, Integer> pair = allPeers.get(i);
-                        peerIds.add(pair.first);
-                        dates.add(pair.second);
-                        users.add(usersLocal.get(pair.first));
+                        addSeenPeer(pair.first, pair.second, usersLocal.get(pair.first));
                     }
                     updateView();
                 } else {
@@ -183,9 +183,7 @@ public class MessageSeenView extends FrameLayout implements Theme.Colorable {
                                 }
                                 for (int i = 0; i < allPeers.size(); i++) {
                                     Pair<Long, Integer> pair = allPeers.get(i);
-                                    peerIds.add(pair.first);
-                                    dates.add(pair.second);
-                                    this.users.add(usersLocal.get(pair.first));
+                                    addSeenPeer(pair.first, pair.second, usersLocal.get(pair.first));
                                 }
                             }
                             updateView();
@@ -203,9 +201,7 @@ public class MessageSeenView extends FrameLayout implements Theme.Colorable {
                                 }
                                 for (int i = 0; i < allPeers.size(); i++) {
                                     Pair<Long, Integer> pair = allPeers.get(i);
-                                    peerIds.add(pair.first);
-                                    dates.add(pair.second);
-                                    this.users.add(usersLocal.get(pair.first));
+                                    addSeenPeer(pair.first, pair.second, usersLocal.get(pair.first));
                                 }
                             }
                             updateView();
@@ -350,6 +346,15 @@ public class MessageSeenView extends FrameLayout implements Theme.Colorable {
 
         });
         return listView;
+    }
+
+    private void addSeenPeer(long peerId, int date, TLObject user) {
+        if (AyuFilterController.getInstance(currentAccount).isBlocked(peerId)) {
+            return;
+        }
+        peerIds.add(peerId);
+        dates.add(date);
+        users.add(user);
     }
 
     public static class UserCell extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {

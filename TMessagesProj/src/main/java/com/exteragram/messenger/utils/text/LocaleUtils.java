@@ -273,7 +273,7 @@ public class LocaleUtils {
         try {
             return ApplicationLoader.applicationContext.getString(R.string.exteraAppName);
         } catch (Exception e) {
-            return "exteraGram";
+            return "NullGram";
         }
     }
 
@@ -520,7 +520,7 @@ public class LocaleUtils {
     }
 
     public static boolean canUseLocalPremiumEmojis(int account) {
-        return RemoteUtils.getBooleanConfigValue(RemoteUtils.LOCAL_PREMIUM_EMOJIS, false) && !UserConfig.getInstance(account).isPremium();
+        return RemoteUtils.getBooleanConfigValue(RemoteUtils.LOCAL_PREMIUM_EMOJIS, false) && !UserConfig.getInstance(account).isPremiumReal();
     }
 
     public static Spannable createCopySpan(BaseFragment fragment) {

@@ -1574,7 +1574,7 @@ public class SearchViewPager extends ViewPagerFixed implements FilteredSearchVie
             }
             items.add(new Item(CHANNELS_TYPE));
             items.add(new Item(BOTS_TYPE));
-            if (UserConfig.getInstance(currentAccount).isPremium()) {
+            if (UserConfig.getInstance(currentAccount).isPremiumReal()) {
                 items.add(new Item(POSTS_TYPE));
             }
             if (!showOnlyDialogsAdapter) {

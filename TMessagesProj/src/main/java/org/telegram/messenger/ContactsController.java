@@ -73,6 +73,7 @@ public class ContactsController extends BaseController {
     private int loadingDeleteInfo;
     private int deleteAccountTTL;
     private int[] loadingPrivacyInfo = new int[PRIVACY_RULES_TYPE_COUNT];
+    private ArrayList<Runnable> privacySettingsLoadedCallbacks = new ArrayList<>();
     private ArrayList<TLGen_PrivacyRule> lastseenPrivacyRules;
     private ArrayList<TLGen_PrivacyRule> groupPrivacyRules;
     private ArrayList<TLGen_PrivacyRule> callPrivacyRules;
@@ -2700,14 +2701,24 @@ public class ContactsController extends BaseController {
                     loadingGlobalSettings = 0;
                 }
                 getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
+                checkPrivacySettingsLoadedCallbacks();
             }));
         }
     }
 
     public void loadPrivacySettings() {
-        loadPrivacySettings(false);
+        loadPrivacySettings(false, null);
     }
     public void loadPrivacySettings(boolean force) {
+        loadPrivacySettings(force, null);
+    }
+    public void loadPrivacySettings(Runnable callback) {
+        loadPrivacySettings(false, callback);
+    }
+    public void loadPrivacySettings(boolean force, Runnable callback) {
+        if (callback != null) {
+            privacySettingsLoadedCallbacks.add(callback);
+        }
         if (loadingDeleteInfo == 0) {
             loadingDeleteInfo = 1;
             TLMethod_account_getAccountTTL req = new TLMethod_account_getAccountTTL();
@@ -2720,14 +2731,17 @@ public class ContactsController extends BaseController {
                     loadingDeleteInfo = 0;
                 }
                 getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
+                checkPrivacySettingsLoadedCallbacks();
             }));
         }
         loadGlobalPrivacySetting();
         for (int a = 0; a < loadingPrivacyInfo.length; a++) {
+            if (a == PRIVACY_RULES_TYPE_MESSAGES) {
+                continue;
+            }
             if (force ? loadingPrivacyInfo[a] == 1 : loadingPrivacyInfo[a] != 0) {
                 continue;
             }
-            loadingPrivacyInfo[a] = 1;
             final int num = a;
 
             TLMethod_account_getPrivacy req = new TLMethod_account_getPrivacy();
@@ -2779,6 +2793,7 @@ public class ContactsController extends BaseController {
                     continue;
             }
 
+            loadingPrivacyInfo[num] = 1;
             getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
                 if (error == null) {
                     TLGen_account_PrivacyRules rules = (TLGen_account_PrivacyRules) response;
@@ -2835,9 +2850,36 @@ public class ContactsController extends BaseController {
                     loadingPrivacyInfo[num] = 0;
                 }
                 getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
+                checkPrivacySettingsLoadedCallbacks();
             }));
         }
         getNotificationCenter().postNotificationName(NotificationCenter.privacyRulesUpdated);
+        checkPrivacySettingsLoadedCallbacks();
+    }
+
+    private void checkPrivacySettingsLoadedCallbacks() {
+        if (privacySettingsLoadedCallbacks.isEmpty() || hasActivePrivacySettingsRequests()) {
+            return;
+        }
+
+        ArrayList<Runnable> callbacks = new ArrayList<>(privacySettingsLoadedCallbacks);
+        privacySettingsLoadedCallbacks.clear();
+        for (int i = 0, N = callbacks.size(); i < N; i++) {
+            callbacks.get(i).run();
+        }
+    }
+
+    private boolean hasActivePrivacySettingsRequests() {
+        if (loadingDeleteInfo == 1 || loadingGlobalSettings == 1) {
+            return true;
+        }
+
+        for (int i = 0; i < loadingPrivacyInfo.length; i++) {
+            if (loadingPrivacyInfo[i] == 1) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void setDeleteAccountTTL(int ttl) {

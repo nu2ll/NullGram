@@ -1944,7 +1944,7 @@ public class ChannelColorActivity extends BaseFragment implements NotificationCe
 
                 @Override
                 public void onError(TLRPC.TL_error error) {
-                    Toast.makeText(getContext(), error.text, Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getContext(), error.text, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 }
             }, true);
 

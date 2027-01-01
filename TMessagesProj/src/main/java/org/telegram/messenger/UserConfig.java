@@ -16,6 +16,8 @@ import android.os.SystemClock;
 import android.util.Base64;
 import android.util.LongSparseArray;
 
+import com.radolyn.ayugram.AyuConfig;
+
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.SerializedData;
 import org.telegram.tlgen.*;
@@ -612,9 +614,17 @@ public class UserConfig extends BaseController {
     public boolean isPremium() {
         TLGen_User user = currentUser;
         if (user == null) {
+            return AyuConfig.getLocalPremium();
+        }
+        return AyuConfig.getLocalPremium() || user.premium;
+    }
+
+    public boolean isPremiumReal() {
+        if (currentUser == null) {
             return false;
         }
-        return user.premium;
+
+        return currentUser.premium;
     }
 
     public Long getEmojiStatus() {

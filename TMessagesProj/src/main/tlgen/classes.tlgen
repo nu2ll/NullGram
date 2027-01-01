@@ -3388,7 +3388,7 @@ constructor chatOnlines#f041e250
 constructor chatlists.chatlistUpdates#93bd878d
 constructor chatlists.exportedChatlistInvite#10e6e3a6
 constructor chatlists.exportedInvites#10ab6dc7
-constructor codeSettings#f1313709 {
+open constructor codeSettings#f1313709 {
     public flags
     init logout_tokens = new ArrayList<>()
 }
@@ -3641,6 +3641,7 @@ constructor onrampSession#d1e42e24
 constructor outboxReadDate#3bb842ac
 constructor pageCaption#6f747657
 constructor pageRelatedArticle#b390dc08 {
+    public flags
     manual title, description, author
 }
 constructor pageTableCell#34566b6a {

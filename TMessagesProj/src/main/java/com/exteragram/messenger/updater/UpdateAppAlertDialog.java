@@ -65,6 +65,7 @@ public class UpdateAppAlertDialog extends BottomSheet {
 
     protected final TLGen_help_AppUpdate_appUpdate appUpdate;
     private final int accountNum;
+    private final Activity parentActivity;
 
     private final Drawable shadowDrawable;
     private final int bottomContentHeight;
@@ -83,6 +84,7 @@ public class UpdateAppAlertDialog extends BottomSheet {
         super(context, false);
         this.appUpdate = update;
         this.accountNum = account;
+        this.parentActivity = context;
         this.bottomContentHeight = (hasSecondaryButton() ? 130 : 72) + getExtraBottomContentHeight();
 
         fixNavigationBar();
@@ -298,7 +300,7 @@ public class UpdateAppAlertDialog extends BottomSheet {
     protected void onDone() {
         File path = FileLoader.getInstance(currentAccount).getPathToAttach(SharedConfig.pendingAppUpdate.document, true);
         if (path.exists()) {
-            ApplicationLoader.applicationLoaderInstance.openApkInstall((Activity) getContext(), SharedConfig.pendingAppUpdate.document);
+            ApplicationLoader.applicationLoaderInstance.openApkInstall(parentActivity, SharedConfig.pendingAppUpdate.document);
         } else {
             FileLoader.getInstance(accountNum).loadFile(appUpdate.document, "update", FileLoader.PRIORITY_NORMAL, 1);
         }

@@ -46,6 +46,13 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import com.radolyn.ayugram.controllers.AyuFilterCacheController;
+import com.radolyn.ayugram.controllers.AyuFilterController;
+import com.radolyn.ayugram.controllers.AyuGhostController;
+import com.radolyn.ayugram.controllers.AyuMessagesController;
+import com.radolyn.ayugram.controllers.AyuAttachments;
+import com.radolyn.ayugram.controllers.AyuMapper;
+import com.radolyn.ayugram.controllers.AyuSpyController;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -1222,6 +1229,34 @@ public abstract class BaseFragment {
 
     public UserConfig getUserConfig() {
         return getAccountInstance().getUserConfig();
+    }
+
+    public AyuMessagesController getAyuMessagesController() {
+        return getAccountInstance().getAyuMessagesController();
+    }
+
+    public AyuMapper getAyuMapper() {
+        return getAccountInstance().getAyuMapper();
+    }
+
+    public AyuAttachments getAyuAttachments() {
+        return getAccountInstance().getAyuAttachments();
+    }
+
+    public AyuFilterController getAyuFilterController() {
+        return getAccountInstance().getAyuFilterController();
+    }
+
+    public AyuFilterCacheController getAyuFilterCacheController() {
+        return getAccountInstance().getAyuFilterCacheController();
+    }
+
+    public AyuGhostController getAyuGhostController() {
+        return getAccountInstance().getAyuGhostController();
+    }
+
+    public AyuSpyController getAyuSpyController() {
+        return getAccountInstance().getAyuSpyController();
     }
 
     public void setFragmentPanTranslationOffset(int offset) {

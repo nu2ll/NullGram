@@ -511,4 +511,54 @@ public class RemoteUtils {
         }
         return defaultValue;
     }
+
+    public static class Ayu {
+        public static final String
+                INTEGRITY_PASS_METHOD = "integrity_pass_method",
+                INTEGRITY_PASS_RANDOM = "integrity_pass_random",
+                INTEGRITY_PASS_EXCEPTION_ID = "integrity_pass_exception_id";
+
+        public static final String
+                FEED_ADS_FORCE_DISABLE = "feed_ads_force_disable";
+
+        public static final String
+                ALLOWED_PASTE_SERVICES = "allowed_paste_services";
+
+        public static final String
+                DONATES = "donates_ayu",
+                DONATES_USERNAME = "donates_username";
+
+        public static final String
+                MODERATORS = "moders";
+
+        private static final String
+                RC_TRANSPORT = "rc_transport";
+
+        private static final long FALLBACK_THRESHOLD = 14 * 24 * 60 * 60 * 1000L;
+        private static final String LAST_SUCCESSFUL_FETCH = "last_successful_fetch";
+        private static final String LAST_ATTEMPT_FAILED = "last_attempt_failed";
+    }
+
+    public static ArrayList<String> getStringListConfigValue(String key, ArrayList<String> defaultValue) {
+        try {
+            SharedPreferences prefs = getPrefs();
+            if (prefs == null) {
+                return defaultValue;
+            }
+            Object value = prefs.getAll().get(key);
+            if (value instanceof String s) {
+                String listContent = s.substring(1, s.length() - 1);
+                if (listContent.isEmpty()) {
+                    return new ArrayList<>();
+                }
+                String[] items = listContent.split(",\\s*");
+                return new ArrayList<>(Arrays.asList(items));
+            } else {
+                FileLog.e("Unexpected type for config value " + key + ": " + value);
+            }
+        } catch (Exception e) {
+            FileLog.e("Error getting string list config value for key: " + key, e);
+        }
+        return defaultValue;
+    }
 }

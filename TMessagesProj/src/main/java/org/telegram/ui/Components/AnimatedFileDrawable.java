@@ -40,6 +40,7 @@ import org.telegram.messenger.DispatchQueue;
 import org.telegram.messenger.DispatchQueuePoolBackground;
 import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
+import org.telegram.messenger.ImageLoader;
 import org.telegram.messenger.ImageLocation;
 import org.telegram.messenger.ImageReceiver;
 import org.telegram.messenger.SharedConfig;
@@ -378,7 +379,12 @@ public final class AnimatedFileDrawable extends BitmapDrawable implements Animat
             adaptRenderingSize();
             updateScaleFactor();
             decoderCreated = !isWebmSticker || mDecoder != null || (decoderTryCount++) > MAX_TRIES;
-            AndroidUtilities.runOnUIThread(AnimatedFileDrawable.this::checkChoreographerInternal);
+            AndroidUtilities.runOnUIThread(() -> {
+                checkChoreographerInternal();
+                if (isWebmSticker) {
+                    ImageLoader.getInstance().getLottieMemCahce().updateSize(AnimatedFileDrawable.this);
+                }
+            });
         }
         try {
             if (bitmapsCache != null) {

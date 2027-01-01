@@ -468,7 +468,7 @@ public class TodoItemMenu extends Dialog {
                 taskOptions.addGap();
                 taskOptions.add(R.drawable.msg_cancel, getString(R.string.TodoUncheck), () -> {
                     if (chatActivity.isInScheduleMode()) {
-                        Toast.makeText(getContext(), getString(R.string.MessageScheduledTodo), Toast.LENGTH_LONG).show();
+                        try { Toast.makeText(getContext(), getString(R.string.MessageScheduledTodo), Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
                     } else {
                         myTaskCell.toggleTodoCheck(myTaskCell.getTodoIndex(taskId), false);
                     }
@@ -477,7 +477,7 @@ public class TodoItemMenu extends Dialog {
             } else {
                 taskOptions.add(R.drawable.msg_select, getString(R.string.TodoCheck), () -> {
                     if (chatActivity.isInScheduleMode()) {
-                        Toast.makeText(getContext(), getString(R.string.MessageScheduledTodo), Toast.LENGTH_LONG).show();
+                        try { Toast.makeText(getContext(), getString(R.string.MessageScheduledTodo), Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
                     } else {
                         myTaskCell.toggleTodoCheck(myTaskCell.getTodoIndex(taskId), false);
                     }

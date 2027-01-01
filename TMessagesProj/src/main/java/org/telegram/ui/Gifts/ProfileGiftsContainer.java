@@ -1858,6 +1858,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         final ArrayList<TLRPC.Document> gifts = new ArrayList<>();
         for (int i = 0; gifts.size() < 3 && i < list.gifts.size(); ++i) {
             final TLGen_SavedStarGift gift = list.gifts.get(i);
+            if (gift.gift == null) continue;
             final TLRPC.Document doc = gift.gift.getDocument();
             if (doc == null) continue;
             if (giftsIds.contains(doc.id)) continue;
@@ -1887,6 +1888,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
         final HashSet<Long> giftsIds = new HashSet<>();
         for (int i = 0; giftsCount < 3 && i < list.gifts.size(); ++i) {
             final TLGen_SavedStarGift gift = list.gifts.get(i);
+            if (gift.gift == null) continue;
             final TLRPC.Document doc = gift.gift.getDocument();
             if (doc == null) continue;
             if (!giftsIds.add(doc.id)) continue; // same dedup as getLastEmojis(), so the hash follows what's shown
@@ -2128,6 +2130,7 @@ public class ProfileGiftsContainer extends FrameLayout implements NotificationCe
                     bulletin.show();
                 } else if (gifts.size() == 1) {
                     final TLGen_SavedStarGift gift = gifts.get(0);
+                    if (gift.gift == null) return;
                     final Bulletin bulletin = BulletinFactory.of(fragment)
                         .createSimpleMultiBulletin(
                             gift.gift.getDocument(),

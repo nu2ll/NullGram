@@ -14,6 +14,7 @@ import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
 import android.content.Context;
+import android.util.Pair;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.PorterDuff;
@@ -66,7 +67,7 @@ import java.util.HashSet;
 public class MessagesSearchAdapter extends RecyclerListView.SelectionAdapter implements NotificationCenter.NotificationCenterDelegate {
 
     private final Context mContext;
-    private final HashSet<Integer> messageIds = new HashSet<>();
+    private final HashSet<Pair<Long, Integer>> messageIds = new HashSet<>();
     private final ArrayList<MessageObject> searchResultMessages = new ArrayList<>();
     private final BaseFragment fragment;
 
@@ -169,9 +170,9 @@ public class MessagesSearchAdapter extends RecyclerListView.SelectionAdapter imp
         }
         for (int i = 0; i < searchResults.size(); ++i) {
             MessageObject m = searchResults.get(i);
-            if ((!m.hasValidGroupId() || m.isPrimaryGroupMessage) && !messageIds.contains(m.getId())) {
+            if ((!m.hasValidGroupId() || m.isPrimaryGroupMessage) && !messageIds.contains(new Pair<>(m.getDialogId(), m.getId()))) {
                 searchResultMessages.add(m);
-                messageIds.add(m.getId());
+                messageIds.add(new Pair<>(m.getDialogId(), m.getId()));
             }
         }
 

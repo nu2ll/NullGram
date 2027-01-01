@@ -48,6 +48,10 @@ import org.telegram.ui.Cells.GroupCreateUserCell;
 
 
 import com.exteragram.messenger.ExteraConfig;
+import com.radolyn.ayugram.preferences.SaveExclusionsSelectActivity;
+import org.telegram.messenger.DialogObject;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.UserConfig;
 import com.exteragram.messenger.utils.folders.FolderRoles;
 import com.exteragram.messenger.utils.folders.FolderUiHelper;
 
@@ -57,6 +61,7 @@ public class GroupCreateSpan extends View implements Theme.Colorable {
     private long uid;
     private String key;
     public boolean isFlag;
+    private boolean ayuSecretChat;
     private static TextPaint textPaint = new TextPaint(Paint.ANTI_ALIAS_FLAG);
     private static Paint backPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private Drawable deleteDrawable;
@@ -177,6 +182,17 @@ public class GroupCreateSpan extends View implements Theme.Colorable {
                     avatarThemeColorType = 2;
                     firstName = LocaleController.getString(R.string.PrivacyMiniapps);
                     break;
+                case "ayu_private_chats":
+                case "ayu_secret_chats":
+                case "ayu_public_channels":
+                case "ayu_private_channels":
+                case "ayu_public_groups":
+                case "ayu_private_groups":
+                case "ayu_bot_dialogs":
+                case "ayu_bot_messages":
+                    isFlag = true;
+                    firstName = SaveExclusionsSelectActivity.setCategoryAvatar(context, str, avatarDrawable, resourcesProvider);
+                    break;
                 case "archived":
                 default:
                     avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_FILTER_ARCHIVED);
@@ -189,13 +205,13 @@ public class GroupCreateSpan extends View implements Theme.Colorable {
             uid = user.id;
             if (UserObject.isReplyUser(user)) {
                 firstName = LocaleController.getString(R.string.RepliesTitle);
-                avatarDrawable.setScaleSize(.8f);
+                avatarDrawable.setScaleSize(.65f);
                 avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_REPLIES);
                 imageLocation = null;
                 imageParent = null;
             } else if (UserObject.isUserSelf(user)) {
                 firstName = LocaleController.getString(R.string.SavedMessages);
-                avatarDrawable.setScaleSize(.8f);
+                avatarDrawable.setScaleSize(.65f);
                 avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_SAVED);
                 imageLocation = null;
                 imageParent = null;
@@ -209,6 +225,15 @@ public class GroupCreateSpan extends View implements Theme.Colorable {
                 imageLocation = ImageLocation.getForUserOrChat(user, ImageLocation.TYPE_SMALL);
                 imageParent = user;
             }
+        } else if (object instanceof TLRPC.EncryptedChat) {
+            TLRPC.EncryptedChat encryptedChat = (TLRPC.EncryptedChat) object;
+            TLGen_User user = MessagesController.getInstance(UserConfig.selectedAccount).getUser(encryptedChat.user_id);
+            uid = DialogObject.makeEncryptedDialogId(encryptedChat.id);
+            ayuSecretChat = true;
+            avatarDrawable.setInfo(user);
+            firstName = UserObject.getFirstName(user);
+            imageLocation = ImageLocation.getForUserOrChat(user, ImageLocation.TYPE_SMALL);
+            imageParent = user;
         } else if (object instanceof TLGen_Chat) {
             TLGen_Chat chat = (TLGen_Chat) object;
             avatarDrawable.setInfo(chat);
@@ -267,6 +292,7 @@ public class GroupCreateSpan extends View implements Theme.Colorable {
         firstName = firstName.replace('\n', ' ');
         CharSequence name = firstName;
         name = Emoji.replaceEmoji(name, textPaint.getFontMetricsInt(), false);
+        if (ayuSecretChat) name = SaveExclusionsSelectActivity.withSecretChatLock(context, name);
         name = TextUtils.ellipsize(name, textPaint, maxNameWidth, TextUtils.TruncateAt.END);
         nameLayout = new StaticLayout(name, textPaint, 1000, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
         if (nameLayout.getLineCount() > 0) {
@@ -422,7 +448,7 @@ public class GroupCreateSpan extends View implements Theme.Colorable {
             canvas.restore();
         }
         canvas.translate(textX + dp((small ? 26 : 32) + 9), dp(small ? 6 : 8));
-        int text = Theme.getColor(Theme.key_groupcreate_spanText, resourcesProvider);
+        int text = Theme.getColor(ayuSecretChat ? Theme.key_chats_secretName : Theme.key_groupcreate_spanText, resourcesProvider);
         int textSelected = Theme.getColor(Theme.key_avatar_text, resourcesProvider);
         textPaint.setColor(ColorUtils.blendARGB(text, textSelected, progress));
 

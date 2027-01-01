@@ -43,6 +43,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import androidx.media3.exoplayer.ExoPlayer;
 
+import com.radolyn.ayugram.AyuConfig;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.FileLoader;
@@ -244,10 +245,6 @@ public class SecretVoicePlayer extends Dialog {
             WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR |
             WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS |
             WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION;
-        if (!BuildVars.DEBUG_PRIVATE_VERSION) {
-            params.flags |= WindowManager.LayoutParams.FLAG_SECURE;
-            AndroidUtilities.logFlagSecure();
-        }
         params.flags |= WindowManager.LayoutParams.FLAG_FULLSCREEN;
         params.flags |= WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON;
         window.setAttributes(params);
@@ -660,7 +657,7 @@ public class SecretVoicePlayer extends Dialog {
                 }
                 hintView.setText(AndroidUtilities.replaceTags(LocaleController.formatString(isRound ? R.string.VideoOnceOutHint : R.string.VoiceOnceOutHint, name)));
             } else {
-                hintView.setText(AndroidUtilities.replaceTags(LocaleController.getString(isRound ? R.string.VideoOnceHint : R.string.VoiceOnceHint)));
+                hintView.setText(AndroidUtilities.replaceTags(AyuConfig.getSaveDeletedMessages() ? LocaleController.getString(isRound ? R.string.ExpiringVideoMessageNote : R.string.ExpiringVoiceMessageNote) : LocaleController.getString(isRound ? R.string.VideoOnceHint : R.string.VoiceOnceHint)));
             }
             hintView.setRounding(12);
             hintView.setPadding(dp(!isOut && !cell.pinnedBottom ? 6 : 0), 0, 0, 0);
@@ -695,7 +692,7 @@ public class SecretVoicePlayer extends Dialog {
         }
         closeButton.setPadding(dp(12), dp(6), dp(12), dp(6));
         ScaleStateListAnimator.apply(closeButton);
-        closeButton.setText(LocaleController.getString(isOut ? R.string.VoiceOnceClose : R.string.VoiceOnceDeleteClose));
+        closeButton.setText(LocaleController.getString(isOut || AyuConfig.getSaveDeletedMessages() ? R.string.VoiceOnceClose : R.string.VoiceOnceDeleteClose));
         closeButton.setOnClickListener(v -> {
             dismiss();
         });

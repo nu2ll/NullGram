@@ -1694,7 +1694,7 @@ public class StatisticActivity extends BaseFragment implements NotificationCente
                         e.printStackTrace();
                     }
                 } else if (response instanceof TLGen_StatsGraph_statsGraphError) {
-                    Toast.makeText(getContext(), ((TLGen_StatsGraph_statsGraphError) response).error, Toast.LENGTH_LONG).show();
+                    try { Toast.makeText(getContext(), ((TLGen_StatsGraph_statsGraphError) response).error, Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
                 }
 
                 ChartData finalChildData = childData;

@@ -139,6 +139,8 @@ void ConnectionsManager::engineCollectAddresses(Datacenter *datacenter, bool med
     // datacenter has no permanent key.
     if (((connectionType & 0x0000ffff) == ConnectionTypeTemp || !datacenter->hasPermanentAuthKey()) && !datacenter->addressesIpv4Temp.empty()) {
         lists[0] = &datacenter->addressesIpv4Temp;
+        // The usual addresses too: Temp ones that answer nothing must not hold the key exchange until a restart.
+        lists[1] = strategy == USE_IPV6_ONLY && !datacenter->addressesIpv6.empty() ? &datacenter->addressesIpv6 : &datacenter->addressesIpv4;
     } else {
         std::vector<TcpAddress> *ipv4 = media ? &datacenter->addressesIpv4Download : &datacenter->addressesIpv4;
         std::vector<TcpAddress> *ipv6 = media ? &datacenter->addressesIpv6Download : &datacenter->addressesIpv6;

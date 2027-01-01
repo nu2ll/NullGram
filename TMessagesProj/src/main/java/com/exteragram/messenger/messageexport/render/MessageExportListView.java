@@ -1093,10 +1093,12 @@ public final class MessageExportListView extends RecyclerListView {
     }
 
     private static void drawCellLayers(Canvas canvas, ChatMessageCell cell, boolean animating) {
+        int contentLayer = saveAlphaLayer(canvas, cell);
         cell.drawContent(canvas, true);
         cell.layoutTextXY(needsParentTextLayout(cell.getMessageObject()));
         cell.setupTextColors();
         cell.drawMessageText(canvas);
+        canvas.restoreToCount(contentLayer);
         MessageObject.GroupedMessagePosition position = cell.getCurrentPosition();
         MessageObject.GroupedMessages group = cell.getCurrentMessagesGroup();
         boolean animatingBounds = animating && cell.getTransitionParams().animateBackgroundBoundsInner;
@@ -1111,10 +1113,20 @@ public final class MessageExportListView extends RecyclerListView {
         if (position != null && position.last || animatingBounds) {
             cell.drawTime(canvas, cell.getAlpha(), true);
         }
+        int overlaysLayer = saveAlphaLayer(canvas, cell);
         cell.drawOverlays(canvas);
+        canvas.restoreToCount(overlaysLayer);
         if (group == null && cell.shouldDrawTimeOnMedia()) {
             cell.drawTime(canvas, cell.getAlpha(), true);
         }
+    }
+
+    // Content drawn here is outside of the cell's own drawing pass, which is the one that gets the view's alpha.
+    private static int saveAlphaLayer(Canvas canvas, ChatMessageCell cell) {
+        if (cell.getAlpha() >= 1f) {
+            return canvas.save();
+        }
+        return canvas.saveLayerAlpha(-dp(32), -dp(32), cell.getWidth() + dp(32), cell.getHeight() + dp(32), (int) (255 * cell.getAlpha()));
     }
 
     private void drawHiddenAvatar(Canvas canvas, ImageReceiver avatar, float alpha) {

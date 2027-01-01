@@ -17,7 +17,6 @@ import static org.telegram.messenger.AndroidUtilities.replaceSingleTag;
 import static org.telegram.messenger.LocaleController.formatPluralStringComma;
 import static org.telegram.messenger.LocaleController.formatString;
 import static org.telegram.messenger.LocaleController.getString;
-import static org.telegram.messenger.MessagesController.findUpdatesAndRemove;
 
 import android.Manifest;
 import android.animation.Animator;
@@ -105,11 +104,6 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 
-import com.android.billingclient.api.BillingClient;
-import com.android.billingclient.api.BillingFlowParams;
-import com.android.billingclient.api.ProductDetails;
-import com.android.billingclient.api.Purchase;
-import com.android.billingclient.api.QueryProductDetailsParams;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.components.QrCodeLoginView;
 import com.exteragram.messenger.utils.AppUtils;
@@ -126,10 +120,11 @@ import com.google.android.gms.tasks.CancellationTokenSource;
 
 import org.json.JSONObject;
 import org.telegram.PhoneFormat.PhoneFormat;
-import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.AuthTokensHelper;
+import org.telegram.messenger.BillingController;
+import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BillingController;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.CallReceiver;
@@ -1359,7 +1354,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         builder.setNeutralButton(getString("BotHelp", R.string.BotHelp), (dialog, which) -> {
             try {
                 PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-                String version = String.format(Locale.US, "%s (%d)", pInfo.versionName, pInfo.versionCode);
+                String version = String.format(Locale.US, "%s (%d)", BuildConfig.OFFICIAL_TELEGRAM_VERSION_NAME, BuildConfig.OFFICIAL_TELEGRAM_VERSION);
 
                 Intent mailer = new Intent(Intent.ACTION_SENDTO);
                 mailer.setData(Uri.parse("mailto:"));
@@ -1852,6 +1847,21 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
         return str.toUpperCase().replaceAll(" ", "_");
     }
 
+    public static String getFloodWaitStr(String error) {
+        if ("FLOOD_WAIT".equalsIgnoreCase(error)) {
+            return getString("FloodWait", R.string.FloodWait);
+        }
+
+        int time = Utilities.parseInt(error);
+        String timeString;
+        if (time < 60) {
+            timeString = LocaleController.formatPluralString("Seconds", time);
+        } else {
+            timeString = LocaleController.formatPluralString("Minutes", time / 60);
+        }
+        return LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString);
+    }
+
     private Runnable pendingOpen;
 
     public void open(String phone, TLGen_auth_SentCode res) {
@@ -2044,7 +2054,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     showDebugMenu();
                 } else if (titleClickCount > 1) {
                     lastTitleToast = Toast.makeText(context, LocaleController.formatPluralString("DebugMenuLoginToast", 5 - titleClickCount), Toast.LENGTH_SHORT);
-                    lastTitleToast.show();
+                    try { lastTitleToast.show(); } catch (Exception ignored) {}
                 }
             });
 
@@ -3276,7 +3286,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             setPage(VIEW_PHONE_INPUT, true, null, true);
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
                         } else if (error.text.startsWith("FLOOD_WAIT")) {
-                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("FloodWait", R.string.FloodWait));
+                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                         } else if ("SIM_STATUS_REQUIRED".equals(error.text) && settings.sim_status == null && activityMode == MODE_LOGIN) {
                             // the prefixes haven't come yet or changed: the same request once more, with the snapshot
                             simStatusPhone = phone;
@@ -4330,7 +4340,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                 .setNeutralButton(getString(R.string.DidNotGetTheCodeHelpButton), (dialog, which) -> {
                                     try {
                                         PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-                                        String version = String.format(Locale.US, "%s (%d)", pInfo.versionName, pInfo.versionCode);
+                                        String version = String.format(Locale.US, "%s (%d)", BuildConfig.OFFICIAL_TELEGRAM_VERSION_NAME, BuildConfig.OFFICIAL_TELEGRAM_VERSION);
 
                                         Intent mailer = new Intent(Intent.ACTION_SENDTO);
                                         mailer.setData(Uri.parse("mailto:"));
@@ -4554,7 +4564,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             setPage(VIEW_PHONE_INPUT, true, null, true);
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.CodeExpired));
                         } else if (error.text.startsWith("FLOOD_WAIT")) {
-                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.FloodWait));
+                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                         } else if (error.code != -1000) {
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.ErrorOccurred) + "\n" + error.text);
                         }
@@ -5161,7 +5171,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                     setPage(VIEW_PHONE_INPUT, true, null, true);
                                     needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
                                 } else if (error.text.startsWith("FLOOD_WAIT")) {
-                                    needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("FloodWait", R.string.FloodWait));
+                                    needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                                 } else {
                                     needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ErrorOccurred", R.string.ErrorOccurred) + "\n" + error.text);
                                 }
@@ -5353,7 +5363,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                         setPage(VIEW_PHONE_INPUT, true, null, true);
                                         needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
                                     } else if (error.text.startsWith("FLOOD_WAIT")) {
-                                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("FloodWait", R.string.FloodWait));
+                                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                                     } else {
                                         needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ErrorOccurred", R.string.ErrorOccurred) + "\n" + error.text);
                                     }
@@ -6658,7 +6668,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         setPage(VIEW_PHONE_INPUT, true, null, true);
                         needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
                     } else if (error.text.startsWith("FLOOD_WAIT")) {
-                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("FloodWait", R.string.FloodWait));
+                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                     } else if (error.code != -1000) {
                         AlertsCreator.processError(currentAccount, error, LoginActivity.this, req, requestPhone);
                     }
@@ -7422,7 +7432,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             setPage(VIEW_PHONE_INPUT, true, null, true);
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
                         } else if (error.text.startsWith("FLOOD_WAIT")) {
-                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("FloodWait", R.string.FloodWait));
+                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                         } else {
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ErrorOccurred", R.string.ErrorOccurred) + "\n" + error.text);
                         }
@@ -10026,7 +10036,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                 setPage(VIEW_PHONE_INPUT, true, null, true);
                                 needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.CodeExpired));
                             } else if (error.text.startsWith("FLOOD_WAIT")) {
-                                needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.FloodWait));
+                                needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                             } else if (error.code != -1000) {
                                 needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.ErrorOccurred) + "\n" + error.text);
                             }
@@ -10344,7 +10354,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                 setPage(VIEW_PHONE_INPUT, true, null, true);
                                 needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("CodeExpired", R.string.CodeExpired));
                             } else if (error.text.startsWith("FLOOD_WAIT")) {
-                                needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("FloodWait", R.string.FloodWait));
+                                needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                             } else {
                                 needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("ErrorOccurred", R.string.ErrorOccurred) + "\n" + error.text);
                             }
@@ -10415,7 +10425,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                             setPage(VIEW_PHONE_INPUT, true, null, true);
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.CodeExpired));
                         } else if (error.text.startsWith("FLOOD_WAIT")) {
-                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.FloodWait));
+                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getFloodWaitStr(error.text));
                         } else if (error.code != -1000) {
                             needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.ErrorOccurred) + "\n" + error.text);
                         }
@@ -10885,227 +10895,82 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
 
             button.setEnabled(true);
             button.setOnClickListener(null);
-            if (BuildVars.useInvoiceBilling()) {
-                if (!TextUtils.isEmpty(currency) && amount > 0) {
-                    button.setVisibility(View.VISIBLE);
-                    button.setLoading(false);
-                    button.setText(formatString(R.string.SMSFeePurchaseTitle, BillingController.getInstance().formatCurrency(amount, currency)), false);
-                    button.setSubText(premium_days == 7 ? getString(R.string.SMSFeePurchaseText) : formatPluralStringComma("SMSFeePurchaseTextDays", premium_days), false);
-                    button.setOnClickListener(v -> {
-                        if (button.isLoading())
-                            return;
-                        button.setLoading(true);
+            if (!TextUtils.isEmpty(currency) && amount > 0) {
+                button.setVisibility(View.VISIBLE);
+                button.setLoading(false);
+                button.setText(formatString(R.string.SMSFeePurchaseTitle, BillingController.getInstance().formatCurrency(amount, currency)), false);
+                button.setSubText(premium_days == 7 ? getString(R.string.SMSFeePurchaseText) : formatPluralStringComma("SMSFeePurchaseTextDays", premium_days), false);
+                button.setOnClickListener(v -> {
+                    if (button.isLoading())
+                        return;
+                    button.setLoading(true);
 
-                        final TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode purpose = new TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode();
-                        purpose.currency = currency;
-                        purpose.amount = amount;
-                        purpose.phone_code_hash = TextUtils.isEmpty(phoneHash) ? "" : phoneHash;
-                        purpose.phone_number = phone;
-                        purpose.premium_days = premium_days;
+                    final TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode purpose = new TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode();
+                    purpose.currency = currency;
+                    purpose.amount = amount;
+                    purpose.phone_code_hash = TextUtils.isEmpty(phoneHash) ? "" : phoneHash;
+                    purpose.phone_number = phone;
+                    purpose.premium_days = premium_days;
 
-                        final TLGen_InputInvoice_inputInvoicePremiumAuthCode invoice = new TLGen_InputInvoice_inputInvoicePremiumAuthCode();
-                        invoice.purpose = purpose;
+                    final TLGen_InputInvoice_inputInvoicePremiumAuthCode invoice = new TLGen_InputInvoice_inputInvoicePremiumAuthCode();
+                    invoice.purpose = purpose;
 
-                        final TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
-                        req.invoice = invoice;
-                        final JSONObject themeParams = BotWebViewSheet.makeThemeParams(null);
-                        if (themeParams != null) {
-                            req.theme_params = new TLGen_DataJSON();
-                            req.theme_params.data = themeParams.toString();
-                        }
-                        getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                            button.setLoading(false);
-                            if (res instanceof TLGen_payments_PaymentForm) {
-                                final TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) res;
-                                getMessagesController().putUsers(form.users, false);
-                                final PaymentFormActivity fragment = new PaymentFormActivity(form, invoice, true, LoginActivity.this);
-                                fragment.setCustomResultReceiver(result -> {
-                                    AndroidUtilities.runOnUIThread(() -> {
-                                        startPoll(purpose.phone_number, purpose.phone_code_hash, form.form_id);
-                                    });
+                    final TLMethod_payments_getPaymentForm req = new TLMethod_payments_getPaymentForm();
+                    req.invoice = invoice;
+                    final JSONObject themeParams = BotWebViewSheet.makeThemeParams(null);
+                    if (themeParams != null) {
+                        req.theme_params = new TLGen_DataJSON();
+                        req.theme_params.data = themeParams.toString();
+                    }
+                    getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+                        button.setLoading(false);
+                        if (res instanceof TLGen_payments_PaymentForm) {
+                            final TLGen_payments_PaymentForm form = (TLGen_payments_PaymentForm) res;
+                            getMessagesController().putUsers(form.users, false);
+                            final PaymentFormActivity fragment = new PaymentFormActivity(form, invoice, true, LoginActivity.this);
+                            fragment.setCustomResultReceiver(result -> {
+                                AndroidUtilities.runOnUIThread(() -> {
+                                    startPoll(purpose.phone_number, purpose.phone_code_hash, form.form_id);
                                 });
-                                fragment.setCustomAnyResultReceiver(result -> {
-                                    AndroidUtilities.runOnUIThread(() -> {
-                                        startPoll(purpose.phone_number, purpose.phone_code_hash, form.form_id);
-                                    });
+                            });
+                            fragment.setCustomAnyResultReceiver(result -> {
+                                AndroidUtilities.runOnUIThread(() -> {
+                                    startPoll(purpose.phone_number, purpose.phone_code_hash, form.form_id);
                                 });
-                                fragment.setCustomErrorReceiver(err2 -> {
-                                    if (err2 != null && "PHONE_CODE_EXPIRED".equalsIgnoreCase(err2.text)) {
-                                        AndroidUtilities.runOnUIThread(() -> {
-                                            onBackPressed(true);
-                                            setPage(VIEW_PHONE_INPUT, true, null, true);
-                                            needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.CodeExpired));
-                                        });
-                                        return true;
-                                    }
-                                    return false;
-                                });
-                                presentFragment(fragment);
-                            } else if (err != null) {
-                                if ("PHONE_CODE_EXPIRED".equalsIgnoreCase(err.text)) {
+                            });
+                            fragment.setCustomErrorReceiver(err2 -> {
+                                if (err2 != null && "PHONE_CODE_EXPIRED".equalsIgnoreCase(err2.text)) {
                                     AndroidUtilities.runOnUIThread(() -> {
                                         onBackPressed(true);
                                         setPage(VIEW_PHONE_INPUT, true, null, true);
                                         needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.CodeExpired));
                                     });
-                                    return;
+                                    return true;
                                 }
-                                lastError = err.text;
-                                BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, err.text));
-                            } else {
-                                BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError));
+                                return false;
+                            });
+                            presentFragment(fragment);
+                        } else if (err != null) {
+                            if ("PHONE_CODE_EXPIRED".equalsIgnoreCase(err.text)) {
+                                AndroidUtilities.runOnUIThread(() -> {
+                                    onBackPressed(true);
+                                    setPage(VIEW_PHONE_INPUT, true, null, true);
+                                    needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString(R.string.CodeExpired));
+                                });
+                                return;
                             }
-                        }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagWithoutLogin);
-                    });
-                } else {
-                    button.setVisibility(View.VISIBLE);
-                    button.setLoading(false);
-                    button.setEnabled(false);
-                    button.setText(getString(R.string.Unavailable), false);
-                }
-            } else if (TextUtils.isEmpty(product)) {
-                button.setVisibility(View.GONE);
+                            lastError = err.text;
+                            BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, err.text));
+                        } else {
+                            BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, getString(R.string.UnknownError));
+                        }
+                    }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagWithoutLogin);
+                });
             } else {
                 button.setVisibility(View.VISIBLE);
-                button.setLoading(true);
-
-                final Runnable fetch = () -> {
-                    final ArrayList<QueryProductDetailsParams.Product> productQueries = new ArrayList<>();
-                    productQueries.add(
-                        QueryProductDetailsParams.Product.newBuilder()
-                            .setProductType(BillingClient.ProductType.INAPP)
-                            .setProductId(product)
-                            .build()
-                    );
-                    FileLog.d("LoginBilling querying \"" + product + "\" product");
-                    BillingController.getInstance().queryProductDetails(productQueries, (result, list) -> AndroidUtilities.runOnUIThread(() -> {
-                        FileLog.d("LoginBilling queried \"" + product + "\" product: " + BillingController.getResponseCodeString(result.getResponseCode()));
-                        if (result.getResponseCode() != BillingClient.BillingResponseCode.OK) {
-                            lastError = "BILLING_" + BillingController.getResponseCodeString(result.getResponseCode());
-                            BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, BillingController.getResponseCodeString(result.getResponseCode())));
-                            return;
-                        }
-                        if (list != null && !list.isEmpty()) {
-                            final ProductDetails productDetails = list.get(0);
-
-                            final ProductDetails.OneTimePurchaseOfferDetails offer = productDetails.getOneTimePurchaseOfferDetails();
-
-                            final TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode purpose = new TLGen_InputStorePaymentPurpose_inputStorePaymentAuthCode();
-                            purpose.currency = offer.getPriceCurrencyCode();
-                            purpose.amount = (long) ((offer.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(purpose.currency)));
-                            purpose.phone_code_hash = TextUtils.isEmpty(phoneHash) ? "" : phoneHash;
-                            purpose.phone_number = phone;
-                            purpose.premium_days = premium_days;
-
-                            FileLog.d("LoginBilling found \"" + product + "\" product, with currency=" + purpose.currency + " amount=" + purpose.amount + "; phone=" + phone + ", phone_code_hash=" + phoneHash);
-
-                            final TLMethod_payments_canPurchaseStore req = new TLMethod_payments_canPurchaseStore();
-                            req.purpose = purpose;
-                            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                                FileLog.d("LoginBilling canPurchaseStore returned " + res + " " + err);
-                                if (TLGen_Bool.boolTrue.is(res)) {
-                                    button.setText(formatString(R.string.SMSFeePurchaseTitle, offer.getFormattedPrice()), false);
-                                    button.setSubText(premium_days == 7 ? getString(R.string.SMSFeePurchaseText) : formatPluralStringComma("SMSFeePurchaseTextDays", premium_days), false);
-                                    button.setLoading(false);
-                                    button.setOnClickListener(v -> {
-                                        if (button.isLoading()) return;
-                                        button.setLoading(true);
-
-                                        final Utilities.Callback<String> whenDone = error -> {
-                                            FileLog.d("LoginBilling purchased done " + error);
-                                            if ("CANCELLED".equalsIgnoreCase(error)) {
-                                                button.setLoading(false);
-                                                return;
-                                            }
-                                        };
-                                        FileLog.d("LoginBilling, querying done purchases...");
-
-                                        Runnable buy = () -> {
-                                            paid = true;
-                                            BillingController.getInstance().addResultListener(productDetails.getProductId(), billingResult2 -> {
-                                                final boolean success = billingResult2.getResponseCode() == BillingClient.BillingResponseCode.OK;
-                                                final String error = success ? null : BillingController.getResponseCodeString(billingResult2.getResponseCode());
-                                                AndroidUtilities.runOnUIThread(() -> whenDone.run(error));
-                                            });
-                                            BillingController.getInstance().setOnCanceled(() -> {
-                                                AndroidUtilities.runOnUIThread(() -> whenDone.run("CANCELLED"));
-                                            });
-                                            BillingController.getInstance().launchBillingFlow(
-                                                getParentActivity(),
-                                                AccountInstance.getInstance(currentAccount),
-                                                purpose,
-                                                Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
-                                                    .setProductDetails(productDetails)
-                                                    .build())
-                                            );
-                                        };
-
-                                        BillingController.getInstance().queryPurchases(BillingClient.ProductType.INAPP, (billingResult1, paidList) -> AndroidUtilities.runOnUIThread(() -> {
-                                            if (billingResult1.getResponseCode() == BillingClient.BillingResponseCode.OK) {
-                                                if (paidList != null && !paidList.isEmpty()) {
-                                                    for (Purchase purchase : paidList) {
-                                                        if (purchase.getProducts().contains(product)) {
-                                                            final TLMethod_payments_assignPlayMarketTransaction req2 = new TLMethod_payments_assignPlayMarketTransaction();
-                                                            req2.receipt = new TLGen_DataJSON();
-                                                            req2.receipt.data = purchase.getOriginalJson();
-                                                            purpose.restore = true;
-                                                            req2.purpose = purpose;
-                                                            getConnectionsManager().sendRequest(req2, (response, error) -> {
-                                                                if (response instanceof TLGen_Updates) {
-                                                                    for (TLGen_Update_updateSentPhoneCode u : findUpdatesAndRemove((TLGen_Updates) response, TLGen_Update_updateSentPhoneCode.class)) {
-                                                                        AndroidUtilities.runOnUIThread(() -> {
-                                                                            paid = true;
-                                                                            LoginActivity fragment = LaunchActivity.findFragment(LoginActivity.class);
-                                                                            if (fragment == null) {
-                                                                                fragment = new LoginActivity(currentAccount);
-                                                                                BaseFragment lastFragment = LaunchActivity.getSafeLastFragment();
-                                                                                if (lastFragment != null) {
-                                                                                    lastFragment.presentFragment(fragment);
-                                                                                }
-                                                                            }
-                                                                            fragment.open(purpose.phone_number, u.sent_code);
-                                                                        });
-                                                                    }
-
-                                                                    getMessagesController().processUpdates((TLGen_Updates) response, false);
-
-                                                                    BillingController.getInstance().consumeGiftPurchase(purchase, req.purpose, null);
-                                                                    AndroidUtilities.runOnUIThread(() -> {
-                                                                        button.setLoading(false);
-                                                                    });
-                                                                } else if (error != null) {
-                                                                    AndroidUtilities.runOnUIThread(() -> {
-                                                                        buy.run();
-                                                                    });
-                                                                }
-                                                            }, ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagInvokeAfter | ConnectionsManager.RequestFlagWithoutLogin);
-                                                            return;
-                                                        }
-                                                    }
-                                                }
-                                            }
-                                            buy.run();
-                                        }));
-                                    });
-                                } else if (TLGen_Bool.boolFalse.is(res)) {
-                                    lastError = "RESPONSE_FALSE";
-                                    BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, "RESPONSE_FALSE"));
-                                } else if (err != null) {
-                                    lastError = err.text;
-                                    BulletinFactory.of(slideViewsContainer, null).showForError(err);
-                                }
-                            }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
-                        } else {
-                            lastError = "PRODUCT_NOT_FOUND";
-                            BulletinFactory.of(slideViewsContainer, null).createSimpleBulletin(R.raw.error, formatString(R.string.UnknownErrorCode, "PRODUCT_NOT_FOUND"));
-                        }
-                    }));
-                };
-                if (!BillingController.getInstance().isReady()) {
-                    BillingController.getInstance().whenSetuped(fetch);
-                } else {
-                    fetch.run();
-                }
+                button.setLoading(false);
+                button.setEnabled(false);
+                button.setText(getString(R.string.Unavailable), false);
             }
         }
 

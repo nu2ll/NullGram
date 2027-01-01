@@ -23,6 +23,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.exteragram.messenger.ExteraConfig;
+
+import com.radolyn.ayugram.preferences.components.PeerCell;
 import com.exteragram.messenger.plugins.models.TextSetting;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
@@ -70,6 +72,8 @@ import java.util.ArrayList;
 import me.vkryl.core.BitwiseUtils;
 
 public class UniversalAdapter extends AdapterWithDiffUtils {
+
+    public static final int VIEW_TYPE_AYU_PEER_CELL = 150;
 
     public static final int VIEW_TYPE_VIEWPORT_CUSTOM = -5;
     public static final int VIEW_TYPE_CUSTOM_SHADOW = -4;
@@ -426,6 +430,7 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
             case VIEW_TYPE_SWITCH:
             case VIEW_TYPE_EXPANDABLE_SWITCH:
             case VIEW_TYPE_TEXT_SETTINGS:
+            case VIEW_TYPE_AYU_PEER_CELL:
                 return true;
         }
         return false;
@@ -490,6 +495,9 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
                 break;
             case VIEW_TYPE_RADIO_2:
                 view = new RadioButtonCell(context);
+                break;
+            case VIEW_TYPE_AYU_PEER_CELL:
+                view = new PeerCell(context);
                 break;
             case VIEW_TYPE_TEXT_CHECK:
             case VIEW_TYPE_ICON_TEXT_CHECK:
@@ -791,6 +799,8 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
                     cell.setColors(Theme.key_windowBackgroundWhiteBlueText4, Theme.key_windowBackgroundWhiteBlueText4);
                 } else if (item.red) {
                     cell.setColors(Theme.key_text_RedBold, Theme.key_text_RedRegular);
+                } else if (item.gray) {
+                    cell.setColors(Theme.key_windowBackgroundWhiteGrayIcon, Theme.key_windowBackgroundWhiteGrayText2);
                 } else {
                     cell.setColors(Theme.key_windowBackgroundWhiteGrayIcon, Theme.key_windowBackgroundWhiteBlackText);
                 }
@@ -1232,6 +1242,11 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
                     }
                 }
                 break;
+            case VIEW_TYPE_AYU_PEER_CELL:
+                var peerCell = (PeerCell) holder.itemView;
+                peerCell.setPeer(item.dialogId, item.text, item.subtext);
+                peerCell.needDivider = divider;
+                break;
         }
         if (item.bind != null) {
             item.bind.run(holder.itemView);
@@ -1361,7 +1376,8 @@ public class UniversalAdapter extends AdapterWithDiffUtils {
                 viewType == VIEW_TYPE_ROUND_GROUP_CHECKBOX ||
                 viewType == VIEW_TYPE_SWITCH ||
                 viewType == VIEW_TYPE_EXPANDABLE_SWITCH ||
-                viewType == VIEW_TYPE_SHADOW_COLLAPSE_BUTTON
+                viewType == VIEW_TYPE_SHADOW_COLLAPSE_BUTTON ||
+                viewType == VIEW_TYPE_AYU_PEER_CELL
             );
         }
         return clickable && (item == null || item.enabled);

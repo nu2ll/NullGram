@@ -30,6 +30,8 @@ import androidx.core.content.pm.ShortcutManagerCompat;
 
 import com.exteragram.messenger.proxy.ProxyController;
 
+import com.radolyn.ayugram.AyuConstants;
+
 import org.json.JSONObject;
 import org.telegram.utils.proxy.ProxySettings;
 import org.telegram.tgnet.ConnectionsManager;
@@ -559,21 +561,8 @@ public class SharedConfig {
                     }
                 }
                 if (pendingAppUpdate != null) {
-                    int updateVersion = 0;
-                    String updateVersionString = null;
-                    try {
-                        PackageInfo packageInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-                        updateVersion = packageInfo.versionCode;
-                        updateVersionString = packageInfo.versionName;
-                    } catch (Exception e) {
-                        FileLog.e(e);
-                    }
-                    if (updateVersion == 0) {
-                        updateVersion = buildVersion();
-                    }
-                    if (updateVersionString == null) {
-                        updateVersionString = BuildVars.BUILD_VERSION_STRING;
-                    }
+                    int updateVersion = BuildConfig.OFFICIAL_TELEGRAM_VERSION;
+                    String updateVersionString = BuildConfig.AYU_VERSION;
                     if (pendingAppUpdateBuildVersion != updateVersion || pendingAppUpdate.version == null || updateVersionString.compareTo(pendingAppUpdate.version) >= 0 || BuildVars.DEBUG_PRIVATE_VERSION) {
                         pendingAppUpdate = null;
                         AndroidUtilities.runOnUIThread(SharedConfig::saveConfig);
@@ -617,7 +606,7 @@ public class SharedConfig {
             pauseMusicOnMedia = preferences.getBoolean("pauseMusicOnMedia", true);
             compactMode = preferences.getBoolean("compactMode", false);
             forceDisableTabletMode = preferences.getBoolean("forceDisableTabletMode", false);
-            streamAllVideo = preferences.getBoolean("streamAllVideo", BuildVars.DEBUG_VERSION);
+            streamAllVideo = preferences.getBoolean("streamAllVideo", true);
             streamMkv = preferences.getBoolean("streamMkv", false);
             suggestStickers = preferences.getInt("suggestStickers", 0);
             suggestAnimatedEmoji = preferences.getBoolean("suggestAnimatedEmoji", true);
@@ -683,7 +672,7 @@ public class SharedConfig {
 
     public static int buildVersion() {
         try {
-            return ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0).versionCode;
+            return BuildConfig.OFFICIAL_TELEGRAM_VERSION;
         } catch (Exception e) {
             FileLog.e(e);
             return 0;
@@ -769,8 +758,7 @@ public class SharedConfig {
         }
         int currentVersion;
         try {
-            PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-            currentVersion = pInfo.versionCode;
+            currentVersion = BuildConfig.OFFICIAL_TELEGRAM_VERSION;
         } catch (Exception e) {
             FileLog.e(e);
             currentVersion = buildVersion();
@@ -779,21 +767,8 @@ public class SharedConfig {
     }
 
     public static boolean setNewAppVersionAvailable(TLGen_help_AppUpdate_appUpdate update) {
-        String updateVersionString = null;
-        int versionCode = 0;
-        try {
-            PackageInfo packageInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-            versionCode = packageInfo.versionCode;
-            updateVersionString = packageInfo.versionName;
-        } catch (Exception e) {
-            FileLog.e(e);
-        }
-        if (versionCode == 0) {
-            versionCode = buildVersion();
-        }
-        if (updateVersionString == null) {
-            updateVersionString = BuildVars.BUILD_VERSION_STRING;
-        }
+        String updateVersionString = BuildVars.AYU_VERSION;
+        int versionCode = BuildConfig.OFFICIAL_TELEGRAM_VERSION;
         if (update.version == null || versionBiggerOrEqual(updateVersionString, update.version)) {
             return false;
         }
@@ -1436,10 +1411,10 @@ public class SharedConfig {
     public static void checkSaveToGalleryFiles() {
         Utilities.globalQueue.postRunnable(() -> {
             try {
-                File telegramPath = new File(Environment.getExternalStorageDirectory(), "exteraGram");
-                File imagePath = new File(telegramPath, "exteraGram Images");
+                File telegramPath = new File(Environment.getExternalStorageDirectory(), AyuConstants.APP_NAME);
+                File imagePath = new File(telegramPath, AyuConstants.APP_NAME + " Images");
                 imagePath.mkdir();
-                File videoPath = new File(telegramPath, "exteraGram Video");
+                File videoPath = new File(telegramPath, AyuConstants.APP_NAME + " Video");
                 videoPath.mkdir();
 
                 if (!BuildVars.NO_SCOPED_STORAGE) {
@@ -1583,6 +1558,8 @@ public class SharedConfig {
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("device performance info selected_class = " + performanceClass + " (cpu_count = " + cpuCount + ", freq = " + maxCpuFreq + ", memoryClass = " + memoryClass + ", android version " + androidVersion + ", manufacture " + Build.MANUFACTURER + ", screenRefreshRate=" + AndroidUtilities.screenRefreshRate + ", screenMaxRefreshRate=" + AndroidUtilities.screenMaxRefreshRate + ")");
         }
+
+        ApplicationLoader.applicationContext.getSharedPreferences("mainconfig", Activity.MODE_PRIVATE).edit().putInt("devicePerformanceClass", performanceClass).apply();
 
         return performanceClass;
     }

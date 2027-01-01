@@ -52,6 +52,8 @@ import androidx.core.app.NotificationManagerCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.util.Consumer;
 
+import com.radolyn.ayugram.utils.AyuWorker;
+import com.radolyn.ayugram.AyuState;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.debug.DebugConfig;
 import com.exteragram.messenger.plugins.hooks.PluginsHooks;
@@ -62,6 +64,17 @@ import com.exteragram.messenger.utils.chats.PeerSettingsPrefs;
 import com.exteragram.messenger.utils.ui.MonetUtils;
 import com.exteragram.messenger.utils.network.RemoteUtils;
 
+import com.radolyn.ayugram.utils.AyuHistoryHook;
+import com.radolyn.ayugram.utils.AyuHistoryPage;
+import com.radolyn.ayugram.utils.AyuLocalDatabaseUtils;
+import com.radolyn.ayugram.utils.AyuMessageKey;
+import com.radolyn.ayugram.utils.AyuMessageUtils;
+import com.radolyn.ayugram.utils.AyuMessageSnapshot;
+import com.radolyn.ayugram.utils.AyuMessageSnapshots;
+import com.radolyn.ayugram.controllers.messages.SaveMessageRequest;
+
+import com.radolyn.ayugram.AyuLocalPremiumConfig;
+import com.radolyn.ayugram.utils.network.TLRPCWrappedBypass;
 import org.telegram.utils.wallpaper.WallpaperFiles;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLiteDatabase;
@@ -148,6 +161,10 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.stream.Collectors;
 
 import me.vkryl.core.BitwiseUtils;
+
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuConstants;
+import com.radolyn.ayugram.AyuSaveExclusions;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -271,6 +288,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public LongSparseIntArray blockePeers = new LongSparseIntArray();
     public int totalBlockedCount = -1;
     public boolean blockedEndReached;
+    private long lastBlockedPeersFullLoadTime;
 
     private LongSparseArray<ArrayList<Integer>> channelViewsToSend = new LongSparseArray<>();
     private LongSparseArray<SparseArray<MessageObject>> pollsToCheck = new LongSparseArray<>();
@@ -278,7 +296,7 @@ public class MessagesController extends BaseController implements NotificationCe
     private long lastViewsCheckTime;
     public SparseIntArray premiumFeaturesTypesToPosition = new SparseIntArray();
     public SparseIntArray businessFeaturesTypesToPosition = new SparseIntArray();
-    
+
     public ArrayList<DialogFilter> dialogFilters = new ArrayList<>();
     public ArrayList<DialogFilter> frozenDialogFilters = null;
     public ArrayList<Long> hiddenUndoChats = new ArrayList<>();
@@ -695,6 +713,8 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void updatePremium(boolean premium) {
+        folderTags = AyuConfig.getLocalPremium() && !getUserConfig().isPremiumReal() ? AyuLocalPremiumConfig.getLocalFolderTags(getUserConfig().getClientUserId()) : mainPreferences.getBoolean("folderTags", false);
+        applyLocalPremiumFolderColors();
         if (dialogFilters.isEmpty()) {
             return;
         }
@@ -746,19 +766,19 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public int getCaptionMaxLengthLimit() {
-        return getUserConfig().isPremium() ? config.captionLengthLimitPremium.get() : config.captionLengthLimitDefault.get();
+        return getUserConfig().isPremiumReal() ? config.captionLengthLimitPremium.get() : config.captionLengthLimitDefault.get();
     }
 
     public int getAboutLimit() {
-        return getUserConfig().isPremium() ? config.aboutLengthLimitPremium.get() : config.aboutLengthLimitDefault.get();
+        return getUserConfig().isPremiumReal() ? config.aboutLengthLimitPremium.get() : config.aboutLengthLimitDefault.get();
     }
 
     public int getMaxUserReactionsCount() {
-        return getUserConfig().isPremium() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get();
+        return getUserConfig().isPremiumReal() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get();
     }
 
     public int getChatReactionsCount() {
-        return getUserConfig().isPremium() ? config.reactionsInChatMax.get() : 1;
+        return getUserConfig().isPremiumReal() ? config.reactionsInChatMax.get() : 1;
     }
 
     public int getChatMaxUniqReactions(long dialogId) {
@@ -770,7 +790,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isPremiumUser(TLGen_User currentUser) {
-        return currentUser != null && currentUser.premium && !isSupportUser(currentUser);
+        return currentUser != null && (currentUser.premium || (currentUser.id == getUserConfig().getClientUserId() || currentUser.self) && AyuConfig.getLocalPremium()) && !isSupportUser(currentUser);
     }
 
     public boolean didPressTranscribeButtonEnough() {
@@ -1490,8 +1510,8 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
         MediaDataController mediaDataController = getMediaDataController();
-        long date1 = DialogObject.getLastMessageOrDraftDate(dialog1, mediaDataController.getDraft(dialog1.id, 0));
-        long date2 = DialogObject.getLastMessageOrDraftDate(dialog2, mediaDataController.getDraft(dialog2.id, 0));
+        long date1 = DialogObject.getLastMessageOrDraftDate(dialog1, mediaDataController.getDraft(dialog1.id, 0), currentAccount);
+        long date2 = DialogObject.getLastMessageOrDraftDate(dialog2, mediaDataController.getDraft(dialog2.id, 0), currentAccount);
         if (date1 < date2) {
             return 1;
         } else if (date1 > date2) {
@@ -1526,8 +1546,8 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
         MediaDataController mediaDataController = getMediaDataController();
-        long date1 = DialogObject.getLastMessageOrDraftDate(dialog1, mediaDataController.getDraft(dialog1.id, 0));
-        long date2 = DialogObject.getLastMessageOrDraftDate(dialog2, mediaDataController.getDraft(dialog2.id, 0));
+        long date1 = DialogObject.getLastMessageOrDraftDate(dialog1, mediaDataController.getDraft(dialog1.id, 0), currentAccount);
+        long date2 = DialogObject.getLastMessageOrDraftDate(dialog2, mediaDataController.getDraft(dialog2.id, 0), currentAccount);
         if (date1 < date2) {
             return 1;
         } else if (date1 > date2) {
@@ -1726,7 +1746,7 @@ public class MessagesController extends BaseController implements NotificationCe
         transcribeAudioTrialCooldownUntil = mainPreferences.getInt("transcribeAudioTrialCooldownUntil", 0);
         storyQualityFull = mainPreferences.getBoolean("storyQualityFull", true);
         savedViewAsChats = mainPreferences.getBoolean("savedViewAsChats", false);
-        folderTags = mainPreferences.getBoolean("folderTags", false);
+        folderTags = AyuConfig.getLocalPremium() && !getUserConfig().isPremiumReal() ? AyuLocalPremiumConfig.getLocalFolderTags(getUserConfig().getClientUserId()) : mainPreferences.getBoolean("folderTags", false);
         webAppAllowedProtocols = mainPreferences.getStringSet("webAppAllowedProtocols", new HashSet<>(Arrays.asList("http", "https")));
         ignoreRestrictionReasons = mainPreferences.getStringSet("ignoreRestrictionReasons", new HashSet<>(Arrays.asList()));
         starrefStartParamPrefixes = mainPreferences.getStringSet("starrefStartParamPrefixes", new HashSet<>(Arrays.asList("_tgr_")));
@@ -2011,12 +2031,15 @@ public class MessagesController extends BaseController implements NotificationCe
             ArrayList<MessageObject> newMessages = new ArrayList<>();
             for (int a = 0; a < pinnedDialogs.messages.size(); a++) {
                 TLRPC.Message message = pinnedDialogs.messages.get(a);
-                if (message.peer_id.channel_id != 0) {
+                if (message == null) {
+                    continue;
+                }
+                if (message.peer_id != null && message.peer_id.channel_id != 0) {
                     TLGen_Chat chat = chatsDict.get(message.peer_id.channel_id);
                     if (chat != null && chat.left && (promoDialogId == 0 || promoDialogId != -chat.id)) {
                         continue;
                     }
-                } else if (message.peer_id.chat_id != 0) {
+                } else if (message.peer_id != null && message.peer_id.chat_id != 0) {
                     TLGen_Chat chat = chatsDict.get(message.peer_id.chat_id);
                     if (chat != null && chat.migrated_to != null) {
                         continue;
@@ -2129,6 +2152,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         DialogFilter filter = dialogFilters.get(a);
                         dialogFiltersById.put(filter.id, filter);
                     }
+                    applyLocalPremiumFolderColors();
                     pruneUnreadOnlyFilters();
                     Collections.sort(dialogFilters, (o1, o2) -> {
                         if (o1.order > o2.order) {
@@ -2359,8 +2383,9 @@ public class MessagesController extends BaseController implements NotificationCe
                 });
             } else if (response instanceof TLGen_messages_DialogFilters) {
                 TLGen_messages_DialogFilters res = (TLGen_messages_DialogFilters) response;
-                if (folderTags != res.tags_enabled) {
-                    setFolderTags(res.tags_enabled);
+                boolean tagsEnabled = AyuConfig.getLocalPremium() && !getUserConfig().isPremiumReal() ? AyuLocalPremiumConfig.getLocalFolderTags(getUserConfig().getClientUserId()) : res.tags_enabled;
+                if (folderTags != tagsEnabled) {
+                    setFolderTags(tagsEnabled);
                     AndroidUtilities.runOnUIThread(() -> {
                         getNotificationCenter().postNotificationName(NotificationCenter.dialogFiltersUpdated);
                     });
@@ -2515,14 +2540,21 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         getMessagesController().updateEmojiStatusUntilUpdate(dialogId, new_emoji_status);
         getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_EMOJI_STATUS);
-        getConnectionsManager().sendRequest(r, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+
+        final Runnable whenDone = () -> {
             if (myself) {
                 endSelfEdit();
             }
             if (onDone != null) {
                 onDone.run();
             }
-        }));
+        };
+        if (getUserConfig().isPremiumReal() || !myself) {
+            getConnectionsManager().sendRequest(r, (res, err) -> AndroidUtilities.runOnUIThread(whenDone));
+        } else {
+            AyuLocalPremiumConfig.setFakePremiumEmojiStatus(UserConfig.getInstance(currentAccount).getClientUserId(), new_emoji_status);
+            AndroidUtilities.runOnUIThread(whenDone);
+        }
     }
 
     private int selfEditsPending, selfEditsVersion;
@@ -6541,7 +6573,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         if (checkViewer && viewerObject != null && viewerObject.currentAccount == currentAccount && viewerObject.getDialogId() == dialogId && mids.contains(viewerObject.getId())) {
                             final int id = viewerObject.getId();
                             mids.remove((Integer) id);
-                            viewerObject.forceExpired = true;
+                            viewerObject.forceExpired = AyuState.getAllowReadSecretMedia(currentAccount, dialogId);
                             final long taskId = createDeleteShowOnceTask(dialogId, id);
                             SecretMediaViewer.getInstance().setOnClose(() -> doDeleteShowOnceTask(taskId, dialogId, id));
                             getNotificationCenter().postNotificationName(NotificationCenter.updateMessageMedia, viewerObject.messageOwner);
@@ -7196,6 +7228,60 @@ public class MessagesController extends BaseController implements NotificationCe
         }));
     }
 
+    public void getBlockedPeersFull() {
+        getBlockedPeersFull(false);
+    }
+
+    public void getBlockedPeersFull(boolean force) {
+        if (!getUserConfig().isClientActivated() || loadingBlockedPeers) {
+            return;
+        }
+        if (!force) {
+            if (!AyuConfig.getHideFromBlocked()) {
+                return;
+            }
+            if (lastBlockedPeersFullLoadTime != 0 && SystemClock.elapsedRealtime() - lastBlockedPeersFullLoadTime < 60 * 60 * 1000L) {
+                return;
+            }
+        }
+        loadingBlockedPeers = true;
+        boolean incremental = blockePeers.size() == 0;
+        requestNextBlockedUsers(0, incremental ? blockePeers : new LongSparseIntArray(), incremental);
+    }
+
+    private void requestNextBlockedUsers(int offset, LongSparseIntArray target, boolean incremental) {
+        TLMethod_contacts_getBlocked req = new TLMethod_contacts_getBlocked();
+        req.offset = offset;
+        req.limit = 100;
+        getConnectionsManager().sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
+            if (response != null) {
+                TLGen_contacts_Blocked res = (TLGen_contacts_Blocked) response;
+                putUsers(res.users, false);
+                putChats(res.chats, false);
+                getMessagesStorage().putUsersAndChats(res.users, res.chats, true, true);
+                totalBlockedCount = Math.max(res.count, res.blocked.size());
+                blockedEndReached = res.blocked.size() < req.limit;
+                for (int a = 0, N = res.blocked.size(); a < N; a++) {
+                    TLGen_PeerBlocked blocked = res.blocked.get(a);
+                    target.put(MessageObject.getPeerId(blocked.peer_id), 1);
+                }
+
+                if (blockedEndReached) {
+                    if (!incremental) {
+                        blockePeers = target;
+                    }
+                    lastBlockedPeersFullLoadTime = SystemClock.elapsedRealtime();
+                    loadingBlockedPeers = false;
+                    getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
+                } else {
+                    requestNextBlockedUsers(offset + res.blocked.size(), target, incremental);
+                }
+            } else {
+                loadingBlockedPeers = false;
+            }
+        }));
+    }
+
     public void deleteUserPhoto(TLGen_InputPhoto photo) {
         long dialogId = getUserConfig().getClientUserId();
         if (photo == null) {
@@ -7534,12 +7620,38 @@ public class MessagesController extends BaseController implements NotificationCe
                     for (int a = 0; a < messages.size(); a++) {
                         Integer id = messages.get(a);
                         if (obj.getId() == id) {
-                            obj.deleted = true;
+                            markDialogMessageAsDeleted(obj);
                             break;
                         }
                     }
                 }
             }
+        }
+    }
+
+    private void markDialogMessageAsDeleted(MessageObject obj) {
+        final int id = obj.getId();
+        final long dialogId = obj.getDialogId();
+        if (obj.deleted || !obj.isSent() || obj.scheduled
+                || !AyuSaveExclusions.saveDeletedMessageFor(currentAccount, dialogId, obj.getFromChatId())
+                || AyuMessageSnapshots.deletions.isPurge(new AyuMessageKey(currentAccount, dialogId, id))) {
+            obj.deleted = true;
+            return;
+        }
+        // An open chat shares this object and keeps showing it, so only the dialog list gets a deleted one
+        final MessageObject deletedObj = new MessageObject(currentAccount, obj.messageOwner, false, false);
+        deletedObj.deleted = true;
+        final ArrayList<MessageObject> objs = dialogMessage.get(dialogId);
+        final int index = objs == null ? -1 : objs.indexOf(obj);
+        if (index >= 0) {
+            objs.set(index, deletedObj);
+        }
+        if (dialogMessagesByIds.get(id) == obj) {
+            dialogMessagesByIds.put(id, deletedObj);
+        }
+        final long randomId = obj.messageOwner.random_id;
+        if (randomId != 0 && dialogMessagesByRandomIds.get(randomId) == obj) {
+            dialogMessagesByRandomIds.put(randomId, deletedObj);
         }
     }
 
@@ -7556,12 +7668,26 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void deleteMessages(ArrayList<Integer> messages, ArrayList<Long> randoms, TLRPC.EncryptedChat encryptedChat, long dialogId, boolean forAll, int mode, boolean cacheOnly, long taskId, TLObject taskRequest, int topicId, boolean movedToScheduled, int movedToScheduledMessageId) {
-        final boolean scheduled = mode == ChatActivity.MODE_SCHEDULED;
-        final boolean quickReplies = mode == ChatActivity.MODE_QUICK_REPLIES;
-        final boolean welcomeMessages = mode == ChatActivity.MODE_WELCOME_MESSAGES;
         if ((messages == null || messages.isEmpty()) && taskId == 0) {
             return;
         }
+        final boolean scheduled = mode == ChatActivity.MODE_SCHEDULED;
+        final boolean quickReplies = mode == ChatActivity.MODE_QUICK_REPLIES;
+        final boolean welcomeMessages = mode == ChatActivity.MODE_WELCOME_MESSAGES;
+
+        AyuMessageSnapshots.deleteLocal(currentAccount, dialogId, messages, randoms,
+                !scheduled && !quickReplies && !welcomeMessages && !movedToScheduled && AyuConfig.getSaveDeletedMessages());
+
+        deleteMessagesInner(messages, randoms, encryptedChat, dialogId, forAll, mode, cacheOnly, taskId, taskRequest, topicId, movedToScheduled, movedToScheduledMessageId);
+    }
+
+    public void deleteMessagesInner(ArrayList<Integer> messages, ArrayList<Long> randoms, TLRPC.EncryptedChat encryptedChat, long dialogId, boolean forAll, int mode, boolean cacheOnly, long taskId, TLObject taskRequest, int topicId, boolean movedToScheduled, int movedToScheduledMessageId) {
+        if ((messages == null || messages.isEmpty()) && taskId == 0) {
+            return;
+        }
+        final boolean scheduled = mode == ChatActivity.MODE_SCHEDULED;
+        final boolean quickReplies = mode == ChatActivity.MODE_QUICK_REPLIES;
+        final boolean welcomeMessages = mode == ChatActivity.MODE_WELCOME_MESSAGES;
         ArrayList<Integer> toSend = null;
         long channelId;
         if (taskId == 0) {
@@ -7595,7 +7721,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         Integer id = messages.get(a);
                         MessageObject obj = dialogMessagesByIds.get(id);
                         if (obj != null) {
-                            obj.deleted = true;
+                            markDialogMessageAsDeleted(obj);
                         }
                     }
                 } else {
@@ -8308,6 +8434,17 @@ public class MessagesController extends BaseController implements NotificationCe
             getMessagesStorage().deleteDialog(did, onlyHistory);
             return;
         }
+
+        if (!AyuState.getAllowDeleteDialogs(currentAccount, did) && (onlyHistory == 3 || DialogObject.isEncryptedDialog(did) && onlyHistory == 0)) { // delete from server
+            getAyuMessagesController().onDialogDeleted(did);
+        } else {
+            getAyuMessagesController().deleteDialog(did);
+
+            if (first == 1 && max_id == 0) {
+                AyuState.setAllowDeleteDialogs(currentAccount, did);
+            }
+        }
+
         for (int i = 0; i < sendAsPeers.size(); i++) {
             SendAsPeersInfo sendAsInfo = sendAsPeers.valueAt(i);
             if (sendAsInfo.sendAsPeers != null) {
@@ -8866,7 +9003,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     TLMethod_messages_getMessagesViews req = new TLMethod_messages_getMessagesViews();
                     req.peer = getInputPeer(key);
                     req.id = channelViewsToSend.valueAt(a);
-                    req.increment = a == 0;
+                    req.increment = a == 0 && getAyuGhostController().isSendReadMessagePackets();
                     getConnectionsManager().sendRequest(req, (response, error) -> {
                         if (response != null) {
                             TLGen_messages_MessageViews res = (TLGen_messages_MessageViews) response;
@@ -9480,6 +9617,11 @@ public class MessagesController extends BaseController implements NotificationCe
         if (user == null) {
             return "";
         }
+
+        if (getAyuFilterController().isBlocked(user.id)) {
+            return "";
+        }
+
         if (user.first_name != null && user.first_name.length() > 0) {
             return AndroidUtilities.removeDiacritics(user.first_name);
         } else if (user.last_name != null && user.last_name.length() > 0) {
@@ -9839,6 +9981,9 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     private void loadMessagesInternal(long dialogId, long mergeDialogId, boolean loadInfo, int count, int max_id, int offset_date, boolean fromCache, int minDate, int classGuid, int load_type, int last_message_id, int mode, long threadMessageId, int loadIndex, int first_unread, int unread_count, int last_date, boolean queryFromServer, int mentionsCount, boolean loadDialog, boolean processMessages, boolean isTopic, Timer loaderLogger, long hash) {
+        if (processMessages && AyuHistoryPage.loadNext(currentAccount, dialogId, classGuid, mode, threadMessageId, load_type, loadIndex)) {
+            return;
+        }
         if (BuildVars.LOGS_ENABLED) {
             FileLog.d("load messages in chat " + dialogId + " topic_id " + threadMessageId + " count " + count + " max_id " + max_id + " cache " + fromCache + " mindate = " + minDate + " guid " + classGuid + " load_type " + load_type + " last_message_id " + last_message_id + " mode " + mode + " index " + loadIndex + " firstUnread " + first_unread + " unread_count " + unread_count + " last_date " + last_date + " queryFromServer " + queryFromServer + " isTopic " + isTopic);
         }
@@ -10362,7 +10507,8 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
             }
             final long finalHash = hash;
-            AndroidUtilities.runOnUIThread(() -> loadMessagesInternal(dialogId, mergeDialogId, false, count, load_type == LOAD_FROM_UNREAD && queryFromServer ? first_unread : max_id, offset_date, false, 0, classGuid, load_type, last_message_id, mode, threadMessageId, loadIndex, first_unread, unread_count, last_date, queryFromServer, mentionsCount, true, needProcess, isTopic, loaderLogger, finalHash));
+            int finalCount1 = count;
+            AndroidUtilities.runOnUIThread(() -> loadMessagesInternal(dialogId, mergeDialogId, false, finalCount1, load_type == LOAD_FROM_UNREAD && queryFromServer ? first_unread : max_id, offset_date, false, 0, classGuid, load_type, last_message_id, mode, threadMessageId, loadIndex, first_unread, unread_count, last_date, queryFromServer, mentionsCount, true, needProcess, isTopic, loaderLogger, finalHash));
             if (messagesRes.messages.isEmpty()) {
                 return;
             }
@@ -10504,6 +10650,9 @@ public class MessagesController extends BaseController implements NotificationCe
             }
         }
 
+        final AyuHistoryPage ayuHistoryPage = AyuHistoryHook.doHook(currentAccount, objects, messagesRes, resCount, dialogId, mergeDialogId, count, max_id, offset_date, isCache, classGuid, first_unread, last_message_id, unread_count, last_date, load_type, isEnd, mode, threadMessageId, loadIndex, queryFromServer, mentionsCount, needProcess, isTopic);
+        int finalCount = count;
+
         Timer.done(t1);
         Timer.Task t2 = Timer.start(loaderLogger, "processLoadedMessages: runOnUIThread");
         AndroidUtilities.runOnUIThread(() -> {
@@ -10532,7 +10681,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     first_unread_final = first_unread;
                 }
             }
-            if (mode == 1 && count == 1) {
+            if (mode == 1 && finalCount == 1) {
                 getNotificationCenter().postNotificationName(NotificationCenter.scheduledMessagesUpdated, dialogId, objects.size(), false);
             }
 
@@ -10544,7 +10693,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     if (!needProcess) {
                         getNotificationCenter().postNotificationName(NotificationCenter.messagesDidLoadWithoutProcess, classGuid, resCount, isCache, isEnd, last_message_id);
                     } else {
-                        final Runnable didLoad = () -> getNotificationCenter().postNotificationName(NotificationCenter.messagesDidLoad, dialogId, count, objects, isCache, finalFirst_unread_final, last_message_id, unread_count, last_date, load_type, isEnd, classGuid, loadIndex, max_id, mentionsCount, mode);
+                        final Runnable didLoad = () -> getNotificationCenter().postNotificationName(NotificationCenter.messagesDidLoad, dialogId, finalCount, objects, isCache, finalFirst_unread_final, last_message_id, unread_count, last_date, load_type, isEnd, classGuid, loadIndex, max_id, mentionsCount, mode, ayuHistoryPage);
                         if (!isCache && mode == ChatActivity.MODE_DEFAULT && (threadMessageId == 0 || isTopic) && !objects.isEmpty() &&
                             (load_type == LOAD_FROM_UNREAD || load_type == LOAD_AROUND_MESSAGE || load_type == LOAD_AROUND_DATE)) {
                             addUnsentMessages(objects, dialogId, threadMessageId, didLoad);
@@ -10554,7 +10703,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     }
                 }, classGuid, loaderLogger);
             } else {
-                getNotificationCenter().postNotificationName(NotificationCenter.messagesDidLoad, dialogId, count, objects, isCache, first_unread_final, last_message_id, unread_count, last_date, load_type, isEnd, classGuid, loadIndex, max_id, mentionsCount, mode);
+                getNotificationCenter().postNotificationName(NotificationCenter.messagesDidLoad, dialogId, finalCount, objects, isCache, first_unread_final, last_message_id, unread_count, last_date, load_type, isEnd, classGuid, loadIndex, max_id, mentionsCount, mode, ayuHistoryPage);
             }
 
             if (!messagesToReload.isEmpty()) {
@@ -10839,6 +10988,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (error == null) {
                     processUpdates((TLGen_Updates) response, false);
                 }
+                getAyuMessagesController().updateDeletedDialogsFolder(dialogIds, folderId);
                 if (newTaskId != 0) {
                     getMessagesStorage().removePendingTask(newTaskId);
                 }
@@ -11716,8 +11866,12 @@ public class MessagesController extends BaseController implements NotificationCe
                     putUsers(dialogsRes.users, true);
                     if (fullUsers != null) {
                         for (int i = 0; i < fullUsers.size(); i++) {
-                            long did = fullUsers.get(i).id;
-                            this.fullUsers.put(did, fullUsers.get(i));
+                            var fullUser = fullUsers.get(i);
+                            if (fullUser == null) {
+                                continue;
+                            }
+                            long did = fullUser.id;
+                            this.fullUsers.put(did, fullUser);
                             getTranslateController().updateDialogFull(did);
                         }
                     }
@@ -11748,17 +11902,17 @@ public class MessagesController extends BaseController implements NotificationCe
 
             for (int a = 0; a < dialogsRes.users.size(); a++) {
                 TLGen_User u = dialogsRes.users.get(a);
-                usersDict.put(u.id, u);
+                if (u != null) usersDict.put(u.id, u);
             }
             for (int a = 0; a < dialogsRes.chats.size(); a++) {
                 TLGen_Chat c = dialogsRes.chats.get(a);
-                chatsDict.put(c.id, c);
+                if (c != null) chatsDict.put(c.id, c);
             }
             if (encChats != null) {
                 enc_chats_dict = new SparseArray<>();
                 for (int a = 0, N = encChats.size(); a < N; a++) {
                     TLRPC.EncryptedChat encryptedChat = encChats.get(a);
-                    enc_chats_dict.put(encryptedChat.id, encryptedChat);
+                    if (encryptedChat != null) enc_chats_dict.put(encryptedChat.id, encryptedChat);
                 }
             } else {
                 enc_chats_dict = null;
@@ -11776,6 +11930,9 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 if (lastMessage == null || message.date < lastMessage.date) {
                     lastMessage = message;
+                }
+                if (message.peer_id == null) {
+                    continue;
                 }
                 if (message.peer_id.channel_id != 0) {
                     TLGen_Chat chat = chatsDict.get(message.peer_id.channel_id);
@@ -11880,7 +12037,7 @@ public class MessagesController extends BaseController implements NotificationCe
             for (int a = 0; a < dialogsRes.dialogs.size(); a++) {
                 TLGen_Dialog d = dialogsRes.dialogs.get(a);
                 DialogObject.initDialog(d);
-                if (d.id == 0) {
+                if (d == null || d.id == 0) {
                     continue;
                 }
                 if (DialogObject.isEncryptedDialog(d.id) && enc_chats_dict != null) {
@@ -12480,7 +12637,7 @@ public class MessagesController extends BaseController implements NotificationCe
             }
             for (int a = 0; a < dialogsRes.chats.size(); a++) {
                 TLGen_Chat c = dialogsRes.chats.get(a);
-                chatsDict.put(c.id, c);
+                if (c != null) chatsDict.put(c.id, c);
             }
 
             ArrayList<MessageObject> newMessages = new ArrayList<>();
@@ -12872,6 +13029,10 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void markMessageContentAsRead(MessageObject messageObject) {
+        markMessageContentAsRead(messageObject, false);
+    }
+
+    public void markMessageContentAsRead(MessageObject messageObject, boolean force) {
         if (messageObject.scheduled) {
             return;
         }
@@ -12893,13 +13054,14 @@ public class MessagesController extends BaseController implements NotificationCe
                     return;
                 }
                 req.id.add(messageObject.getId());
-                getConnectionsManager().sendRequest(req, (response, error) -> {
+                getConnectionsManager().sendRequest(force ? TLRPCWrappedBypass.wrap(req) : req, (response, error) -> {
 
                 });
             } else {
                 TLMethod_messages_readMessageContents req = new TLMethod_messages_readMessageContents();
+                req.ayuDialogId = dialogId;
                 req.id.add(messageObject.getId());
-                getConnectionsManager().sendRequest(req, (response, error) -> {
+                getConnectionsManager().sendRequest(force ? TLRPCWrappedBypass.wrap(req) : req, (response, error) -> {
                     if (error == null) {
                         TLGen_messages_AffectedMessages res = (TLGen_messages_AffectedMessages) response;
                         processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
@@ -12918,13 +13080,14 @@ public class MessagesController extends BaseController implements NotificationCe
                 return;
             }
             req.id.add(mid);
-            getConnectionsManager().sendRequest(req, (response, error) -> {
+            getConnectionsManager().sendRequest(TLRPCWrappedBypass.wrap(req), (response, error) -> {
 
             });
         } else {
             TLMethod_messages_readMessageContents req = new TLMethod_messages_readMessageContents();
+            req.ayuDialogId = did;
             req.id.add(mid);
-            getConnectionsManager().sendRequest(req, (response, error) -> {
+            getConnectionsManager().sendRequest(TLRPCWrappedBypass.wrap(req), (response, error) -> {
                 if (error == null) {
                     TLGen_messages_AffectedMessages res = (TLGen_messages_AffectedMessages) response;
                     processNewDifferenceParams(-1, res.pts, -1, res.pts_count);
@@ -12987,7 +13150,7 @@ public class MessagesController extends BaseController implements NotificationCe
             newTaskId = taskId;
         }
         int time = getConnectionsManager().getCurrentTime();
-        if (createDeleteTask) {
+        if (createDeleteTask && !AyuConfig.getSaveDeletedMessages()) {
             getMessagesStorage().createTaskForMid(dialogId, mid, time, time, ttl, false);
         }
         if (inputChannel != null) {
@@ -13001,6 +13164,7 @@ public class MessagesController extends BaseController implements NotificationCe
             });
         } else {
             TLMethod_messages_readMessageContents req = new TLMethod_messages_readMessageContents();
+            req.ayuDialogId = dialogId;
             req.id.add(mid);
             getConnectionsManager().sendRequest(req, (response, error) -> {
                 if (error == null) {
@@ -13030,7 +13194,7 @@ public class MessagesController extends BaseController implements NotificationCe
         ArrayList<Long> randomIds = new ArrayList<>();
         randomIds.add(randomId);
         getSecretChatHelper().sendMessagesReadMessage(chat, randomIds, null);
-        if (ttl > 0) {
+        if (ttl > 0 && !AyuConfig.getSaveDeletedMessages()) {
             int time = getConnectionsManager().getCurrentTime();
             getMessagesStorage().createTaskForSecretChat(chat.id, time, time, 0, randomIds);
         }
@@ -14623,6 +14787,14 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void performLogout(int type) {
+        // type 0 == session revoked
+        // type 1 == willing logout or after deleting account
+        // type 2 == AUTH_KEY_DROP_...
+        if (type == 1 && AyuState.isSessionTerminated(currentAccount, getUserConfig().getClientUserId())) {
+            AyuState.resetSessionTerminated(getUserConfig().getClientUserId());
+            type = 0;
+        }
+
         if (type == 1) {
             GramWalletStorage.wipeForUser(ApplicationLoader.applicationContext, currentAccount, getUserConfig().getClientUserId());
             unregistedPush();
@@ -14827,6 +14999,7 @@ public class MessagesController extends BaseController implements NotificationCe
             channelsPts.put(channelId, updatesQueue.get(0).pts);
         }
         for (int a = 0; a < updatesQueue.size(); a++) {
+            channelPts = channelsPts.get(channelId);
             TLGen_Updates updates = updatesQueue.get(a);
             int updateState;
             if (updates.pts <= channelPts) {
@@ -15256,11 +15429,13 @@ public class MessagesController extends BaseController implements NotificationCe
                                     dialogs_read_outbox_max.put(dialogId, outboxValue);
                                 }
 
+                                boolean updateLastSeen = false;
                                 for (int a = 0; a < res.new_messages.size(); a++) {
                                     TLRPC.Message message = res.new_messages.get(a);
                                     if (message instanceof TLRPC.TL_messageEmpty) {
                                         continue;
                                     }
+                                    updateLastSeen |= getAyuSpyController().saveOnlineActivity(message);
                                     message.unread = !(channelFinal != null && channelFinal.left || (message.out ? outboxValue : inboxValue) >= message.id || message.action instanceof TLGen_MessageAction_messageActionChannelCreate);
 
                                     boolean isDialogCreated = createdDialogIds.contains(dialogId);
@@ -15278,6 +15453,9 @@ public class MessagesController extends BaseController implements NotificationCe
                                     arr.add(obj);
                                 }
 
+                                if (updateLastSeen) {
+                                    getAyuSpyController().updateInterfaces();
+                                }
                                 AndroidUtilities.runOnUIThread(() -> {
                                     for (int a = 0; a < messages.size(); a++) {
                                         long key = messages.keyAt(a);
@@ -15314,10 +15492,15 @@ public class MessagesController extends BaseController implements NotificationCe
                                 dialogs_read_outbox_max.put(dialogId, outboxValue);
                             }
 
+                            boolean updateLastSeen = false;
                             for (int a = 0; a < res.messages.size(); a++) {
                                 TLRPC.Message message = res.messages.get(a);
+                                updateLastSeen |= getAyuSpyController().saveOnlineActivity(message);
                                 message.dialog_id = -channelId;
                                 message.unread = !(message.action instanceof TLGen_MessageAction_messageActionChannelCreate || channelFinal != null && channelFinal.left || (message.out ? outboxValue : inboxValue) >= message.id);
+                            }
+                            if (updateLastSeen) {
+                                getAyuSpyController().updateInterfaces();
                             }
                             getMessagesStorage().overwriteChannel(channelId, (TLGen_updates_ChannelDifference_channelDifferenceTooLong) res, newDialogType, () -> AndroidUtilities.runOnUIThread(() -> {
                                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.onReceivedChannelDifference, channelId);
@@ -15362,6 +15545,10 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     private void checkChannelError(String text, long channelId) {
+        if (AyuConfig.getSaveDeletedMessages()) {
+            return;
+        }
+
         switch (text) {
             case "CHANNEL_PRIVATE":
                 getNotificationCenter().postNotificationName(NotificationCenter.chatInfoCantLoad, channelId, 0);
@@ -15516,12 +15703,14 @@ public class MessagesController extends BaseController implements NotificationCe
 
                                 ArrayList<MessageObject> pushMessages = new ArrayList<>();
                                 long clientUserId = getUserConfig().getClientUserId();
+                                boolean updateLastSeen = false;
                                 for (int a = 0; a < res.new_messages.size(); a++) {
                                     TLRPC.Message message = res.new_messages.get(a);
                                     if (message instanceof TLRPC.TL_messageEmpty) {
                                         continue;
                                     }
                                     MessageObject.getDialogId(message);
+                                    updateLastSeen |= getAyuSpyController().saveOnlineActivity(message);
 
                                     if (!DialogObject.isEncryptedDialog(message.dialog_id)) {
                                         if (message.action instanceof TLGen_MessageAction_messageActionChatDeleteUser) {
@@ -15565,6 +15754,9 @@ public class MessagesController extends BaseController implements NotificationCe
                                     arr.add(obj);
                                 }
 
+                                if (updateLastSeen) {
+                                    getAyuSpyController().updateInterfaces();
+                                }
                                 getMessagesStorage().getStorageQueue().postRunnable(() -> {
                                     if (!pushMessages.isEmpty()) {
                                         AndroidUtilities.runOnUIThread(() -> getNotificationsController().processNewMessages(pushMessages, !(res instanceof TLGen_updates_Difference_differenceSlice), false, null));
@@ -16115,6 +16307,11 @@ public class MessagesController extends BaseController implements NotificationCe
 
     protected void deleteMessagesByPush(long dialogId, ArrayList<Integer> ids, long channelId) {
         getMessagesStorage().getStorageQueue().postRunnable(() -> {
+            if (AyuConfig.getSaveDeletedMessages()) {
+                for (int id : ids) {
+                    AyuMessageSnapshots.deleteServer(currentAccount, dialogId, id, null, getConnectionsManager().getCurrentTime(), true);
+                }
+            }
             AndroidUtilities.runOnUIThread(() -> {
                 getNotificationCenter().postNotificationName(NotificationCenter.messagesDeleted, ids, channelId, false);
                 if (channelId == 0) {
@@ -16122,7 +16319,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         Integer id = ids.get(b);
                         MessageObject obj = dialogMessagesByIds.get(id);
                         if (obj != null) {
-                            obj.deleted = true;
+                            markDialogMessageAsDeleted(obj);
                         }
                     }
                 } else {
@@ -16132,7 +16329,7 @@ public class MessagesController extends BaseController implements NotificationCe
                             MessageObject obj = objs.get(i);
                             for (int b = 0, size2 = ids.size(); b < size2; b++) {
                                 if (obj.getId() == ids.get(b)) {
-                                    obj.deleted = true;
+                                    markDialogMessageAsDeleted(obj);
                                     break;
                                 }
                             }
@@ -16528,6 +16725,9 @@ public class MessagesController extends BaseController implements NotificationCe
                         }
                     }
                 }
+            }
+            if (!updates.out && user != null) {
+                updateStatus |= getAyuSpyController().saveOnlineActivity(user.id, updates.date);
             }
             if (!updates.out && user != null && user.status != null && user.status.expires <= 0 && Math.abs(getConnectionsManager().getCurrentTime() - updates.date) < 30) {
                 onlinePrivacy.put(user.id, updates.date);
@@ -17064,6 +17264,11 @@ public class MessagesController extends BaseController implements NotificationCe
         final boolean runUpdateHooks = hooks.hasEventHooks();
         for (int c = 0, size3 = updates.size(); c < size3; c++) {
             TLGen_Update baseUpdate = updates.get(c);
+
+            var updateInterface = getAyuSpyController().saveOnlineActivity(baseUpdate, date);
+            if (updateInterface) {
+                interfaceUpdateMask |= UPDATE_MASK_STATUS;
+            }
 
             // exteraGram
             if (runUpdateHooks) {
@@ -17716,6 +17921,15 @@ public class MessagesController extends BaseController implements NotificationCe
                         }
                         pushMessages.add(obj);
                     }
+                    if (!arr.isEmpty()) {
+                        var msg = arr.get(arr.size() - 1);
+                        if (msg.isFromUser()) {
+                            var updateInterfaces2 = getAyuSpyController().saveOnlineActivity(msg.messageOwner);
+                            if (updateInterfaces2) {
+                                interfaceUpdateMask |= UPDATE_MASK_STATUS;
+                            }
+                        }
+                    }
                 }
             } else if (baseUpdate instanceof TLGen_Update_updateEncryptedChatTyping) {
                 TLGen_Update_updateEncryptedChatTyping update = (TLGen_Update_updateEncryptedChatTyping) baseUpdate;
@@ -17750,6 +17964,10 @@ public class MessagesController extends BaseController implements NotificationCe
                         arr.add(newUser);
                         printChanged = true;
                     }
+                    var updateInterfaces2 = getAyuSpyController().saveOnlineActivity(encryptedChat.user_id, date);
+                    if (updateInterfaces2) {
+                        interfaceUpdateMask |= UPDATE_MASK_STATUS;
+                    }
                     if (Math.abs(getConnectionsManager().getCurrentTime() - date) < 30) {
                         onlinePrivacy.put(encryptedChat.user_id, date);
                     }
@@ -17764,6 +17982,14 @@ public class MessagesController extends BaseController implements NotificationCe
                     tasks = new ArrayList<>();
                 }
                 tasks.add((TLGen_Update_updateEncryptedMessagesRead) baseUpdate);
+
+                TLRPC.EncryptedChat encryptedChat = getEncryptedChat(update.chat_id);
+                if (encryptedChat != null) {
+                    var updateInterfaces2 = getAyuSpyController().saveOnlineActivity(encryptedChat.user_id, date);
+                    if (updateInterfaces2) {
+                        interfaceUpdateMask |= UPDATE_MASK_STATUS;
+                    }
+                }
             } else if (baseUpdate instanceof TLGen_Update_updateChatParticipantAdd) {
                 TLGen_Update_updateChatParticipantAdd update = (TLGen_Update_updateChatParticipantAdd) baseUpdate;
                 getMessagesStorage().updateChatInfo(update.chat_id, update.user_id, 0, update.inviter_id, update.version);
@@ -18116,6 +18342,10 @@ public class MessagesController extends BaseController implements NotificationCe
                     array.put(message.dialog_id, arr);
                 }
                 arr.add(obj);
+
+                if (AyuConfig.getFiltersEnabled()) {
+                    getAyuFilterController().invalidate(obj);
+                }
             } else if (baseUpdate instanceof TLGen_Update_updatePinnedChannelMessages) {
                 TLGen_Update_updatePinnedChannelMessages update = (TLGen_Update_updatePinnedChannelMessages) baseUpdate;
                 if (BuildVars.LOGS_ENABLED) {
@@ -18346,6 +18576,90 @@ public class MessagesController extends BaseController implements NotificationCe
                 updatesOnMainThread.add(baseUpdate);
             }
         }
+
+        if (AyuConfig.getSaveMessagesHistory() && editingMessages != null) {
+            for (int a = 0, size = editingMessages.size(); a < size; a++) {
+                var dialogId = editingMessages.keyAt(a);
+                var predecessors = new HashMap<Integer, SaveMessageRequest>();
+                for (var modifiedMessage : editingMessages.valueAt(a)) {
+                    if (AyuConfig.getSaveDeletedMessages() && modifiedMessage.messageOwner.action instanceof TLGen_MessageAction_messageActionHistoryClear) {
+                        continue;
+                    }
+                    var next = AyuMessageSnapshot.copyMessage(modifiedMessage.messageOwner);
+                    var previous = predecessors.get(modifiedMessage.getId());
+                    if (previous == null) {
+                        var sameBatch = AyuMessageUtils.extractFromUpdates(currentAccount, dialogId, modifiedMessage.getId(), messages, messagesArr, pushMessages);
+                        if (sameBatch != null) {
+                            previous = new SaveMessageRequest(currentAccount, sameBatch.messageOwner).snapshot();
+                        }
+                    }
+                    var fallback = previous;
+                    int catchTime = next != null && next.edit_date != 0 ? next.edit_date : date;
+                    getMessagesStorage().loadAyuSnapshot(dialogId, modifiedMessage.getId(), 0, stored -> {
+                        var old = fallback != null ? fallback : stored;
+                        if (old != null && next != null) {
+                            var prefs = new SaveMessageRequest(old.getMessage(), old.getDialogId(), old.getTopicId(), old.getMessageId(), catchTime);
+                            prefs.setSource(fallback != null ? SaveMessageRequest.Source.SAME_BATCH_UPDATE : SaveMessageRequest.Source.STORAGE_ROW);
+                            getAyuMessagesController().onMessageEdited(prefs, next);
+                        }
+                    });
+                    if (next != null) {
+                        var predecessor = new SaveMessageRequest(currentAccount, next);
+                        predecessor.setSource(SaveMessageRequest.Source.SAME_BATCH_UPDATE);
+                        predecessors.put(modifiedMessage.getId(), predecessor);
+                    }
+                }
+            }
+        }
+
+        if (AyuConfig.getSaveDeletedMessages() && deletedMessages != null) {
+            for (int a = 0, size = deletedMessages.size(); a < size; a++) {
+                var dialogId = deletedMessages.keyAt(a);
+                for (int messageId : deletedMessages.valueAt(a)) {
+                    var sameBatch = AyuMessageUtils.extractFromUpdates(currentAccount, dialogId, messageId, messages, messagesArr, pushMessages);
+                    if (editingMessages != null) {
+                        for (int e = 0; e < editingMessages.size(); e++) {
+                            if (dialogId != 0 && editingMessages.keyAt(e) != dialogId) {
+                                continue;
+                            }
+                            for (var edited : editingMessages.valueAt(e)) {
+                                if (edited.getId() == messageId && (dialogId != 0
+                                        || edited.messageOwner.peer_id == null || edited.messageOwner.peer_id.channel_id == 0)) {
+                                    sameBatch = edited;
+                                }
+                            }
+                        }
+                    }
+                    var snapshot = sameBatch != null ? new SaveMessageRequest(currentAccount, sameBatch.messageOwner).snapshot() : null;
+                    if (snapshot != null) {
+                        snapshot.setSource(SaveMessageRequest.Source.SAME_BATCH_UPDATE);
+                    }
+                    AyuMessageSnapshots.deleteServer(currentAccount, dialogId, messageId, snapshot, date, false);
+                }
+            }
+        }
+
+        if (AyuConfig.getSaveDeletedMessages() && editingMessages != null) {
+            for (int a = 0, size = editingMessages.size(); a < size; a++) {
+                var dialogId = editingMessages.keyAt(a);
+                for (var edited : editingMessages.valueAt(a)) {
+                    if (!(edited.messageOwner.action instanceof TLGen_MessageAction_messageActionHistoryClear)) {
+                        continue;
+                    }
+                    var sameBatch = AyuMessageUtils.extractFromUpdates(currentAccount, dialogId, edited.getId(), messages, messagesArr, pushMessages);
+                    var snapshot = sameBatch != null ? new SaveMessageRequest(currentAccount, sameBatch.messageOwner).snapshot() : null;
+                    if (snapshot != null) {
+                        snapshot.setSource(SaveMessageRequest.Source.SAME_BATCH_UPDATE);
+                    }
+                    AyuMessageSnapshots.deleteServer(currentAccount, dialogId, edited.getId(), snapshot, date, false);
+                }
+            }
+        }
+
+        if (AyuConfig.getSaveDeletedMessages() && deletedQuickReplyMessages != null) {
+            deletedQuickReplyMessages.clear();
+        }
+
         if (messages != null) {
             for (int a = 0, size = messages.size(); a < size; a++) {
                 long key = messages.keyAt(a);
@@ -18553,6 +18867,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         toDbUser.status = update.status;
                         dbUsersStatus.add(toDbUser);
                         if (update.user_id == getUserConfig().getClientUserId()) {
+                            AyuWorker.setOnline(currentAccount, update.status.expires >= getConnectionsManager().getCurrentTime());
                             getNotificationsController().setLastOnlineFromOtherDevice(update.status.expires);
                         }
                     } else if (baseUpdate instanceof TLGen_Update_updateMonoForumNoPaidException) {
@@ -19419,12 +19734,12 @@ public class MessagesController extends BaseController implements NotificationCe
                     if (userFull != null && message.action instanceof TLGen_MessageAction_messageActionNoForwardsToggle) {
                         TLGen_MessageAction_messageActionNoForwardsToggle action = (TLGen_MessageAction_messageActionNoForwardsToggle) message.action;
                         if (!action.new_value) {
-                            userFull.noforwards_peer_enabled = false;
-                            userFull.noforwards_my_enabled = false;
+                            userFull.ayuNoforwards_peer_enabled = false;
+                            userFull.ayuNoforwards_my_enabled = false;
                         } else if (fromId == peerId) {
-                            userFull.noforwards_peer_enabled = true;
+                            userFull.ayuNoforwards_peer_enabled = true;
                         } else {
-                            userFull.noforwards_my_enabled = true;
+                            userFull.ayuNoforwards_my_enabled = true;
                         }
                         getNotificationCenter().postNotificationName(NotificationCenter.userInfoDidLoad, peerId, userFull);
                         getMessagesStorage().updateUserInfo(userFull, false);
@@ -19764,7 +20079,7 @@ public class MessagesController extends BaseController implements NotificationCe
                                 if (BuildVars.LOGS_ENABLED) {
                                     FileLog.d("mark messages " + obj.getId() + " deleted");
                                 }
-                                obj.deleted = true;
+                                markDialogMessageAsDeleted(obj);
                             }
                         }
                     } else {
@@ -19775,7 +20090,7 @@ public class MessagesController extends BaseController implements NotificationCe
                                 if (obj != null) {
                                     for (int b = 0, size2 = arrayList.size(); b < size2; b++) {
                                         if (obj.getId() == arrayList.get(b)) {
-                                            obj.deleted = true;
+                                            markDialogMessageAsDeleted(obj);
                                             break;
                                         }
                                     }
@@ -19818,7 +20133,11 @@ public class MessagesController extends BaseController implements NotificationCe
                         for (int i = 0; i < objs.size(); ++i) {
                             MessageObject obj = objs.get(i);
                             if (obj != null && obj.getId() <= id) {
-                                obj.deleted = true;
+                                if (!AyuConfig.getSaveDeletedMessages()) {
+                                    obj.deleted = true;
+                                } else {
+                                    obj.messageOwner.ayuDeleted = true;
+                                }
                                 break;
                             }
                         }
@@ -19906,10 +20225,17 @@ public class MessagesController extends BaseController implements NotificationCe
             for (int a = 0, size = clearHistoryMessages.size(); a < size; a++) {
                 long key = clearHistoryMessages.keyAt(a);
                 int id = clearHistoryMessages.valueAt(a);
-                getMessagesStorage().getStorageQueue().postRunnable(() -> {
-                    ArrayList<Long> dialogIds = getMessagesStorage().markMessagesAsDeleted(key, id, false, true);
+                Runnable r = () -> getMessagesStorage().getStorageQueue().postRunnable(() -> {
+                    ArrayList<Long> dialogIds = getMessagesStorage().markMessagesAsDeleted(-key, id, false, true);
                     getMessagesStorage().updateDialogsWithDeletedMessages(key, -key, new ArrayList<>(), dialogIds);
                 });
+                if (!AyuConfig.getSaveDeletedMessages()) {
+                    r.run();
+                } else {
+                    var dialog = new TLGen_Dialog_dialog();
+                    dialog.id = key;
+                    getAyuMessagesController().onHistoryFlushed(dialog, id, r);
+                }
             }
         }
         if (tasks != null) {
@@ -21113,7 +21439,7 @@ public class MessagesController extends BaseController implements NotificationCe
                             }
                         }
                         final boolean kept = hidesRead && isKeptInUnreadList(d, dialogId);
-                        if (sortingDialogFilter.includesDialog(getAccountInstance(), dialogId, d, kept)) {
+                        if (sortingDialogFilter != null && sortingDialogFilter.includesDialog(getAccountInstance(), dialogId, d, kept)) {
                             if (canAddToForward(d)) {
                                 dialogsForward.add(d);
                             }
@@ -21255,7 +21581,7 @@ public class MessagesController extends BaseController implements NotificationCe
         for (int a = 0; a < dialogsByFolder.size(); a++) {
             int folderId = dialogsByFolder.keyAt(a);
             ArrayList<TLGen_Dialog> dialogs = dialogsByFolder.valueAt(a);
-            if (dialogs.isEmpty()) {
+            if (dialogs != null && dialogs.isEmpty()) {
                 dialogsByFolder.remove(folderId);
             }
         }
@@ -22463,7 +22789,7 @@ public class MessagesController extends BaseController implements NotificationCe
             return false;
         }
         return switch (storiesPosting) {
-            case "premium" -> getUserConfig().isPremium();
+            case "premium" -> getUserConfig().isPremiumReal();
             case "enabled" -> true;
             default -> false;
         };
@@ -22477,7 +22803,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean richEditorAllowed() {
         switch (config.richMessagePosting.get()) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isPremiumReal();
             case "enabled":
                 return true;
             default:
@@ -22497,7 +22823,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (v == null) return false;
         switch (v) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isPremiumReal();
             case "enabled":
                 return true;
             default:
@@ -22527,7 +22853,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (v == null) return false;
         switch (v) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isPremiumReal();
             case "enabled":
                 return true;
             default:
@@ -22539,7 +22865,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean storyEntitiesAllowed() {
         switch (config.storiesEntities.get()) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isPremiumReal();
             case "enabled":
                 return true;
             default:
@@ -22589,7 +22915,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (cachedChannelRecommendations == null) {
             cachedChannelRecommendations = new HashMap<>();
         }
-        final boolean isPremium = getUserConfig().isPremium();
+        final boolean isPremium = getUserConfig().isPremiumReal();
         ChannelRecommendations rec = null;
         if (cachedChannelRecommendations.containsKey(dialogId)) {
             rec = cachedChannelRecommendations.get(dialogId);
@@ -22622,7 +22948,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 newrec.chats.addAll(chats);
                 if (res instanceof TLGen_messages_Chats_chatsSlice) {
                     newrec.more = Math.max(0, ((TLGen_messages_Chats_chatsSlice) res).count - chats.size());
-                } else if (!getUserConfig().isPremium() && BuildVars.DEBUG_PRIVATE_VERSION) {
+                } else if (!getUserConfig().isPremiumReal() && BuildVars.DEBUG_PRIVATE_VERSION) {
                     newrec.more = 90;
                 }
                 cachedChannelRecommendations.put(dialogId, newrec);
@@ -23037,8 +23363,29 @@ public class MessagesController extends BaseController implements NotificationCe
 
     public void setFolderTags(boolean value) {
         if (folderTags != value) {
-            mainPreferences.edit().putBoolean("folderTags", folderTags = value).apply();
+            folderTags = value;
+            if (AyuConfig.getLocalPremium() && !getUserConfig().isPremiumReal()) {
+                AyuLocalPremiumConfig.setLocalFolderTags(getUserConfig().getClientUserId(), value);
+                applyLocalPremiumFolderColors();
+            } else {
+                mainPreferences.edit().putBoolean("folderTags", value).apply();
+            }
             AndroidUtilities.runOnUIThread(() -> getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true));
+        }
+    }
+
+    private void applyLocalPremiumFolderColors() {
+        if (!(AyuConfig.getLocalPremium() && !getUserConfig().isPremiumReal())) {
+            return;
+        }
+        long userId = getUserConfig().getClientUserId();
+        for (int i = 0; i < dialogFilters.size(); i++) {
+            DialogFilter filter = dialogFilters.get(i);
+            if (filter.id == 0) {
+                continue;
+            }
+            int defaultColor = filter.color >= 0 ? filter.color : Math.abs(filter.id - 1) % 8;
+            filter.color = AyuLocalPremiumConfig.getLocalFolderColor(userId, filter.id, defaultColor);
         }
     }
 
@@ -23056,7 +23403,7 @@ public class MessagesController extends BaseController implements NotificationCe
         return isUserContactBlocked(userId, false);
     }
     public TLGen_RequirementToContact isUserContactBlocked(long userId, boolean cache) {
-        if (getUserConfig().isPremium() || getUserConfig().getClientUserId() == userId) {
+        if (getUserConfig().isPremiumReal() || getUserConfig().getClientUserId() == userId) {
             return null;
         }
         TLGen_RequirementToContact cached = cachedIsUserContactBlocked.get(userId);

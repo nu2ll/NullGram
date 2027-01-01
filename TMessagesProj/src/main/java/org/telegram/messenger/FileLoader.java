@@ -14,6 +14,9 @@ import android.text.TextUtils;
 import android.util.SparseArray;
 
 import org.telegram.tgnet.ConnectionsManager;
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.utils.AyuFileLocation;
+
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
@@ -1266,6 +1269,7 @@ public class FileLoader extends BaseController {
             latch.await();
         } catch (Exception e) {
             FileLog.e(e);
+            if (ignoreInterruption) awaitFileLoadOperation(latch, false);
         }
     }
 
@@ -1495,6 +1499,19 @@ public class FileLoader extends BaseController {
                 dir = getDirectory(MEDIA_DIR_CACHE);
             }
         }
+
+        if (attach instanceof TLRPC.PhotoSize obj) {
+            if (obj.location instanceof AyuFileLocation loc) {
+                return new File(loc.path);
+            }
+        } else if (attach instanceof TLRPC.TL_videoSize obj) {
+            if (obj.location instanceof AyuFileLocation loc) {
+                return new File(loc.path);
+            }
+        } else if (attach instanceof AyuFileLocation obj) {
+            return new File(obj.path);
+        }
+
         if (dir == null) {
             return new File("");
         }
@@ -1793,6 +1810,12 @@ public class FileLoader extends BaseController {
     }
 
     public void deleteFiles(final ArrayList<File> files, final int type) {
+        if (!AyuConfig.getSaveDeletedMessages()) {
+            deleteFilesInner(files, type);
+        }
+    }
+
+    public void deleteFilesInner(final ArrayList<File> files, final int type) {
         if (files == null || files.isEmpty()) {
             return;
         }

@@ -34,6 +34,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.exteragram.messenger.ExteraConfig;
+import com.radolyn.ayugram.preferences.SaveExclusionsSelectActivity;
 import com.exteragram.messenger.utils.folders.FolderRoles;
 
 import org.telegram.messenger.AndroidUtilities;
@@ -75,6 +76,7 @@ public class GroupCreateUserCell extends FrameLayout implements Theme.Colorable 
     private CheckBox2 checkBox;
     private AvatarDrawable avatarDrawable;
     private Object currentObject;
+    private boolean ayuSecretChat;
     private CharSequence currentName;
     private CharSequence currentStatus;
     public boolean currentPremium;
@@ -391,6 +393,13 @@ public class GroupCreateUserCell extends FrameLayout implements Theme.Colorable 
         if (currentObject == null || currentPremium || currentMiniapps) {
             return;
         }
+        avatarDrawable.setCustomIcon(null);
+        boolean secretChat = currentObject instanceof TLRPC.EncryptedChat;
+        if (secretChat != ayuSecretChat) {
+            ayuSecretChat = secretChat;
+            nameTextView.setTextColor(Theme.getColor(secretChat ? Theme.key_chats_secretName : forceDarkTheme ? Theme.key_voipgroup_nameText : Theme.key_windowBackgroundWhiteBlackText, resourcesProvider));
+            nameTextView.setLeftDrawable(secretChat ? SaveExclusionsSelectActivity.createSecretChatLock(getContext(), resourcesProvider) : null);
+        }
         TLRPC.FileLocation photo = null;
         String newName = null;
 
@@ -439,6 +448,16 @@ public class GroupCreateUserCell extends FrameLayout implements Theme.Colorable 
                 case "archived":
                     avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_FILTER_ARCHIVED);
                     break;
+                case "ayu_private_chats":
+                case "ayu_secret_chats":
+                case "ayu_public_channels":
+                case "ayu_private_channels":
+                case "ayu_public_groups":
+                case "ayu_private_groups":
+                case "ayu_bot_dialogs":
+                case "ayu_bot_messages":
+                    SaveExclusionsSelectActivity.setCategoryAvatar(getContext(), str, avatarDrawable, resourcesProvider);
+                    break;
                 case FolderRoles.TYPE_OWNER:
                     avatarDrawable.setAvatarType(AvatarDrawable.AVATAR_TYPE_FILTER_OWNER);
                     break;
@@ -466,8 +485,15 @@ public class GroupCreateUserCell extends FrameLayout implements Theme.Colorable 
                 }
             }
 
-            if (currentObject instanceof TLGen_User) {
-                TLGen_User currentUser = (TLGen_User) currentObject;
+            Object object = currentObject;
+            if (object instanceof TLRPC.EncryptedChat) {
+                object = MessagesController.getInstance(currentAccount).getUser(((TLRPC.EncryptedChat) object).user_id);
+                if (object == null) {
+                    return;
+                }
+            }
+            if (object instanceof TLGen_User) {
+                TLGen_User currentUser = (TLGen_User) object;
                 if (showSelfAsSaved && UserObject.isUserSelf(currentUser)) {
                     nameTextView.setText(LocaleController.getString(R.string.SavedMessages), true);
                     statusTextView.setText(null);
@@ -537,7 +563,7 @@ public class GroupCreateUserCell extends FrameLayout implements Theme.Colorable 
 
                 avatarImageView.setForUserOrChat(currentUser, avatarDrawable);
             } else {
-                currentChat = (TLGen_Chat) currentObject;
+                currentChat = (TLGen_Chat) object;
                 if (currentChat.photo != null) {
                     photo = currentChat.photo.photo_small;
                 }

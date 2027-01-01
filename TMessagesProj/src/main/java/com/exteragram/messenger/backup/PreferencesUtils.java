@@ -34,7 +34,12 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonPrimitive;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuGhostConfig;
+import com.radolyn.ayugram.AyuGhostExclusions;
+import com.radolyn.ayugram.utils.filters.AyuFilterUtils;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -120,7 +125,13 @@ public class PreferencesUtils {
             PillStackConfig.CONFIG_NAME,
             CustomPillStore.CONFIG_NAME,
             MAIN_CONFIG,
+            AyuConfig.CONFIG_NAME,
+            AyuGhostConfig.GHOST_CONFIG_NAME,
+            AyuGhostExclusions.GHOST_EXCLUSIONS_CONFIG_NAME,
     };
+
+    private final static Set<String> skipValidation = Set.of(AyuGhostConfig.GHOST_CONFIG_NAME, AyuGhostExclusions.GHOST_EXCLUSIONS_CONFIG_NAME);
+
     private static PreferencesUtils instance;
 
     public static PreferencesUtils getInstance() {
@@ -136,6 +147,12 @@ public class PreferencesUtils {
         ExteraConfig.getEditor().clear().apply();
         ExteraConfig.reloadConfig();
         PillStackConfig.reloadConfig();
+        AyuGhostConfig.getEditor().clear().apply();
+        AyuGhostConfig.reloadConfig();
+        AyuGhostExclusions.getEditor().clear().apply();
+        AyuConfig.getEditor().clear().apply();
+        AyuConfig.reloadConfig();
+        AyuFilterUtils.reloadShadowBan();
     }
 
     private static Context getContext() {
@@ -184,6 +201,7 @@ public class PreferencesUtils {
             case PillStackConfig.CONFIG_NAME -> findBackupItem(pillStackConfigKeys, key);
             case CustomPillStore.CONFIG_NAME -> findBackupItem(customPillsKeys, key);
             case MAIN_CONFIG -> findBackupItem(mainConfigKeys, key);
+            case AyuConfig.CONFIG_NAME -> findBackupItem(AyuConfig.getBackupKeys(), key);
             default -> null;
         };
     }
@@ -356,7 +374,11 @@ public class PreferencesUtils {
         JsonObject jsonPrefs = new JsonObject();
 
         for (String config : configs) {
-            JsonObject object = toJsonObject(config, getPreferences(config).getAll());
+            String prefsName = config;
+            if (config.equals(MAIN_CONFIG) && UserConfig.selectedAccount != 0) {
+                prefsName = config + UserConfig.selectedAccount;
+            }
+            JsonObject object = toJsonObject(config, getPreferences(prefsName).getAll());
             if (!object.isEmpty()) {
                 jsonPrefs.add(config, object);
             }
@@ -374,16 +396,20 @@ public class PreferencesUtils {
     private JsonObject toJsonObject(String config, Map<String, ?> map) {
         JsonObject jsonObject = new JsonObject();
 
+        boolean ignoreValidation = skipValidation.contains(config);
         for (Map.Entry<String, ?> entry : map.entrySet()) {
             String key = entry.getKey();
             Object value = entry.getValue();
-            BackupItem item = findBackupItem(config, key);
-            if (item == null || value == null) {
+            if (value == null) {
+                continue;
+            }
+            BackupItem item = ignoreValidation ? null : findBackupItem(config, key);
+            if (!ignoreValidation && item == null) {
                 continue;
             }
             try {
                 JsonElement jsonValue = gson.toJsonTree(value);
-                if (item.isExpected(jsonValue)) {
+                if (ignoreValidation || item.isExpected(jsonValue)) {
                     jsonObject.add(key, jsonValue);
                 }
             } catch (Exception e) {
@@ -421,6 +447,10 @@ public class PreferencesUtils {
         SharedConfig.reloadConfig();
         OnDeviceAvailability.onModelConfigChanged(null);
 
+        AyuConfig.reloadConfig();
+        AyuGhostConfig.reloadConfig();
+        AyuFilterUtils.reloadShadowBan();
+
         PluginsController.getInstance().restart();
         LocaleController.getInstance().recreateFormatters();
         Theme.reloadAllResources(activity);
@@ -437,38 +467,75 @@ public class PreferencesUtils {
 
     private void importConfig(JsonObject jsonObject, String configType) {
         JsonObject configObject = getConfigObject(jsonObject, configType);
-        if (configObject != null) {
-            SharedPreferences.Editor editor = getPreferences(configType).edit();
-            for (String key : configObject.keySet()) {
-                JsonElement value = configObject.get(key);
-                BackupItem item = findBackupItem(configType, key);
-                if (!isExpectedValue(item, value)) {
-                    continue;
-                }
-                if (item.clazz.equals(Boolean.class)) {
-                    editor.putBoolean(key, value.getAsBoolean());
-                } else if (item.clazz.equals(Float.class)) {
-                    editor.putFloat(key, value.getAsFloat());
-                } else if (item.clazz.equals(String.class)) {
-                    editor.putString(key, value.getAsString());
-                } else if (item.clazz.equals(Set.class)) {
-                    HashSet<String> values = new HashSet<>();
-                    for (JsonElement entry : value.getAsJsonArray()) {
-                        values.add(entry.getAsString());
-                    }
-                    editor.putStringSet(key, values);
-                } else if (item.clazz.equals(Long.class)) {
-                    editor.putLong(key, value.getAsLong());
-                } else {
-                    editor.putInt(key, value.getAsInt());
-                }
+        if (configObject == null) {
+            return;
+        }
 
-                if (ExteraConfig.CONFIG_NAME.equals(configType) && key.equals("iconPack")) {
-                    editor.remove("iconPacksLayout");
-                    editor.remove("iconPacksHidden");
+        boolean ignoreValidation = skipValidation.contains(configType);
+        String prefsName = configType;
+        if (configType.equals(MAIN_CONFIG) && UserConfig.selectedAccount != 0) {
+            prefsName = configType + UserConfig.selectedAccount;
+        }
+        SharedPreferences.Editor editor = getPreferences(prefsName).edit();
+        for (String key : configObject.keySet()) {
+            JsonElement value = configObject.get(key);
+
+            if (ignoreValidation) {
+                putRawValue(editor, key, value);
+                continue;
+            }
+
+            BackupItem item = findBackupItem(configType, key);
+            if (!isExpectedValue(item, value)) {
+                continue;
+            }
+            if (item.clazz.equals(Boolean.class)) {
+                editor.putBoolean(key, value.getAsBoolean());
+            } else if (item.clazz.equals(Float.class)) {
+                editor.putFloat(key, value.getAsFloat());
+            } else if (item.clazz.equals(Long.class)) {
+                editor.putLong(key, value.getAsLong());
+            } else if (item.clazz.equals(String.class)) {
+                editor.putString(key, value.getAsString());
+            } else if (item.clazz.equals(Set.class)) {
+                HashSet<String> values = new HashSet<>();
+                for (JsonElement entry : value.getAsJsonArray()) {
+                    values.add(entry.getAsString());
+                }
+                editor.putStringSet(key, values);
+            } else {
+                editor.putInt(key, value.getAsInt());
+            }
+
+            if (ExteraConfig.CONFIG_NAME.equals(configType) && key.equals("iconPack")) {
+                editor.remove("iconPacksLayout");
+                editor.remove("iconPacksHidden");
+            }
+        }
+        editor.apply();
+    }
+
+    private void putRawValue(SharedPreferences.Editor editor, String key, JsonElement value) {
+        if (value.isJsonArray()) {
+            HashSet<String> set = new HashSet<>();
+            for (JsonElement entry : value.getAsJsonArray()) {
+                if (entry.isJsonPrimitive() && entry.getAsJsonPrimitive().isString()) {
+                    set.add(entry.getAsString());
                 }
             }
-            editor.apply();
+            editor.putStringSet(key, set);
+            return;
+        }
+        if (!value.isJsonPrimitive()) {
+            return;
+        }
+        JsonPrimitive primitive = value.getAsJsonPrimitive();
+        if (primitive.isBoolean()) {
+            editor.putBoolean(key, primitive.getAsBoolean());
+        } else if (primitive.isNumber()) {
+            editor.putInt(key, primitive.getAsInt());
+        } else if (primitive.isString()) {
+            editor.putString(key, primitive.getAsString());
         }
     }
 
@@ -522,14 +589,16 @@ public class PreferencesUtils {
     private boolean checkKeys(JsonObject jsonObject) {
         for (String config : configs) {
             JsonObject configObject = getConfigObject(jsonObject, config);
-            if (configObject != null) {
-                for (String key : configObject.keySet()) {
-                    JsonElement value = configObject.get(key);
-                    if (isExpectedValue(config, key, value)) {
-                        return true;
-                    } else {
-                        FileLog.e("Unexpected value: " + key + " " + value);
-                    }
+            if (configObject == null) {
+                continue;
+            }
+            boolean ignoreValidation = skipValidation.contains(config);
+            for (String key : configObject.keySet()) {
+                JsonElement value = configObject.get(key);
+                if (ignoreValidation || isExpectedValue(config, key, value)) {
+                    return true;
+                } else {
+                    FileLog.e("Unexpected value: " + key + " " + value);
                 }
             }
         }
@@ -597,6 +666,7 @@ public class PreferencesUtils {
             if (!newSettings.get(sourceConfigType).isJsonObject()) {
                 continue;
             }
+            boolean ignoreValidation = skipValidation.contains(configType);
             JsonObject newConfig = newSettings.getAsJsonObject(sourceConfigType);
             if (currentSettings.has(configType)) {
                 JsonObject currentConfig = currentSettings.getAsJsonObject(configType);
@@ -604,14 +674,14 @@ public class PreferencesUtils {
                 for (String key : newConfig.keySet()) {
                     Object v1 = newConfig.get(key), v2 = currentConfig.get(key);
                     if (!currentConfig.has(key) || !v1.equals(v2)) {
-                        if (isExpectedValue(configType, key, v1)) {
+                        if (ignoreValidation || isExpectedValue(configType, key, v1)) {
                             differenceCount++;
                         }
                     }
                 }
             } else {
                 for (String key : newConfig.keySet()) {
-                    if (isExpectedValue(configType, key, newConfig.get(key))) {
+                    if (ignoreValidation || isExpectedValue(configType, key, newConfig.get(key))) {
                         differenceCount++;
                     }
                 }

@@ -37,6 +37,7 @@ import com.exteragram.messenger.messagemenu.MessageMenuController;
 import com.exteragram.messenger.messagemenu.MessageMenuRequest;
 import com.exteragram.messenger.messagemenu.appearance.CompactMessageCardHelper;
 import com.exteragram.messenger.utils.ui.GroupedMessageDecoration;
+import com.radolyn.ayugram.AyuConfig;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ImageReceiver;
@@ -454,8 +455,28 @@ public final class MessageStageView extends RecyclerListView {
     public void setCompactScrimAlpha(float alpha) {
         if (compactScrimAlpha != alpha) {
             compactScrimAlpha = alpha;
+            for (int i = 0, count = previewCells.size(); i < count; i++) {
+                updateDeletedOpacity(previewCells.get(i));
+            }
             invalidate();
         }
+    }
+
+    /** A semi-transparent deleted message becomes opaque together with the menu's backdrop, and fades back with it. */
+    private void updateDeletedOpacity(@NonNull PreviewChatMessageCell cell) {
+        if (cell.ayuDeleted && AyuConfig.getSemiTransparentDeletedMessages()) {
+            cell.setAlpha(AndroidUtilities.lerp(0.7f, 1f, compactScrimAlpha));
+        }
+    }
+
+    /** Whether the message in the chat is see-through, so that two copies of it at once look like a flash. */
+    public boolean isSourceTranslucent() {
+        for (int i = 0, count = visibleSourceCells.size(); i < count; i++) {
+            if (visibleSourceCells.valueAt(i).getAlpha() < 1f) {
+                return true;
+            }
+        }
+        return attachedLiveCell != null && attachedLiveCell.getAlpha() < 1f;
     }
 
     public void setViewportReveal(boolean active, float localTop, float localBottom, float fadeScale) {
@@ -1224,7 +1245,7 @@ public final class MessageStageView extends RecyclerListView {
                 cell.setInvalidatesParent(true);
                 canvas.save();
                 canvas.translate(cell.getX(), cell.getY() + cell.getPaddingTop());
-                cell.drawCaptionLayout(canvas, false, cell.getAlpha());
+                cell.drawCaptionLayout(canvas, false, cell.getCaptionAlpha());
                 canvas.restore();
                 cell.setInvalidatesParent(false);
             }
@@ -1244,7 +1265,7 @@ public final class MessageStageView extends RecyclerListView {
                 cell.setInvalidatesParent(true);
                 canvas.save();
                 canvas.translate(cell.getX(), cell.getY() + cell.getPaddingTop());
-                cell.drawReactionsLayout(canvas, cell.getAlpha(), null);
+                cell.drawReactionsLayout(canvas, cell.getGroupAlpha(), null);
                 if ((pos.flags & cell.captionFlag()) == 0) {
                     cell.drawCommentLayout(canvas, cell.getAlpha());
                 }
@@ -1342,6 +1363,13 @@ public final class MessageStageView extends RecyclerListView {
         skipNextLiveCompactCard = false;
         isDrawingLiveCell = true;
         cell.setInvalidatesParent(true);
+        final float opacity = AndroidUtilities.lerp(cell.getAlpha(), 1f, compactScrimAlpha);
+        // the compact card sticks out of the cell, and a layer without bounds is cut to the view
+        final int layerOverflow = dp(16);
+        final int save = opacity < 1f
+                ? canvas.saveLayerAlpha(0f, -layerOverflow, Math.max(getWidth(), cell.getWidth()), Math.max(getHeight(), cellH) + layerOverflow, Math.round(0xFF * opacity))
+                : canvas.save();
+        cell.setDrawOpaque(true);
         try {
             if (cell.drawBackgroundInParent()) {
                 canvas.save();
@@ -1372,14 +1400,19 @@ public final class MessageStageView extends RecyclerListView {
                 cell.drawOutboundsContent(canvas);
                 canvas.restore();
             }
-            drawLiveCellAvatar(canvas, cell);
+            canvas.restoreToCount(save);
+            cell.setDrawOpaque(false);
+            // outside the layer, the avatar fades the way the chat fades it
+            drawLiveCellAvatar(canvas, cell, opacity);
         } finally {
+            cell.setDrawOpaque(false);
+            canvas.restoreToCount(save);
             cell.setInvalidatesParent(false);
             isDrawingLiveCell = false;
         }
     }
 
-    private void drawLiveCellAvatar(@NonNull Canvas canvas, @NonNull ChatMessageCell cell) {
+    private void drawLiveCellAvatar(@NonNull Canvas canvas, @NonNull ChatMessageCell cell, float opacity) {
         final ImageReceiver avatar = cell.getAvatarImage();
         if (avatar == null || !cell.needDrawAvatarOutside() || cell.sideMenuAlpha >= 1f) {
             return;
@@ -1422,7 +1455,7 @@ public final class MessageStageView extends RecyclerListView {
             canvas.translate(tx, 0f);
         }
         avatar.setImageY(y - dp(44));
-        avatar.setAlpha((1f - cell.sideMenuAlpha) * cell.getAlpha());
+        avatar.setAlpha((1f - cell.sideMenuAlpha) * opacity);
         avatar.setVisible(true, false);
         if (cell.sideMenuAlpha > 0f) {
             canvas.scale(1f - cell.sideMenuAlpha, 1f - cell.sideMenuAlpha, avatar.getImageX2(), avatar.getImageY2());
@@ -1574,6 +1607,7 @@ public final class MessageStageView extends RecyclerListView {
 
                 final Bitmap frozen = msg.getId() == request.frozenVideoMessageId ? request.frozenVideoFrame : null;
                 target.bindFromSource(src, matched != null, msg, group, pinnedBottom, pinnedTop, firstInChat, lastInChatList, frozen);
+                updateDeletedOpacity(target);
             }
         }
 

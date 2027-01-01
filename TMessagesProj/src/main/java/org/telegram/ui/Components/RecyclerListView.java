@@ -1455,8 +1455,19 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
         if (pressedChild == null || selectorRect.isEmpty()) {
             return;
         }
-        if (pressedChild.isEnabled()) {
-            positionSelector(currentChildPosition, pressedChild);
+        View selectedChild = pressedChild;
+        int selectedPosition = getChildAdapterPosition(selectedChild);
+        if (selectedPosition == NO_POSITION && selectorPosition != NO_POSITION) {
+            View replacement = findViewByPosition(selectorPosition);
+            if (replacement != null) {
+                selectedChild = replacement;
+                selectedPosition = selectorPosition;
+            }
+        }
+        if (selectedChild.isEnabled()) {
+            if (selectedPosition != NO_POSITION) {
+                positionSelector(selectedPosition, selectedChild);
+            }
             if (selectorDrawable != null) {
                 Drawable d = selectorDrawable.getCurrent();
                 if (d instanceof TransitionDrawable) {
@@ -3824,7 +3835,18 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
                 final ViewHolder viewHolder = parent.getChildViewHolder(view);
                 final Adapter adapter = parent.getAdapter();
                 if (viewHolder != null && adapter != null) {
-                    final int position = viewHolder.getAdapterPosition();
+                    final int adapterPosition = viewHolder.getAdapterPosition();
+                    int position = adapterPosition;
+                    if (position == RecyclerView.NO_POSITION) {
+                        if (viewHolder.isRemoved() && view.getTag(R.id.section_offsets_tag) instanceof Rect offsets) {
+                            outRect.set(offsets);
+                            return;
+                        }
+                        position = viewHolder.getOldPosition();
+                        if (position == RecyclerView.NO_POSITION) {
+                            position = viewHolder.getLayoutPosition();
+                        }
+                    }
                     if (position != RecyclerView.NO_POSITION) {
                         final boolean first = position == 0;
                         final boolean last = position == adapter.getItemCount() - 1;
@@ -3835,13 +3857,13 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
                         }
                         if (last) outRect.bottom = padding;
 
-                        Rect offsets = (Rect) view.getTag(R.id.section_offsets_tag);
-                        if (offsets == null) {
-                            view.setTag(R.id.section_offsets_tag, offsets = new Rect());
+                        if (adapterPosition != RecyclerView.NO_POSITION) {
+                            Rect offsets = (Rect) view.getTag(R.id.section_offsets_tag);
+                            if (offsets == null) {
+                                view.setTag(R.id.section_offsets_tag, offsets = new Rect());
+                            }
+                            offsets.set(outRect);
                         }
-                        offsets.set(outRect);
-                    } else if (viewHolder.isRemoved() && view.getTag(R.id.section_offsets_tag) instanceof Rect offsets) {
-                        outRect.set(offsets);
                     }
                 }
             }
@@ -3934,6 +3956,9 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
             return false;
         }
         int position = getChildAdapterPosition(view);
+        if (position == NO_POSITION && view == selectorView) {
+            position = selectorPosition;
+        }
         if (position == NO_POSITION) {
             return false;
         }

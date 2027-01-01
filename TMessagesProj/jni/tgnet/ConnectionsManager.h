@@ -101,6 +101,7 @@ private:
     void select();
     void wakeup();
     void clearRequestsForDatacenter(Datacenter *datacenter);
+    void resetDatacenterKeys(int32_t datacenterId);
     void processRequestQueue();
     void authorizeOnMovingDatacenter();
     bool acceptsMigrateError(uint32_t fromDatacenterId, uint32_t toDatacenterId);

@@ -14,6 +14,10 @@
 
 package com.exteragram.messenger.preferences
 
+import com.radolyn.ayugram.preferences.CustomizationPreferencesActivity
+import com.radolyn.ayugram.preferences.FiltersPreferencesActivity
+import com.radolyn.ayugram.preferences.SpyPreferencesActivity
+import com.radolyn.ayugram.preferences.GhostModePreferencesActivity
 import android.content.Context
 import android.view.HapticFeedbackConstants
 import android.view.View
@@ -26,6 +30,8 @@ import com.exteragram.messenger.preferences.components.HeaderSettingsCell
 import com.exteragram.messenger.useSystemIconShape
 import com.exteragram.messenger.utils.addIf
 import com.exteragram.messenger.utils.system.VibratorUtils
+import com.radolyn.ayugram.sawExteraChatsAlert
+import com.radolyn.ayugram.ui.AlertUtils
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.BuildVars
 import org.telegram.messenger.LocaleController.formatPluralString
@@ -54,7 +60,11 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         CHANNEL,
         FORUM,
         CROWDIN,
-        COMMUNITY;
+        COMMUNITY,
+        GHOST_CATEGORY,
+        SPY_CATEGORY,
+        FILTERS_CATEGORY,
+        CUSTOMIZATION_CATEGORY;
 
         val id: Int = ordinal + 1
     }
@@ -90,6 +100,10 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
         items.add(uButton(PreferenceItem.GENERAL_CATEGORY, getString(R.string.General), R.drawable.msg_media, linkAlias = "general"))
         items.add(uButton(PreferenceItem.APPEARANCE_CATEGORY, getString(R.string.Appearance), R.drawable.msg_theme, linkAlias = "appearance"))
         items.add(uButton(PreferenceItem.CHATS_CATEGORY, getString(R.string.SearchAllChatsShort), R.drawable.msg_discussion, linkAlias = "chats"))
+        items.add(uButton(PreferenceItem.GHOST_CATEGORY, getString(R.string.CategoryGhostMode), R.drawable.ayu_ghost, linkAlias = "ghostMode"))
+        items.add(uButton(PreferenceItem.SPY_CATEGORY, getString(R.string.CategorySpy), R.drawable.msg_bots, linkAlias = "spy"))
+        items.add(uButton(PreferenceItem.FILTERS_CATEGORY, getString(R.string.CategoryFilters), R.drawable.menu_tag_filter, linkAlias = "filters"))
+        items.add(uButton(PreferenceItem.CUSTOMIZATION_CATEGORY, getString(R.string.CategoryCustomization), R.drawable.msg_theme, linkAlias = "customization"))
         items.addIf(PluginsController.isPluginEngineSupported(), uButton(PreferenceItem.PLUGINS_CATEGORY, getString(R.string.Plugins), R.drawable.msg_plugins, linkAlias = "plugins"))
         items.add(UItem.asShadow())
 
@@ -118,14 +132,25 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
             PreferenceItem.CHATS_CATEGORY -> presentFragment(ChatsPreferencesActivity())
             PreferenceItem.PLUGINS_CATEGORY -> presentFragment(PluginsActivity())
             PreferenceItem.OTHER_CATEGORY -> Unit
+            PreferenceItem.GHOST_CATEGORY -> presentFragment(GhostModePreferencesActivity())
+            PreferenceItem.SPY_CATEGORY -> presentFragment(SpyPreferencesActivity())
+            PreferenceItem.FILTERS_CATEGORY -> presentFragment(FiltersPreferencesActivity())
+            PreferenceItem.CUSTOMIZATION_CATEGORY -> presentFragment(CustomizationPreferencesActivity())
             PreferenceItem.CHANNEL -> messagesController.openByUserName(CHANNEL_USERNAME, this, 1)
             PreferenceItem.FORUM -> messagesController.openByUserName(FORUM_USERNAME, this, 1)
             PreferenceItem.COMMUNITY -> {
-                val community = findCommunity()
-                if (community != null) {
-                    showDialog(CommunitySheet(this, community.id))
+                val openCommunity = Runnable {
+                    val community = findCommunity()
+                    if (community != null) {
+                        showDialog(CommunitySheet(this, community.id))
+                    } else {
+                        showCommunityOptions(view)
+                    }
+                }
+                if (sawExteraChatsAlert) {
+                    openCommunity.run()
                 } else {
-                    showCommunityOptions(view)
+                    AlertUtils.showExteraChatsAlert(this, openCommunity)
                 }
             }
             PreferenceItem.CROWDIN -> Browser.openUrl(parentActivity, "https://crowdin.com/project/exteralocales")
@@ -157,10 +182,10 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
     private fun showCommunityOptions(view: View) {
         ItemOptions.makeOptions(this, view).apply {
             add(R.drawable.msg_channel, getString(R.string.ProfileChannel)) {
-                messagesController.openByUserName(CHANNEL_USERNAME, this@MainPreferencesActivity, 1)
+                showNoticeBeforeOpeningChat(CHANNEL_USERNAME)
             }
             add(R.drawable.msg_groups, getString(R.string.SearchAllChatsShort)) {
-                messagesController.openByUserName(FORUM_USERNAME, this@MainPreferencesActivity, 1)
+                showNoticeBeforeOpeningChat(FORUM_USERNAME)
             }
             setScrimViewBackground(listView.getClipBackground(view))
             setDismissOnMoveOutside(true)
@@ -213,6 +238,15 @@ class MainPreferencesActivity : BasePreferencesActivity(), NotificationCenter.No
 
     override fun getListTopPadding(topInset: Int): Int =
         topInset + ActionBar.getCurrentActionBarHeight() - AndroidUtilities.dp(20f)
+
+    private fun showNoticeBeforeOpeningChat(username: String) {
+        if (sawExteraChatsAlert) {
+            messagesController.openByUserName(username, this, 1)
+            return
+        }
+
+        AlertUtils.showExteraChatsAlert(this, username)
+    }
 
     private companion object {
         const val CHANNEL_USERNAME = "NullGramNews"

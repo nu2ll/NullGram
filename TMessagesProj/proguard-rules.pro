@@ -62,6 +62,10 @@
     @android.webkit.JavascriptInterface <methods>;
 }
 
+# okhttp crashes on Android 16
+-keep class okhttp3.internal.idn.IdnaMappingTable { *; }
+-keep class okhttp3.internal.idn.IdnaMappingTableInstanceKt{ *; }
+
 -keepattributes Signature,InnerClasses,EnclosingMethod
 -keep,allowobfuscation,allowshrinking class com.google.gson.reflect.TypeToken
 -keep,allowobfuscation,allowshrinking class * extends com.google.gson.reflect.TypeToken
@@ -87,6 +91,46 @@
 -dontwarn org.openjsse.javax.net.ssl.SSLParameters
 -dontwarn org.openjsse.javax.net.ssl.SSLSocket
 -dontwarn org.openjsse.net.ssl.OpenJSSE
+
+# Updater & RC issue
+-keep class com.radolyn.ayugram.utils.remote.RemoteHttpImpl$RC { *; }
+
+# Filters issue
+-keep class com.radolyn.ayugram.utils.filters.AyuFilterUtils** { *; }
+
+# Package manager pro
+-dontwarn com.radolyn.ayugram.utils.fcm.AyuPackageManager
+-keep class com.radolyn.ayugram.utils.fcm.AyuPackageManager
+-keep class com.radolyn.ayugram.utils.fcm.AyuPackageManager { *; }
+
+# Database
+# https://stackoverflow.com/questions/53700773/how-to-set-proguard-rule-for-room-library-on-android
+-keep class * extends androidx.room.RoomDatabase
+-keep @androidx.room.Entity class *
+-dontwarn androidx.room.paging.**
+-keep class com.radolyn.ayugram.database.** { *; }
+-keep class com.radolyn.ayugram.database.dao.** { *; }
+-keep class com.radolyn.ayugram.database.entities.** { *; }
+
+# Other AyuGram classes
+-keep class com.radolyn.ayugram.utils.AyuWorker { *; }
+-keep class com.radolyn.ayugram.utils.AyuUtils { *; }
+-keep class com.radolyn.ayugram.utils.AyuInAppHandlers { *; }
+-keep class com.radolyn.ayugram.AyuState { *; }
+
+-keep class com.radolyn.ayugram.controllers.messages.SaveMessageRequest { *; }
+-keep class com.radolyn.ayugram.utils.android.AyuVendorUtils { *; }
+-keep class com.radolyn.ayugram.utils.filters.HashablePattern { *; }
+
+# Google ReCaptcha
+-keep class com.google.android.recaptcha.** { *;}
+
+-keep public class com.exteragram.messenger.preferences.OtherPreferencesActivity {
+    *;
+}
+
+-keep class com.sun.jna.* { *; }
+-keepclassmembers class * extends com.sun.jna.* { public *; }
 
 -dontwarn java.awt.**
 -dontwarn javax.imageio.**

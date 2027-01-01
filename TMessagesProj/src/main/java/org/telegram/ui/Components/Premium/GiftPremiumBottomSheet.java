@@ -19,21 +19,13 @@ import android.widget.FrameLayout;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.android.billingclient.api.BillingClient;
-import com.android.billingclient.api.BillingFlowParams;
-import com.android.billingclient.api.ProductDetails;
-import com.android.billingclient.api.QueryProductDetailsParams;
-
-import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BillingController;
-import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.browser.Browser;
-import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -42,7 +34,6 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.ChatActivity;
-import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RecyclerListView;
@@ -51,7 +42,6 @@ import org.telegram.ui.PremiumPreviewFragment;
 import org.telegram.ui.ProfileActivity;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -161,7 +151,6 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
         rowsCount = 0;
         TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
         if (userFull != null) {
-            List<QueryProductDetailsParams.Product> products = new ArrayList<>();
             long pricePerMonthMax = 0;
 //            for (TLRPC.TL_premiumGiftOption option : userFull.premium_gifts) {
 //                if ("XTR".equalsIgnoreCase(option.currency)) continue;
@@ -178,43 +167,10 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
 //                    if (giftTier.getPricePerMonth() > pricePerMonthMax) {
 //                        pricePerMonthMax = giftTier.getPricePerMonth();
 //                    }
-//                } else if (giftTier.giftOption.store_product != null && BillingController.getInstance().isReady()) {
-//                    products.add(QueryProductDetailsParams.Product.newBuilder()
-//                            .setProductType(BillingClient.ProductType.INAPP)
-//                            .setProductId(giftTier.giftOption.store_product)
-//                            .build());
 //                }
 //            }
-            if (BuildVars.useInvoiceBilling()) {
-                for (GiftTier tier : giftTiers) {
-                    tier.setPricePerMonthRegular(pricePerMonthMax);
-                }
-            } else if (!products.isEmpty()) {
-                long startMs = System.currentTimeMillis();
-                BillingController.getInstance().queryProductDetails(products, (billingResult, list) -> {
-                    long pricePerMonthMaxStore = 0;
-
-                    for (ProductDetails details : list) {
-                        for (GiftTier giftTier : giftTiers) {
-                            if (giftTier.giftOption.store_product != null && giftTier.giftOption.store_product.equals(details.getProductId())) {
-                                giftTier.setGooglePlayProductDetails(details);
-
-                                if (giftTier.getPricePerMonth() > pricePerMonthMaxStore) {
-                                    pricePerMonthMaxStore = giftTier.getPricePerMonth();
-                                }
-                                break;
-                            }
-                        }
-                    }
-
-                    for (GiftTier giftTier : giftTiers) {
-                        giftTier.setPricePerMonthRegular(pricePerMonthMaxStore);
-                    }
-                    AndroidUtilities.runOnUIThread(() -> {
-                        recyclerListView.getAdapter().notifyDataSetChanged();
-                        updateButtonText(System.currentTimeMillis() - startMs > 1000);
-                    });
-                });
+            for (GiftTier tier : giftTiers) {
+                tier.setPricePerMonthRegular(pricePerMonthMax);
             }
         }
 
@@ -253,11 +209,6 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
     private void updateButtonText(boolean animated) {
         if (LocaleController.isRTL) {
             animated = false;
-        }
-        if (!BuildVars.useInvoiceBilling() && (!BillingController.getInstance().isReady() || giftTiers.get(selectedTierIndex).googlePlayProductDetails == null)) {
-            premiumButtonView.setButton(LocaleController.getString(R.string.Loading), v -> {}, !LocaleController.isRTL);
-            premiumButtonView.setFlickerDisabled(true);
-            return;
         }
         premiumButtonView.setButton(LocaleController.formatString(R.string.GiftSubscriptionFor, giftTiers.get(selectedTierIndex).getFormattedPrice()), v -> onGiftPremium(), animated);
         premiumButtonView.setFlickerDisabled(false);
@@ -300,45 +251,17 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
 
     private void onGiftPremium() {
         GiftTier tier = giftTiers.get(selectedTierIndex);
-        if (BuildVars.useInvoiceBilling()) {
-            if (getBaseFragment().getParentActivity() instanceof LaunchActivity) {
-                Uri uri = Uri.parse(tier.giftOption.bot_url);
-                if (uri.getHost().equals("t.me")) {
-                    if (!uri.getPath().startsWith("/$") && !uri.getPath().startsWith("/invoice/")) {
-                        ((LaunchActivity) getBaseFragment().getParentActivity()).setNavigateToPremiumBot(true);
-                    } else {
-                        ((LaunchActivity) getBaseFragment().getParentActivity()).setNavigateToPremiumGiftCallback(()-> onGiftSuccess(false));
-                    }
+        if (getBaseFragment().getParentActivity() instanceof LaunchActivity) {
+            Uri uri = Uri.parse(tier.giftOption.bot_url);
+            if (uri.getHost().equals("t.me")) {
+                if (!uri.getPath().startsWith("/$") && !uri.getPath().startsWith("/invoice/")) {
+                    ((LaunchActivity) getBaseFragment().getParentActivity()).setNavigateToPremiumBot(true);
+                } else {
+                    ((LaunchActivity) getBaseFragment().getParentActivity()).setNavigateToPremiumGiftCallback(()-> onGiftSuccess(false));
                 }
-                Browser.openUrl(getBaseFragment().getParentActivity(), tier.giftOption.bot_url);
-                dismiss();
             }
-        } else {
-            if (BillingController.getInstance().isReady() && tier.googlePlayProductDetails != null) {
-                TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium giftPremium = new TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium();
-                giftPremium.user_id = MessagesController.getInstance(currentAccount).getInputUser(user);
-                ProductDetails.OneTimePurchaseOfferDetails offerDetails = tier.googlePlayProductDetails.getOneTimePurchaseOfferDetails();
-                giftPremium.currency = offerDetails.getPriceCurrencyCode();
-                giftPremium.amount = (long) ((offerDetails.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(giftPremium.currency)));
-
-                BillingController.getInstance().addResultListener(tier.giftOption.store_product, billingResult -> {
-                    if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
-                        AndroidUtilities.runOnUIThread(()-> onGiftSuccess(true));
-                    }
-                });
-
-                TLMethod_payments_canPurchaseStore req = new TLMethod_payments_canPurchaseStore();
-                req.purpose = giftPremium;
-                ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(()->{
-                    if (TLGen_Bool.boolTrue.is(response)) {
-                        BillingController.getInstance().launchBillingFlow(getBaseFragment().getParentActivity(), AccountInstance.getInstance(currentAccount), giftPremium, Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
-                                .setProductDetails(tier.googlePlayProductDetails)
-                                .build()));
-                    } else if (error != null) {
-                        AlertsCreator.processError(currentAccount, error, getBaseFragment(), req);
-                    }
-                }));
-            }
+            Browser.openUrl(getBaseFragment().getParentActivity(), tier.giftOption.bot_url);
+            dismiss();
         }
     }
 
@@ -517,7 +440,6 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
         private long pricePerMonth;
 
         private long pricePerMonthRegular;
-        public ProductDetails googlePlayProductDetails;
 
         public int yOffset;
 
@@ -532,14 +454,6 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
             this.giftCodeOption = giftCodeOption;
             this.starsOption = starsOption instanceof TLRPC.TL_premiumGiftOption ? (TLRPC.TL_premiumGiftOption) starsOption : null;
             this.starsCodeOption = starsOption instanceof TLGen_PremiumGiftCodeOption ? (TLGen_PremiumGiftCodeOption) starsOption : null;
-        }
-
-        public ProductDetails getGooglePlayProductDetails() {
-            return googlePlayProductDetails;
-        }
-
-        public void setGooglePlayProductDetails(ProductDetails googlePlayProductDetails) {
-            this.googlePlayProductDetails = googlePlayProductDetails;
         }
 
         public void setPricePerMonthRegular(long pricePerMonthRegular) {
@@ -586,45 +500,30 @@ public class GiftPremiumBottomSheet extends BottomSheetWithRecyclerListView impl
         }
 
         public String getFormattedPricePerMonth() {
-            if (BuildVars.useInvoiceBilling() || giftOption != null && giftOption.store_product == null || giftCodeOption != null && giftCodeOption.store_product == null) {
-                return BillingController.getInstance().formatCurrency(getPricePerMonth(), getCurrency());
-            }
+            return BillingController.getInstance().formatCurrency(getPricePerMonth(), getCurrency());
 
-            return googlePlayProductDetails == null ? "" : BillingController.getInstance().formatCurrency(getPricePerMonth(), getCurrency(), 6);
         }
 
         public String getFormattedPrice() {
-            if (BuildVars.useInvoiceBilling() || giftOption != null && giftOption.store_product == null || giftCodeOption != null && giftCodeOption.store_product == null) {
-                return BillingController.getInstance().formatCurrency(getPrice(), getCurrency());
-            }
-
-            return googlePlayProductDetails == null ? "" : BillingController.getInstance().formatCurrency(getPrice(), getCurrency(), 6);
+            return BillingController.getInstance().formatCurrency(getPrice(), getCurrency());
         }
 
         public long getPrice() {
             if (giftOption != null) {
-                if (BuildVars.useInvoiceBilling() || giftOption.store_product == null) {
-                    return giftOption.amount;
-                }
+                return giftOption.amount;
             } else if (giftCodeOption != null) {
-                if (BuildVars.useInvoiceBilling() || giftCodeOption.store_product == null) {
-                    return giftCodeOption.amount;
-                }
+                return giftCodeOption.amount;
             }
-            return googlePlayProductDetails == null ? 0 : googlePlayProductDetails.getOneTimePurchaseOfferDetails().getPriceAmountMicros();
+            return 0;
         }
 
         public String getCurrency() {
             if (giftOption != null) {
-                if (BuildVars.useInvoiceBilling() || giftOption.store_product == null) {
-                    return giftOption.currency;
-                }
+                return giftOption.currency;
             } else if (giftCodeOption != null) {
-                if (BuildVars.useInvoiceBilling() || giftCodeOption.store_product == null) {
-                    return giftCodeOption.currency;
-                }
+                return giftCodeOption.currency;
             }
-            return googlePlayProductDetails == null ? "" : googlePlayProductDetails.getOneTimePurchaseOfferDetails().getPriceCurrencyCode();
+            return "";
         }
 
         public Object getStarsOption() {

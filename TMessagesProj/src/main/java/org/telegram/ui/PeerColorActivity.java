@@ -62,6 +62,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.exteragram.messenger.ExteraConfig;
 
+import com.radolyn.ayugram.AyuLocalPremiumConfig;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BuildVars;
@@ -1984,6 +1986,9 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         if (isChannel) {
             finishFragment();
         } else {
+            if (!getUserConfig().isPremiumReal()) {
+                AyuLocalPremiumConfig.setLocalColorData(currentAccount, namePage.selectedColor, namePage.selectedEmoji, profilePage.selectedColor, profilePage.selectedEmoji);
+            }
             final TLGen_User me = getUserConfig().getCurrentUser();
             final ArrayList<TLMethod_account_updateColor> colorRequests = new ArrayList<>();
             if (me.color == null) {
@@ -2628,6 +2633,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
         { backgroundPaint.setStyle(Paint.Style.STROKE); }
 
         public static final int TYPE_FOLDER_TAG = 2;
+        public static final int TYPE_DELETED_MARK = 10;
 
         public class ColorButton {
             private final Paint paint1 = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -2812,6 +2818,11 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             this.resourcesProvider = resourcesProvider;
         }
 
+        private int[] overrideColors;
+        public void setOverrideColors(int[] colors) {
+            overrideColors = colors;
+        }
+
         public void setCloseAsLock(boolean lock) {
             this.lock = lock;
         }
@@ -2830,6 +2841,10 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                 } else if (i < 7 && type == PAGE_NAME) {
                     buttons[i].id = order[i];
                     buttons[i].set(Theme.getColor(Theme.keys_avatar_nameInMessage[order[i]], resourcesProvider));
+                } else if (type == TYPE_DELETED_MARK) {
+                    buttons[i].id = i;
+                    buttons[i].setClose(false);
+                    buttons[i].set(overrideColors[i]);
                 } else {
                     final int id = i;
                     if (peerColors != null && id >= 0 && id < peerColors.colors.size()) {
@@ -2849,11 +2864,11 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             final MessagesController mc = MessagesController.getInstance(currentAccount);
             final MessagesController.PeerColors peerColors = type == PAGE_NAME ? mc.peerColors : mc.profilePeerColors;
             int colorsCount = peerColors == null ? 0 : peerColors.colors.size();
-            if (type == TYPE_FOLDER_TAG) {
+            if (type == TYPE_FOLDER_TAG || type == TYPE_DELETED_MARK) {
                 colorsCount = 8;
             }
             final int columns;
-            if (type == TYPE_FOLDER_TAG) {
+            if (type == TYPE_FOLDER_TAG || type == TYPE_DELETED_MARK) {
                 columns = 8;
             } else if (type == PAGE_NAME) {
                 columns = 7;
@@ -2878,6 +2893,10 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                         buttons[i].id = order[i];
                         buttons[i].setClose(buttons[i].id < 0);
                         buttons[i].set(Theme.getColor(order[i] < 0 ? Theme.key_avatar_backgroundGray : Theme.keys_avatar_nameInMessage[order[i] % Theme.keys_avatar_nameInMessage.length], resourcesProvider));
+                    } else if (type == TYPE_DELETED_MARK) {
+                        buttons[i].id = i;
+                        buttons[i].setClose(false);
+                        buttons[i].set(overrideColors[i]);
                     } else if (peerColors != null && i >= 0 && i < peerColors.colors.size()) {
                         buttons[i].id = peerColors.colors.get(i).id;
                         buttons[i].set(peerColors.colors.get(i));
@@ -2943,7 +2962,14 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
             this.onColorClick = onColorClick;
         }
 
+        private boolean dragSelectionEnabled = true;
+        public void setDragSelectionEnabled(boolean dragSelectionEnabled) {
+            this.dragSelectionEnabled = dragSelectionEnabled;
+        }
+
         private ColorButton pressedButton;
+        private float downX, downY;
+        private boolean moved;
         @Override
         public boolean dispatchTouchEvent(MotionEvent event) {
             ColorButton button = null;
@@ -2956,14 +2982,27 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                 }
             }
             if (event.getAction() == MotionEvent.ACTION_DOWN) {
+                downX = event.getX();
+                downY = event.getY();
+                moved = false;
                 pressedButton = button;
                 if (button != null) {
                     button.setPressed(true);
                 }
-                if (getParent() != null) {
+                if (dragSelectionEnabled && getParent() != null) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                 }
             } else if (event.getAction() == MotionEvent.ACTION_MOVE) {
+                if (!dragSelectionEnabled) {
+                    if (!moved && distance(downX, downY, event.getX(), event.getY()) > AndroidUtilities.touchSlop) {
+                        moved = true;
+                        if (pressedButton != null) {
+                            pressedButton.setPressed(false);
+                            pressedButton = null;
+                        }
+                    }
+                    return true;
+                }
                 if (pressedButton != button) {
                     if (pressedButton != null) {
                         pressedButton.setPressed(false);
@@ -2990,6 +3029,7 @@ public class PeerColorActivity extends BaseFragment implements NotificationCente
                     }
                 }
                 pressedButton = null;
+                moved = false;
             }
             return true;
         }

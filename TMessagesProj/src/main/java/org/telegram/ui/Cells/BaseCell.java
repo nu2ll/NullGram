@@ -19,6 +19,8 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import org.telegram.messenger.MessageObject;
+
 public abstract class BaseCell extends ViewGroup {
 
     private final class CheckForTap implements Runnable {
@@ -132,5 +134,14 @@ public abstract class BaseCell extends ViewGroup {
         public RippleDrawableSafe(@NonNull ColorStateList color, @Nullable Drawable content, @Nullable Drawable mask) {
             super(color, content, mask);
         }
+    }
+
+    public MessageObject getMessageObject2() {
+        if (this instanceof ChatActionCell cell) {
+            return cell.getMessageObject();
+        } else if (this instanceof ChatMessageCell cell) {
+            return cell.getMessageObject();
+        }
+        return null;
     }
 }

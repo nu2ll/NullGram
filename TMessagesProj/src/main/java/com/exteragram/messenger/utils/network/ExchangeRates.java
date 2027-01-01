@@ -161,7 +161,13 @@ public class ExchangeRates {
 
         public BigDecimal getUsdRate(String currency) {
             if (currency == null) return null;
-            return usdRates.get(normalize(currency));
+            Object raw = usdRates.get(normalize(currency));
+            if (raw instanceof BigDecimal bd) {
+                return bd;
+            } else if (raw instanceof Number num) {
+                return BigDecimal.valueOf(num.doubleValue());
+            }
+            return null;
         }
 
         public BigDecimal getRate(String from, String to) {

@@ -34,7 +34,7 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.Random;
 
-final class MessageExportDebugData {
+public final class MessageExportDebugData {
 
     private static final long USER_ID = 1_090_000_000_000L;
     private static final long CHAT_ID = 1_091_000_000_000L;
@@ -71,7 +71,7 @@ final class MessageExportDebugData {
     private int nextId = 1000;
     private String dummyPath;
 
-    MessageExportDebugData(int account) {
+    public MessageExportDebugData(int account) {
         this.account = account;
         ensureSelf(account);
         selfId = UserConfig.getInstance(account).getClientUserId();
@@ -198,7 +198,7 @@ final class MessageExportDebugData {
         };
     }
 
-    MessageExportChatContext createContext(MessageExportCase c) {
+    public MessageExportChatContext createContext(MessageExportCase c) {
         MessagesController controller = MessagesController.getInstance(account);
         long chatId = chatId(c);
         TLGen_Chat chat = chatId != 0 ? controller.getChat(chatId) : null;
@@ -215,7 +215,7 @@ final class MessageExportDebugData {
         return new MessageExportChatContext(account, chat, user, null, thread, topic ? 1 : 0, topic, false, linkedChatId, false);
     }
 
-    ArrayList<MessageObject> createMessages(MessageExportCase c) {
+    public ArrayList<MessageObject> createMessages(MessageExportCase c) {
         Random random = new Random(c.seed);
         int count = c.content.count();
         long groupId = count > 1 ? 1 + c.seed : 0;
@@ -419,7 +419,7 @@ final class MessageExportDebugData {
         TL_keyboard.TL_keyboardInlineButtonRow row = new TL_keyboard.TL_keyboardInlineButtonRow();
         for (String title : titles) {
             TL_keyboard.TL_inlineButtonTypeUrl type = new TL_keyboard.TL_inlineButtonTypeUrl();
-            type.url = "https://exteragram.app";
+            type.url = "https://t.me/NullGramNews";
             TL_keyboard.TL_keyboardInlineButton button = new TL_keyboard.TL_keyboardInlineButton();
             button.text = title;
             button.type = type;

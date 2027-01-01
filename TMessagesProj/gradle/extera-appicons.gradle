@@ -13,7 +13,7 @@ tasks.register("generateAppIcons", GenerateAppIconsTask) {
     manifestFile.set(generatedExteraAppIconsManifest)
     registryFile.set(file("$projectDir/src/main/java/com/exteragram/messenger/appicons/GeneratedAppIcons.java"))
 
-    componentPackage.set(APP_PACKAGE.toString())
+    componentPackage.set("com.exteragram.messenger")
     registryPackage.set("com.exteragram.messenger.appicons")
     resourcePackage.set("org.telegram.messenger")
 
@@ -41,6 +41,7 @@ androidComponents {
     onVariants(selector().all()) { variant ->
         def splashes = tasks.register("generate${variant.name.capitalize()}AppIconSplashes", GenerateAppIconSplashesTask) {
             sourceDir.set(file("$projectDir/appicons"))
+            ayuSplashTemplate.set(file("$projectDir/src/main/res/drawable/ayu_splash.xml"))
             monochromeDrawables.from(
                     fileTree("$projectDir/src/main/res/drawable") { include "ic_monochrome*.xml" },
                     fileTree("$projectDir/src/main/res-appicons/drawable") { include "ic_monochrome*.xml" }

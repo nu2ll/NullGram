@@ -979,6 +979,9 @@ public class ChatEditActivity extends BaseFragment implements ImageUpdater.Image
                         autoTranslationCell.setChecked(newValue);
                     }
                     getMessagesController().getBoostsController().getBoostsStats(dialogId, boostsStatus -> {
+                        if (currentChat == null || boostsStatus == null) {
+                            return;
+                        }
                         if (currentChat.level != boostsStatus.level) {
                             currentChat.level = boostsStatus.level;
                             getMessagesController().putChat(currentChat, false);

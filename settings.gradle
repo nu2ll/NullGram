@@ -28,6 +28,7 @@ gradle.ext.localAnalyzerDir = localBuildProperties.getProperty("extera.analyzer.
 
 include ':TMessagesProj'
 include ':baselineprofile'
+include ':ayugram-dao-lock'
 def jlatexmathDir = file('TMessagesProj_Modules/jlatexmath/jlatexmath')
 if (!jlatexmathDir.exists()) {
     throw new GradleException(

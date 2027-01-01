@@ -16,6 +16,7 @@ package com.exteragram.messenger.feed;
 
 import com.exteragram.messenger.utils.chats.DoubleTapUtils;
 import com.exteragram.messenger.utils.chats.MessageCopyUtils;
+import com.radolyn.ayugram.AyuConstants;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
@@ -197,6 +198,7 @@ public final class FeedMessageUtils {
                  ChatActivity.OPTION_SAVE_TO_GALLERY, ChatActivity.OPTION_SAVE_TO_GALLERY2, ChatActivity.OPTION_GENERATE,
                  ChatActivity.OPTION_SAVE_TO_DOWNLOADS_OR_MUSIC, ChatActivity.OPTION_SHARE,
                  ChatActivity.OPTION_OPEN_IN_EXTERNAL_APP, ChatActivity.OPTION_TRANSLATE,
+                 AyuConstants.OPTION_EDITS_HISTORY,
                  ChatActivity.OPTION_STATISTICS, ChatActivity.OPTION_UNVOTE,
                  ChatActivity.OPTION_VIEW_STATISTICS -> true;
             default -> false;

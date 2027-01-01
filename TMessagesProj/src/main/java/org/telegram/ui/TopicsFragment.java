@@ -58,6 +58,7 @@ import com.exteragram.messenger.config.BottomNavigationBar;
 import com.exteragram.messenger.utils.ui.FabUiHelper;
 import com.exteragram.messenger.utils.ui.tabs.HideOnScrollTracker;
 import com.exteragram.messenger.utils.ui.tabs.MainTabsUiHelper;
+import com.radolyn.ayugram.controllers.search.AyuDeletedSearch;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
@@ -3475,6 +3476,8 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 
         ArrayList<TLRPC.TL_forumTopic> searchResultTopics = new ArrayList<>();
         ArrayList<MessageObject> searchResultMessages = new ArrayList<>();
+        ArrayList<MessageObject> searchServerMessages = new ArrayList<>();
+        final AyuDeletedSearch ayuDeletedSearch = new AyuDeletedSearch(currentAccount);
 
         int topicsHeaderRow;
         int topicsStartRow;
@@ -3488,11 +3491,13 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 
         boolean isLoading;
         boolean canLoadMore;
+        boolean serverMessagesEndReached;
 
         FlickerLoadingView flickerLoadingView;
         StickerEmptyView emptyView;
         RecyclerItemsEnterAnimator itemsEnterAnimator;
         boolean messagesIsLoading;
+        private int searchRequestId;
         private int keyboardSize;
         private ViewPagerAdapter viewPagerAdapter;
         SearchViewPager.ChatPreviewDelegate chatPreviewDelegate;
@@ -3742,6 +3747,7 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
         }
 
         private void searchMessages(String searchString) {
+            searchRequestId++;
             if (searchRunnable != null) {
                 AndroidUtilities.cancelRunOnUIThread(searchRunnable);
                 searchRunnable = null;
@@ -3753,6 +3759,9 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
             canLoadMore = false;
             searchResultTopics.clear();
             searchResultMessages.clear();
+            searchServerMessages.clear();
+            serverMessagesEndReached = false;
+            ayuDeletedSearch.reset();
             updateRows();
             if (TextUtils.isEmpty(searchString)) {
                 isLoading = false;
@@ -3772,6 +3781,7 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 
             isLoading = true;
             emptyView.showProgress(isLoading, true);
+            ayuDeletedSearch.start(searchString.trim(), -chatId, 0, 0);
 
             searchRunnable = () -> {
                 String searchTrimmed = searchString.trim().toLowerCase();
@@ -3809,15 +3819,20 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
             if (messagesIsLoading) {
                 return;
             }
+            if (serverMessagesEndReached) {
+                loadDeletedMessages();
+                return;
+            }
             TLMethod_messages_search req = new TLMethod_messages_search();
             req.peer = getMessagesController().getInputPeer(-chatId);
             req.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
             req.limit = 20;
             req.q = searchString;
-            if (!searchResultMessages.isEmpty()) {
-                req.offset_id = searchResultMessages.get(searchResultMessages.size() - 1).getId();
+            if (!searchServerMessages.isEmpty()) {
+                req.offset_id = searchServerMessages.get(searchServerMessages.size() - 1).getId();
             }
             messagesIsLoading = true;
+            final int requestId = ++searchRequestId;
 //            if (query.equals(lastMessagesSearchString) && !searchResultMessages.isEmpty()) {
 //                MessageObject lastMessage = searchResultMessages.get(searchResultMessages.size() - 1);
 //                req.offset_id = lastMessage.getId();
@@ -3829,32 +3844,69 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
 //                req.offset_id = 0;
 //                req.offset_peer = new TLGen_InputPeer_inputPeerEmpty();
 //            }
-            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                if (searchString.equals(this.searchString)) {
-                    int oldRowCount = rowCount;
-                    messagesIsLoading = false;
-                    isLoading = false;
-                    if (response instanceof TLGen_messages_Messages) {
-                        TLGen_messages_Messages messages = (TLGen_messages_Messages) response;
-
-                        for (int i = 0; i < messages.messages.size(); i++) {
-                            TLRPC.Message message = messages.messages.get(i);
-                            MessageObject messageObject = new MessageObject(currentAccount, message, false, false);
-                            messageObject.setQuery(searchString);
-                            searchResultMessages.add(messageObject);
-                        }
-                        updateRows();
-                        canLoadMore = searchResultMessages.size() < messages.count && !messages.messages.isEmpty();
-                    } else {
-                        canLoadMore = false;
+            final AyuDeletedSearch.Session deletedSession = ayuDeletedSearch.getSession();
+            ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
+                ArrayList<MessageObject> messageObjects = new ArrayList<>();
+                if (response instanceof TLGen_messages_Messages) {
+                    for (TLRPC.Message message : ((TLGen_messages_Messages) response).messages) {
+                        MessageObject messageObject = new MessageObject(currentAccount, message, false, false);
+                        messageObject.setQuery(searchString);
+                        messageObjects.add(messageObject);
                     }
-
-                    if (rowCount == 0) {
-                        emptyView.showProgress(isLoading, true);
-                    }
-                    itemsEnterAnimator.showItemsAnimated(oldRowCount);
                 }
-            }));
+                AyuDeletedSearch.afterServerPage(deletedSession, messageObjects, () -> {
+                    if (requestId == searchRequestId && searchString.equals(this.searchString)) {
+                        int oldRowCount = rowCount;
+                        messagesIsLoading = false;
+                        isLoading = false;
+                        if (response instanceof TLGen_messages_Messages) {
+                            TLGen_messages_Messages messages = (TLGen_messages_Messages) response;
+
+                            HashSet<Integer> existingIds = new HashSet<>();
+                            for (MessageObject existing : searchServerMessages) {
+                                existingIds.add(existing.getId());
+                            }
+                            for (int i = 0; i < messageObjects.size(); i++) {
+                                MessageObject messageObject = messageObjects.get(i);
+                                if (!existingIds.add(messageObject.getId())) {
+                                    continue;
+                                }
+                                searchServerMessages.add(messageObject);
+                            }
+                            mergeDeletedMessages();
+                            canLoadMore = searchServerMessages.size() < messages.count && !messages.messages.isEmpty();
+                        } else {
+                            canLoadMore = false;
+                        }
+                        serverMessagesEndReached = !canLoadMore;
+                        boolean loadingDeleted = serverMessagesEndReached && loadDeletedMessages();
+
+                        if (rowCount == 0) {
+                            emptyView.showProgress(isLoading || loadingDeleted, true);
+                        }
+                        itemsEnterAnimator.showItemsAnimated(oldRowCount);
+                    }
+                });
+            });
+        }
+
+        private void mergeDeletedMessages() {
+            searchResultMessages.clear();
+            searchResultMessages.addAll(searchServerMessages);
+            ayuDeletedSearch.merge(searchResultMessages);
+            updateRows();
+        }
+
+        private boolean loadDeletedMessages() {
+            return ayuDeletedSearch.loadTail(() -> {
+                int oldRowCount = rowCount;
+                mergeDeletedMessages();
+                canLoadMore = ayuDeletedSearch.hasMore();
+                if (rowCount == 0) {
+                    emptyView.showProgress(false, true);
+                }
+                itemsEnterAnimator.showItemsAnimated(oldRowCount);
+            });
         }
 
         private void updateRows() {
@@ -3904,6 +3956,7 @@ public class TopicsFragment extends BaseFragment implements NotificationCenter.N
                     case VIEW_TYPE_MESSAGE:
                         view = new TopicDialogCell(null, parent.getContext(), false, true);
                         ((TopicDialogCell) view).inPreviewMode = inPreviewMode;
+                        ((TopicDialogCell) view).skipDeletedMessagePreview = true;
                         break;
                     default:
                         throw new RuntimeException("unsupported view type");

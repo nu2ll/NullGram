@@ -502,7 +502,7 @@ public class SuggestEmojiView extends FrameLayout implements NotificationCenter.
         }
         int selectionStart = enterView.getEditField().getSelectionStart();
         int selectionEnd = enterView.getEditField().getSelectionEnd();
-        if (selectionStart != selectionEnd) {
+        if (selectionStart < 0 || selectionEnd < 0 || selectionStart != selectionEnd) {
             show = false;
             if (containerView != null) {
                 containerView.invalidate();
@@ -880,7 +880,19 @@ public class SuggestEmojiView extends FrameLayout implements NotificationCenter.
         if (listView.getPaddingLeft() != listViewPaddingLeft) {
             int dx = listView.getPaddingLeft() - listViewPaddingLeft;
             listView.setPadding(listViewPaddingLeft, 0, 0, 0);
-            listView.scrollBy(dx, 0);
+            try {
+                listView.scrollBy(dx, 0);
+            } catch (Exception ignore) {
+                AndroidUtilities.runOnUIThread(() -> {
+                    try {
+                        if (adapter != null) {
+                            adapter.notifyDataSetChanged();
+                        }
+                    } catch (Exception ignore2) {
+
+                    }
+                });
+            }
         }
         int listViewPaddingLeftI = (int) Math.max(arrowX - Math.max(width / 4f, Math.min(width / 2f, AndroidUtilities.dp(66))) - listView.getLeft(), 0);
         listView.setTranslationX(listViewPaddingLeftI - listViewPaddingLeft);

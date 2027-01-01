@@ -95,6 +95,11 @@ public final class BulletinFactory {
         return BulletinFactory.of(baseFragment);
     }
 
+    private static final String CONNECTION_LAYER_INVALID = "CONNECTION_LAYER_INVALID";
+    private static String invalidConnectionLayerMessage() {
+        return LocaleController.getString(R.string.InvalidConnectionLayerNote);
+    }
+
     public Bulletin makeForError(TLRPC.TL_error error) {
         if (!LaunchActivity.isActive) return new Bulletin.EmptyBulletin();
         if (error == null) {
@@ -106,6 +111,9 @@ public final class BulletinFactory {
 
     /** The text of a server error: the codes the app can tell in words, "An error occurred: CODE" for the others. */
     public static String errorText(String code) {
+        if (CONNECTION_LAYER_INVALID.equals(code)) {
+            return invalidConnectionLayerMessage();
+        }
         if ("STARGIFT_ALREADY_TRANSFERRED".equals(code)) {
             return LocaleController.getString(R.string.GiftErrorAlreadyTransferred);
         }

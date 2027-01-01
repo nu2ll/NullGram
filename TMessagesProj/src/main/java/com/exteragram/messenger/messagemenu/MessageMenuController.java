@@ -189,7 +189,7 @@ public final class MessageMenuController {
                 || chat.getVisibleDialog() != null && chat.getVisibleDialog().isShowing()
                 || !request.chatListView.isAttachedToWindow() || !request.sourceView.isShown()
                 || !request.sourceView.isAttachedToWindow()
-                || request.messageObject.deleted || !isSourceBound(request)) {
+                || isRemoved(request.messageObject) || !isSourceBound(request)) {
             request.onDismiss();
             return;
         }
@@ -269,8 +269,13 @@ public final class MessageMenuController {
         return null;
     }
 
+    /** Saved deleted messages stay in the chat, although Telegram may have marked the shared object as deleted. */
+    public static boolean isRemoved(@NonNull MessageObject message) {
+        return message.deleted && !message.messageOwner.ayuDeleted;
+    }
+
     public static boolean isSameMessage(@Nullable MessageObject bound, @NonNull MessageObject message) {
-        return bound != null && !bound.deleted && bound.currentAccount == message.currentAccount && bound.equals(message);
+        return bound != null && !isRemoved(bound) && bound.currentAccount == message.currentAccount && bound.equals(message);
     }
 
     public static boolean isSameGroup(@Nullable MessageObject.GroupedMessages group, @Nullable MessageObject.GroupedMessages source) {

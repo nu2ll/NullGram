@@ -61,6 +61,7 @@ import com.exteragram.messenger.utils.ui.predictiveback.PredictiveBackHandler;
 
 import org.telegram.ui.AspectRatioFrameLayout;
 
+import com.radolyn.ayugram.controllers.AyuGhostController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.ApplicationLoader;
@@ -71,6 +72,7 @@ import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.FileStreamLoadOperation;
 import org.telegram.messenger.ImageReceiver;
+import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MediaController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
@@ -85,12 +87,14 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.tgnet.tl.TL_stories;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.AdjustPanLayoutHelper;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ArticleViewer;
 import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.Bulletin;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RadialProgress;
@@ -261,6 +265,8 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     private long playerSavedPosition;
     private StoriesIntro storiesIntro;
 
+    private int temporaryGhostModeAccount = -1;
+
     public static boolean isShowingImage(MessageObject messageObject) {
         if (lastStoryItem == null || messageObject.type != MessageObject.TYPE_STORY && !messageObject.isWebpage() || runOpenAnimationAfterLayout) {
             return false;
@@ -385,10 +391,37 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     public void open(Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TLGen_PeerStories userStories, PlaceProvider placeProvider, boolean reversed) {
         open(UserConfig.selectedAccount, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed);
     }
+
+    @SuppressLint("WrongConstant")
     public void open(int account, Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TLGen_PeerStories userStories, PlaceProvider placeProvider, boolean reversed) {
+        if (!AyuGhostController.getInstance(account).isSuggestGhostModeBeforeViewingStory() || !AyuGhostController.getInstance(account).isSendReadStoryPackets() || context == null) {
+            openInner(account, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed);
+            return;
+        }
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setMessage(AndroidUtilities.replaceTags(LocaleController.getString(R.string.SuggestGhostModeStoryText)));
+        builder.setTitle(LocaleController.getString(R.string.SuggestGhostModeTitle));
+        builder.setNegativeButton(LocaleController.getString(R.string.SuggestGhostModeStoryActionTextNo), (dialog, which) -> {
+            openInner(account, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed);
+        });
+        builder.setPositiveButton(LocaleController.getString(R.string.SuggestGhostModeStoryActionTextYes), (dialog, which) -> {
+            AyuGhostController.getInstance(account).setGhostMode(true, BulletinFactory.global());
+            if (openInner(account, context, storyItem, peerIds, position, storiesList, userStories, placeProvider, reversed)) {
+                temporaryGhostModeAccount = account;
+            } else {
+                AyuGhostController.getInstance(account).setGhostMode(false, BulletinFactory.global());
+            }
+        });
+        AlertDialog dialog = builder.create();
+        fragment.showDialog(dialog);
+    }
+
+    @SuppressLint("WrongConstant")
+    public boolean openInner(int account, Context context, TL_stories.StoryItem storyItem, ArrayList<Long> peerIds, int position, StoriesController.StoriesList storiesList, TLGen_PeerStories userStories, PlaceProvider placeProvider, boolean reversed) {
         if (!isContextSafe(context)) {
             doOnAnimationReadyRunnables.clear();
-            return;
+            return false;
         }
         if (openCloseAnimator != null) {
             openCloseAnimator.cancel();
@@ -396,7 +429,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
         }
         if (isShowing) {
             doOnAnimationReadyRunnables.clear();
-            return;
+            return false;
         }
         setSpeed(1f);
         ATTACH_TO_FRAGMENT = !AndroidUtilities.isTablet() && !fromBottomSheet;
@@ -1845,6 +1878,7 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
         if (fragment != null) {
             AndroidUtilities.hideKeyboard(fragment.getFragmentView());
         }
+        return true;
     }
 
     private void showKeyboard() {
@@ -2773,6 +2807,10 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
             unreadStateChanged = false;
             //MessagesController.getInstance(currentAccount).getStoriesController().scheduleSort();
         }
+        if (temporaryGhostModeAccount >= 0) {
+            AyuGhostController.getInstance(temporaryGhostModeAccount).setGhostMode(false, BulletinFactory.global());
+        }
+        temporaryGhostModeAccount = -1;
     }
 
     @Override
@@ -3071,6 +3109,8 @@ public class StoryViewer implements NotificationCenter.NotificationCenterDelegat
     }
 
     public void allowScreenshots(boolean allowScreenshots) {
+        allowScreenshots = true;
+
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
             return;
         }

@@ -3001,5 +3001,9 @@ public class AlertDialog extends Dialog implements Drawable.Callback, Notificati
             alertDialog.customMaxHeight = true;
             return this;
         }
+
+        public View getView() {
+            return alertDialog.customView;
+        }
     }
 }

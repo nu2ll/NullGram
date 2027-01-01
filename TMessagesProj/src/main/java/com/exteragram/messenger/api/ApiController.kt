@@ -52,13 +52,11 @@ object ApiController {
     private const val SYNC_TIMESTAMP_HEADER = "X-Sync-Timestamp"
 
     private const val PROFILES_SYNC_TIME_KEY = "lastProfilesSyncTime"
-    private const val BOOSTY_SYNC_TIME_KEY = "lastBoostySyncTime"
     private const val SYNC_FAILURE_TIME_KEY = "lastSyncFailureTime"
     private const val PROFILES_SCHEMA_KEY = "profilesSchema"
     private const val PROFILES_SCHEMA = 3
 
     private val PROFILES_SYNC_INTERVAL = Duration.ofMinutes(10).toMillis()
-    private val BOOSTY_SYNC_INTERVAL = Duration.ofMinutes(40).toMillis()
     private val FAILURE_BACKOFF = Duration.ofMinutes(5).toMillis()
     private val DONATION_WATCH_INTERVAL = Duration.ofSeconds(10).toMillis()
     private val DONATION_WATCH_DURATION = Duration.ofMinutes(15).toMillis()
@@ -94,8 +92,7 @@ object ApiController {
             val now = System.currentTimeMillis()
             if (elapsedSince(now, prefs.getLong(SYNC_FAILURE_TIME_KEY, 0L)) < FAILURE_BACKOFF) return
             val profilesDue = isProfilesSchemaStale(prefs) || elapsedSince(now, prefs.getLong(PROFILES_SYNC_TIME_KEY, 0L)) >= PROFILES_SYNC_INTERVAL
-            val boostyDue = elapsedSince(now, prefs.getLong(BOOSTY_SYNC_TIME_KEY, 0L)) >= BOOSTY_SYNC_INTERVAL
-            if (!profilesDue && !boostyDue) return
+            if (!profilesDue) return
         }
 
         scope.launch {
@@ -116,37 +113,14 @@ object ApiController {
             return@withLock false
         }
 
-        val boostyDue = force || elapsedSince(now, prefs.getLong(BOOSTY_SYNC_TIME_KEY, 0L)) >= BOOSTY_SYNC_INTERVAL
         val fullProfilesSync = isProfilesSchemaStale(prefs)
         val profilesDue = force || fullProfilesSync || elapsedSince(now, prefs.getLong(PROFILES_SYNC_TIME_KEY, 0L)) >= PROFILES_SYNC_INTERVAL
-        if (!boostyDue && !profilesDue) {
+        if (!profilesDue) {
             return@withLock true
         }
 
         var success = true
         var attempted = false
-
-        // sync boosty subscribers
-        if (boostyDue) {
-            attempted = true
-            try {
-                val boostyResponse = ApiClient.apiService.getBoostySubscribers()
-                if (boostyResponse.isSuccessful && boostyResponse.body() != null) {
-                    if (DatabaseHelper.insertBoostySubscribers(boostyResponse.body()!!)) {
-                        prefs.edit { putLong(BOOSTY_SYNC_TIME_KEY, now) }
-                    } else {
-                        success = false
-                    }
-                } else {
-                    success = false
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (t: Throwable) {
-                FileLog.e(t)
-                success = false
-            }
-        }
 
         // sync profiles
         if (profilesDue) {
@@ -313,7 +287,6 @@ object ApiController {
             remove("lastSyncTimestamp")
             remove("profilesEtag")
             remove(PROFILES_SYNC_TIME_KEY)
-            remove(BOOSTY_SYNC_TIME_KEY)
             remove(SYNC_FAILURE_TIME_KEY)
         }
     }

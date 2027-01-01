@@ -2162,6 +2162,18 @@ public class Theme {
     public static Drawable chat_channelIconDrawable;
     // exteraGram
 
+    public static Drawable chat_trashBinDrawable;
+    public static Drawable chat_crossDrawable;
+    public static Drawable chat_eyeCrossedDrawable;
+
+    public static Drawable chat_trashBinPreviewDrawable;
+    public static Drawable chat_crossPreviewDrawable;
+    public static Drawable chat_eyeCrossedPreviewDrawable;
+
+    public static Drawable chat_oneViewDrawable;
+    public static Drawable chat_expiringDrawable;
+    public static Drawable chat_burntDrawable;
+
     public static Drawable chat_msgNoSoundDrawable;
     public static Drawable chat_composeShadowDrawable;
     public static Drawable chat_composeShadowRoundDrawable;
@@ -8171,6 +8183,18 @@ public class Theme {
             chat_pencilIconDrawable = resources.getDrawable(R.drawable.pencil).mutate();
             chat_channelIconDrawable = resources.getDrawable(R.drawable.channel).mutate();
             // exteraGram
+
+            chat_trashBinDrawable = resources.getDrawable(R.drawable.ayu_trash_bin).mutate();
+            chat_crossDrawable = resources.getDrawable(R.drawable.ayu_cross).mutate();
+            chat_eyeCrossedDrawable = resources.getDrawable(R.drawable.ayu_eye_crossed).mutate();
+
+            chat_trashBinPreviewDrawable = resources.getDrawable(R.drawable.ayu_trash_bin_preview).mutate();
+            chat_crossPreviewDrawable = resources.getDrawable(R.drawable.ayu_cross_preview).mutate();
+            chat_eyeCrossedPreviewDrawable = resources.getDrawable(R.drawable.ayu_eye_crossed_preview).mutate();
+
+            chat_oneViewDrawable = resources.getDrawable(R.drawable.ttl_oneview).mutate();
+            chat_expiringDrawable = resources.getDrawable(R.drawable.ttl_expiring).mutate();
+            chat_burntDrawable = resources.getDrawable(R.drawable.ttl_burnt).mutate();
 
             calllog_msgCallUpRedDrawable = resources.getDrawable(R.drawable.mini_call_out_16).mutate();
             calllog_msgCallUpGreenDrawable = resources.getDrawable(R.drawable.mini_call_out_16).mutate();

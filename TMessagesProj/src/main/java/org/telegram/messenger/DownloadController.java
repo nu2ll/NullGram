@@ -21,6 +21,8 @@ import android.util.SparseArray;
 import androidx.annotation.NonNull;
 import androidx.collection.LongSparseArray;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.utils.AyuLog;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.SQLite.SQLitePreparedStatement;
 import org.telegram.tgnet.NativeByteBuffer;
@@ -34,6 +36,7 @@ import java.io.File;
 import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Locale;
 
 public class DownloadController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
@@ -860,6 +863,14 @@ public class DownloadController extends BaseController implements NotificationCe
         if (message == null || message.media instanceof TLRPC.TL_messageMediaStory) {
             return canPreloadStories() ? 2 : 0;
         }
+
+        if (AyuConfig.getFiltersEnabled()) {
+            var isFiltered = getAyuFilterController().isFilteredWithoutCaching(message);
+            if (isFiltered) {
+                return 0;
+            }
+        }
+
         int type;
         boolean isVideo;
         if ((isVideo = MessageObject.isVideoMessage(message)) || MessageObject.isGifMessage(message) || MessageObject.isRoundVideoMessage(message) || MessageObject.isGameMessage(message)) {
@@ -1542,6 +1553,7 @@ public class DownloadController extends BaseController implements NotificationCe
 
     }
 
+    private final HashMap<Long, HashSet<Integer>> fixed = new HashMap<>();
     public void onDownloadFail(MessageObject parentObject, int reason) {
         if (parentObject == null) {
             return;
@@ -1564,7 +1576,30 @@ public class DownloadController extends BaseController implements NotificationCe
             if (removed) {
                 getNotificationCenter().postNotificationName(NotificationCenter.onDownloadingFilesChanged);
                 if (reason == 0) {
-                    NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.formatString("MessageNotFound", R.string.MessageNotFound));
+                    if (AyuConfig.getSaveDeletedMessages()) {
+                        try {
+                            if (fixed.containsKey(parentObject.getDialogId()) && fixed.get(parentObject.getDialogId()).contains(parentObject.getId())) {
+                                return;
+                            }
+
+                            var list = fixed.get(parentObject.getDialogId());
+                            if (list == null) {
+                                list = new HashSet<>();
+                                fixed.put(parentObject.getDialogId(), list);
+                            }
+                            list.add(parentObject.getId());
+
+                            getMessagesStorage().getStorageQueue().postRunnable(() -> {
+                                ArrayList<Pair<Long, Integer>> arr = new ArrayList<>();
+                                arr.add(new Pair<>(parentObject.getDialogId(), parentObject.getId()));
+                                getMessagesStorage().deleteFromDownloadQueue(arr, true);
+                            });
+                        } catch (Exception e) {
+                            AyuLog.e(e);
+                        }
+                    } else {
+                        NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.formatString("MessageNotFound", R.string.MessageNotFound));
+                    }
                 } else if (reason == -1) {
                     LaunchActivity.checkFreeDiscSpaceStatic(2);
                 }

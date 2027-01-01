@@ -38,9 +38,16 @@ import com.exteragram.messenger.utils.media.OpusFingerprint;
 import com.exteragram.messenger.utils.media.Mp4Fingerprint;
 import com.google.zxing.Dimension;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.AyuMessagesController;
+import com.radolyn.ayugram.database.AyuData;
+
+import com.radolyn.ayugram.controllers.AyuSpyController;
+import com.radolyn.ayugram.utils.AyuMessageUtils;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.ContactsController;
+import org.telegram.messenger.DialogObject;
 import org.telegram.messenger.FileLoader;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -81,6 +88,11 @@ public class MessageDetailsPopupWrapper {
     private final int BITRATE = 3;
     private final int RESOLUTION = 4;
     private final int PLATFORM = 5;
+
+    private final int AYU_DELETED_DATE = 50;
+    private final int AYU_READ_DATE = 51;
+    private final int AYU_CONTENTS_READ_DATE = 52;
+
     public LinearLayout swipeBack;
     private String filePath;
     private long ownerId = 0;
@@ -90,6 +102,7 @@ public class MessageDetailsPopupWrapper {
     private Mp4Fingerprint roundVideoFingerprint;
 
     public MessageDetailsPopupWrapper(BaseFragment fragment, PopupSwipeBackLayout swipeBackLayout, MessageObject messageObject, Theme.ResourcesProvider resourcesProvider) {
+        final int messageAccount = messageObject.currentAccount;
         this.fragment = fragment;
         this.resourcesProvider = resourcesProvider;
         var context = fragment.getParentActivity();
@@ -159,6 +172,20 @@ public class MessageDetailsPopupWrapper {
         if (messageObject.messageOwner.date > 0) {
             items.add(new Item(R.drawable.msg_calendar2, LocaleController.getString(R.string.Date), formatTime(messageObject.messageOwner.date, true)));
         }
+
+        if (AyuConfig.getSaveDeletedMessages() && messageObject.messageOwner.ayuDeleted) {
+            items.add(new Item(AYU_DELETED_DATE, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteDateMenuText), "..."));
+        }
+
+        if (AyuConfig.getSaveReadDate() && !messageObject.messageOwner.unread && !DialogObject.isUserDialog(messageObject.messageOwner.dialog_id)) {
+            items.add(new Item(AYU_READ_DATE, R.drawable.msg_seen, LocaleController.getString(R.string.ReadDateMenuText), "..."));
+        }
+
+        var hasReadableContents = messageObject.isVoice() || messageObject.isRoundVideo() || messageObject.isSecretMedia();
+        if (AyuConfig.getSaveReadDate() && hasReadableContents && (!messageObject.messageOwner.media_unread || messageObject.messageOwner.ayuDeleted)) {
+            items.add(new Item(AYU_CONTENTS_READ_DATE, R.drawable.msg_help_14, LocaleController.getString(R.string.ContentsReadDateMenuText), "..."));
+        }
+
         if (messageObject.messageOwner.fwd_from != null && messageObject.messageOwner.fwd_from.date > 0 && messageObject.messageOwner.fwd_from.date != messageObject.messageOwner.date) {
             items.add(new Item(R.drawable.msg_recent, LocaleController.getString(R.string.ForwardedDate), formatTime(messageObject.messageOwner.fwd_from.date, true)));
         }
@@ -166,6 +193,20 @@ public class MessageDetailsPopupWrapper {
             items.add(new Item(R.drawable.msg_edit, LocaleController.getString(R.string.EditedDate), formatTime(messageObject.messageOwner.edit_date, true)));
         }
         items.add(null);
+
+        var added = false;
+        if (messageObject.messageOwner.ttl > 0) {
+            var ttlPair = AyuMessageUtils.formatTTL(messageObject, false);
+            var ttlStr = ttlPair != null ? ttlPair.getFirst() : null;
+            if (!TextUtils.isEmpty(ttlStr)) {
+                added = true;
+                items.add(new Item(R.drawable.msg_autodelete, "TTL", String.valueOf(ttlStr)));
+            }
+        }
+        if (added) {
+            items.add(null);
+        }
+
         if (messageObject.getSize() > 0) {
             items.add(new Item(R.drawable.msg_sendfile, LocaleController.getString(R.string.FileSize), AndroidUtilities.formatFileSize(messageObject.getSize())));
         }
@@ -322,6 +363,45 @@ public class MessageDetailsPopupWrapper {
                         if (!TextUtils.isEmpty(platform)) {
                             item.setSubtext(platform);
                             i.subtitle = platform;
+                        } else {
+                            item.setVisibility(View.GONE);
+                        }
+                    });
+                });
+            } else if (i.id == AYU_DELETED_DATE) {
+                ChatUtils.utilsQueue.postRunnable(() -> {
+                    var deletedDate = AyuData.getDeletedMessageDao().getDeletionDate(AyuMessagesController.getInstance(messageAccount).getUserId(), messageObject.messageOwner.dialog_id, messageObject.messageOwner.id);
+                    AndroidUtilities.runOnUIThread(() -> {
+                        if (deletedDate != null) {
+                            var formatted = formatTime(deletedDate, true);
+                            item.setSubtext(formatted);
+                            i.subtitle = formatted;
+                        } else {
+                            item.setVisibility(View.GONE);
+                        }
+                    });
+                });
+            } else if (i.id == AYU_READ_DATE) {
+                ChatUtils.utilsQueue.postRunnable(() -> {
+                    var spied = AyuSpyController.getInstance(messageAccount).getMessageRead(messageObject.messageOwner.dialog_id, messageObject.messageOwner.id);
+                    AndroidUtilities.runOnUIThread(() -> {
+                        if (spied != null) {
+                            var formatted = formatTime(spied.entityCreateDate, true);
+                            item.setSubtext(formatted);
+                            i.subtitle = formatted;
+                        } else {
+                            item.setVisibility(View.GONE);
+                        }
+                    });
+                });
+            } else if (i.id == AYU_CONTENTS_READ_DATE) {
+                ChatUtils.utilsQueue.postRunnable(() -> {
+                    var spied = AyuSpyController.getInstance(messageAccount).getMessageContentsRead(messageObject.messageOwner.dialog_id, messageObject.messageOwner.id);
+                    AndroidUtilities.runOnUIThread(() -> {
+                        if (spied != null) {
+                            var formatted = formatTime(spied.entityCreateDate, true);
+                            item.setSubtext(formatted);
+                            i.subtitle = formatted;
                         } else {
                             item.setVisibility(View.GONE);
                         }

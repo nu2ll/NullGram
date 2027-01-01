@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.text.TextUtils;
 
 import com.exteragram.messenger.ExteraConfig;
+import com.exteragram.messenger.IconPackType;
 import com.exteragram.messenger.components.QRCodeSheet;
 import com.exteragram.messenger.feed.ui.FeedActivity;
 import com.exteragram.messenger.feed.ui.FeedChannelsActivity;
@@ -31,8 +32,12 @@ import com.exteragram.messenger.plugins.ui.PluginsActivity;
 import com.exteragram.messenger.plugins.utils.MenuContextBuilder;
 import com.exteragram.messenger.utils.chats.ChatUtils;
 
+import com.radolyn.ayugram.utils.AyuUtils;
+import com.radolyn.ayugram.controllers.AyuGhostController;
+import com.radolyn.ayugram.preferences.GhostModePreferencesActivity;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BuildVars;
+import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
@@ -48,6 +53,7 @@ import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.CameraScanActivity;
 import org.telegram.ui.ChannelCreateActivity;
 import org.telegram.ui.ChatActivity;
+import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.ContactsActivity;
 import org.telegram.ui.DialogsActivity;
 import org.telegram.ui.GroupCreateActivity;
@@ -273,6 +279,10 @@ public class MainMenuHelper {
                     }
                 });
             }, null);
+            case GHOST_MODE -> new MenuItemInfo(AyuGhostController.getInstance(UserConfig.selectedAccount).isGhostModeActive() ? R.drawable.ayu_ghost_crossed : R.drawable.ayu_ghost, AyuGhostController.getInstance(UserConfig.selectedAccount).isGhostModeActive() ? getString(R.string.DisableGhostMode) :  getString(R.string.EnableGhostMode), () -> {
+                AyuGhostController.getInstance(UserConfig.selectedAccount).toggleGhostMode(BulletinFactory.global());
+            }, () -> fragment.presentFragment(new GhostModePreferencesActivity()));
+            case KILL_APP -> new MenuItemInfo(ExteraConfig.getIconPack() == IconPackType.REMIX ? R.drawable.msg_block_remix : R.drawable.msg_disable, LocaleController.getString(R.string.KillApp), () -> AndroidUtilities.runOnUIThread(() -> AyuUtils.killApplication(fragment.getParentActivity()), 200), () -> AndroidUtilities.runOnUIThread(AyuUtils::restartApplication, 200));
             default -> null;
         };
     }

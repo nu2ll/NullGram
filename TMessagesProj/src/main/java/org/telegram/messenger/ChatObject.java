@@ -19,6 +19,7 @@ import androidx.annotation.IntDef;
 import androidx.collection.LongSparseArray;
 
 import com.exteragram.messenger.voip.GroupCallVolume;
+import com.radolyn.ayugram.AyuConfig;
 
 import org.telegram.messenger.utils.tlutils.TlUtils;
 import org.telegram.messenger.voip.Instance;
@@ -1956,15 +1957,27 @@ public class ChatObject {
     }
 
     public static boolean isLeftFromChat(TLGen_Chat chat) {
+        if (AyuConfig.getSaveDeletedMessages()) {
+            return chat == null || chat.left;
+        }
+
         return chat == null || chat instanceof TLGen_Chat_chatEmpty || isForbidden(chat) || chat.left || chat.deactivated;
     }
 
     public static boolean isKickedFromChat(TLGen_Chat chat) {
+        if (AyuConfig.getSaveDeletedMessages()) {
+            return chat == null || chat.left;
+        }
+
         return chat == null || chat instanceof TLGen_Chat_chatEmpty || isForbidden(chat) || chat.kicked || chat.deactivated || chat.banned_rights != null && chat.banned_rights.view_messages;
     }
 
     public static boolean isNotInChat(TLGen_Chat chat) {
-        return chat == null || chat instanceof TLGen_Chat_chatEmpty || isForbidden(chat) || chat.left || chat.kicked || chat.deactivated;
+        if (!AyuConfig.getSaveDeletedMessages()) {
+            return chat == null || chat instanceof TLGen_Chat_chatEmpty || isForbidden(chat) || chat.left || chat.kicked || chat.deactivated;
+        }
+
+        return chat == null || chat.left;
     }
 
     public static boolean isInChat(TLGen_Chat chat) {

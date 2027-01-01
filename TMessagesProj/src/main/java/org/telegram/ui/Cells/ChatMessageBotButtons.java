@@ -340,7 +340,7 @@ class ChatMessageBotButtons {
                 }
                 button.setPressed(false);
                 if (cell.currentMessageObject.scheduled) {
-                    Toast.makeText(cell.getContext(), getString(R.string.MessageScheduledBotAction), Toast.LENGTH_LONG).show();
+                    try { Toast.makeText(cell.getContext(), getString(R.string.MessageScheduledBotAction), Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
                 } else {
                     if (cell.delegate != null && !button.isLocked) {
                         if (button.buttonCustom != null) {

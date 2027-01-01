@@ -543,7 +543,7 @@ public class PhonebookShareAlert extends BottomSheet {
                                         android.content.ClipData clip = android.content.ClipData.newPlainText("label", item.getValue(false));
                                         clipboard.setPrimaryClip(clip);
                                         if (AndroidUtilities.shouldShowClipboardToast()) {
-                                            Toast.makeText(this.parentFragment.getParentActivity(), LocaleController.getString(R.string.TextCopied), Toast.LENGTH_SHORT).show();
+                                            try { Toast.makeText(this.parentFragment.getParentActivity(), LocaleController.getString(R.string.TextCopied), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                                         }
                                     } catch (Exception e) {
                                         FileLog.e(e);

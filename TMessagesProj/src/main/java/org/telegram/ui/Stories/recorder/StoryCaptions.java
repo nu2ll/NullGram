@@ -150,6 +150,10 @@ public class StoryCaptions {
                 op.open(new androidx.media3.datasource.DataSpec(uri, at, androidx.media3.common.C.LENGTH_UNSET));
                 operation = op;
                 position = at;
+                if (closed) { // while it was opening: close() has not seen it
+                    op.close();
+                    throw new java.io.IOException("closed");
+                }
             }
             final int read = operation.read(buffer, offset, length); // waits for the part to be downloaded
             if (closed) throw new java.io.IOException("closed");

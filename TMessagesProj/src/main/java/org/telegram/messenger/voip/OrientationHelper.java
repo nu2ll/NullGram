@@ -50,16 +50,28 @@ public class OrientationHelper {
 
     public void start() {
         if (orientationEventListener.canDetectOrientation()) {
-            orientationEventListener.enable();
+            try {
+                orientationEventListener.enable();
+            } catch (Throwable e) {
+                // throws on some devices
+            }
         } else {
-            orientationEventListener.disable();
+            try {
+                orientationEventListener.disable();
+            } catch (Throwable e) {
+                // throws on some devices
+            }
             orientationEventListener = null;
         }
     }
 
     public void stop() {
         if (orientationEventListener != null) {
-            orientationEventListener.disable();
+            try {
+                orientationEventListener.disable();
+            } catch (Throwable e) {
+                // throws on some devices
+            }
             orientationEventListener = null;
         }
     }

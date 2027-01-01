@@ -33,15 +33,8 @@ import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.android.billingclient.api.BillingClient;
-import com.android.billingclient.api.BillingFlowParams;
-import com.android.billingclient.api.ProductDetails;
-
-import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
-import org.telegram.messenger.BillingController;
-import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.GiftAuctionController;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.MediaDataController;
@@ -66,7 +59,6 @@ import org.telegram.ui.Cells.ChatActionCell;
 import org.telegram.ui.Cells.Messages.ChatGiftActionCell;
 import org.telegram.ui.Cells.EditEmojiTextCell;
 import org.telegram.ui.ChatActivity;
-import org.telegram.ui.Components.AlertsCreator;
 import org.telegram.ui.Components.BottomSheetWithRecyclerListView;
 import org.telegram.ui.Components.BulletinFactory;
 import org.telegram.ui.Components.ColoredImageSpan;
@@ -290,9 +282,6 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             action.flags |= 4;
             action.currency = premiumTier.getCurrency();
             action.amount = premiumTier.getPrice();
-            if (premiumTier.googlePlayProductDetails != null) {
-                action.amount = (long) (action.amount * Math.pow(10, BillingController.getInstance().getCurrencyExp(action.currency) - 6));
-            }
             action.flags |= 16;
             action.message = new TLRPC.TL_textWithEntities();
             this.action = action;
@@ -301,9 +290,6 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
             action.days = premiumTier.getMonths() * 30;
             action.currency = premiumTier.getCurrency();
             action.amount = premiumTier.getPrice();
-            if (premiumTier.googlePlayProductDetails != null) {
-                action.amount = (long) (action.amount * Math.pow(10, BillingController.getInstance().getCurrencyExp(action.currency) - 6));
-            }
             action.flags |= 2;
             action.message = new TLRPC.TL_textWithEntities();
             this.action = action;
@@ -595,9 +581,6 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                     } else {
                         thisAction.currency = premiumTier.getCurrency();
                         thisAction.amount = premiumTier.getPrice();
-                        if (premiumTier.googlePlayProductDetails != null) {
-                            thisAction.amount = (long) (thisAction.amount * Math.pow(10, BillingController.getInstance().getCurrencyExp(thisAction.currency) - 6));
-                        }
                     }
                 } else if (action instanceof TLGen_MessageAction_messageActionGiftCode) {
                     final TLGen_MessageAction_messageActionGiftCode thisAction = (TLGen_MessageAction_messageActionGiftCode) action;
@@ -607,9 +590,6 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                     } else {
                         thisAction.currency = premiumTier.getCurrency();
                         thisAction.amount = premiumTier.getPrice();
-                        if (premiumTier.googlePlayProductDetails != null) {
-                            thisAction.amount = (long) (thisAction.amount * Math.pow(10, BillingController.getInstance().getCurrencyExp(thisAction.currency) - 6));
-                        }
                     }
                 }
                 messageObject.updateMessageText();
@@ -837,7 +817,7 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                     }
                     button.setLoading(false);
                 });
-            } else if (BuildVars.useInvoiceBilling()) {
+            } else {
                 final LaunchActivity activity = LaunchActivity.instance;
                 if (activity != null) {
                     Uri uri = Uri.parse(o.bot_url);
@@ -850,32 +830,6 @@ public class SendGiftSheet extends BottomSheetWithRecyclerListView implements No
                     }
                     Browser.openUrl(activity, premiumTier.giftOption.bot_url);
                     dismiss();
-                }
-            } else {
-                if (BillingController.getInstance().isReady() && premiumTier.googlePlayProductDetails != null) {
-                    TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium giftPremium = new TLGen_InputStorePaymentPurpose_inputStorePaymentGiftPremium();
-                    giftPremium.user_id = MessagesController.getInstance(currentAccount).getInputUser(user);
-                    ProductDetails.OneTimePurchaseOfferDetails offerDetails = premiumTier.googlePlayProductDetails.getOneTimePurchaseOfferDetails();
-                    giftPremium.currency = offerDetails.getPriceCurrencyCode();
-                    giftPremium.amount = (long) ((offerDetails.getPriceAmountMicros() / Math.pow(10, 6)) * Math.pow(10, BillingController.getInstance().getCurrencyExp(giftPremium.currency)));
-
-                    BillingController.getInstance().addResultListener(premiumTier.giftOption.store_product, billingResult -> {
-                        if (billingResult.getResponseCode() == BillingClient.BillingResponseCode.OK) {
-                            AndroidUtilities.runOnUIThread(() -> onGiftSuccess(true));
-                        }
-                    });
-
-                    TLMethod_payments_canPurchaseStore req = new TLMethod_payments_canPurchaseStore();
-                    req.purpose = giftPremium;
-                    ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> AndroidUtilities.runOnUIThread(() -> {
-                        if (TLGen_Bool.boolTrue.is(response)) {
-                            BillingController.getInstance().launchBillingFlow(getBaseFragment().getParentActivity(), AccountInstance.getInstance(currentAccount), giftPremium, Collections.singletonList(BillingFlowParams.ProductDetailsParams.newBuilder()
-                                    .setProductDetails(premiumTier.googlePlayProductDetails)
-                                    .build()));
-                        } else if (error != null) {
-                            AlertsCreator.processError(currentAccount, error, getBaseFragment(), req);
-                        }
-                    }));
                 }
             }
         }

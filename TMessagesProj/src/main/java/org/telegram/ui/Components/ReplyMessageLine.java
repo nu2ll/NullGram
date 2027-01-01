@@ -16,11 +16,12 @@ import android.text.TextUtils;
 import android.view.View;
 
 import androidx.annotation.NonNull;
+import androidx.core.graphics.ColorUtils;
 import androidx.core.math.MathUtils;
 
 import com.exteragram.messenger.ExteraConfig;
 
-import androidx.core.graphics.ColorUtils;
+import com.radolyn.ayugram.controllers.AyuFilterController;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
@@ -147,6 +148,7 @@ public class ReplyMessageLine {
     private int wasColorId;
     private long wasCollectionId;
     private void resolveColor(MessageObject messageObject, int colorId, Theme.ResourcesProvider resourcesProvider) {
+        if (colorId < 0) colorId = 0;
         final boolean dark = resourcesProvider != null ? resourcesProvider.isDark() : Theme.isCurrentThemeDark();
         if (wasColorId != colorId) {
             final int msgId = messageObject != null ? messageObject.getId() : 0;
@@ -502,7 +504,8 @@ public class ReplyMessageLine {
             } else {
                 colorId = 0;
             }
-            if (!ExteraConfig.getReplyColors()) {
+            boolean isFiltered = !messageObject.skipAyuFiltering && AyuFilterController.getInstance(messageObject.currentAccount).isFiltered(null, messageObject.replyMessageObject, null);
+            if (!ExteraConfig.getReplyColors() || isFiltered) {
                 hasColor2 = hasColor3 = false;
                 color1 = color2 = color3 = Theme.getColor(Theme.key_chat_inReplyLine, resourcesProvider);
                 nameColor = Theme.getColor(Theme.key_chat_inReplyNameText, resourcesProvider);
@@ -559,7 +562,7 @@ public class ReplyMessageLine {
         if ((type == TYPE_REPLY || type == TYPE_LINK || type == TYPE_CONTACT) && messageObject != null && messageObject.overrideLinkEmoji != -1) {
             emojiDocumentId = messageObject.overrideLinkEmoji;
         }
-        if (!ExteraConfig.getReplyEmoji()) {
+        if (!ExteraConfig.getReplyEmoji() || (!messageObject.skipAyuFiltering && AyuFilterController.getInstance(messageObject.currentAccount).isFiltered(null, messageObject.replyMessageObject, null))) {
             emojiDocumentId = 0;
             stickerDocumentId = 0;
         }

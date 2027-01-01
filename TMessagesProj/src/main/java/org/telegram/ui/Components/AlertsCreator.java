@@ -82,6 +82,8 @@ import androidx.core.util.Consumer;
 
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.utils.system.VibratorUtils;
+import com.radolyn.ayugram.utils.AyuMessageSnapshots;
+import com.radolyn.ayugram.AyuConstants;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -600,7 +602,7 @@ public class AlertsCreator {
         } else if (request instanceof TLMethod_messages_getAttachedStickers) {
             if (fragment != null && fragment.getParentActivity() != null) {
                 try {
-                    Toast.makeText(fragment.getParentActivity(), LocaleController.getString(R.string.ErrorOccurred) + "\n" + error.text, Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(fragment.getParentActivity(), LocaleController.getString(R.string.ErrorOccurred) + "\n" + error.text, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
@@ -1453,7 +1455,7 @@ public class AlertsCreator {
                         BulletinFactory.of(fragment).createReportSent(resourcesProvider).show();
                     } else {
                         try {
-                            Toast.makeText(fragment.getParentActivity(), LocaleController.getString(R.string.ReportChatSent), Toast.LENGTH_SHORT).show();
+                            try { Toast.makeText(fragment.getParentActivity(), LocaleController.getString(R.string.ReportChatSent), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                         } catch (Exception e) {
                             FileLog.e(e);
                         }
@@ -7815,6 +7817,29 @@ public class AlertsCreator {
             count = selectedMessages[0].size() + selectedMessages[1].size();
         }
 
+        var isSingleDeleted = selectedMessage != null && selectedMessage.isSent() && selectedMessage.messageOwner.ayuDeleted;
+        var areAllDeleted = false;
+        if (selectedGroup != null) {
+            areAllDeleted = selectedGroup.messages.stream().allMatch(msg -> msg.isSent() && msg.messageOwner.ayuDeleted);
+        } else if (selectedMessages != null) {
+            for (int a = 0; a < 2; a++) {
+                var stop = false;
+                for (int b = 0; b < selectedMessages[a].size(); b++) {
+                    MessageObject msg = selectedMessages[a].valueAt(b);
+                    if (!msg.isSent() || !msg.messageOwner.ayuDeleted) {
+                        areAllDeleted = false;
+                        stop = true;
+                        break;
+                    }
+                    areAllDeleted = true;
+                }
+
+                if (stop) {
+                    break;
+                }
+            }
+        }
+
         long dialogId;
         if (encryptedChat != null) {
             dialogId = DialogObject.makeEncryptedDialogId(encryptedChat.id);
@@ -8155,7 +8180,7 @@ public class AlertsCreator {
                     }
                 }
             }
-            if (myMessagesCount > 0 && hasNonDiceMessages && (user == null || !UserObject.isDeleted(user))) {
+            if (!isSingleDeleted && !areAllDeleted && myMessagesCount > 0 && hasNonDiceMessages && (user == null || !UserObject.isDeleted(user))) {
                 hasDeleteForAllCheck = true;
                 FrameLayout frameLayout = new FrameLayout(activity);
                 CheckBoxCell cell = new CheckBoxCell(activity, 1, resourcesProvider);
@@ -8183,6 +8208,51 @@ public class AlertsCreator {
             }
         }
 
+        final boolean[] keepLocally = {false};
+        boolean hasEphemeralMessages = selectedMessage != null && selectedMessage.isEphemeral()
+                || selectedGroup != null && selectedGroup.messages.stream().anyMatch(MessageObject::isEphemeral)
+                || Arrays.stream(selectedMessages).anyMatch(messages -> {
+                    for (int index = 0; index < messages.size(); index++) {
+                        if (messages.valueAt(index).isEphemeral()) {
+                            return true;
+                        }
+                    }
+                    return false;
+                });
+
+        if (!hasEphemeralMessages && !scheduled && !isSavedMessages && (selectedMessage != null && selectedMessage.isSent() && !selectedMessage.messageOwner.ayuDeleted ||
+                Arrays.stream(selectedMessages).anyMatch(x -> {
+                    for (int index = 0; index < x.size(); index++) {
+                        if (x.valueAt(index).isSent() && !x.valueAt(index).messageOwner.ayuDeleted) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }))) {
+            var ff = builder.getView();
+            if (ff == null) {
+                ff = new FrameLayout(activity);
+                builder.setView(ff);
+                builder.setCustomViewOffset(9);
+            }
+
+            if (ff instanceof FrameLayout ayuFrameLayout) {
+                CheckBoxCell cell = new CheckBoxCell(activity, 1, resourcesProvider);
+                cell.setBackgroundDrawable(Theme.getSelectorDrawable(false));
+                cell.setText(LocaleController.getString(R.string.DeleteKeepLocally), "", false, false);
+                cell.setTag(4);
+
+                cell.setPadding(LocaleController.isRTL ? AndroidUtilities.dp(16) : AndroidUtilities.dp(8), 0, LocaleController.isRTL ? AndroidUtilities.dp(8) : AndroidUtilities.dp(16), 0);
+                ayuFrameLayout.addView(cell, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP | Gravity.LEFT, 0, 48 * ayuFrameLayout.getChildCount(), 0, 0));
+
+                cell.setOnClickListener(v -> {
+                    CheckBoxCell cell1 = (CheckBoxCell) v;
+                    keepLocally[0] = !keepLocally[0];
+                    cell1.setChecked(keepLocally[0], true);
+                });
+            }
+        }
+
         AlertDialog.OnButtonClickListener deleteAction = (dialogInterface, i) -> {
             ArrayList<Integer> ids = null;
             long thisDialogId = dialogId;
@@ -8202,6 +8272,11 @@ public class AlertsCreator {
                         }
 
                         ids.add(messageObject.getId());
+
+                        AyuMessageSnapshots.registerDeletion(currentAccount, messageObject.messageOwner,
+                                mergeDialogId != 0 && messageObject.messageOwner.peer_id != null && messageObject.messageOwner.peer_id.chat_id == -mergeDialogId ? mergeDialogId : thisDialogId,
+                                messageObject.getId(), !keepLocally[0]);
+
                         if (encryptedChat != null && messageObject.messageOwner.random_id != 0 && messageObject.type != 10) {
                             if (random_ids == null) {
                                 random_ids = new ArrayList<>();
@@ -8214,6 +8289,9 @@ public class AlertsCreator {
                         ephemeralMessages.add(selectedMessage);
                     } else {
                         ids.add(selectedMessage.getId());
+                        AyuMessageSnapshots.registerDeletion(currentAccount, selectedMessage.messageOwner,
+                                mergeDialogId != 0 && selectedMessage.messageOwner.peer_id != null && selectedMessage.messageOwner.peer_id.chat_id == -mergeDialogId ? mergeDialogId : thisDialogId,
+                                selectedMessage.getId(), !keepLocally[0]);
                         if (encryptedChat != null && selectedMessage.messageOwner.random_id != 0 && selectedMessage.type != 10) {
                             random_ids = new ArrayList<>();
                             random_ids.add(selectedMessage.messageOwner.random_id);
@@ -8224,6 +8302,11 @@ public class AlertsCreator {
                     thisDialogId = mergeDialogId;
                 }
                 if (!ids.isEmpty()) {
+                    Long thisDialogIdFinal = thisDialogId;
+                    ArrayList<Integer> finalIds = ids;
+                    AndroidUtilities.runOnUIThread(() -> {
+                        NotificationCenter.getInstance(currentAccount).postNotificationName(AyuConstants.MESSAGES_DELETED_NOTIFICATION, thisDialogIdFinal, finalIds);
+                    });
                     MessagesController.getInstance(currentAccount).deleteMessages(ids, random_ids, encryptedChat, thisDialogId, topicId, deleteForAll[0], mode);
                 }
                 for (MessageObject msg: ephemeralMessages) {
@@ -8234,6 +8317,10 @@ public class AlertsCreator {
                     ids = new ArrayList<>();
                     for (int b = 0; b < selectedMessages[a].size(); b++) {
                         ids.add(selectedMessages[a].keyAt(b));
+
+                        AyuMessageSnapshots.registerDeletion(currentAccount, selectedMessages[a].valueAt(b).messageOwner,
+                                a == 1 && mergeDialogId != 0 ? mergeDialogId : thisDialogId,
+                                selectedMessages[a].keyAt(b), !keepLocally[0]);
                     }
                     ArrayList<Long> random_ids = null;
                     if (encryptedChat != null) {
@@ -8245,6 +8332,15 @@ public class AlertsCreator {
                             }
                         }
                     }
+
+                    if (!ids.isEmpty()) {
+                        ArrayList<Integer> finalIds = ids;
+                        long finalDialogId = (a == 1 && mergeDialogId != 0) ? mergeDialogId : thisDialogId;
+                        AndroidUtilities.runOnUIThread(() -> {
+                            NotificationCenter.getInstance(currentAccount).postNotificationName(AyuConstants.MESSAGES_DELETED_NOTIFICATION, finalDialogId, finalIds);
+                        });
+                    }
+
                     MessagesController.getInstance(currentAccount).deleteMessages(ids, random_ids, encryptedChat, (a == 1 && mergeDialogId != 0) ? mergeDialogId : thisDialogId, topicId, deleteForAll[0], mode);
                     selectedMessages[a].clear();
                 }
@@ -8471,7 +8567,7 @@ public class AlertsCreator {
         }
         preferences.edit().putBoolean("themehint", true).apply();
         try {
-            Toast.makeText(fragment.getParentActivity(), LocaleController.getString(R.string.CreateNewThemeHelp), Toast.LENGTH_LONG).show();
+            try { Toast.makeText(fragment.getParentActivity(), LocaleController.getString(R.string.CreateNewThemeHelp), Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
         } catch (Exception e) {
             FileLog.e(e);
         }

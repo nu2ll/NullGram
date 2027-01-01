@@ -119,6 +119,12 @@ import com.exteragram.messenger.translator.TranslatorUtils;
 import com.exteragram.messenger.utils.system.VibratorUtils;
 import com.exteragram.messenger.utils.ui.predictiveback.PredictiveBackHandler;
 
+import com.radolyn.ayugram.AyuConstants;
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuState;
+import com.radolyn.ayugram.controllers.AyuGhostController;
+import com.radolyn.ayugram.ui.AlertUtils;
+import com.radolyn.ayugram.ui.LastSeenPill;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
@@ -2866,6 +2872,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     public boolean onFragmentCreate() {
         super.onFragmentCreate();
 
+        getMessagesController().getBlockedPeersFull();
+
         if (arguments != null) {
             onlySelect = arguments.getBoolean("onlySelect", false);
             canSelectTopics = arguments.getBoolean("canSelectTopics", false);
@@ -3090,6 +3098,19 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         }
     }
 
+    private int getActionBarTitleColor() {
+        if (actionBar == null) {
+            return getThemedColor(Theme.key_actionBarDefaultTitle);
+        }
+        if (hasMainTabs) {
+            return getThemedColor(Theme.key_telegram_color_dialogsLogo);
+        } else if (folderId != 0) {
+            return getThemedColor(Theme.key_actionBarDefaultArchivedTitle);
+        } else {
+            return getThemedColor(Theme.key_actionBarDefaultTitle);
+        }
+    }
+
     private void applyActionBarTitleStyle() {
         if (actionBar == null) {
             return;
@@ -3102,9 +3123,16 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         } else {
             ThemeBind.actionBarTitleColor(actionBar, Theme.key_actionBarDefaultTitle, getResourceProvider());
         }
+        if (ghostStatusDrawable != null) {
+            ghostStatusDrawable.setColorFilter(new PorterDuffColorFilter(getActionBarTitleColor(), PorterDuff.Mode.MULTIPLY));
+            if (statusDrawable != null && statusDrawable.getDrawable() == ghostStatusDrawable) {
+                statusDrawable.setColor(getActionBarTitleColor());
+            }
+        }
     }
 
     private Drawable premiumStar;
+    private Drawable ghostStatusDrawable;
 
     public void updateStatus(TLGen_User user, boolean animated) {
         if (statusDrawable == null || actionBar == null) {
@@ -3113,9 +3141,27 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (dialogStoriesCell != null) {
             dialogStoriesCell.updateStatus(user, animated);
         }
+        boolean wasGhostStatus = ghostStatusDrawable != null && statusDrawable.getDrawable() == ghostStatusDrawable;
         Long emojiStatusId = UserObject.getEmojiStatusDocumentId(user);
         statusDrawableGiftId = null;
-        if (emojiStatusId != null) {
+        if (AyuConfig.getDisplayGhostStatus() && AyuGhostController.getInstance(currentAccount).isGhostModeActive()) {
+            if (ghostStatusDrawable == null) {
+                ghostStatusDrawable = getContext().getResources().getDrawable(R.drawable.ghost_status).mutate();
+                ghostStatusDrawable = new AnimatedEmojiDrawable.WrapSizeDrawable(ghostStatusDrawable, dp(24), dp(24)) {
+                    @Override
+                    public void draw(@NonNull Canvas canvas) {
+                        canvas.save();
+                        canvas.translate(dp(-2), dp(1));
+                        super.draw(canvas);
+                        canvas.restore();
+                    }
+                };
+            }
+            ghostStatusDrawable.setColorFilter(new PorterDuffColorFilter(getActionBarTitleColor(), PorterDuff.Mode.MULTIPLY));
+            statusDrawable.set(ghostStatusDrawable, animated);
+            statusDrawable.setParticles(false, animated);
+            actionBar.setRightDrawableOnClick(null);
+        } else if (!ExteraConfig.getHideActionBarStatus() && emojiStatusId != null) {
             final boolean isCollectible = user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible;
             statusDrawable.set(emojiStatusId, animated);
             statusDrawable.setParticles(isCollectible, animated);
@@ -3130,7 +3176,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 showSelectStatusDialog();
             });
             SelectAnimatedEmojiDialog.preload(currentAccount);
-        } else if (user != null && MessagesController.getInstance(currentAccount).isPremiumUser(user)) {
+        } else if (!ExteraConfig.getHideActionBarStatus() && user != null && MessagesController.getInstance(currentAccount).isPremiumUser(user)) {
             if (premiumStar == null) {
                 premiumStar = getContext().getResources().getDrawable(R.drawable.msg_premium_liststar).mutate();
                 premiumStar = new AnimatedEmojiDrawable.WrapSizeDrawable(premiumStar, dp(18), dp(18)) {
@@ -3160,9 +3206,20 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
             statusDrawable.setParticles(false, animated);
             actionBar.setRightDrawableOnClick(null);
         }
-        statusDrawable.setColor(getThemedColor(Theme.key_profile_verifiedBackground));
+        actionBar.refreshTitleRightDrawable();
+        boolean ghostStatusColor = ghostStatusDrawable != null && statusDrawable.getDrawable() == ghostStatusDrawable
+            || animated && wasGhostStatus && statusDrawable.getDrawable() == null;
+        if (ghostStatusColor) {
+            statusDrawable.setColor(getActionBarTitleColor());
+        } else {
+            statusDrawable.setColor(getThemedColor(Theme.key_profile_verifiedBackground));
+        }
         if (animatedStatusView != null) {
-            animatedStatusView.setColor(getThemedColor(Theme.key_profile_verifiedBackground));
+            if (ghostStatusColor) {
+                animatedStatusView.setColor(getActionBarTitleColor());
+            } else {
+                animatedStatusView.setColor(getThemedColor(Theme.key_profile_verifiedBackground));
+            }
         }
         if (selectAnimatedEmojiDialog != null && selectAnimatedEmojiDialog.getContentView() instanceof SelectAnimatedEmojiDialog) {
             SimpleTextView textView = actionBar.getTitleTextView();
@@ -4088,10 +4145,13 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         return;
                     }
                     CharSequence title = tab.isDefault ? actionBarDefaultTitle : tab.realTitle;
+                    boolean showGhostStatus = AyuConfig.getDisplayGhostStatus()
+                        && AyuGhostController.getInstance(currentAccount).isGhostModeActive();
+                    Drawable rightDrawable = (tab.isDefault || showGhostStatus) ? statusDrawable : null;
                     if (animated) {
-                        actionBar.setTitleAnimatedX(title, tab.isDefault ? statusDrawable : null, forward, 350);
+                        actionBar.setTitleAnimatedX(title, rightDrawable, forward, 350);
                     } else {
-                        actionBar.setTitle(title, tab.isDefault ? statusDrawable : null);
+                        actionBar.setTitle(title, rightDrawable);
                     }
                     if (dialogStoriesCell != null) {
                         dialogStoriesCell.setDialogsEmojiStatusVisible(tab.isDefault);
@@ -7410,6 +7470,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     @Override
     public void onResume() {
         super.onResume();
+        LastSeenPill.markDialogsLifecycleRefresh(currentAccount);
+        NotificationCenter.getGlobalInstance().postNotificationName(AyuConstants.LAST_SEEN_PILL_UPDATE, currentAccount, true);
         hideOnScrollTracker.reset();
         checkUi_mainTabsVisible();
         listViewTick();
@@ -7637,6 +7699,10 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         updateStoriesVisibility(false);
         checkSuggestClearDatabase();
         checkUi_mainTabsVisible();
+
+        if (!AyuConfig.getSawFirstLaunchAlert()) {
+            AlertUtils.showFirstLaunchAlert(this);
+        }
     }
 
     @Override
@@ -7817,6 +7883,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     public void onBecomeFullyVisible() {
         super.onBecomeFullyVisible();
         checkUi_mainTabsVisible();
+        LastSeenPill.markDialogsLifecycleRefresh(currentAccount);
+        NotificationCenter.getGlobalInstance().postNotificationName(AyuConstants.LAST_SEEN_PILL_UPDATE, currentAccount, true);
         if (isArchive()) {
             SharedPreferences preferences = MessagesController.getGlobalMainSettings();
             boolean showArchiveHint = preferences.getBoolean("archivehint", true);
@@ -10367,6 +10435,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void performDeleteOrClearDialogAction(int action, long selectedDialog, TLGen_Chat chat, boolean isBot, boolean revoke) {
+        AyuState.setAllowDeleteDialogs(currentAccount, selectedDialog);
         if (action == clear) {
             getMessagesController().deleteDialog(selectedDialog, 1, revoke);
         } else {
@@ -11166,6 +11235,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (folderId == 0 && communityId == 0 && permissionDialog != null && dialog == permissionDialog && getParentActivity() != null) {
             askForPermissons(false);
         }
+        if (!AyuConfig.getSawFirstLaunchAlert()) {
+            AlertUtils.showFirstLaunchAlert(this);
+        }
     }
 
     @Override
@@ -11592,8 +11664,24 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         } else if (id == NotificationCenter.userEmojiStatusUpdated) {
             updateStatus((TLGen_User) args[0], true);
         } else if (id == NotificationCenter.currentUserPremiumStatusChanged) {
-            if (actionBar != null) actionBar.setTitle(actionBarDefaultTitle = LocaleUtils.getActionBarTitle(currentAccount), statusDrawable);
+            actionBarDefaultTitle = LocaleUtils.getActionBarTitle(currentAccount);
             updateStatus(UserConfig.getInstance(account).getCurrentUser(), true);
+            if (actionBar != null) {
+                boolean isNonDefaultTab = filterTabsView != null
+                    && filterTabsView.getVisibility() == View.VISIBLE
+                    && !filterTabsView.currentTabIsDefault()
+                    && ExteraConfig.getTabIcons() == TabIconsMode.ICONS_ONLY;
+                if (isNonDefaultTab) {
+                    boolean showGhostStatus = AyuConfig.getDisplayGhostStatus()
+                        && AyuGhostController.getInstance(currentAccount).isGhostModeActive();
+                    actionBar.setTitle(actionBar.getTitle(), showGhostStatus ? statusDrawable : null);
+                    if (dialogStoriesCell != null) {
+                        dialogStoriesCell.setDialogsEmojiStatusVisible(false);
+                    }
+                } else {
+                    actionBar.setTitle(actionBarDefaultTitle, statusDrawable);
+                }
+            }
             updateStoriesPosting();
         } else if (id == NotificationCenter.onDatabaseReset) {
             dialogsLoaded[currentAccount] = false;
@@ -11768,6 +11856,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     public static final int DIALOGS_TYPE_BOT_REQUEST_PEER = 15;
     public static final int DIALOGS_TYPE_BOT_SELECT_VERIFY = 16;
 
+    public static final int DIALOGS_TYPE_CHANNELS_AND_GROUPS_AND_BOTS = 666;
+    public static final int DIALOGS_TYPE_USERS_AND_CHANNELS = 667;
+
     private ArrayList<TLGen_Dialog> botShareDialogs;
 
     @NonNull
@@ -11912,6 +12003,26 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
             }
+            return dialogs;
+        } else if (dialogsType == DIALOGS_TYPE_CHANNELS_AND_GROUPS_AND_BOTS) {
+            ArrayList<TLGen_Dialog> dialogs = new ArrayList<>();
+            dialogs.addAll(messagesController.dialogsGroupsOnly);
+            dialogs.addAll(messagesController.dialogsChannelsOnly);
+
+            for (TLGen_Dialog d : messagesController.dialogsUsersOnly) {
+                TLGen_User user = messagesController.getUser(d.id);
+                if (user != null && !UserObject.isUserSelf(user) && user.bot) {
+                    dialogs.add(d);
+                }
+            }
+
+            getMessagesController().sortDialogsList(dialogs);
+            return dialogs;
+        } else if (dialogsType == DIALOGS_TYPE_USERS_AND_CHANNELS) {
+            ArrayList<TLGen_Dialog> dialogs = new ArrayList<>();
+            dialogs.addAll(messagesController.dialogsUsersOnly);
+            dialogs.addAll(messagesController.dialogsChannelsOnly);
+            getMessagesController().sortDialogsList(dialogs);
             return dialogs;
         }
         return new ArrayList<>();
@@ -12821,7 +12932,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                     topicKeys.add(MessagesStorage.TopicKey.of(selectedDialogs.get(i), 0));
                 delegate.didSelectDialogs(DialogsActivity.this, topicKeys, commentView.getFieldText(), false, notify, scheduleDate, scheduleRepeatPeriod, null);
             })
-            .add(R.drawable.input_notify_off, getString(R.string.SendWithoutSound), () -> {
+            .add(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundIcon(), AyuGhostController.getInstance(currentAccount).getSendWithoutSoundString(), () -> {
                 this.notify = false;
                 this.forceDocument = false;
                 if (delegate == null || selectedDialogs.isEmpty()) {
@@ -13287,7 +13398,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 new FloatingDebugController.DebugItem(LocaleController.getString(R.string.DebugDialogsActivity)),
                 new FloatingDebugController.DebugItem(LocaleController.getString(R.string.ClearLocalDatabase), () -> {
                     getMessagesStorage().clearLocalDatabase();
-                    Toast.makeText(getContext(), LocaleController.getString(R.string.DebugClearLocalDatabaseSuccess), Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getContext(), LocaleController.getString(R.string.DebugClearLocalDatabaseSuccess), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 }),
                 new FloatingDebugController.DebugItem(LocaleController.getString(R.string.DebugClearSendMessageAsPeers), () -> getMessagesController().clearSendAsPeers())
         );

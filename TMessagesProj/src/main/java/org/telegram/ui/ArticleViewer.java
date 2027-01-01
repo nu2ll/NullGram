@@ -122,11 +122,15 @@ import com.exteragram.messenger.components.PreformattedScrollView;
 import com.exteragram.messenger.export.ui.ExportBrowser;
 import com.exteragram.messenger.utils.AppUtils;
 import com.exteragram.messenger.utils.MarkdownUtils;
+
+import com.radolyn.ayugram.AyuConstants;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BotGuardHelper;
+import org.telegram.messenger.BuildConfig;
+import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.ChatObject;
 import org.telegram.utils.code.highlight.CodeHighlighting;
 import org.telegram.utils.code.highlight.PrismaTokenStyles;
@@ -1673,7 +1677,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 if (pressedLinkOwnerLayout != null) {
                     AndroidUtilities.addToClipboard(pressedLinkOwnerLayout.getText());
                     if (AndroidUtilities.shouldShowClipboardToast()) {
-                        Toast.makeText(parentActivity, LocaleController.getString(R.string.TextCopied), Toast.LENGTH_SHORT).show();
+                        try { Toast.makeText(parentActivity, LocaleController.getString(R.string.TextCopied), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                     }
                 }
                 if (popupWindow != null && popupWindow.isShowing()) {
@@ -9425,7 +9429,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                         videoView.setVisibility(INVISIBLE);
                         videoView.loadVideo(null, null, null, null, false);
                         HashMap<String, String> args = new HashMap<>();
-                        args.put("Referer", ApplicationLoader.applicationContext.getPackageName());
+                        args.put("Referer", AyuConstants.BUILD_ORIGINAL_PACKAGE);
                         webView.loadUrl(currentBlock.url, args);
                     }
 
@@ -9682,7 +9686,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                             if (webView != null) {
                                 webView.setVisibility(VISIBLE);
                                 HashMap<String, String> args = new HashMap<>();
-                                args.put("Referer", ApplicationLoader.applicationContext.getPackageName());
+                                args.put("Referer", AyuConstants.BUILD_ORIGINAL_PACKAGE);
                                 webView.loadUrl(currentBlock.url, args);
                             }
                             if (videoView != null) {
@@ -16039,7 +16043,7 @@ public class ArticleViewer extends IArticleViewer implements NotificationCenter.
                 pageLayout.webViewContainer.loadUrl(UserConfig.selectedAccount, lastUrl, false);
             }
         }
-        
+
         public void enrich(PageLayout pageLayout) {
             BotWebViewContainer.MyWebView webView = pageLayout.webViewContainer.getWebView();
             if (webView != null) {

@@ -45,6 +45,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.widget.FrameLayout;
 import android.widget.ScrollView;
+import android.window.SurfaceSyncGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -684,6 +685,26 @@ public final class ElevatedMessageMenuDialog extends Dialog {
         }
         sourceHiddenInList = hidden;
         invalidateSource();
+        stageHost.invalidate();
+    }
+
+    /**
+     * A see-through message must be on screen exactly once: two copies look like a flash and none like a blink. The chat
+     * and the menu are separate windows, so only a sync group can swap the copies in one frame.
+     */
+    private boolean canSwapSourceInOneFrame() {
+        return Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && stageView.isSourceTranslucent();
+    }
+
+    private void swapSource(boolean hiddenInList) {
+        if (sourceHiddenInList != hiddenInList && canSwapSourceInOneFrame()
+                && request.chatListView.isAttachedToWindow() && windowView.isAttachedToWindow()) {
+            final SurfaceSyncGroup sync = new SurfaceSyncGroup("MessageMenuSource");
+            sync.add(request.chatListView.getRootSurfaceControl(), null);
+            sync.add(windowView.getRootSurfaceControl(), null);
+            sync.markSyncReady();
+        }
+        setSourceHiddenInList(hiddenInList);
     }
 
     private void computeStageClipBounds(@NonNull float[] outTopBottom) {
@@ -1003,7 +1024,7 @@ public final class ElevatedMessageMenuDialog extends Dialog {
         if (videoOverlay != null) {
             videoOverlay.handoffBackForReturn();
         }
-        setSourceHiddenInList(false);
+        swapSource(false);
         clearPendingReturnDismiss();
         if (!request.chatListView.isAttachedToWindow()) {
             finishAndDismiss();
@@ -1140,7 +1161,7 @@ public final class ElevatedMessageMenuDialog extends Dialog {
     }
 
     private boolean refreshOriginFromLiveList(int returnOffset) {
-        if (windowView.getWidth() <= 0 || !request.chatListView.isAttachedToWindow() || request.messageObject.deleted) {
+        if (windowView.getWidth() <= 0 || !request.chatListView.isAttachedToWindow() || MessageMenuController.isRemoved(request.messageObject)) {
             return false;
         }
         windowView.getLocationOnScreen(locTmp1);
@@ -1161,7 +1182,7 @@ public final class ElevatedMessageMenuDialog extends Dialog {
         for (int i = 0, count = request.chatListView.getChildCount(); i < count; i++) {
             final View child = request.chatListView.getChildAt(i);
             final MessageObject message = MessageMenuController.getBoundMessage(child);
-            if (message == null || message.deleted || message.currentAccount != request.currentAccount
+            if (message == null || MessageMenuController.isRemoved(message) || message.currentAccount != request.currentAccount
                     || child.getVisibility() != View.VISIBLE || child.getHeight() <= 0
                     || request.chatListView.getChildAdapterPosition(child) == RecyclerView.NO_POSITION) {
                 continue;
@@ -2051,7 +2072,7 @@ public final class ElevatedMessageMenuDialog extends Dialog {
         }
 
         private void updateSourceVisibility() {
-            setSourceHiddenInList(stageLayer.getVisibility() == VISIBLE && stageLayer.getAlpha() > 0f
+            swapSource(stageLayer.getVisibility() == VISIBLE && stageLayer.getAlpha() > 0f
                     && stageLayer.getHeight() > 0 && stageView.hasRenderableContent());
         }
 
@@ -2205,6 +2226,9 @@ public final class ElevatedMessageMenuDialog extends Dialog {
             final boolean stage = child == stageLayer;
             if (!stage && child != menuStack) {
                 return super.drawChild(canvas, child, drawingTime);
+            }
+            if (stage && !sourceHiddenInList && canSwapSourceInOneFrame()) {
+                return false;
             }
             final float fadeScale = stage ? stackFadeScale : stackFadeScale * (1f - Utilities.clamp01(swipeBackProgress));
             if (!stage && (fadeScale <= 0.001f || topFadeH + bottomFadeH == 0)) {

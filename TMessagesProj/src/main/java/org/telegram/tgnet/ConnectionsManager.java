@@ -5,8 +5,6 @@ import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.content.pm.InstallSourceInfo;
-import android.content.pm.PackageInfo;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.text.TextUtils;
@@ -25,19 +23,18 @@ import com.exteragram.messenger.proxy.WsProxyTransport;
 import com.exteragram.messenger.security.SensitivePaymentForms;
 import com.exteragram.messenger.plugins.hooks.PluginsHooks;
 import com.exteragram.messenger.plugins.PluginsController;
-import com.google.android.gms.tasks.Task;
-import com.google.android.play.core.integrity.IntegrityManager;
-import com.google.android.play.core.integrity.IntegrityManagerFactory;
-import com.google.android.play.core.integrity.IntegrityTokenRequest;
-import com.google.android.play.core.integrity.IntegrityTokenResponse;
-import com.google.firebase.remoteconfig.FirebaseRemoteConfig;
+import com.radolyn.ayugram.AyuConstants;
+import com.radolyn.ayugram.utils.network.AyuRequestFilter;
+import com.radolyn.ayugram.AyuState;
 
+import com.radolyn.ayugram.utils.PlayIntegrityUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.BaseController;
+import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.CaptchaController;
 import org.telegram.messenger.EmuDetector;
@@ -195,13 +192,7 @@ public class ConnectionsManager extends BaseController {
             systemLangCode = LocaleController.getSystemLocaleStringIso639().toLowerCase();
             langCode = LocaleController.getLocaleStringIso639().toLowerCase();
             deviceModel = Build.MANUFACTURER + Build.MODEL;
-            PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-            appVersion = pInfo.versionName + " (" + pInfo.versionCode + ")";
-            if (BuildVars.DEBUG_PRIVATE_VERSION) {
-                appVersion += " pbeta";
-            } else if (BuildVars.DEBUG_VERSION) {
-                appVersion += " beta";
-            }
+            appVersion = BuildConfig.OFFICIAL_TELEGRAM_VERSION_NAME + " (" + (BuildConfig.OFFICIAL_TELEGRAM_VERSION * 10 + 9) + ")";
             systemVersion = "SDK " + Build.VERSION.SDK_INT;
         } catch (Exception e) {
             systemLangCode = "en";
@@ -210,21 +201,21 @@ public class ConnectionsManager extends BaseController {
             appVersion = "App version unknown";
             systemVersion = "SDK " + Build.VERSION.SDK_INT;
         }
-        if (systemLangCode.trim().length() == 0) {
+        if (systemLangCode.trim().isEmpty()) {
             systemLangCode = "en";
         }
-        if (deviceModel.trim().length() == 0) {
+        if (deviceModel.trim().isEmpty()) {
             deviceModel = "Android unknown";
         }
-        if (appVersion.trim().length() == 0) {
+        if (appVersion.trim().isEmpty()) {
             appVersion = "App version unknown";
         }
-        if (systemVersion.trim().length() == 0) {
+        if (systemVersion.trim().isEmpty()) {
             systemVersion = "SDK Unknown";
         }
         getUserConfig().loadConfig();
         String pushString = getRegId();
-        String fingerprint = AndroidUtilities.getCertificateSHA256Fingerprint();
+        String fingerprint = "49C1522548EBACD46CE322B6FD47F6092BB745D0F88082145CAF35E14DCC38E1";
 
         int timezoneOffset = (TimeZone.getDefault().getRawOffset() + TimeZone.getDefault().getDSTSavings()) / 1000;
         SharedPreferences mainPreferences;
@@ -238,7 +229,7 @@ public class ConnectionsManager extends BaseController {
         if (getUserConfig().getCurrentUser() != null) {
             userPremium = getUserConfig().getCurrentUser().premium;
         }
-        init(SharedConfig.buildVersion(), TLRPC.LAYER, BuildVars.getExteraAppId(), deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, FileLog.getNetworkLogPath(), pushString, fingerprint, timezoneOffset, getUserConfig().getClientUserId(), userPremium, enablePushConnection);
+        init(BuildConfig.OFFICIAL_TELEGRAM_VERSION * 10 + 9, TLRPC.LAYER, BuildVars.getExteraAppId(), deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, FileLog.getNetworkLogPath(), pushString, fingerprint, timezoneOffset, getUserConfig().getClientUserId(), userPremium, enablePushConnection);
     }
 
     private static SharedPreferences getDebugDnsPreferences() {
@@ -452,10 +443,18 @@ public class ConnectionsManager extends BaseController {
         return requestToken;
     }
 
-    private void sendRequestInternal(TLMethod<?> object, RequestDelegate onComplete, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
+    private void sendRequestInternal(TLMethod<?> objectOrig, RequestDelegate onCompleteOrig, RequestDelegateTimestamp onCompleteTimestamp, QuickAckDelegate onQuickAck, WriteToSocketDelegate onWriteToSocket, int flags, int datacenterId, int connectionType, boolean immediate, int requestToken) {
         if (BuildVars.LOGS_ENABLED) {
-            FileLog.d("send request " + object + " with token = " + requestToken);
+            FileLog.d("send request " + objectOrig + " with token = " + requestToken);
         }
+
+        var ayuRequest = AyuRequestFilter.filter(currentAccount, objectOrig, onCompleteOrig);
+        if (ayuRequest == null) {
+            return;
+        }
+        TLMethod<?> object = ayuRequest.request;
+        final var onComplete = ayuRequest.onComplete;
+
         try {
             boolean runHooks = hooks.hasEventHooks();
             String requestName = runHooks ? object.getClass().getSimpleName() : null;
@@ -786,35 +785,8 @@ public class ConnectionsManager extends BaseController {
                 native_setProxySettings(currentAccount, "127.0.0.1", endpoint.port, "", "", endpoint.secretHex);
             }
         }
-        String installer = "";
-        try {
-            Context context = ApplicationLoader.applicationContext;
-            if (Build.VERSION.SDK_INT >= 30) {
-                InstallSourceInfo installSourceInfo = context.getPackageManager().getInstallSourceInfo(context.getPackageName());
-                if (installSourceInfo != null) {
-                    installer = installSourceInfo.getInitiatingPackageName();
-                    if (installer == null) {
-                        installer = installSourceInfo.getInstallingPackageName();
-                    }
-                }
-            } else {
-                installer = context.getPackageManager().getInstallerPackageName(context.getPackageName());
-            }
-        } catch (Throwable ignore) {
-
-        }
-        if (installer == null) {
-            installer = "";
-        }
-        String packageId = "";
-        try {
-            packageId = ApplicationLoader.applicationContext.getPackageName();
-        } catch (Throwable ignore) {
-
-        }
-        if (packageId == null) {
-            packageId = "";
-        }
+        String installer = AyuConstants.BUILD_STORE_PACKAGE;
+        String packageId = AyuConstants.BUILD_ORIGINAL_PACKAGE;
 
         native_init(currentAccount, version, layer, apiId, deviceModel, systemVersion, appVersion, langCode, systemLangCode, configPath, logPath, regId, cFingerprint, installer, packageId, timezoneOffset, userId, userPremium, enablePushConnection, ApplicationLoader.isNetworkOnline(), ApplicationLoader.getCurrentNetworkType(), SharedConfig.measureDevicePerformanceClass());
         checkConnection();
@@ -973,8 +945,7 @@ public class ConnectionsManager extends BaseController {
         AndroidUtilities.runOnUIThread(() -> {
             AccountInstance accountInstance = AccountInstance.getInstance(currentAccount);
             if (accountInstance.getUserConfig().getClientUserId() != 0) {
-                accountInstance.getUserConfig().clearConfig();
-                accountInstance.getMessagesController().performLogout(0);
+                AyuState.setSessionTerminated(currentAccount, UserConfig.getInstance(currentAccount).getClientUserId());
             }
         });
     }
@@ -1536,7 +1507,17 @@ public class ConnectionsManager extends BaseController {
 
     @Keep
     public static void onIntegrityCheckClassic(final int currentAccount, final int requestToken, final String project, final String nonce) {
-        native_receivedIntegrityCheckClassic(currentAccount, requestToken, nonce, "PLAYINTEGRITY_FAILED_EXCEPTION");
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                var token = PlayIntegrityUtils.getTokenString();
+                if (TextUtils.isEmpty(token)) {
+                    return;
+                }
+                native_receivedIntegrityCheckClassic(currentAccount, requestToken, nonce, token);
+            } catch (Exception e) {
+                FileLog.e(e);
+            }
+        });
     }
 
     @Keep

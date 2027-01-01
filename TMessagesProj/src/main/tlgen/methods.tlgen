@@ -194,7 +194,7 @@ method auth.recoverPassword#37096c70
 method auth.reportMissingCode#cb9deff6
 method auth.requestFirebaseSms#8e39261e
 method auth.requestPasswordRecovery#d897bc66
-method auth.resendCode#cae47523
+open method auth.resendCode#cae47523
 method auth.resetAuthorizations#9fab0d1a
 method auth.resetLoginEmail#7e960193
 method auth.sendCode#a677244f
@@ -662,7 +662,9 @@ method messages.readHistory#e306d3a
 method messages.readMentions#36e5bf4d {
     public flags
 }
-method messages.readMessageContents#36a73f77
+method messages.readMessageContents#36a73f77 {
+    custom long ayuDialogId
+}
 method messages.readPollVotes#1720b4d8 {
     public flags
 }

@@ -1150,7 +1150,7 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
                         outlineTextFirstRow.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                     } catch (Exception ignored) {}
                     try {
-                        Toast.makeText(getParentActivity(), LocaleController.getString(R.string.PasswordDoNotMatch), Toast.LENGTH_SHORT).show();
+                        try { Toast.makeText(getParentActivity(), LocaleController.getString(R.string.PasswordDoNotMatch), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                     } catch (Exception e) {
                         FileLog.e(e);
                     }
@@ -1173,7 +1173,7 @@ public class TwoStepVerificationSetupActivity extends BaseFragment {
                 hint = editTextFirstRow.getText().toString();
                 if (hint.equalsIgnoreCase(firstPassword)) {
                     try {
-                        Toast.makeText(getParentActivity(), LocaleController.getString(R.string.PasswordAsHintError), Toast.LENGTH_SHORT).show();
+                        try { Toast.makeText(getParentActivity(), LocaleController.getString(R.string.PasswordAsHintError), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                     } catch (Exception e) {
                         FileLog.e(e);
                     }

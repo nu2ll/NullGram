@@ -2754,6 +2754,10 @@ public class FileLoadOperation {
         return r;
     }
 
+    public boolean isFailed() {
+        return state == stateFailed;
+    }
+
     public boolean isFinished() {
         return state == stateFinished;
     }

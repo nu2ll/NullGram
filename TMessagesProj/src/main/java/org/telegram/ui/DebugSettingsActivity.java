@@ -163,17 +163,13 @@ public class DebugSettingsActivity extends UniversalFragment {
         items.add(UItem.asButton(ID_CLEAR_MEDIA_CACHE, getString(R.string.DebugMenuClearMediaCache)));
         items.add(UItem.asButton(ID_FORGET_HINTS, "Forget all hints"));
         items.add(UItem.asButton(ID_RELOAD_APP_CONFIG, "Reload app config"));
+        items.add(UItem.asButton(ID_RESET_SUGGESTIONS, "Reset suggestions"));
+        items.add(UItem.asButton(ID_REMOVE_PREMIUM_SUGGESTIONS, "Force remove premium suggestions"));
+        items.add(UItem.asButton(ID_UPDATE_ATTACH_BOTS, "Update Attach Bots"));
+        items.add(UItem.asButton(ID_CLEAR_MINIAPPS, "Clear Mini Apps Permissions and Files"));
+        items.add(UItem.asButton(ID_CLEAR_LOGIN_TOKENS, "Clear all login tokens"));
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
             items.add(UItem.asButton(ID_SHOW_MIGRATION_HINT, "Show database migration hint"));
-            items.add(UItem.asButton(ID_RESET_SUGGESTIONS, "Reset suggestions"));
-            items.add(UItem.asButton(ID_REMOVE_PREMIUM_SUGGESTIONS, "Force remove premium suggestions"));
-            items.add(UItem.asButton(ID_UPDATE_ATTACH_BOTS, "Update Attach Bots"));
-        }
-        if (BuildVars.DEBUG_VERSION) {
-            items.add(UItem.asButton(ID_CLEAR_MINIAPPS, "Clear Mini Apps Permissions and Files"));
-        }
-        if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asButton(ID_CLEAR_LOGIN_TOKENS, "Clear all login tokens"));
             items.add(UItem.asButton(ID_CLEAR_WIDGET_HEIGHTS, "Clear widget heights"));
         }
         items.add(UItem.asShadow(null));
@@ -188,12 +184,10 @@ public class DebugSettingsActivity extends UniversalFragment {
         }
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
             items.add(UItem.asButton(ID_SHARE_DEVICE_INFO, "Share device info"));
-            items.add(UItem.asButton(ID_PERFORMANCE_CLASS, "Force performance class"));
         }
+        items.add(UItem.asButton(ID_PERFORMANCE_CLASS, "Force performance class"));
         items.add(UItem.asButton(ID_MEMORY_DUMP, "Make Memory Dump"));
-        if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asCheck(ID_FLOATING_DEBUG, getString(R.string.FloatingDebugEnable)).setChecked(SharedConfig.isFloatingDebugActive));
-        }
+        items.add(UItem.asCheck(ID_FLOATING_DEBUG, getString(R.string.FloatingDebugEnable)).setChecked(SharedConfig.isFloatingDebugActive));
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader(getString(R.string.SettingsExperimental)));
@@ -209,9 +203,7 @@ public class DebugSettingsActivity extends UniversalFragment {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             items.add(UItem.asCheck(ID_SYSTEM_BOLD_FONT, getString(R.string.DebugMenuUseSystemBoldFont)).setChecked(SharedConfig.useSystemBoldFont));
         }
-        if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asCheck(ID_PHOTOVIEWER_BLUR, "Blur in photoviewer").setChecked(SharedConfig.photoViewerBlur));
-        }
+        items.add(UItem.asCheck(ID_PHOTOVIEWER_BLUR, "Blur in photoviewer").setChecked(SharedConfig.photoViewerBlur));
         items.add(UItem.asCheck(ID_FORCE_FORUM_TABS, "Force Forum Tabs").setChecked(SharedConfig.forceForumTabs));
         items.add(UItem.asCheck(ID_FRAME_METRICS, "Frame metrics").setChecked(SharedConfig.frameMetricsEnabled));
         if (BuildVars.DEBUG_VERSION) {
@@ -225,9 +217,7 @@ public class DebugSettingsActivity extends UniversalFragment {
         items.add(UItem.asHeader("Camera and media"));
         items.add(UItem.asCheck(ID_INAPP_CAMERA, getString(R.string.DebugMenuEnableCamera)).setChecked(SharedConfig.inAppCamera));
         items.add(UItem.asCheck(ID_DUAL_CAMERA, getString(R.string.DebugMenuDualOn)).setChecked(DualCameraView.dualAvailableStatic(getContext())));
-        if (BuildVars.DEBUG_VERSION) {
-            items.add(UItem.asCheck(ID_SURFACE_IN_STORIES, "SurfaceView in stories").setChecked(SharedConfig.useSurfaceInStories));
-        }
+        items.add(UItem.asCheck(ID_SURFACE_IN_STORIES, "SurfaceView in stories").setChecked(SharedConfig.useSurfaceInStories));
         items.add(UItem.asCheck(ID_VIDEO_QUALITIES, "Video qualities debug").setChecked(SharedConfig.debugVideoQualities));
         items.add(UItem.asShadow(null));
 
@@ -242,8 +232,8 @@ public class DebugSettingsActivity extends UniversalFragment {
 
         items.add(UItem.asHeader("Calls"));
         items.add(UItem.asButton(ID_CALL_SETTINGS, getString(R.string.DebugMenuCallSettings)));
+        items.add(UItem.asCheck(ID_VOIP_AUDIO_EFFECTS, "VoIP audio effects").setChecked(!SharedConfig.disableVoiceAudioEffects));
         if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asCheck(ID_VOIP_AUDIO_EFFECTS, "VoIP audio effects").setChecked(!SharedConfig.disableVoiceAudioEffects));
             final String audioDeviceOverride = CallAudioDevice.getDebugOverride();
             items.add(UItem.asButton(ID_CALL_AUDIO_DEVICE, "Call audio device", TextUtils.isEmpty(audioDeviceOverride) ? "server: " + CallAudioDevice.getModeName(currentAccount) : audioDeviceOverride));
             final String groupEngineOverride = GroupCallEngine.getDebugOverride();
@@ -252,9 +242,7 @@ public class DebugSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(null));
 
         items.add(UItem.asHeader("WebView"));
-        if (BuildVars.DEBUG_PRIVATE_VERSION) {
-            items.add(UItem.asButton(ID_CLEAR_WEBVIEW_CACHE, getString(R.string.DebugMenuClearWebViewCache)));
-        }
+        items.add(UItem.asButton(ID_CLEAR_WEBVIEW_CACHE, getString(R.string.DebugMenuClearWebViewCache)));
         items.add(UItem.asButton(ID_CLEAR_WEBVIEW_COOKIES, getString(R.string.DebugMenuClearWebViewCookies)));
         items.add(UItem.asCheck(ID_WEBVIEW_DEBUG, getString(R.string.DebugMenuEnableWebViewDebug)).setChecked(SharedConfig.debugWebView));
         items.add(UItem.asCheck(ID_BROWSER_COLORS, "Adaptive browser colors").setChecked(SharedConfig.adaptableColorInBrowser));
@@ -375,7 +363,7 @@ public class DebugSettingsActivity extends UniversalFragment {
             }
             case ID_WEBVIEW_DEBUG:
                 SharedConfig.toggleDebugWebView();
-                Toast.makeText(getParentActivity(), getString(SharedConfig.debugWebView ? R.string.DebugMenuWebViewDebugEnabled : R.string.DebugMenuWebViewDebugDisabled), Toast.LENGTH_SHORT).show();
+                try { Toast.makeText(getParentActivity(), getString(SharedConfig.debugWebView ? R.string.DebugMenuWebViewDebugEnabled : R.string.DebugMenuWebViewDebugDisabled), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 break;
             case ID_TABLET_MODE: {
                 SharedConfig.toggleForceDisableTabletMode();
@@ -417,7 +405,7 @@ public class DebugSettingsActivity extends UniversalFragment {
                 boolean enabled = DualCameraView.dualAvailableStatic(getContext());
                 MessagesController.getGlobalMainSettings().edit().putBoolean("dual_available", !enabled).apply();
                 try {
-                    Toast.makeText(getParentActivity(), getString(!enabled ? R.string.DebugMenuDualOnToast : R.string.DebugMenuDualOffToast), Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getParentActivity(), getString(!enabled ? R.string.DebugMenuDualOnToast : R.string.DebugMenuDualOffToast), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 } catch (Exception e) {
                 }
                 break;

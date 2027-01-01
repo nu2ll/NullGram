@@ -36,6 +36,9 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.annotation.StringRes;
 
+import com.radolyn.ayugram.controllers.AyuGhostController;
+import com.radolyn.ayugram.controllers.AyuSpyController;
+
 import org.telegram.utils.localization.Localization;
 import org.telegram.localization.LocalizationUtils;
 import org.telegram.messenger.time.FastDateFormat;
@@ -665,6 +668,16 @@ public class LocaleController {
         languagesDict.put(localeInfo.shortName, localeInfo);
 
         localeInfo = new LocaleInfo();
+        localeInfo.name = "Ирон ӕвзаг";
+        localeInfo.nameEnglish = "Ossetian";
+        localeInfo.shortName = localeInfo.pluralLangCode = "os";
+        localeInfo.pathToFile = null;
+        localeInfo.builtIn = true;
+        localeInfo.serverIndex = Integer.MAX_VALUE - 1;
+        languages.add(localeInfo);
+        languagesDict.put(localeInfo.shortName, localeInfo);
+
+        localeInfo = new LocaleInfo();
         localeInfo.name = "한국어";
         localeInfo.nameEnglish = "Korean";
         localeInfo.shortName = localeInfo.pluralLangCode = "ko";
@@ -700,6 +713,7 @@ public class LocaleController {
         localeInfo.pathToFile = "unofficial";
         localeInfo.pluralLangCode = "ja";
         localeInfo.builtIn = true;
+        localeInfo.serverIndex = Integer.MAX_VALUE - 1; // not on the server, keep after official languages
         languages.add(localeInfo);
         languagesDict.put(localeInfo.getKey(), localeInfo);
         languagesDict.put("ja", localeInfo);
@@ -1338,6 +1352,9 @@ public class LocaleController {
         for (String assetPath : getExteraLocaleAssetPaths(localeInfo)) {
             values.putAll(getLocaleAssetStrings(assetPath));
         }
+        for (String assetPath : getAyuLocaleAssetPaths(localeInfo)) {
+            values.putAll(getLocaleAssetStrings(assetPath));
+        }
     }
 
     private static final HashMap<String, String> LEGACY_LANGUAGE_ALIASES = new HashMap<>();
@@ -1411,6 +1428,15 @@ public class LocaleController {
             }
         }
         return assetPaths;
+    }
+
+    private LinkedHashSet<String> getAyuLocaleAssetPaths(LocaleInfo localeInfo) {
+        LinkedHashSet<String> assetPaths = getExteraLocaleAssetPaths(localeInfo);
+        LinkedHashSet<String> ayuAssetPaths = new LinkedHashSet<>();
+        for (String assetPath : assetPaths) {
+            ayuAssetPaths.add(assetPath.replace("extera_locales", "ayu_locales").replace("extera.xml", "ayu.xml"));
+        }
+        return ayuAssetPaths;
     }
 
     private void addExteraLocaleAssetPaths(LinkedHashSet<String> assetPaths, Locale locale) {
@@ -1613,7 +1639,7 @@ public class LocaleController {
             return "LOC_ERR:" + key;
         }
         if (res == R.string.AppUpdate || "AppUpdate".equals(key)) {
-            value = value.replaceAll("Telegram", "exteraGram");
+            value = value.replaceAll("Telegram", "NullGram");
         }
         return value;
     }
@@ -2860,11 +2886,12 @@ public class LocaleController {
     }
 
     public static String formatDateOnline(long date, boolean[] madeShorter) {
-        return formatDateOnline(date, madeShorter, null);
+        return formatDateOnline(date, madeShorter, null, false);
     }
 
-    public static String formatDateOnline(long date, boolean[] madeShorter, boolean[] relative) {
+    public static String formatDateOnline(long date, boolean[] madeShorter, boolean[] relative, boolean approximate) {
         try {
+            var prefix = approximate ? "~" : "";
             if (relative != null && ExteraConfig.getRelativeLastSeen()) {
                 long diffSeconds = (System.currentTimeMillis() / 1000) - date;
                 if (diffSeconds < 0) {
@@ -2872,7 +2899,7 @@ public class LocaleController {
                 }
                 if (diffSeconds < 86400) {
                     String relativeTime = formatRelativeDate(diffSeconds);
-                    return LocaleController.formatString(R.string.LastSeenDateFormatted, relativeTime);
+                    return LocaleController.formatString(R.string.LastSeenDateFormatted, prefix + relativeTime);
                 }
             }
 
@@ -2885,9 +2912,8 @@ public class LocaleController {
             int dateDay = rightNow.get(Calendar.DAY_OF_YEAR);
             int dateYear = rightNow.get(Calendar.YEAR);
             int dateHour = rightNow.get(Calendar.HOUR_OF_DAY);
-
             if (dateDay == day && year == dateYear) {
-                return LocaleController.formatString(R.string.LastSeenFormatted, LocaleController.formatString("TodayAtFormatted", R.string.TodayAtFormatted, getInstance().getFormatterDay().format(new Date(date))));
+                return LocaleController.formatString(R.string.LastSeenFormatted, LocaleController.formatString("TodayAtFormatted", R.string.TodayAtFormatted, prefix + getInstance().getFormatterDay().format(new Date(date))));
                 /*int diff = (int) (ConnectionsManager.getInstance().getCurrentTime() - date) / 60;
                 if (diff < 1) {
                     return LocaleController.getString(R.string.LastSeenNow);
@@ -2900,17 +2926,17 @@ public class LocaleController {
                 if (madeShorter != null) {
                     madeShorter[0] = true;
                     if (hour <= 6 && dateHour > 18 && is24HourFormat) {
-                        return LocaleController.formatString(R.string.LastSeenFormatted, getInstance().getFormatterDay().format(new Date(date)));
+                        return LocaleController.formatString(R.string.LastSeenFormatted, prefix + getInstance().getFormatterDay().format(new Date(date)));
                     }
-                    return LocaleController.formatString(R.string.YesterdayAtFormatted, getInstance().getFormatterDay().format(new Date(date)));
+                    return LocaleController.formatString(R.string.YesterdayAtFormatted, prefix + getInstance().getFormatterDay().format(new Date(date)));
                 } else {
-                    return LocaleController.formatString(R.string.LastSeenFormatted, LocaleController.formatString("YesterdayAtFormatted", R.string.YesterdayAtFormatted, getInstance().getFormatterDay().format(new Date(date))));
+                    return LocaleController.formatString(R.string.LastSeenFormatted, prefix + LocaleController.formatString("YesterdayAtFormatted", R.string.YesterdayAtFormatted, getInstance().getFormatterDay().format(new Date(date))));
                 }
             } else if (Math.abs(System.currentTimeMillis() - date) < 31536000000L) {
-                String format = LocaleController.formatString("formatDateAtTime", R.string.formatDateAtTime, getInstance().getFormatterDayMonth().format(new Date(date)), getInstance().getFormatterDay().format(new Date(date)));
+                String format = LocaleController.formatString("formatDateAtTime", R.string.formatDateAtTime, getInstance().getFormatterDayMonth().format(new Date(date)), prefix + getInstance().getFormatterDay().format(new Date(date)));
                 return LocaleController.formatString("LastSeenDateFormatted", R.string.LastSeenDateFormatted, format);
             } else {
-                String format = LocaleController.formatString("formatDateAtTime", R.string.formatDateAtTime, getInstance().getFormatterYear().format(new Date(date)), getInstance().getFormatterDay().format(new Date(date)));
+                String format = LocaleController.formatString("formatDateAtTime", R.string.formatDateAtTime, getInstance().getFormatterYear().format(new Date(date)), prefix + getInstance().getFormatterDay().format(new Date(date)));
                 return LocaleController.formatString("LastSeenDateFormatted", R.string.LastSeenDateFormatted, format);
             }
         } catch (Exception e) {
@@ -3264,6 +3290,15 @@ public class LocaleController {
     }
 
     public static String formatUserStatus(int currentAccount, TLGen_User user, boolean[] isOnline, boolean[] madeShorter, boolean[] relative) {
+        if (user != null &&
+                AyuGhostController.getInstance(currentAccount).showLastOnline() &&
+                user.id == UserConfig.getInstance(currentAccount).getClientUserId()) {
+            user = AyuGhostController.getInstance(currentAccount).getSelfLastOnlineUser();
+            if (user == null) {
+                return LocaleController.getString(R.string.LikelyOfflineStatus);
+            }
+        }
+
         if (user != null && user.status != null && user.status.expires == 0) {
             if (user.status instanceof TLGen_UserStatus_userStatusRecently) {
                 user.status.expires = user.status.by_me ? -1000 : -100;
@@ -3291,6 +3326,12 @@ public class LocaleController {
                 }
                 return getString("Online", R.string.Online);
             } else {
+                if (AyuSpyController.isBadStatus(user.status)) {
+                    var dateSaved = AyuSpyController.getInstance(currentAccount).getLastSeenCached(user.id);
+                    if (dateSaved != null) {
+                        return formatDateOnline(dateSaved, madeShorter, null, true);
+                    }
+                }
                 if (user.status.expires == -1) {
                     return getString("Invisible", R.string.Invisible);
                 } else if (user.status.expires == -100 || user.status.expires == -1000) {
@@ -3300,7 +3341,7 @@ public class LocaleController {
                 } else if (user.status.expires == -102 || user.status.expires == -1002) {
                     return getString("WithinAMonth", R.string.WithinAMonth);
                 } else {
-                    return formatDateOnline(user.status.expires, madeShorter, relative);
+                    return formatDateOnline(user.status.expires, madeShorter, relative, false);
                 }
             }
         }

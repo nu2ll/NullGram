@@ -1,5 +1,6 @@
 package org.telegram.tlgen.gen
 
+import com.radolyn.ayugram.tlgen.AyuTlPatch
 import org.telegram.tlgen.lang.Directive
 import org.telegram.tlgen.lang.TlgenEntry
 import org.telegram.tlgen.lang.TlgenException
@@ -74,7 +75,7 @@ class MethodsGenerator(private val schema: TlgenSchema, private val handWritten:
         val classes = specs + withParents(constructors, generated, classesFile?.name)
         val sources = (classes + classes.flatMap { upgradeClasses(it) }).associate { it.name to source(JavaEmitter().emit(it), imports(it)) } +
             enums.associate { it.name to source(JavaEmitter().emit(it)) }
-        val files = sources.mapKeys { File(dir, "${it.key}.java") }
+        val files = sources.mapValues { AyuTlPatch.patch(it.key, it.value) }.mapKeys { File(dir, "${it.key}.java") }
         outputDir.walkBottomUp().filter { if (it.isFile) it !in files else it.list().isNullOrEmpty() }.forEach { it.delete() }
         dir.mkdirs()
         for ((file, text) in files) {

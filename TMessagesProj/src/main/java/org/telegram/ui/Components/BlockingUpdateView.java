@@ -24,6 +24,8 @@ import androidx.annotation.NonNull;
 
 import com.exteragram.messenger.updater.UpdaterUtils;
 
+import com.radolyn.ayugram.AyuConstants;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.FileLoader;
@@ -34,6 +36,7 @@ import org.telegram.messenger.NotificationCenter;
 import org.telegram.messenger.R;
 import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.browser.Browser;
+import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
@@ -73,7 +76,7 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
 
         RLottieImageView imageView = new RLottieImageView(context);
         imageView.setAutoRepeat(true);
-        imageView.setAnimation(R.raw.giveaway_results, 120, 120);
+        imageView.setAnimation(R.raw.ayu_logo, 120, 120);
         imageView.playAnimation();
         imageView.setOnClickListener(v -> {
             pressCount++;
@@ -291,6 +294,14 @@ public class BlockingUpdateView extends FrameLayout implements NotificationCente
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoaded);
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoadFailed);
         NotificationCenter.getInstance(accountNum).addWeakObserver(this, NotificationCenter.fileLoadProgressChanged);
+
+        // emulate official behavior
+        if (check) {
+            TLMethod_help_getAppUpdate req = new TLMethod_help_getAppUpdate();
+            req.source = AyuConstants.BUILD_STORE_PACKAGE;
+            ConnectionsManager.getInstance(accountNum).sendRequest(req, null);
+        }
+
         if (check) {
             UpdaterUtils.getAppUpdate((response, error) -> {
                 if (response != null) {

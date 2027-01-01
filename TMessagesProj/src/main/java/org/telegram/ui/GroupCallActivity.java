@@ -1176,8 +1176,11 @@ public class GroupCallActivity extends BottomSheet implements NotificationCenter
 
     @Override
     public void dismiss() {
-        parentActivity.removeOnUserLeaveHintListener(onUserLeaveHintListener);
-        parentActivity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        try {
+            parentActivity.removeOnUserLeaveHintListener(onUserLeaveHintListener);
+            parentActivity.setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
+        } catch (Exception e) {
+        }
         groupCallUiVisible = false;
         if (groupVoipInviteAlert != null) {
             groupVoipInviteAlert.dismiss();

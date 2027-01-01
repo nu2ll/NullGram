@@ -60,6 +60,10 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.math.MathUtils;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.AyuFilterController;
+import com.radolyn.ayugram.controllers.AyuMessagesController;
+import com.radolyn.ayugram.utils.AyuHistoryHook;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.ChatObject;
@@ -272,6 +276,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     private boolean drawForwardIcon, drawGiftIcon;
     private boolean visibleOnScreen = true;
     private boolean updateLayout;
+    private boolean layoutDirty;
     private boolean wasDrawnOnline;
 
     private final AvatarSpan messageAvatarSpan;
@@ -302,6 +307,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         currentDialogId = dialog_id;
         lastDialogChangedTime = System.currentTimeMillis();
         message = messageObject;
+        filterCurrentMessage();
         isDialogCell = false;
         this.showTopicIconInName = showTopicIconInName;
         if (messageObject != null) {
@@ -325,7 +331,32 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 archivedChatsDrawable.setCell(this);
             }
         }
+        if (forumTopic != null && !skipDeletedMessagePreview) {
+            applyDeletedMessagePreview(
+                    AyuMessagesController.getInstance(currentAccount).getLastTopicMessageCached(dialog_id, forumTopic.id),
+                    forumTopic.id
+            );
+        }
         update(0, animated);
+    }
+
+    private void applyDeletedMessagePreview(MessageObject ayuMessage, long topicId) {
+        if (ayuMessage == null || ayuMessage == message || !AyuHistoryHook.canShowDeletedPreview(ayuMessage, topicId)) {
+            return;
+        }
+        if (message != null && ayuMessage.messageOwner.date <= lastMessageDate) {
+            return;
+        }
+        if (AyuFilterController.getInstance(currentAccount).isFiltered(null, ayuMessage, null)) {
+            return;
+        }
+        groupMessages = null;
+        message = ayuMessage;
+        lastMessageDate = ayuMessage.messageOwner.date;
+        currentEditDate = ayuMessage.messageOwner.edit_date;
+        messageId = ayuMessage.getId();
+        lastUnreadState = ayuMessage.isUnread();
+        lastSendState = ayuMessage.messageOwner.send_state;
     }
 
     public void setRightFragmentOpenedProgress(float rightFragmentOpenedProgress) {
@@ -472,6 +503,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
     public boolean insideCommunityList;
     public boolean insideCommunityListNoDialog;
     public boolean isHiddenInCommunity;
+    public boolean skipDeletedMessagePreview;
     private int lastMessageDate;
     private int unreadCount;
     private boolean markUnread;
@@ -945,6 +977,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         currentDialogId = dialog_id;
         lastDialogChangedTime = System.currentTimeMillis();
         message = messageObject;
+        filterCurrentMessage();
         useMeForMyMessages = useMe;
         isDialogCell = false;
         lastMessageDate = date;
@@ -1345,7 +1378,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         }
         if (isDialogCell) {
             boolean needUpdate = updateHelper.update();
-            if (!needUpdate && currentDialogFolderId == 0 && currentDialogCommunityId == 0 && encryptedChat == null) {
+            if (!needUpdate && !layoutDirty && currentDialogFolderId == 0 && currentDialogCommunityId == 0 && encryptedChat == null) {
                 return;
             }
         }
@@ -1428,6 +1461,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             message.updateTranslation();
         }
         CharSequence msgText = message != null ? message.messageText : null;
+        lastMessageString = msgText;
         if (msgText instanceof Spannable) {
             Spannable sp = new SpannableStringBuilder(msgText);
             for (Object span : sp.getSpans(0, sp.length(), URLSpanNoUnderlineBold.class))
@@ -1436,7 +1470,6 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 sp.removeSpan(span);
             msgText = sp;
         }
-        lastMessageString = msgText;
 
         if (isShareToStoryCell) {
             drawPinBackground = true;
@@ -3206,6 +3239,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             }
         }
         updateThumbsPosition();
+        layoutDirty = false;
     }
 
     private CharSequence addSenderAvatar(CharSequence name, MessageObject messageObject) {
@@ -3506,6 +3540,39 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         return update(mask, true);
     }
 
+    private static final MessageObject[] filteredDummyMessages = new MessageObject[UserConfig.MAX_ACCOUNT_COUNT];
+    static {
+        for (int i = 0; i < UserConfig.MAX_ACCOUNT_COUNT; i++) {
+            var msg = new TLRPC.TL_message();
+            msg.id = Integer.MAX_VALUE;
+            filteredDummyMessages[i] = new MessageObject(i, msg, false, false);
+        }
+    }
+
+    private void filterCurrentMessage() {
+        if (message == null) {
+            return;
+        }
+
+        if (AyuConfig.getFiltersEnabled()) {
+            MessageObject.GroupedMessages group = null;
+            if (groupMessages != null && groupMessages.size() > 1) {
+                group = new MessageObject.GroupedMessages();
+                group.messages = groupMessages;
+                group.groupId = message.getGroupId();
+            }
+
+            var caption = getCaptionMessage();
+            var filtered =
+                    AyuFilterController.getInstance(currentAccount).isFiltered(chat, message, group) ||
+                    caption != null && caption != message && AyuFilterController.getInstance(currentAccount).isFiltered(chat, caption, group);
+            if (filtered) {
+                message = filteredDummyMessages[currentAccount];
+                groupMessages = null;
+            }
+        }
+    }
+
     public boolean update(int mask, boolean animated) {
         boolean requestLayout = false;
         boolean rebuildLayout = false;
@@ -3553,6 +3620,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         groupMessages = MessagesController.getInstance(currentAccount).dialogMessage.get(dialog.id);
                         message = groupMessages != null && groupMessages.size() > 0 ? groupMessages.get(0) : null;
                         lastUnreadState = message != null && message.isUnread();
+                        filterCurrentMessage();
                         TLGen_Chat localChat = MessagesController.getInstance(currentAccount).getChat(-dialog.id);
                         boolean isForumCell = localChat != null && localChat.forum && !isTopic;
                         if (localChat != null && (localChat.forum || localChat.monoforum && ChatObject.canManageMonoForum(currentAccount, localChat))) {
@@ -3595,6 +3663,11 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                         if (message != null) {
                             lastSendState = message.messageOwner.send_state;
                         }
+
+                        applyDeletedMessagePreview(
+                                AyuMessagesController.getInstance(currentAccount).getLastMessageCached(dialog.id),
+                                0
+                        );
                     }
                 } else {
                     unreadCount = 0;
@@ -3809,6 +3882,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                     }
                     return requestLayout;
                 }
+                layoutDirty = true;
             }
 
             user = null;
@@ -3825,6 +3899,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 dialogMuted = false;
                 drawUnmute = false;
                 message = findFolderTopMessage();
+                chat = message != null && DialogObject.isChatDialog(message.getDialogId()) ? MessagesController.getInstance(currentAccount).getChat(-message.getDialogId()) : null;
+                filterCurrentMessage();
+                chat = null;
                 if (message != null) {
                     dialogId = message.getDialogId();
                 } else {
@@ -4024,8 +4101,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         if (rebuildLayout) {
             if (attachedToWindow) {
                 buildLayout();
-            } else {
+            } else if (!updateLayout) {
                 updateLayout = true;
+                requestLayout();
             }
         }
         if (invalidate || rebuildLayout) {
@@ -6279,7 +6357,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
         } else if (fromChat != null && fromChat.title != null) {
             return AndroidUtilities.escape(fromChat.title.replace("\n", ""));
         } else {
-            return "DELETED";
+            return getString(R.string.HiddenName);
         }
     }
 
@@ -6725,6 +6803,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
             boolean translated = MessagesController.getInstance(currentAccount).getTranslateController().isTranslatingDialog(currentDialogId);
             if (lastDrawnSizeHash == sizeHash &&
                     lastDrawnMessageId == messageHash &&
+                    lastMessageString == (message == null ? null : message.messageText) &&
                     lastDrawnTranslated == translated &&
                     lastDrawnDialogId == currentDialogId &&
                     lastDrawnDialogIsFolder == dialog.isFolder &&

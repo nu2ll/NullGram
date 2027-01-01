@@ -40,6 +40,11 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.graphics.ColorUtils;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuConstants;
+
+import com.radolyn.ayugram.controllers.AyuMessagesController;
+import com.radolyn.ayugram.controllers.messages.SaveMessageRequest;
 import com.exteragram.messenger.icons.SvgDocumentPreview;
 
 import org.json.JSONArray;

@@ -12,9 +12,14 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.SharedPreferences;
 import android.text.TextUtils;
+import android.util.LongSparseArray;
 import android.util.SparseArray;
 import android.util.SparseIntArray;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuConstants;
+import com.radolyn.ayugram.utils.AyuLocalDatabaseUtils;
+import com.radolyn.ayugram.utils.AyuMessageSnapshots;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.tgnet.ConnectionsManager;
@@ -115,6 +120,18 @@ public class SecretChatHelper extends BaseController {
     protected void processPendingEncMessages() {
         if (!pendingEncMessagesToDelete.isEmpty()) {
             ArrayList<Long> pendingEncMessagesToDeleteCopy = new ArrayList<>(pendingEncMessagesToDelete);
+
+            if (AyuConfig.getSaveDeletedMessages()) {
+                getMessagesStorage().getStorageQueue().postRunnable(() -> {
+                    var resolved = AyuLocalDatabaseUtils.getMessageIdsByRandomIdsInternal(currentAccount, pendingEncMessagesToDeleteCopy);
+                    for (int i = 0; i < resolved.size(); i++) {
+                        for (int messageId : resolved.valueAt(i)) {
+                            AyuMessageSnapshots.deleteServer(currentAccount, resolved.keyAt(i), messageId, null, getConnectionsManager().getCurrentTime(), false);
+                        }
+                    }
+                });
+            }
+
             AndroidUtilities.runOnUIThread(() -> {
                 for (int a = 0; a < pendingEncMessagesToDeleteCopy.size(); a++) {
                     MessageObject messageObject = getMessagesController().dialogMessagesByRandomIds.get(pendingEncMessagesToDeleteCopy.get(a));
@@ -490,6 +507,10 @@ public class SecretChatHelper extends BaseController {
 
     public void sendScreenshotMessage(TLRPC.EncryptedChat encryptedChat, ArrayList<Long> random_ids, TLRPC.Message resendMessage) {
         if (!(encryptedChat instanceof TLRPC.TL_encryptedChat)) {
+            return;
+        }
+
+        if (true) {
             return;
         }
 
@@ -1152,9 +1173,25 @@ public class SecretChatHelper extends BaseController {
                             dialogsToUpdate.put(did, 0);
                             getNotificationsController().processDialogsUpdateRead(dialogsToUpdate);
                         }));
-                        getMessagesStorage().deleteDialog(did, 1);
-                        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
-                        getNotificationCenter().postNotificationName(NotificationCenter.removeAllMessagesFromDialog, did, false, null);
+
+                        Runnable r = () -> AndroidUtilities.runOnUIThread(() -> {
+                            getMessagesStorage().deleteDialog(did, 1);
+                            getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
+                            getNotificationCenter().postNotificationName(NotificationCenter.removeAllMessagesFromDialog, did, false, null);
+                        });
+
+                        if (AyuConfig.getSaveDeletedMessages()) {
+                            var rOrig = r;
+                            r = () -> {
+                                rOrig.run();
+                                AndroidUtilities.runOnUIThread(() -> {
+                                    getNotificationCenter().postNotificationName(AyuConstants.HISTORY_FLUSHED_NOTIFICATION, did);
+                                });
+                            };
+                            getAyuMessagesController().onHistoryFlushed(dialog, Integer.MAX_VALUE, r);
+                        } else {
+                            r.run();
+                        }
                     });
                     return null;
                 } else if (serviceMessage.action instanceof TLRPC.TL_decryptedMessageActionDeleteMessages) {

@@ -276,7 +276,7 @@ public class MessageEntityView extends EntityView {
                         if (cell.getCurrentPosition() != null) {
                             selectionOnly = (cell.getCurrentPosition().flags & MessageObject.POSITION_FLAG_LEFT) == 0;
                         }
-                        float alpha = cell.shouldDrawAlphaLayer() ? cell.getAlpha() : 1f;
+                        float alpha = cell.shouldDrawAlphaLayer() ? cell.getCaptionAlpha() : 1f;
                         float canvasOffsetX = cell.getLeft() + cell.getNonAnimationTranslationX(false);
                         float canvasOffsetY = cell.getY();
                         canvas.save();
@@ -340,7 +340,7 @@ public class MessageEntityView extends EntityView {
                             if (cell.getTransitionParams().wasDraw) {
                                 canvas.translate(canvasOffsetX, canvasOffsetY);
                                 cell.setInvalidatesParent(true);
-                                cell.drawReactionsLayout(canvas, alpha, null);
+                                cell.drawReactionsLayout(canvas, cell.shouldDrawAlphaLayer() ? cell.getGroupAlpha() : 1f, null);
                                 cell.drawCommentLayout(canvas, alpha);
                                 cell.setInvalidatesParent(false);
                                 canvas.restore();
@@ -573,7 +573,7 @@ public class MessageEntityView extends EntityView {
                 if (cell != null) {
                     MessageObject message = cell.getMessageObject();
                     MessageObject.GroupedMessagePosition position = cell.getCurrentPosition();
-                    if (position != null || cell.getTransitionParams().animateBackgroundBoundsInner) {
+                    if (position != null || cell.shouldDrawBoundsAnimationInParent()) {
                         if (position == null || (position.last || position.minX == 0 && position.minY == 0)) {
                             if (position == null || position.last) {
                                 drawTimeAfter.add(cell);
@@ -1457,6 +1457,8 @@ public class MessageEntityView extends EntityView {
         newmsg.restriction_reason = msg.restriction_reason;
         newmsg.ttl_period = msg.ttl_period;
         newmsg.noforwards = msg.noforwards;
+        newmsg.ayuNoforwards = msg.ayuNoforwards;
+        newmsg.ayuDeleted = msg.ayuDeleted;
         newmsg.invert_media = msg.invert_media;
         newmsg.send_state = msg.send_state;
         newmsg.fwd_msg_id = msg.fwd_msg_id;

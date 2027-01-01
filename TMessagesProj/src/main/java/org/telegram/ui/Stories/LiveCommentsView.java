@@ -358,7 +358,7 @@ public class LiveCommentsView extends FrameLayout implements NotificationCenter.
             o.addIf(!message.isReaction, R.drawable.msg_copy, getString(R.string.Copy), () -> {
                 AndroidUtilities.addToClipboard(commentView.text);
                 if (AndroidUtilities.shouldShowClipboardToast()) {
-                    Toast.makeText(getContext(), LocaleController.getString(R.string.TextCopied), Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getContext(), LocaleController.getString(R.string.TextCopied), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 }
             });
             o.addIf(

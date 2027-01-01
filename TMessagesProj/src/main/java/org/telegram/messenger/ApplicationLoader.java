@@ -11,14 +11,18 @@ package org.telegram.messenger;
 import org.telegram.messenger.simbinding.SimBindController;
 import android.annotation.SuppressLint;
 import android.app.Activity;
+import android.app.AlarmManager;
 import android.app.Application;
+import android.app.PendingIntent;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.content.pm.ApplicationInfo;
 import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
 import android.content.res.Resources;
 import android.net.ConnectivityManager;
@@ -63,7 +67,9 @@ import com.google.android.gms.common.ConnectionResult;
 import com.google.android.gms.common.GooglePlayServicesUtil;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
+import com.radolyn.ayugram.AyuConfig;
 
+import com.radolyn.ayugram.AyuInfra;
 import org.json.JSONObject;
 import org.telegram.messenger.utils.Choreographer60FpsContent;
 import org.telegram.messenger.voip.VideoCapturerDevice;
@@ -80,6 +86,7 @@ import org.telegram.ui.LaunchActivity;
 
 import java.io.File;
 import java.util.Locale;
+import java.util.regex.Pattern;
 
 public class ApplicationLoader extends Application implements Provider {
 
@@ -131,9 +138,12 @@ public class ApplicationLoader extends Application implements Provider {
         return false;
     }
 
+    private static Thread.UncaughtExceptionHandler systemUncaughtExceptionHandler;
+
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
+        systemUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
     }
 
     public static ILocationServiceProvider getLocationServiceProvider() {
@@ -201,7 +211,7 @@ public class ApplicationLoader extends Application implements Provider {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        return new File("/data/data/com.exteragram.messenger/files");
+        return new File("/data/data/" + BuildConfig.APPLICATION_ID + "/files");
     }
 
     public static File getFilesDirFixed(String child) {
@@ -308,7 +318,8 @@ public class ApplicationLoader extends Application implements Provider {
             ContactsController.getInstance(a).checkAppAccount();
             DownloadController.getInstance(a);
         }
-        BillingController.getInstance().startConnection();
+
+        AyuInfra.init();
         // HTML widgets: the isolated engine's process up front, after the app's own start, so that a widget's first
         // frame does not wait for it.
         AndroidUtilities.runOnUIThread(() -> Utilities.globalQueue.postRunnable(() -> {
@@ -414,33 +425,51 @@ public class ApplicationLoader extends Application implements Provider {
             FileLog.d("load libs time = " + (SystemClock.elapsedRealtime() - startTime));
         }
 
-        if (BuildVars.DEBUG_VERSION || ExteraConfig.getPluginsEngine()) {
+        if (BuildVars.DEBUG_VERSION || true) {
             var oldDefaultUncaughtExceptionHandler = Thread.getDefaultUncaughtExceptionHandler();
             Thread.setDefaultUncaughtExceptionHandler((t, e) -> {
-                var stackTrace = Log.getStackTraceString(e);
-                try {
-                    // we cant check crash source, so we just check if plugins engine is enabled
-                    if (ExteraConfig.getPluginsEngine()) {
-                        var editor = PluginsController.getInstance().getPreferences().edit();
-                        editor.putBoolean("had_crash", true);
+                var s = Log.getStackTraceString(e);
+                var stackTrace = s;
+                var pluginCrash = s.contains("org.mvel2") || s.contains("LSPHooker") || s.contains("XposedBridge") || isPythonPluginCrash(s);
+                if (pluginCrash) {
+                    stackTrace = "This crash is caused by a plugin. Report it to the plugin developers, not to the app developers.\n\n" + s;
+                }
+                var knownNoiseCrash = s.contains("OutOfMemoryError")
+                        || s.contains("TimeoutException")
+                        || s.contains("RemoteServiceException")
+                        || s.contains("NotificationsService")
+                        || s.contains("mAllowStartForeground")
+                        || s.contains("ConcurrentModificationException")
+                        || s.contains("BadTokenException");
+                if (!knownNoiseCrash) {
+                    try {
+                        // we cant check crash source, so we just check if plugins engine is enabled
+                        if (ExteraConfig.getPluginsEngine()) {
+                            var editor = PluginsController.getInstance().getPreferences().edit();
+                            editor.putBoolean("had_crash", true);
 
-                        String pluginId = PluginsWatchdog.findPluginInTrace(e, PluginsController.getInstance().getPlugins().keySet());
-                        if (pluginId != null) {
-                            editor.putString("crashed_plugin_id", pluginId);
-                            FileLog.e("Plugin crash detected for plugin: " + pluginId);
+                            String pluginId = PluginsWatchdog.findPluginInTrace(e, PluginsController.getInstance().getPlugins().keySet());
+                            if (pluginId != null) {
+                                editor.putString("crashed_plugin_id", pluginId);
+                                FileLog.e("Plugin crash detected for plugin: " + pluginId);
+                            }
+                            editor.commit();
                         }
-                        editor.commit();
-                    }
 
-                    android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
-                    android.content.ClipData clip = android.content.ClipData.newPlainText("label", stackTrace);
-                    clipboard.setPrimaryClip(clip);
-                } catch (Exception ex) {
-                    FileLog.e(ex);
+                        android.content.ClipboardManager clipboard = (android.content.ClipboardManager) ApplicationLoader.applicationContext.getSystemService(Context.CLIPBOARD_SERVICE);
+                        android.content.ClipData clip = android.content.ClipData.newPlainText("label", stackTrace);
+                        clipboard.setPrimaryClip(clip);
+                    } catch (Exception ex) {
+                        FileLog.e(ex);
+                    }
                 }
                 FileLog.e(stackTrace);
-                if (oldDefaultUncaughtExceptionHandler != null) {
-                    oldDefaultUncaughtExceptionHandler.uncaughtException(t, e);
+                var next = oldDefaultUncaughtExceptionHandler;
+                if ((pluginCrash || knownNoiseCrash) && systemUncaughtExceptionHandler != null) {
+                    next = systemUncaughtExceptionHandler;
+                }
+                if (next != null) {
+                    next.uncaughtException(t, e);
                 }
             });
         }
@@ -468,6 +497,25 @@ public class ApplicationLoader extends Application implements Provider {
         //if (BuildConfig.DEBUG_PRIVATE_VERSION) {
         //    Choreographer60FpsContent.getInstance().addFrameCallback(debugEverySecondChecks, 1);
         //}
+    }
+
+    private static final Pattern PYTHON_FRAME_FILE = Pattern.compile("at <python>\\..*\\(([^()/]+)\\.py:\\d+\\)");
+
+    private static boolean isPythonPluginCrash(String stackTrace) {
+        if (!stackTrace.contains("com.chaquo.python")) {
+            return false;
+        }
+        try {
+            var pluginsDir = new File(getFilesDirFixed(), "plugins");
+            var matcher = PYTHON_FRAME_FILE.matcher(stackTrace);
+            while (matcher.find()) {
+                if (new File(pluginsDir, matcher.group(1) + ".py").isFile()) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {
+        }
+        return false;
     }
 
     private static void configureEmbeddedExteraHook() {
@@ -501,14 +549,44 @@ public class ApplicationLoader extends Application implements Provider {
         } else {
             enabled = MessagesController.getMainSettings(UserConfig.selectedAccount).getBoolean("keepAliveService", false);
         }
+        // older builds scheduled a 60s RTC_WAKEUP broadcast that nothing received; drop it from existing installs
+        cancelLegacyKeepAliveAlarm();
+
         if (enabled) {
             try {
-                applicationContext.startService(new Intent(applicationContext, NotificationsService.class));
-            } catch (Throwable ignore) {
-
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && AyuConfig.getKeepAliveService()) {
+                    applicationContext.startForegroundService(new Intent(applicationContext, NotificationsService.class));
+                } else {
+                    applicationContext.startService(new Intent(applicationContext, NotificationsService.class));
+                }
+            } catch (Throwable ex) {
             }
         } else {
             applicationContext.stopService(new Intent(applicationContext, NotificationsService.class));
+
+            if (AyuConfig.getKeepAliveService()) {
+                try {
+                    PendingIntent pintent = PendingIntent.getService(applicationContext, 0, new Intent(applicationContext, NotificationsService.class), PendingIntent.FLAG_MUTABLE);
+                    AlarmManager alarm = (AlarmManager) applicationContext.getSystemService(Context.ALARM_SERVICE);
+                    alarm.cancel(pintent);
+                } catch (Throwable e) {
+
+                }
+            }
+        }
+    }
+
+    private static void cancelLegacyKeepAliveAlarm() {
+        try {
+            int flags = PendingIntent.FLAG_NO_CREATE | (Build.VERSION.SDK_INT >= 34 ? PendingIntent.FLAG_IMMUTABLE : PendingIntent.FLAG_MUTABLE);
+            PendingIntent legacy = PendingIntent.getBroadcast(applicationContext, 0, new Intent(applicationContext, NotificationsService.class), flags);
+            if (legacy != null) {
+                AlarmManager alarm = (AlarmManager) applicationContext.getSystemService(Context.ALARM_SERVICE);
+                alarm.cancel(legacy);
+                legacy.cancel();
+            }
+        } catch (Throwable e) {
+            FileLog.e(e);
         }
     }
 

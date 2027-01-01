@@ -74,20 +74,20 @@ class PluginsController private constructor() : PluginsHooks {
     @JvmOverloads
     fun showInstallDialog(fragment: BaseFragment, messageObject: MessageObject?, filePath: String? = null) {
         BulletinFactory.of(fragment)
-            .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported))
+            .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported).replace("exteraGram", "AyuGram"))
             .show()
     }
 
     @JvmOverloads
     fun showInstallDialog(fragment: BaseFragment, filePath: String?, @Suppress("UNUSED_PARAMETER") trusted: Boolean = false) {
         BulletinFactory.of(fragment)
-            .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported))
+            .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported).replace("exteraGram", "AyuGram"))
             .show()
     }
 
     fun openRepositoryLink(fragment: BaseFragment, username: String) {
         BulletinFactory.of(fragment)
-            .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported))
+            .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported).replace("exteraGram", "AyuGram"))
             .show()
     }
 
@@ -226,7 +226,7 @@ class PluginsController private constructor() : PluginsHooks {
         fun openPluginSettings(pluginId: String?, linkAlias: String?) {
             val fragment = LaunchActivity.getLastFragment() ?: return
             BulletinFactory.of(fragment)
-                .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported))
+                .createSimpleBulletin(R.raw.error, LocaleController.getString(R.string.PluginsNotSupported).replace("exteraGram", "AyuGram"))
                 .show()
         }
     }

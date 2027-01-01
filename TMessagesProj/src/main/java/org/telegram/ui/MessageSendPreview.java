@@ -378,7 +378,7 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
                             canvas.restore();
                         }
                         mainMessageCell.draw(canvas);
-                        if (mainMessageCell.getTransitionParams().animateBackgroundBoundsInner) {
+                        if (mainMessageCell.shouldDrawBoundsAnimationInParent()) {
                             mainMessageCell.drawNamesLayout(canvas, 1f);
                             mainMessageCell.drawTime(canvas, 1f - openProgress, true);
                         }
@@ -541,10 +541,10 @@ public class MessageSendPreview extends Dialog implements NotificationCenter.Not
                     canvas.translate(cell.getX(), cell.getY() + cell.getPaddingTop());
                     canvas.scale(cell.getScaleX(), cell.getScaleY(), cell.getPivotX(), cell.getPivotY());
                     if ((cell.getCurrentPosition() != null && ((cell.getCurrentPosition().flags & cell.captionFlag()) != 0 && (cell.getCurrentPosition().flags & MessageObject.POSITION_FLAG_LEFT) != 0 || cell.getCurrentMessagesGroup() != null && cell.getCurrentMessagesGroup().isDocuments))) {
-                        cell.drawCaptionLayout(canvas, false, cell.getAlpha());
+                        cell.drawCaptionLayout(canvas, false, cell.getCaptionAlpha());
                     }
                     if ((cell.getCurrentPosition() != null && ((cell.getCurrentPosition().flags & MessageObject.POSITION_FLAG_BOTTOM) != 0 && (cell.getCurrentPosition().flags & MessageObject.POSITION_FLAG_LEFT) != 0 || cell.getCurrentMessagesGroup() != null && cell.getCurrentMessagesGroup().isDocuments))) {
-                        cell.drawReactionsLayout(canvas, cell.getAlpha(), null);
+                        cell.drawReactionsLayout(canvas, cell.getGroupAlpha(), null);
                         cell.drawCommentLayout(canvas, cell.getAlpha());
                     }
                     if (cell.getCurrentPosition() != null) {

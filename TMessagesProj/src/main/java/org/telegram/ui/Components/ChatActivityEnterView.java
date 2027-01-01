@@ -146,6 +146,7 @@ import com.exteragram.messenger.utils.ui.ChatInputIconUiHelper;
 import com.exteragram.messenger.utils.ui.predictiveback.PredictiveBackHandler;
 import com.exteragram.messenger.translator.TranslatorUtils;
 
+import com.radolyn.ayugram.controllers.AyuGhostController;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AgentController;
 import org.telegram.messenger.AndroidUtilities;
@@ -8053,7 +8054,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 }
                 if (sendWithoutSoundButtonValue) {
                     ActionBarMenuSubItem sendWithoutSoundButton = new ActionBarMenuSubItem(getContext(), !scheduleButtonValue, true, resourcesProvider);
-                    sendWithoutSoundButton.setTextAndIcon(LocaleController.getString(R.string.SendWithoutSound), R.drawable.input_notify_off);
+                    sendWithoutSoundButton.setTextAndIcon(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundString(), AyuGhostController.getInstance(currentAccount).getSendWithoutSoundIcon());
                     sendWithoutSoundButton.setMinimumWidth(dp(196));
                     sendWithoutSoundButton.setOnClickListener(v -> {
                         if (sendPopupWindow != null && sendPopupWindow.isShowing()) {
@@ -8496,7 +8497,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
 
         if (sendWithoutSoundButtonValue) {
-            options.add(R.drawable.input_notify_off, getString(R.string.SendWithoutSound), () -> {
+            options.add(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundIcon(), AyuGhostController.getInstance(currentAccount).getSendWithoutSoundString(), () -> {
                 sentFromPreview = System.currentTimeMillis();
                 final boolean shownDialog = sendMessageInternal(false, 0, 0, 0, true);
                 if (!containsSendMessage && messageSendPreview != null) {
@@ -18065,7 +18066,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                                 !user.premium &&
                                                 MessagesController.getInstance(currentAccount).config.giftAttachMenuIcon.get() &&
                                                 MessagesController.getInstance(currentAccount).config.giftTextFieldIcon.get() &&
-                                                MessagesController.getInstance(currentAccount).getMainSettings().getBoolean("show_gift_for_" + parentFragment.getDialogId(), true)
+                                                MessagesController.getInstance(currentAccount).getMainSettings().getBoolean("show_gift_for_" + parentFragment.getDialogId(), false)
                                 ) || (
                                         BirthdayController.isToday(userInfo.birthday) &&
                                                 MessagesController.getInstance(currentAccount).getMainSettings().getBoolean(Calendar.getInstance().get(Calendar.YEAR) + "show_gift_for_" + parentFragment.getDialogId(), true)) ||

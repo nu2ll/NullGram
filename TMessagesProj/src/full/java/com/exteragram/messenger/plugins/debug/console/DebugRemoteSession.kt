@@ -159,7 +159,7 @@ object DebugRemoteSession : NotificationCenter.NotificationCenterDelegate {
             }
             sendText(
                 "Remote debug session is open until ${untilText()} · ${Build.MODEL} · " +
-                    "exteraGram ${BuildVars.BUILD_VERSION_STRING} (${BuildVars.BUILD_VERSION})",
+                    "AyuGram ${BuildVars.BUILD_VERSION_STRING} (${BuildVars.BUILD_VERSION})",
                 0,
                 null,
             )

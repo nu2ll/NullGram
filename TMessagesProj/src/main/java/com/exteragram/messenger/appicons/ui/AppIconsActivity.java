@@ -65,6 +65,7 @@ import org.telegram.ui.Components.Bulletin;
 import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.ItemOptions;
 import org.telegram.ui.Components.LayoutHelper;
+import org.telegram.ui.Components.MessagePreviewView;
 import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
@@ -93,6 +94,8 @@ public class AppIconsActivity extends BaseFragment {
     private AppIconHeroView heroView;
     private FrameLayout buttonContainer;
     private ButtonWithCounterView button;
+    private MessagePreviewView.TabsView familyTabs;
+    private boolean ayuGramIcons;
     private ActionBarMenuItem splashItem;
 
     private AppIcon appliedIcon;
@@ -118,6 +121,7 @@ public class AppIconsActivity extends BaseFragment {
     public View createView(Context context) {
         appliedIcon = AppIconController.getSelectedIcon();
         previewIcon = appliedIcon;
+        ayuGramIcons = appliedIcon.isAyuGram();
         backgroundColor = AppIconPreviewLoader.getAccentTint(previewIcon);
 
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
@@ -177,9 +181,21 @@ public class AppIconsActivity extends BaseFragment {
         button.setOnClickListener(v -> onButtonClick());
         updateButton(false);
 
+        familyTabs = new MessagePreviewView.TabsView(context, getResourceProvider());
+        familyTabs.addTab(0, getString(R.string.IconFamilyAyuGram));
+        familyTabs.addTab(1, getString(R.string.IconFamilyExteraGram));
+        familyTabs.setSelectedTab(ayuGramIcons ? 0 : 1);
+        familyTabs.setOnTabClick(tab -> selectIconFamily(tab == 0));
+        familyTabs.setBackground(glassFactory.create(familyTabs)
+                .setColorProvider(BlurredBackgroundProviderImpl.scrimMenuBackground(getResourceProvider()))
+                .setHasPadding(true)
+                .setPadding(dp(8))
+                .setRadius(dp(16)));
+
         buttonContainer = new FrameLayout(context);
         buttonContainer.setBackground(UIUtil.createBottomFade(getThemedColor(Theme.key_windowBackgroundWhite)));
-        buttonContainer.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM, 16, 12, 16, 12));
+        buttonContainer.addView(familyTabs, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.TOP));
+        buttonContainer.addView(button, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 48, Gravity.BOTTOM, 16, 60, 16, 12));
         buttonContainer.addOnLayoutChangeListener((v, left, top, right, bottom, oldLeft, oldTop, oldRight, oldBottom) -> updateListPadding());
         contentView.addView(buttonContainer, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.BOTTOM));
 
@@ -256,7 +272,7 @@ public class AppIconsActivity extends BaseFragment {
         }
         final int budget = twoPane
                 ? height - AndroidUtilities.statusBarHeight - ActionBar.getCurrentActionBarHeight()
-                        - dp(12 + 48 + 12) - bottomInset
+                        - dp(60 + 48 + 12) - bottomInset
                 : (int) (height * 0.45f) - AndroidUtilities.statusBarHeight - dp(28 + 40);
         final int forPreview = budget - heroView.getTextBlockHeight();
         return Math.max(AppIconHeroView.PREVIEW_MIN_SIZE_DP,
@@ -294,8 +310,33 @@ public class AppIconsActivity extends BaseFragment {
         }
 
         for (AppIcon icon : icons) {
+            if (icon.isAyuGram() != ayuGramIcons) {
+                continue;
+            }
             items.add(AppIconCell.Factory.asAppIcon(icon, icon == previewIcon));
         }
+    }
+
+    private void selectIconFamily(boolean ayuGram) {
+        if (ayuGramIcons == ayuGram) {
+            return;
+        }
+        ayuGramIcons = ayuGram;
+        familyTabs.setSelectedTab(ayuGramIcons ? 0 : 1);
+        for (AppIcon icon : AppIconController.getAvailableIcons()) {
+            if (icon.isAyuGram() == ayuGramIcons) {
+                previewIcon = icon;
+                break;
+            }
+        }
+        if (appliedIcon.isAyuGram() == ayuGramIcons) {
+            previewIcon = appliedIcon;
+        }
+        heroView.set(previewIcon);
+        applyAccent();
+        updateButton(true);
+        listView.adapter.update(false);
+        listView.scrollToPosition(0);
     }
 
     private void onItemClick(UItem item, View view, int position, float x, float y) {
@@ -376,6 +417,9 @@ public class AppIconsActivity extends BaseFragment {
         if (glassSource != null) {
             glassSource.setColor(getTopColor());
             actionBar.invalidate();
+            if (familyTabs != null) {
+                familyTabs.invalidate();
+            }
         }
     }
 
@@ -440,7 +484,7 @@ public class AppIconsActivity extends BaseFragment {
         } else {
             top = heroHeight + dp(10);
             bottom = buttonContainer == null || buttonContainer.getHeight() <= 0
-                    ? bottomInset + dp(12 + 48 + 12)
+                    ? bottomInset + dp(60 + 48 + 12)
                     : buttonContainer.getHeight();
         }
         if (listView.getPaddingTop() != top || listView.getPaddingBottom() != bottom

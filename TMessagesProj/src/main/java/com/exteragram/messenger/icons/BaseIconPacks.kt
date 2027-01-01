@@ -1434,6 +1434,8 @@ object BaseIconPacks {
             put(R.drawable.popup_fixed_alert, R.drawable.popup_fixed_alert4)
             put(R.drawable.popup_fixed_alert2, R.drawable.popup_fixed_alert4)
             put(R.drawable.popup_fixed_alert3, R.drawable.popup_fixed_alert4)
+            put(R.drawable.ayu_ghost, R.drawable.ayu_ghost_remix)
+            put(R.drawable.ayu_ghost_crossed, R.drawable.ayu_ghost_crossed_remix)
         }
     }
 

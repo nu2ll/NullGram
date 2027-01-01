@@ -33,6 +33,9 @@ import android.view.ViewConfiguration;
 import android.view.accessibility.AccessibilityNodeInfo;
 import android.widget.FrameLayout;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.utils.AyuMessageUtils;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.FileLoader;
@@ -186,6 +189,7 @@ public class SharedLinkCell extends FrameLayout implements Theme.Colorable {
     private StaticLayout captionLayout;
 
     private MessageObject message;
+    private boolean ayuDeleted;
 
     private TextPaint titleTextPaint;
     private TextPaint descriptionTextPaint;
@@ -477,12 +481,17 @@ public class SharedLinkCell extends FrameLayout implements Theme.Colorable {
             dateWidth = width + dp(12);
         }
 
+        boolean wantDeletedMark = ayuDeleted && AyuConfig.getDeletedIcon() != 0;
         if (title != null) {
             try {
                 CharSequence titleFinal = title;
                 CharSequence titleH = AndroidUtilities.highlightText(titleFinal, message.highlightedWords, null);
                 if (titleH != null) {
                     titleFinal = titleH;
+                }
+                if (wantDeletedMark) {
+                    titleFinal = TextUtils.concat(AyuMessageUtils.getDeletedIconInline(AyuMessageUtils.INLINE_SLOT_TEXT), titleFinal);
+                    wantDeletedMark = false;
                 }
 
                 titleLayout = ChatMessageCell.generateStaticLayout(titleFinal, titleTextPaint, maxWidth - dateWidth - dp(4), maxWidth - dateWidth - dp(4), 0, 3);
@@ -556,6 +565,10 @@ public class SharedLinkCell extends FrameLayout implements Theme.Colorable {
                     CharSequence link = links.get(a);
                     int width = (int) Math.ceil(descriptionTextPaint.measureText(link, 0, link.length()));
                     CharSequence linkFinal = TextUtils.ellipsize(AndroidUtilities.replaceNewLines(SpannableStringBuilder.valueOf(link)), descriptionTextPaint, Math.min(width, maxWidth), TextUtils.TruncateAt.MIDDLE);
+                    if (wantDeletedMark && a == 0) {
+                        linkFinal = TextUtils.concat(AyuMessageUtils.getDeletedIconInline(AyuMessageUtils.INLINE_SLOT_LINK), linkFinal);
+                        wantDeletedMark = false;
+                    }
                     StaticLayout layout = new StaticLayout(linkFinal, descriptionTextPaint, maxWidth, Layout.Alignment.ALIGN_NORMAL, 1.0f, 0.0f, false);
                     linkY = description2Y;
                     if (descriptionLayout2 != null && descriptionLayout2.getLineCount() != 0) {
@@ -647,6 +660,7 @@ public class SharedLinkCell extends FrameLayout implements Theme.Colorable {
         needDivider = divider;
         resetPressedLink();
         message = messageObject;
+        ayuDeleted = messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.ayuDeleted && !messageObject.skipAyuFiltering;
         requestLayout();
     }
 
@@ -906,6 +920,17 @@ public class SharedLinkCell extends FrameLayout implements Theme.Colorable {
             checkBox.setVisibility(VISIBLE);
         }
         checkBox.setChecked(checked, animated);
+    }
+
+    @Override
+    public void draw(Canvas canvas) {
+        if (ayuDeleted && AyuConfig.getSemiTransparentDeletedMessages()) {
+            canvas.saveLayerAlpha(0, 0, getWidth(), getHeight(), (int) (255 * 0.7f), Canvas.ALL_SAVE_FLAG);
+            super.draw(canvas);
+            canvas.restore();
+        } else {
+            super.draw(canvas);
+        }
     }
 
     @Override

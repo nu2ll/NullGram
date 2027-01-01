@@ -66,6 +66,7 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.radolyn.ayugram.controllers.AyuGhostController;
 import org.telegram.SQLite.SQLiteCursor;
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
@@ -1363,7 +1364,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         PhotoViewer.getInstance().closePhoto(true, false);
                         if (linkToCopy[0] == null && loadingLink) {
                             copyLinkOnEnd = true;
-                            Toast.makeText(ShareAlert.this.getContext(), LocaleController.getString(R.string.Loading), Toast.LENGTH_SHORT).show();
+                            try { Toast.makeText(ShareAlert.this.getContext(), LocaleController.getString(R.string.Loading), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                         } else {
                             copyLink(ShareAlert.this.getContext());
                         }
@@ -1391,7 +1392,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         dismiss();
                         if (linkToCopy[0] == null && loadingLink) {
                             copyLinkOnEnd = true;
-                            Toast.makeText(ShareAlert.this.getContext(), LocaleController.getString(R.string.Loading), Toast.LENGTH_SHORT).show();
+                            try { Toast.makeText(ShareAlert.this.getContext(), LocaleController.getString(R.string.Loading), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                         } else {
                             copyLink(ShareAlert.this.getContext());
                         }
@@ -1465,7 +1466,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         dismiss();
                         if (linkToCopy[0] == null && loadingLink) {
                             copyLinkOnEnd = true;
-                            Toast.makeText(ShareAlert.this.getContext(), LocaleController.getString(R.string.Loading), Toast.LENGTH_SHORT).show();
+                            try { Toast.makeText(ShareAlert.this.getContext(), LocaleController.getString(R.string.Loading), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                         } else {
                             copyLink(ShareAlert.this.getContext());
                         }
@@ -2481,7 +2482,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         }
         ActionBarMenuSubItem sendWithoutSound = new ActionBarMenuSubItem(getContext(), true, true, resourcesProvider);
         applyDarkTheme(sendWithoutSound);
-        sendWithoutSound.setTextAndIcon(LocaleController.getString(R.string.SendWithoutSound), R.drawable.input_notify_off);
+        sendWithoutSound.setTextAndIcon(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundString(), AyuGhostController.getInstance(currentAccount).getSendWithoutSoundIcon());
         sendWithoutSound.setMinimumWidth(dp(196));
         sendPopupLayout2.addView(sendWithoutSound, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
         sendWithoutSound.setOnClickListener(v -> {

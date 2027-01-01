@@ -25,6 +25,8 @@ import com.exteragram.messenger.utils.addIf
 import com.google.gson.reflect.TypeToken
 
 enum class MainMenuItem(val id: Int) {
+    GHOST_MODE(200),
+    KILL_APP(201),
     DIVIDER(-1),
     PROFILE(18),
     ARCHIVE(14),
@@ -107,6 +109,7 @@ fun saveMainMenuLayout() {
 }
 
 fun getDefaultMainMenuLayout(): ArrayList<Int> = ArrayList<Int>().apply {
+    add(MainMenuItem.GHOST_MODE.id)
     add(MainMenuItem.ARCHIVE.id)
     addIf(hidden(), MainMenuItem.PROFILE.id)
     add(MainMenuItem.NEW_GROUP.id)

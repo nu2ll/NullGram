@@ -571,4 +571,8 @@ public class TextCheckCell extends FrameLayout {
         valueParams.leftMargin = LocaleController.isRTL ? valueParams.leftMargin : defaultPadding;
         valueParams.rightMargin = LocaleController.isRTL ? defaultPadding : valueParams.rightMargin;
     }
+
+    public TextView getTextView() {
+        return textView;
+    }
 }

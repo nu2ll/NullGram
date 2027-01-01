@@ -948,6 +948,7 @@ public class LocationController extends BaseController implements NotificationCe
             request = req;
         } else {
             TLMethod_messages_readMessageContents req = new TLMethod_messages_readMessageContents();
+            req.ayuDialogId = dialogId;
             for (int a = 0, N = messages.size(); a < N; a++) {
                 req.id.add(messages.get(a).id);
             }

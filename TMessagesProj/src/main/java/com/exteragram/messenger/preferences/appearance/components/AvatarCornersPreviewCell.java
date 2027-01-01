@@ -100,8 +100,8 @@ public class AvatarCornersPreviewCell extends FrameLayout implements CustomPrefe
         }
     }
 
-    private static final long EXTERAGRAM_ID = 1571726392;
-    private static final String EXTERAGRAM_USERNAME = "exteraGram";
+    private static final long NEWS_CHANNEL_ID = 0L;
+    private static final String NEWS_CHANNEL_USERNAME = "NullGramNews";
 
     public AvatarCornersPreviewCell(Context context, BaseFragment fragment, Theme.ResourcesProvider resourcesProvider, int mode) {
         super(context);
@@ -127,7 +127,7 @@ public class AvatarCornersPreviewCell extends FrameLayout implements CustomPrefe
         };
         if (currentMode == Mode.REAL) {
             ScaleStateListAnimator.apply(preview, 0.03f, 1.5f);
-            preview.setOnClickListener(v -> messagesController.openByUserName(EXTERAGRAM_USERNAME, fragment, 1));
+            preview.setOnClickListener(v -> messagesController.openByUserName(NEWS_CHANNEL_USERNAME, fragment, 1));
         }
         preview.setWillNotDraw(false);
         preview.setBackground(new PreviewBackgroundDrawable());
@@ -197,12 +197,12 @@ public class AvatarCornersPreviewCell extends FrameLayout implements CustomPrefe
         dialogCell.avatarStart = 15;
         dialogCell.messagePaddingStart = 83;
 
-        if (messagesController.getChat(EXTERAGRAM_ID) != null) {
-            setDialogId(EXTERAGRAM_ID);
+        if (messagesController.getChat(NEWS_CHANNEL_ID) != null) {
+            setDialogId(NEWS_CHANNEL_ID);
         } else {
             loadingChannel = true;
             loadingMessages = true;
-            messagesController.getUserNameResolver().resolve(EXTERAGRAM_USERNAME, id -> {
+            messagesController.getUserNameResolver().resolve(NEWS_CHANNEL_USERNAME, id -> {
                 loadingChannel = false;
                 if (id != null) {
                     setDialogId(-id);

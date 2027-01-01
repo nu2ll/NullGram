@@ -12,6 +12,9 @@ import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuLocalPremiumConfig;
+import com.radolyn.ayugram.controllers.AyuMessagesController;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
@@ -95,6 +98,17 @@ public class DialogObject {
 
     public static long getLastMessageOrDraftDate(TLGen_Dialog dialog, TLGen_DraftMessage draftMessage) {
         return draftMessage != null && draftMessage.date >= dialog.last_message_date ? draftMessage.date : dialog.last_message_date;
+    }
+
+    public static long getLastMessageOrDraftDate(TLGen_Dialog dialog, TLGen_DraftMessage draftMessage, int accountId) {
+        var deleted = AyuMessagesController.getInstance(accountId).getLastMessageCached(dialog.id);
+        var max = draftMessage != null && draftMessage.date >= dialog.last_message_date ? draftMessage.date : dialog.last_message_date;
+
+        if (deleted != null && deleted.messageOwner.date > max) {
+            return deleted.messageOwner.date;
+        }
+
+        return max;
     }
 
     public static boolean isChatDialog(long dialogId) {
@@ -406,6 +420,15 @@ public class DialogObject {
             if (chat == null) return 0;
             return getEmojiStatusDocumentId(chat.emoji_status);
         }
+    }
+
+    public static long getEmojiStatusDocumentId(TLGen_User user, TLRPC.EmojiStatus emojiStatus) {
+        if (user == null) return 0;
+        if (user.self && AyuConfig.getLocalPremium()) {
+            var local = AyuLocalPremiumConfig.getFakePremiumEmojiStatus(user.id);
+            if (local != null) return getEmojiStatusDocumentId(local);
+        }
+        return getEmojiStatusDocumentId(emojiStatus);
     }
 
     public static long getEmojiStatusDocumentId(TLRPC.EmojiStatus emojiStatus) {

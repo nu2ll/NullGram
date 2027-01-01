@@ -40,6 +40,9 @@ import androidx.core.content.ContextCompat;
 import androidx.core.graphics.ColorUtils;
 import androidx.core.math.MathUtils;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.utils.AyuMessageUtils;
+
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.DownloadController;
 import org.telegram.messenger.FileLoader;
@@ -626,7 +629,8 @@ public class SharedPhotoVideoCell2 extends FrameLayout implements GridZoomCell {
         final float imageHeight = getMeasuredHeight() - toppadding - bottompadding;
 
         final ImageReceiver imageReceiver = useFullSize ? imageReceiverFullSize : this.imageReceiver;
-        imageReceiver.setAlpha(receiverAlpha);
+        final boolean ayuDeleted = currentMessageObject != null && currentMessageObject.messageOwner != null && currentMessageObject.messageOwner.ayuDeleted && !currentMessageObject.skipAyuFiltering;
+        imageReceiver.setAlpha(receiverAlpha * (ayuDeleted && AyuConfig.getSemiTransparentDeletedMessages() ? 0.7f : 1f));
 
         if ((currentMessageObject == null && style != STYLE_CACHE) || !imageReceiver.hasBitmapImage() || imageReceiver.getCurrentAlpha() != 1.0f || imageAlpha != 1f) {
             if (SharedPhotoVideoCell2.this.getParent() != null && globalGradientView != null) {
@@ -852,6 +856,7 @@ public class SharedPhotoVideoCell2 extends FrameLayout implements GridZoomCell {
         if (marks != bounds) {
             canvas.restore();
         }
+        drawAyuDeletedMark(canvas, bounds, customsAlpha);
         if (check2) {
             canvas.restore();
         }
@@ -1011,6 +1016,46 @@ public class SharedPhotoVideoCell2 extends FrameLayout implements GridZoomCell {
         final int padding = viewsWidth > 0 && durationWidth > 0 ? dp(8) : 0;
         final int totalWidth = viewsWidth + padding + durationWidth;
         return totalWidth > width;
+    }
+
+    private static int ayuDeletedMarkColor;
+    private static PorterDuffColorFilter ayuDeletedMarkFilter;
+
+    public void drawAyuDeletedMark(Canvas canvas, RectF bounds, float alpha) {
+        if (currentMessageObject == null || currentMessageObject.messageOwner == null || !currentMessageObject.messageOwner.ayuDeleted || currentMessageObject.skipAyuFiltering) {
+            return;
+        }
+        if (AyuConfig.getDeletedIcon() == 0 || imageReceiver != null && !imageReceiver.getVisible()) {
+            return;
+        }
+        Drawable icon = AyuMessageUtils.getDeletedIconPreviewDrawable();
+        if (icon == null) {
+            return;
+        }
+
+        final int chip = dp(17);
+        final int iconSize = dp(13);
+        final int iconOffset = (chip - iconSize) / 2;
+
+        canvas.save();
+        canvas.translate(bounds.left + dp(5), bounds.top + dp(5));
+        AndroidUtilities.rectTmp.set(0, 0, chip, chip);
+        int oldAlpha = Theme.chat_timeBackgroundPaint.getAlpha();
+        Theme.chat_timeBackgroundPaint.setAlpha((int) (oldAlpha * alpha));
+        canvas.drawRoundRect(AndroidUtilities.rectTmp, dp(4), dp(4), Theme.chat_timeBackgroundPaint);
+        Theme.chat_timeBackgroundPaint.setAlpha(oldAlpha);
+
+        int color = Theme.isCurrentThemeMonet() ? Theme.getColor(Theme.key_chat_mediaTimeText) : Color.WHITE;
+        if (ayuDeletedMarkFilter == null || ayuDeletedMarkColor != color) {
+            ayuDeletedMarkColor = color;
+            ayuDeletedMarkFilter = new PorterDuffColorFilter(color, PorterDuff.Mode.SRC_IN);
+        }
+        icon.setColorFilter(ayuDeletedMarkFilter);
+        icon.setAlpha((int) (255 * alpha));
+        icon.setBounds(iconOffset, iconOffset, iconOffset + iconSize, iconOffset + iconSize);
+        icon.draw(canvas);
+        icon.setAlpha(255);
+        canvas.restore();
     }
 
     public void drawPrivacy(Canvas canvas, RectF bounds, float alpha) {

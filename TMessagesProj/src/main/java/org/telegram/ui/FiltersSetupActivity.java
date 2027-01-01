@@ -33,6 +33,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.utils.system.VibratorUtils;
+import com.radolyn.ayugram.AyuConfig;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.FileLog;
@@ -807,16 +808,19 @@ public class FiltersSetupActivity extends BaseFragment implements NotificationCe
                     showDialog(new PremiumFeatureBottomSheet(this, PremiumPreviewFragment.PREMIUM_FEATURE_FOLDER_TAGS, true));
                     return;
                 }
-                TLMethod_messages_toggleDialogFilterTags req = new TLMethod_messages_toggleDialogFilterTags();
-                req.enabled = !getMessagesController().folderTags;
-                getMessagesController().setFolderTags(req.enabled);
-                getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-                    if (req.enabled && !loadedColors) {
-                        loadingFiltersForColors = true;
-                        loadedColors = true;
-                        saveFiltersOrder(() -> getMessagesController().loadRemoteFilters(true));
-                    }
-                }));
+                boolean enabled = !getMessagesController().folderTags;
+                getMessagesController().setFolderTags(enabled);
+                if (!(AyuConfig.getLocalPremium() && !getUserConfig().isPremiumReal())) {
+                    TLMethod_messages_toggleDialogFilterTags req = new TLMethod_messages_toggleDialogFilterTags();
+                    req.enabled = enabled;
+                    getConnectionsManager().sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
+                        if (req.enabled && !loadedColors) {
+                            loadingFiltersForColors = true;
+                            loadedColors = true;
+                            saveFiltersOrder(() -> getMessagesController().loadRemoteFilters(true));
+                        }
+                    }));
+                }
                 ((TextCheckCell) view).setChecked(getMessagesController().folderTags);
                 adapter.notifyItemRangeChanged(filtersSectionStart, filtersSectionEnd - filtersSectionStart);
             } else if (item.viewType == VIEW_TYPE_FILTER) {

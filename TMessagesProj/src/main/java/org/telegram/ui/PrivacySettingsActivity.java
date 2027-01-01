@@ -245,7 +245,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
             if (newSync && ContactsController.hasContactsPermission()) {
                 getContactsController().forceImportContacts();
                 if (getParentActivity() != null) {
-                    Toast.makeText(getParentActivity(), getString("SyncContactsAdded", R.string.SyncContactsAdded), Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getParentActivity(), getString("SyncContactsAdded", R.string.SyncContactsAdded), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 }
             }
         }
@@ -507,7 +507,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                                     getString(R.string.Enable),
                                     () -> presentFragment(
                                             new TwoStepVerificationSetupActivity(
-                                                    TextUtils.isEmpty(currentPassword.email_unconfirmed_pattern)
+                                                    TextUtils.isEmpty(currentPassword == null ? null : currentPassword.email_unconfirmed_pattern)
                                                             ? TwoStepVerificationSetupActivity.TYPE_INTRO
                                                             : TwoStepVerificationSetupActivity.TYPE_EMAIL_CONFIRM,
                                                     currentPassword

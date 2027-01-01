@@ -321,7 +321,7 @@ public class ChatMessageTransitionParams {
         lastDrawingSideMenuEnabled = cell.isSideMenuEnabled;
         lastDrawingTextBlocks = cell.currentMessageObject != null ? cell.currentMessageObject.textLayoutBlocks : null;
         lastDrawingTextWidth = cell.currentMessageObject != null ? cell.currentMessageObject.textWidth : 0;
-        lastDrawingEdited = cell.edited;
+        lastDrawingEdited = cell.edited || cell.ayuDeleted;
         lastDrawingRichLayout = cell.currentMessageObject != null ? cell.currentMessageObject.richLayout : null;
 
         lastDrawingCaptionX = cell.captionX;
@@ -542,7 +542,7 @@ public class ChatMessageTransitionParams {
                 changed = true;
             }
         }
-        if (cell.edited && !lastDrawingEdited && cell.timeLayout != null) {
+        if ((cell.edited || cell.ayuDeleted) && !lastDrawingEdited && cell.timeLayout != null) {
             String editedStr = getString("EditedMessage", R.string.EditedMessage);
             CharSequence text = cell.timeLayout.getText();
             int i = text.toString().indexOf(editedStr);
@@ -567,7 +567,7 @@ public class ChatMessageTransitionParams {
                 changed = true;
             }
             cell.accessibilityText = null;
-        } else if (!cell.edited && lastDrawingEdited && cell.timeLayout != null) {
+        } else if (!(cell.edited || cell.ayuDeleted) && lastDrawingEdited && cell.timeLayout != null) {
             animateTimeLayout = lastTimeLayout;
             animateEditedWidthDiff = cell.timeWidth - lastTimeWidth;
             animateEditedEnter = true;

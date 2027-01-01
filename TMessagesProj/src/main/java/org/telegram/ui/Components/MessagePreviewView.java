@@ -407,14 +407,14 @@ public class MessagePreviewView extends FrameLayout {
                         cell.layoutTextXY(true);
                         cell.drawMessageText(canvas);
                         if ((cell.getCurrentMessagesGroup() == null || cell.getCurrentPosition() != null && ((cell.getCurrentPosition().flags & cell.captionFlag()) != 0 && (cell.getCurrentPosition().flags & MessageObject.POSITION_FLAG_LEFT) != 0 || cell.getCurrentMessagesGroup() != null && cell.getCurrentMessagesGroup().isDocuments)) || cell.getTransitionParams().animateBackgroundBoundsInner) {
-                            cell.drawCaptionLayout(canvas, false, cell.getAlpha());
-                            cell.drawReactionsLayout(canvas, cell.getAlpha(), null);
+                            cell.drawCaptionLayout(canvas, false, cell.getCaptionAlpha());
+                            cell.drawReactionsLayout(canvas, cell.getGroupAlpha(), null);
                             cell.drawCommentLayout(canvas, cell.getAlpha());
                         }
-                        if (cell.getCurrentMessagesGroup() != null || cell.getTransitionParams().animateBackgroundBoundsInner) {
+                        if (cell.getCurrentMessagesGroup() != null || cell.shouldDrawBoundsAnimationInParent()) {
                             cell.drawNamesLayout(canvas, cell.getAlpha());
                         }
-                        if ((cell.getCurrentPosition() != null && cell.getCurrentPosition().last) || cell.getTransitionParams().animateBackgroundBoundsInner) {
+                        if ((cell.getCurrentPosition() != null && cell.getCurrentPosition().last) || cell.shouldDrawBoundsAnimationInParent()) {
                             cell.drawTime(canvas, cell.getAlpha(), true);
                         }
                         cell.drawOverlays(canvas);

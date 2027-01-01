@@ -763,7 +763,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                     } else if (response1 instanceof TLGen_StatsGraph_statsGraphError) {
                         AndroidUtilities.runOnUIThread(() -> {
                             if (getParentActivity() != null) {
-                                Toast.makeText(getParentActivity(), ((TLGen_StatsGraph_statsGraphError) response1).error, Toast.LENGTH_LONG).show();
+                                try { Toast.makeText(getParentActivity(), ((TLGen_StatsGraph_statsGraphError) response1).error, Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
                             }
                         });
                     }
@@ -892,7 +892,7 @@ public class MessageStatisticActivity extends BaseFragment implements Notificati
                                         e.printStackTrace();
                                     }
                                 } else if (response instanceof TLGen_StatsGraph_statsGraphError) {
-                                    Toast.makeText(getContext(), ((TLGen_StatsGraph_statsGraphError) response).error, Toast.LENGTH_LONG).show();
+                                    try { Toast.makeText(getContext(), ((TLGen_StatsGraph_statsGraphError) response).error, Toast.LENGTH_LONG).show(); } catch (Exception ignored) {}
                                 }
 
                                 ChartData finalChildData = childData;

@@ -514,7 +514,7 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
 
                 @Override
                 public void onError(TLRPC.TL_error error) {
-                    Toast.makeText(getContext(), error.text, Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getContext(), error.text, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 }
             }, false);
         } else {
@@ -533,7 +533,7 @@ public class ChatThemeBottomSheet extends BottomSheet implements NotificationCen
 
                 @Override
                 public void onError(TLRPC.TL_error error) {
-                    Toast.makeText(getContext(), error.text, Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getContext(), error.text, Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 }
             });
         }

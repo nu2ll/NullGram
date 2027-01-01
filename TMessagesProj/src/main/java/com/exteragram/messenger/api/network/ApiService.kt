@@ -14,7 +14,6 @@
 
 package com.exteragram.messenger.api.network
 
-import com.exteragram.messenger.api.dto.BoostySubscriberDTO
 import com.exteragram.messenger.api.dto.NowPlayingDTO
 import com.exteragram.messenger.api.dto.ProfileDTO
 import com.exteragram.messenger.api.dto.ProfileDetailsDTO
@@ -49,7 +48,4 @@ interface ApiService {
 
     @GET("v1/profiles/{userId}")
     suspend fun getProfileDetails(@Path("userId") userId: Long): Response<ProfileDetailsDTO>
-
-    @GET("v1/boosty-subscribers")
-    suspend fun getBoostySubscribers(): Response<List<BoostySubscriberDTO>>
 }

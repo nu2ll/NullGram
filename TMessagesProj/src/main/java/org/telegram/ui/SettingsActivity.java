@@ -73,6 +73,8 @@ import com.exteragram.messenger.utils.AppUtils;
 import com.exteragram.messenger.utils.ui.tabs.HideOnScrollTracker;
 import com.exteragram.messenger.utils.ui.tabs.MainTabsUiHelper;
 
+import com.radolyn.ayugram.AyuInfra;
+import com.radolyn.ayugram.preferences.DebugPreferencesActivity;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -293,6 +295,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
     }
 
     private boolean newSettingsStyle = ExteraConfig.getNewSettingsStyle();
+    private boolean currentThemeMonet = Theme.isCurrentThemeMonet();
+    private boolean currentThemeDark = Theme.isCurrentThemeDark();
     private String preferencesInfo;
 
     private String getPreferencesInfo() {
@@ -555,7 +559,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             versionViewPressCount++;
             if (versionViewPressCount < 2 && !BuildVars.DEBUG_PRIVATE_VERSION) {
                 try {
-                    Toast.makeText(getParentActivity(), getString(R.string.DebugMenuLongPress), Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(getParentActivity(), getString(R.string.DebugMenuLongPress), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                 } catch (Exception e) {
                     FileLog.e(e);
                 }
@@ -640,7 +644,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         }
         subtitleView.setText(sb);
 
-        versionView.setText(AppUtils.getVersionText());
+        versionView.setText(AyuInfra.getVersionString());
     }
 
 
@@ -658,6 +662,16 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         if (navigationBar.getBackground() == null || navigationBarColor != lastNavigationBarColor) {
             lastNavigationBarColor = navigationBarColor;
             navigationBar.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] { Theme.multAlpha(navigationBarColor, 0.0f), navigationBarColor }));
+        }
+
+        final boolean monet = Theme.isCurrentThemeMonet();
+        final boolean dark = Theme.isCurrentThemeDark();
+        if (monet != currentThemeMonet || dark != currentThemeDark) {
+            currentThemeMonet = monet;
+            currentThemeDark = dark;
+            if (listView != null && listView.adapter != null) {
+                listView.adapter.update(false);
+            }
         }
 
         listView.invalidate();
@@ -882,6 +896,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         }
 
         items.add(SettingCell.Factory.of(-1, 0xFF0A0A0A, 0xFF0A0A0A, Theme.isCurrentThemeMonet() ? R.drawable.ic_foreground_solid : R.drawable.ic_foreground, getString(R.string.Preferences), getPreferencesInfo()).accent());
+        final boolean monet = Theme.isCurrentThemeMonet();
 
         items.add(UItem.asShadow(null));
 
@@ -1014,6 +1029,9 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             return;
         }
         switch (item.id) {
+            case -2:
+                presentSettingFragment(new MainPreferencesActivity());
+                break;
             case -1:
                 presentSettingFragment(new MainPreferencesActivity());
                 break;
@@ -1109,6 +1127,10 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
 
         if (item.id == -1) {
             presentFragment(new DebugActivity());
+            return true;
+        }
+        if (item.id == -2) {
+            presentFragment(new DebugPreferencesActivity());
             return true;
         }
 
@@ -1370,6 +1392,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
         private final boolean mini;
         private boolean hasBackground = true;
         private int iconColorTop, iconColorBottom;
+        private int iconResId;
         private static final int MONET_TONE_NONE = -1;
         private static final int MONET_TONE_BRAND = -2;
         private int monetTone = MONET_TONE_NONE;
@@ -1482,6 +1505,7 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
             hasBackground = iconColorTop != 0 || iconColorBottom != 0;
             this.iconColorTop = iconColorTop;
             this.iconColorBottom = iconColorBottom;
+            this.iconResId = icon;
             iconLayout.setVisibility(icon != 0 ? View.VISIBLE : View.GONE);
             titleView.setTranslationX(icon == 0 ? dp(2) : 0);
             subtitleView.setTranslationX(icon == 0 ? dp(2) : 0);
@@ -1619,8 +1643,8 @@ public class SettingsActivity extends BaseFragment implements NotificationCenter
                     item.subtext,
                     item.textValue
                 );
-                cell.getIconView().setScaleType(item.id == -1 ? ImageView.ScaleType.CENTER_CROP : ImageView.ScaleType.CENTER);
-                final float iconScale = !cell.isLargeIcon() ? 1f : item.id == -1 ? 1.18f : Background.GLYPH_SIZE / 24f;
+                cell.getIconView().setScaleType((item.id == -1 || item.id == -2) ? ImageView.ScaleType.CENTER_CROP : ImageView.ScaleType.CENTER);
+                final float iconScale = !cell.isLargeIcon() ? 1f : item.id == -1 || item.id == -2 ? 1.18f : Background.GLYPH_SIZE / 24f;
                 cell.getIconView().setScaleX(iconScale);
                 cell.getIconView().setScaleY(iconScale);
             }

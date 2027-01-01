@@ -73,6 +73,9 @@ import com.exteragram.messenger.notifications.NotificationAvatars;
 import com.exteragram.messenger.notifications.NotificationMediaPreviewHelper;
 import com.exteragram.messenger.utils.AppUtils;
 
+import com.radolyn.ayugram.controllers.messages.SaveMessageRequest;
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.utils.AyuMessageUtils;
 import org.telegram.messenger.support.LongSparseIntArray;
 import org.telegram.messenger.utils.tlutils.TLKeyboardHelper;
 import org.telegram.messenger.utils.tlutils.TlUtils;
@@ -115,7 +118,7 @@ public class NotificationsController extends BaseController implements Notificat
     public static String OTHER_NOTIFICATIONS_CHANNEL = null;
 
     private static final DispatchQueue2 notificationsQueue = new DispatchQueue2("notificationsQueue");
-    private final ArrayList<MessageObject> pushMessages = new ArrayList<>();
+    public final ArrayList<MessageObject> pushMessages = new ArrayList<>();
     private final ArrayList<MessageObject> delayedPushMessages = new ArrayList<>();
     private final LongSparseArray<SparseArray<MessageObject>> pushMessagesDict = new LongSparseArray<>();
     private final LongSparseArray<MessageObject> fcmRandomMessagesDict = new LongSparseArray<>();
@@ -594,7 +597,35 @@ public class NotificationsController extends BaseController implements Notificat
         });
     }
 
+    public void loadAyuSnapshot(long dialogId, int messageId, java.util.function.Consumer<SaveMessageRequest> callback) {
+        notificationsQueue.postRunnable(() -> {
+            var messages = pushMessagesDict.get(0);
+            MessageObject message = messages != null ? messages.get(messageId) : null;
+            if (dialogId != 0 && (message == null || message.getDialogId() != dialogId)) {
+                messages = pushMessagesDict.get(dialogId);
+                message = messages != null ? messages.get(messageId) : null;
+            }
+            if (message == null || message.currentAccount != currentAccount
+                    || (message.isFcmMessage() && message.ayuPushIsPlaceholder)
+                    || message.isStoryReactionPush || message.getId() != messageId
+                    || (dialogId != 0 && message.getDialogId() != dialogId)
+                    || (dialogId == 0 && message.messageOwner.peer_id != null && message.messageOwner.peer_id.channel_id != 0)) {
+                callback.accept(null);
+                return;
+            }
+            var snapshot = new SaveMessageRequest(currentAccount, message.messageOwner).snapshot();
+            if (snapshot != null) {
+                snapshot.setSource(SaveMessageRequest.Source.NOTIFICATION);
+            }
+            callback.accept(snapshot);
+        });
+    }
+
     public void removeDeletedMessagesFromNotifications(LongSparseArray<ArrayList<Integer>> deletedMessages, boolean isReactions) {
+        if (AyuConfig.getSaveDeletedMessages() && !isReactions) {
+            return;
+        }
+
         ArrayList<MessageObject> popupArrayRemove = new ArrayList<>(0);
         notificationsQueue.postRunnable(() -> {
             int old_unread_count = total_unread_count;
@@ -684,6 +715,10 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     public void removeDeletedHisoryFromNotifications(LongSparseIntArray deletedMessages) {
+        if (AyuConfig.getSaveDeletedMessages()) {
+            return;
+        }
+
         ArrayList<MessageObject> popupArrayRemove = new ArrayList<>(0);
         notificationsQueue.postRunnable(() -> {
             int old_unread_count = total_unread_count;
@@ -1159,6 +1194,15 @@ public class NotificationsController extends BaseController implements Notificat
                     }
                     continue;
                 }
+
+                if (getAyuFilterController().isFiltered(getMessagesController().getChat(messageObject.getChatId()), messageObject, null)) {
+                    continue;
+                }
+
+                if (AyuMessageUtils.shouldIgnoreNotification(messageObject)) {
+                    continue;
+                }
+
                 if (messageObject.isStoryPush) {
                     long date = messageObject.messageOwner == null ? System.currentTimeMillis() : messageObject.messageOwner.date * 1000L;
                     long dialogId = messageObject.getDialogId();
@@ -4576,7 +4620,9 @@ public class NotificationsController extends BaseController implements Notificat
             }
             SharedPreferences preferences = getAccountInstance().getNotificationsSettings();
             int dismissDate = preferences.getInt("dismissDate", 0);
-            if (!lastMessageObject.isStoryPush && lastMessageObject.messageOwner.date <= dismissDate) {
+            // https://github.com/qwq233/Nullgram/commit/16334e3ef283ef4bb5743749f5fac9273bfa2e80
+            // lastMessageObject.messageOwner.date == 0 if using microG
+            if (!lastMessageObject.isStoryPush && lastMessageObject.messageOwner.date > 0 && lastMessageObject.messageOwner.date <= dismissDate) {
                 dismissNotification();
                 return;
             }

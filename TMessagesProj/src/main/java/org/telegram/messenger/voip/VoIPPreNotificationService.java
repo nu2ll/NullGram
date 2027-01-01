@@ -437,14 +437,17 @@ public class VoIPPreNotificationService { // } extends Service implements AudioM
         currentState = new State(account, user_id, call);
 
         acknowledge(context, account, call, () -> {
-            pendingVoIP = intent;
-            pendingCall = call;
+            try {
+                pendingVoIP = intent;
+                pendingCall = call;
 
-            final NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
-            nm.notify(VoIPService.ID_INCOMING_CALL_PRENOTIFICATION, makeNotification(context, account, user_id, call.id, video));
-            startRinging(context, account, user_id);
-            if (intent.getBooleanExtra("notifications_disabled", false) && LaunchActivity.instance != null && !ApplicationLoader.mainInterfacePaused) {
-                VoIPFragment.show(LaunchActivity.instance, account);
+                final NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
+                nm.notify(VoIPService.ID_INCOMING_CALL_PRENOTIFICATION, makeNotification(context, account, user_id, call.id, video));
+                startRinging(context, account, user_id);
+                if (intent.getBooleanExtra("notifications_disabled", false) && LaunchActivity.instance != null && !ApplicationLoader.mainInterfacePaused) {
+                    VoIPFragment.show(LaunchActivity.instance, account);
+                }
+            } catch (Exception e) {
             }
         });
     }

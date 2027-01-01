@@ -634,8 +634,9 @@ public class AvatarDrawable extends Drawable {
             advancedGradient.setBounds(bounds.left, bounds.top, bounds.left + size, bounds.top + size);
             backgroundPaint = advancedGradient.paint;
         } else if (hasGradient) {
-            int color = ColorUtils.setAlphaComponent(getColor(), alpha);
-            int color2 = ColorUtils.setAlphaComponent(getColor2(), alpha);
+            // the paint applies alpha, the shader must not apply it again
+            int color = ColorUtils.setAlphaComponent(getColor(), 255);
+            int color2 = ColorUtils.setAlphaComponent(getColor2(), 255);
             if (gradient == null || gradientBottom != bounds.height() || gradientColor1 != color || gradientColor2 != color2) {
                 gradient = new LinearGradient(0, 0, 0, gradientBottom = bounds.height(), gradientColor1 = color, gradientColor2 = color2, Shader.TileMode.CLAMP);
             }

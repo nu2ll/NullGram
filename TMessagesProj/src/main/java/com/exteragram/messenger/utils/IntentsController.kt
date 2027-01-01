@@ -29,6 +29,7 @@ import com.exteragram.messenger.pluginsSafeMode
 import com.exteragram.messenger.preferences.MainPreferencesActivity
 import com.exteragram.messenger.preferences.utils.SettingsRegistry
 import com.exteragram.messenger.utils.chats.ChatUtils
+import com.radolyn.ayugram.utils.AyuIntentsController
 import org.telegram.messenger.AndroidUtilities
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.FileLog
@@ -281,7 +282,7 @@ object IntentsController {
             }
         }
         val data = intent.data
-        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0 || data == null || data.scheme == null || intent.action != Intent.ACTION_VIEW) return false
+        if (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0 || data == null || data.scheme == null || intent.action != Intent.ACTION_VIEW) return AyuIntentsController.handleIntent(intent)
 
         when (data.scheme) {
             "tg" -> {
@@ -308,6 +309,6 @@ object IntentsController {
                 }
             }
         }
-        return false
+        return AyuIntentsController.handleIntent(intent)
     }
 }

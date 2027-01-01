@@ -26,6 +26,7 @@ import com.exteragram.messenger.components.supporter.SupporterEnterFrom
 import com.exteragram.messenger.utils.backgroundScope
 import com.exteragram.messenger.utils.chats.ChatUtils
 import com.exteragram.messenger.utils.network.RemoteUtils
+import com.exteragram.messenger.utils.network.RemoteUtils.Ayu
 import com.exteragram.messenger.utils.text.LocaleUtils
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
@@ -43,6 +44,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.messenger.UserObject
 import org.telegram.tgnet.TLObject
 import org.telegram.tgnet.TLRPC
+import org.telegram.tlgen.*;
 import org.telegram.tlgen.*
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.ActionBar.Theme
@@ -339,6 +341,14 @@ object BadgesController {
     @JvmOverloads
     fun isDeveloper(user: TLGen_User = UserConfig.getInstance(UserConfig.selectedAccount).currentUser): Boolean {
         return user.let { apiBadgeSource.isDeveloper(it.id) }
+    }
+
+    fun isAyuModerator(user: TLGen_User?): Boolean {
+        return user?.let { isAyuModerator(it.id) } == true
+    }
+
+    fun isAyuModerator(id: Long): Boolean {
+        return RemoteUtils.getStringSetConfigValue(Ayu.MODERATORS, emptySet()).contains(id.toString())
     }
 
     fun hasCustomBadge(peer: TLObject?): Boolean {

@@ -961,7 +961,7 @@ public class EmojiPacksAlert extends BottomSheet implements NotificationCenter.N
                         onDone.run(true);
                     }
                 } else if (fragmentView != null) {
-                    Toast.makeText(fragment.getFragmentView().getContext(), LocaleController.getString(R.string.ErrorOccurred), Toast.LENGTH_SHORT).show();
+                    try { Toast.makeText(fragment.getFragmentView().getContext(), LocaleController.getString(R.string.ErrorOccurred), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                     if (onDone != null) {
                         onDone.run(false);
                     }

@@ -714,7 +714,7 @@
     <string name="CameraStabilization">Стабилизация</string>
     <string name="CameraMirrorMode">Зеркальный режим</string>
     <string name="StartWithWideAngleCamera">Начинать с широкого угла</string>
-    <string name="ZoomSlider">Слайдер зума</string>
+    <string name="ZoomSlider">Регулятор приближения</string>
     <string name="ZoomSliderInfo">Показывать регулятор приближения под камерой видеосообщений.</string>
     <string name="StaticZoom">Статичный зум</string>
     <string name="StaticZoomInfo">При записи видеосообщений уровень приближения не будет сбрасываться, если отпустить пальцы.</string>

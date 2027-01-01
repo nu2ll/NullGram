@@ -68,7 +68,7 @@ public class TextCheckCell2 extends FrameLayout {
             Drawable drawable = getContext().getResources().getDrawable(R.drawable.arrow_more).mutate();
             ThemeBind.drawableColorFilter(this, drawable, Theme.key_windowBackgroundWhiteBlackText, resourcesProvider, PorterDuff.Mode.MULTIPLY);
             collapsedArrow.setBackground(drawable);
-            collapseViewContainer.addView(collapsedArrow, LayoutHelper.createLinear(16, 16, Gravity.CENTER_VERTICAL));
+            collapseViewContainer.addView(collapsedArrow, LayoutHelper.createLinear(16, 16, Gravity.CENTER_VERTICAL, 3, 0, 0, 0));
             collapseViewContainer.setClipChildren(false);
             setClipChildren(false);
             addView(collapseViewContainer, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.CENTER_VERTICAL));
@@ -338,5 +338,9 @@ public class TextCheckCell2 extends FrameLayout {
         layoutParams.height = LayoutParams.MATCH_PARENT;
         layoutParams.topMargin = 0;
         textView.setLayoutParams(layoutParams);
+    }
+
+    public TextView getValueTextView() {
+        return valueTextView;
     }
 }

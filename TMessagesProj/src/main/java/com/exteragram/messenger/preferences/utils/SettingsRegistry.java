@@ -38,6 +38,10 @@ import com.exteragram.messenger.preferences.chats.MessageMenuPreferencesActivity
 import com.exteragram.messenger.preferences.chats.SwipeActionsPreferencesActivity;
 import com.exteragram.messenger.utils.text.LocaleUtils;
 
+import com.radolyn.ayugram.preferences.CustomizationPreferencesActivity;
+import com.radolyn.ayugram.preferences.FiltersPreferencesActivity;
+import com.radolyn.ayugram.preferences.GhostModePreferencesActivity;
+import com.radolyn.ayugram.preferences.SpyPreferencesActivity;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.LocaleController;
@@ -54,6 +58,7 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ConcurrentHashMap;
@@ -71,7 +76,7 @@ public class SettingsRegistry {
     private final ConcurrentHashMap<Integer, Entry> preparedEntries = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<String, Entry> entriesStringAlias = new ConcurrentHashMap<>();
     private final ConcurrentHashMap<Integer, String> primaryAliases = new ConcurrentHashMap<>();
-    private static final Map<Class<? extends BaseFragment>, Integer> categoriesIcons = Map.ofEntries(
+    private static final Map<Class<? extends BaseFragment>, Integer> categoriesIcons = new HashMap<>(Map.ofEntries(
             Map.entry(MainPreferencesActivity.class, R.drawable.extera_outline),
             Map.entry(GeneralPreferencesActivity.class, R.drawable.msg_media),
             Map.entry(AppearancePreferencesActivity.class, R.drawable.msg_theme),
@@ -85,7 +90,17 @@ public class SettingsRegistry {
             Map.entry(InlineResultsPreferencesActivity.class, R.drawable.msg_calculator),
             Map.entry(MediaPreferencesActivity.class, R.drawable.msg_photos),
             Map.entry(MessageMenuPreferencesActivity.class, R.drawable.msg_list)
+    ));
+    private static final Map<Class<? extends BaseFragment>, Integer> ayuCategories = Map.of(
+            GhostModePreferencesActivity.class, R.drawable.ayu_ghost,
+            SpyPreferencesActivity.class, R.drawable.msg_bots,
+            FiltersPreferencesActivity.class, R.drawable.menu_tag_filter,
+            CustomizationPreferencesActivity.class, R.drawable.msg_theme
     );
+
+    static {
+        categoriesIcons.putAll(ayuCategories);
+    }
 
     public static List<String> newFeatures = Collections.unmodifiableList(Stream.of(
             // Appearance
@@ -252,14 +267,15 @@ public class SettingsRegistry {
     }
 
     public String getFirstSettingLink(Class<? extends BaseFragment> fragmentClass, UItem item) {
-        return getSettingLinkByGuid(generateGUID(fragmentClass, item.id));
+        return getSettingLinkByGuid(fragmentClass, generateGUID(fragmentClass, item.id));
     }
 
-    private String getSettingLinkByGuid(int guid) {
+    private String getSettingLinkByGuid(Class<? extends BaseFragment> fragmentClass, int guid) {
         var alias = primaryAliases.get(guid);
         if (alias == null)
             return null;
-        return "https://t.me/" + deeplinkPrefix + "?" + deeplinkSettingQueryKey + "=" + alias;
+        var prefix = deeplinkPrefix;
+        return "https://t.me/" + prefix + "?" + deeplinkSettingQueryKey + "=" + alias;
     }
 
     public SearchAdapter.SearchResult[] getSearchResults(SearchAdapter searchAdapter) {
@@ -537,7 +553,7 @@ public class SettingsRegistry {
                     guid, title, String.valueOf(itemId), path1, path2, icon,
                     () -> SettingsRegistry.getInstance().openActivity(fragmentClass, itemId)
             );
-            var link = SettingsRegistry.getInstance().getSettingLinkByGuid(guid);
+            var link = SettingsRegistry.getInstance().getSettingLinkByGuid(fragmentClass, guid);
             if (link != null) {
                 result.withLink(link);
             }

@@ -633,7 +633,7 @@ public class NotificationsSettingsActivity extends BaseFragment implements Notif
                         adapter.notifyDataSetChanged();
                         if (getParentActivity() != null) {
                             Toast toast = Toast.makeText(getParentActivity(), getString("ResetNotificationsText", R.string.ResetNotificationsText), Toast.LENGTH_SHORT);
-                            toast.show();
+                            try { toast.show(); } catch (Exception ignored) {}
                         }
                         getMessagesStorage().updateMutedDialogsFiltersCounters();
                     }));

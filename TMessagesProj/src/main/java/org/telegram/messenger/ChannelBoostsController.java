@@ -156,7 +156,7 @@ public class ChannelBoostsController {
                 //only replacement
                 List<TLGen_MyBoost> replaceBoost = new ArrayList<>();
                 for (TLGen_MyBoost myBoost : myBoosts.my_boosts) {
-                    if (myBoost.peer != null && DialogObject.getPeerDialogId(myBoost.peer) != -currentChat.id) {
+                    if (myBoost.peer != null && currentChat != null && DialogObject.getPeerDialogId(myBoost.peer) != -currentChat.id) {
                         replaceBoost.add(myBoost);
                     }
                 }

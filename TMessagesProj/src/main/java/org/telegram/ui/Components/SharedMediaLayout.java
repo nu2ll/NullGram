@@ -2002,7 +2002,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         storiesAdapter = new StoriesAdapter(context, false) {
             @Override
             public void notifyDataSetChanged() {
-                super.notifyDataSetChanged();
+                try {
+                    super.notifyDataSetChanged();
+                } catch (Throwable e) {
+                }
                 MediaPage mediaPage = getMediaPage(TAB_STORIES);
                 if (mediaPage != null) {
                     mediaPage.emptyView.showProgress(storiesList != null && (storiesList.isLoading() || hasInternet() && storiesList.getCount() > 0));
@@ -2087,7 +2090,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         archivedStoriesAdapter = new StoriesAdapter(context, true) {
             @Override
             public void notifyDataSetChanged() {
-                super.notifyDataSetChanged();
+                try {
+                    super.notifyDataSetChanged();
+                } catch (Throwable e) {
+                }
                 MediaPage mediaPage = getMediaPage(TAB_ARCHIVED_STORIES);
                 if (mediaPage != null) {
                     mediaPage.emptyView.showProgress(storiesList != null && (storiesList.isLoading() || hasInternet() && storiesList.getCount() > 0));
@@ -8660,6 +8666,8 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     msg.quick_reply_shortcut_id = omsg.quick_reply_shortcut_id;
                     msg.effect = omsg.effect;
                     msg.noforwards = omsg.noforwards;
+                    msg.ayuNoforwards = omsg.ayuNoforwards;
+                    msg.ayuDeleted = omsg.ayuDeleted;
                     msg.invert_media = omsg.invert_media;
                     msg.offline = omsg.offline;
                     msg.factcheck = omsg.factcheck;
@@ -10322,7 +10330,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     uploadingStories.addAll(list);
                 }
             }
-            super.notifyDataSetChanged();
+            try {
+                super.notifyDataSetChanged();
+            } catch (Throwable e) {
+            }
             checkColumns();
         }
 
@@ -10873,7 +10884,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             if (totalCount > 0 && searching && mediaPages[0].selectedType == 7 && mediaPages[0].listView.getAdapter() != this) {
                 switchToCurrentSelectedMode(false);
             }
-            super.notifyDataSetChanged();
+            try {
+                super.notifyDataSetChanged();
+            } catch (Throwable e) {
+            }
         }
 
         public void removeUserId(long userId) {
@@ -12472,7 +12486,10 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             this.adapter = new StoriesAdapter(context, albumId, false) {
                 @Override
                 public void notifyDataSetChanged() {
-                    super.notifyDataSetChanged();
+                    try {
+                        super.notifyDataSetChanged();
+                    } catch (Throwable e) {
+                    }
                     MediaPage mediaPage = getMediaPage(tabType);
                     if (mediaPage != null) {
                         mediaPage.emptyView.showProgress(storiesList != null && (storiesList.isLoading() || hasInternet() && storiesList.getCount() > 0));

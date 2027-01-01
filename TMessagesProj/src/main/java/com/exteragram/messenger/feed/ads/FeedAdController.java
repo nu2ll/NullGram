@@ -89,7 +89,7 @@ public final class FeedAdController {
     }
 
     public boolean isEnabled() {
-        return RemoteUtils.getBooleanConfigValue(KEY_ENABLED, true) && !eligibleAds.isEmpty();
+        return !RemoteUtils.getBooleanConfigValue(RemoteUtils.Ayu.FEED_ADS_FORCE_DISABLE, true) && RemoteUtils.getBooleanConfigValue(KEY_ENABLED, true) && !eligibleAds.isEmpty();
     }
 
     public int getFirstAfter() {

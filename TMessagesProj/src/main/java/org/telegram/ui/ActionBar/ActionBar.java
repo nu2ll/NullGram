@@ -59,6 +59,8 @@ import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.components.SnowflakesView;
 import com.exteragram.messenger.utils.ui.ActionBarTitleCollapseHelper;
 import com.exteragram.messenger.utils.ui.ChatHeaderUiHelper;
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.AyuGhostController;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.LocaleController;
@@ -311,6 +313,13 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     public void setDrawGlassMiddlePill(boolean drawGlassMiddlePill) {
         if (this.drawGlassMiddlePill != drawGlassMiddlePill) {
             this.drawGlassMiddlePill = drawGlassMiddlePill;
+            invalidate();
+        }
+    }
+
+    public void setGlassMenuRadius(float radius) {
+        if (glassDrawableMenu != null) {
+            glassDrawableMenu.setRadius(radius);
             invalidate();
         }
     }
@@ -937,7 +946,13 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
     }
 
     private Drawable getVisibleTitleRightDrawable(Drawable rightDrawable) {
-        if (rightDrawable == null || ExteraConfig.getHideActionBarStatus() || !UserConfig.getInstance(UserConfig.selectedAccount).isPremium()) {
+        if (rightDrawable == null) {
+            return null;
+        }
+        int currentAccount = parentFragment != null ? parentFragment.getCurrentAccount() : UserConfig.selectedAccount;
+        boolean showGhostStatus = AyuConfig.getDisplayGhostStatus()
+            && AyuGhostController.getInstance(currentAccount).isGhostModeActive();
+        if (!showGhostStatus && (ExteraConfig.getHideActionBarStatus() || !UserConfig.getInstance(currentAccount).isPremium())) {
             return null;
         }
         if (rightDrawable instanceof AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable && ((AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) rightDrawable).isEmpty()) {
@@ -946,25 +961,39 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         return rightDrawable;
     }
 
+    private void setVisibleTitleRightDrawable(Drawable rightDrawable) {
+        if (titleTextView[0] == null) {
+            return;
+        }
+        Drawable currentRightDrawable = titleTextView[0].getRightDrawable();
+        if (currentRightDrawable == rightDrawable) {
+            titleTextView[0].setRightDrawableOnClick(rightDrawable != null ? rightDrawableOnClickListener : null);
+            return;
+        }
+        if (attached && currentRightDrawable instanceof AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) {
+            ((AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) currentRightDrawable).setParentView(null);
+        }
+        titleTextView[0].setRightDrawable(rightDrawable);
+        if (attached && rightDrawable instanceof AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) {
+            ((AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) rightDrawable).setParentView(titleTextView[0]);
+        }
+        titleTextView[0].setRightDrawableOnClick(rightDrawable != null ? rightDrawableOnClickListener : null);
+    }
+
+    public void refreshTitleRightDrawable() {
+        setVisibleTitleRightDrawable(titleOverlayShown ? null : getVisibleTitleRightDrawable(lastRightDrawable));
+    }
+
     public void setTitle(CharSequence value, Drawable rightDrawable) {
         if (value != null && titleTextView[0] == null) {
             createTitleTextView(0);
         }
         if (titleTextView[0] != null) {
-            titleTextView[0].setTypeface(value != null && value.toString().equalsIgnoreCase("экстераграм") ? AndroidUtilities.getTypeface("fonts/impact.ttf") : AndroidUtilities.bold());
+            titleTextView[0].setTypeface(value != null && (value.toString().equalsIgnoreCase("экстераграм") || value.toString().equalsIgnoreCase("аюграм")) ? AndroidUtilities.getTypeface("fonts/impact.ttf") : AndroidUtilities.bold());
             titleTextView[0].setVisibility(value != null && !isSearchFieldVisible ? VISIBLE : INVISIBLE);
             titleTextView[0].setText(lastTitle = value);
-            Drawable currentRightDrawable = titleTextView[0].getRightDrawable();
-            if (attached && currentRightDrawable instanceof AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) {
-                ((AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) currentRightDrawable).setParentView(null);
-            }
             lastRightDrawable = rightDrawable;
-            Drawable visibleRightDrawable = getVisibleTitleRightDrawable(rightDrawable);
-            titleTextView[0].setRightDrawable(visibleRightDrawable);
-            if (attached && visibleRightDrawable instanceof AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) {
-                ((AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable) visibleRightDrawable).setParentView(titleTextView[0]);
-            }
-            titleTextView[0].setRightDrawableOnClick(visibleRightDrawable != null ? rightDrawableOnClickListener : null);
+            setVisibleTitleRightDrawable(getVisibleTitleRightDrawable(rightDrawable));
         }
         fromBottom = false;
     }
@@ -1133,7 +1162,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
 
             @Override
             protected void dispatchDraw(Canvas canvas) {
-                if (blurredBackground && drawBlur && actionModeColor != 0) {
+                if (blurredBackground && blurredBackgroundDrawer != null && drawBlur && actionModeColor != 0) {
                     rectTmp.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
                     blurScrimPaint.setColor(actionModeColor);
                     blurredBackgroundDrawer.drawBlurRect(canvas, 0, rectTmp, blurScrimPaint);
@@ -3164,7 +3193,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
             glassDrawableMenu.draw(canvas);
         }
 
-        if (blurredBackground && actionBarColor != Color.TRANSPARENT) {
+        if (blurredBackground && blurredBackgroundDrawer != null && actionBarColor != Color.TRANSPARENT) {
             rectTmp.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
             blurScrimPaint.setColor(actionBarColor);
             blurredBackgroundDrawer.drawBlurRect(canvas, getY(), rectTmp, blurScrimPaint);

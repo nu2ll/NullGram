@@ -123,6 +123,25 @@ public class LruCache<T> {
         return previous;
     }
 
+    /** Updates the weight of cached references to value without changing their recency. */
+    public final void updateSize(T value) {
+        synchronized (this) {
+            boolean found = false;
+            for (Map.Entry<String, T> entry : map.entrySet()) {
+                if (entry.getValue() == value) {
+                    String key = entry.getKey();
+                    int valueSize = safeSizeOf(key, value);
+                    Integer previousSize = entrySizes.put(key, valueSize);
+                    size += valueSize - (previousSize != null ? previousSize : valueSize);
+                    found = true;
+                }
+            }
+            if (found) {
+                trimToSize(maxSize, null);
+            }
+        }
+    }
+
     /**
      * @param maxSize the maximum size of the cache before returning. May be -1
      *     to evict even 0-sized elements.
@@ -141,8 +160,7 @@ public class LruCache<T> {
                     continue;
                 }
                 T value = entry.getValue();
-                final Integer entrySize = entrySizes.remove(key);
-                size -= entrySize != null ? entrySize : safeSizeOf(key, value);
+                size -= removeEntrySize(key, value);
                 iterator.remove();
 
                 String[] args = key.split("@");
@@ -175,8 +193,7 @@ public class LruCache<T> {
         synchronized (this) {
             previous = map.remove(key);
             if (previous != null) {
-                final Integer entrySize = entrySizes.remove(key);
-                size -= entrySize != null ? entrySize : safeSizeOf(key, previous);
+                size -= removeEntrySize(key, previous);
 
                 String[] args = key.split("@");
                 if (args.length > 1) {
@@ -219,6 +236,11 @@ public class LruCache<T> {
      */
     protected void entryRemoved(boolean evicted, String key, T oldValue, T newValue) {}
 
+    private int removeEntrySize(String key, T value) {
+        Integer entrySize = entrySizes.remove(key);
+        return entrySize != null ? entrySize : safeSizeOf(key, value);
+    }
+
     private int safeSizeOf(String key, T value) {
         int result = sizeOf(key, value);
         if (result < 0) {
@@ -232,7 +254,8 @@ public class LruCache<T> {
      * user-defined units.  The default implementation returns 1 so that size
      * is the number of entries and max size is the maximum number of entries.
      *
-     * <p>An entry's size must not change while it is in the cache.
+     * <p>Call {@link #updateSize} when a cached value's size changes. Removal
+     * subtracts its last recorded weight, even if that update has not run yet.
      */
     protected int sizeOf(String key, T value) {
         return 1;

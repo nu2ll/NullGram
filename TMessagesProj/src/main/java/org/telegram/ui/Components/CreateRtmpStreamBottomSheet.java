@@ -345,7 +345,7 @@ public class CreateRtmpStreamBottomSheet extends BottomSheetWithRecyclerListView
         private void copyRtmpValue(Context context, String value) {
             AndroidUtilities.addToClipboard(value);
             if (AndroidUtilities.shouldShowClipboardToast()) {
-                Toast.makeText(context, getString(R.string.TextCopied), Toast.LENGTH_SHORT).show();
+                try { Toast.makeText(context, getString(R.string.TextCopied), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
             }
         }
     }

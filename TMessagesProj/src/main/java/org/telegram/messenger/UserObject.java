@@ -12,6 +12,8 @@ import android.text.TextUtils;
 
 import androidx.annotation.NonNull;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.AyuLocalPremiumConfig;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
@@ -174,6 +176,12 @@ public class UserObject {
         if (user == null) {
             return null;
         }
+
+        if (user.self && AyuConfig.getLocalPremium()) {
+            var local = AyuLocalPremiumConfig.getFakePremiumEmojiStatus(user.id);
+            if (local != null) return getEmojiStatusDocumentId(local);
+        }
+
         return getEmojiStatusDocumentId(user.emoji_status);
     }
 
@@ -211,22 +219,44 @@ public class UserObject {
 
     public static int getColorId(TLGen_User user) {
         if (user == null) return 0;
+
+        if (user.self && AyuConfig.getLocalPremium()) {
+            var local = AyuLocalPremiumConfig.getLocalQuoteColor(user.id);
+            if (local != -1) return local;
+        }
+
         if (user.color instanceof TLRPC.TL_peerColor && (user.color.flags & 1) != 0) return user.color.color;
         return (int) (user.id % 7);
     }
 
     public static long getEmojiId(TLGen_User user) {
+        if (user != null && user.self && AyuConfig.getLocalPremium()) {
+            var local = AyuLocalPremiumConfig.getLocalQuoteEmoji(user.id);
+            if (local != -1) return local;
+        }
+
         if (user != null && user.color instanceof TLRPC.TL_peerColor && (user.color.flags & 2) != 0) return user.color.background_emoji_id;
         return 0;
     }
 
     public static int getProfileColorId(TLGen_User user) {
         if (user == null) return 0;
+
+        if (user.self && AyuConfig.getLocalPremium()) {
+            var local = AyuLocalPremiumConfig.getLocalProfileColor(user.id);
+            if (local != -1) return local;
+        }
+
         if (user.profile_color instanceof TLRPC.TL_peerColor && (user.profile_color.flags & 1) != 0) return user.profile_color.color;
         return -1;
     }
 
     public static long getProfileEmojiId(TLGen_User user) {
+        if (user != null && user.self && AyuConfig.getLocalPremium()) {
+            var local = AyuLocalPremiumConfig.getLocalProfileEmoji(user.id);
+            if (local != -1) return local;
+        }
+
         if (user != null && user.emoji_status instanceof TLRPC.TL_emojiStatusCollectible) {
             return ((TLRPC.TL_emojiStatusCollectible) user.emoji_status).pattern_document_id;
         }

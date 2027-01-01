@@ -20,9 +20,9 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.Locale;
 
-final class MessageExportCase {
+public final class MessageExportCase {
 
-    enum Content {
+    public enum Content {
         TEXT_SHORT, TEXT_RANDOM, TEXT_LONG, TEXT_WORD, TEXT_LINES, TEXT_STYLED, TEXT_QUOTE, TEXT_QUOTE_ONLY, TEXT_QUOTE_COLLAPSED,
         TEXT_CODE, TEXT_CODE_MIXED, TEXT_RTL, TEXT_FACT_CHECK, TEXT_PAID, TEXT_SUGGESTED, EMOJI_ONE, EMOJI_THREE,
         LINK_TEXT, LINK_SMALL, LINK_LARGE, LINK_ABOVE, LINK_BOOST,
@@ -32,11 +32,11 @@ final class MessageExportCase {
         STICKER, DICE, GEO, VENUE, LIVE_LOCATION, CONTACT, POLL, POLL_LONG, QUIZ, TODO, INVOICE, GAME, GIVEAWAY, GIVEAWAY_RESULTS,
         ARTICLE, UNSUPPORTED, SERVICE_PIN, SERVICE_TITLE;
 
-        boolean isService() {
+        public boolean isService() {
             return this == SERVICE_PIN || this == SERVICE_TITLE;
         }
 
-        int count() {
+        public int count() {
             return switch (this) {
                 case ALBUM_TWO, FILE_ALBUM -> 2;
                 case ALBUM_THREE_CAPTION -> 3;
@@ -46,7 +46,7 @@ final class MessageExportCase {
         }
     }
 
-    enum Place {
+    public enum Place {
         PRIVATE_IN, PRIVATE_OUT, BOT_IN, GROUP_IN, GROUP_OUT, SUPERGROUP_IN, SUPERGROUP_OUT, PUBLIC_IN,
         CHANNEL, CHANNEL_SIGNED, CHANNEL_PUBLIC, COMMENTS_ROOT, COMMENTS_REPLY, THREAD_ROOT, SEND_AS, ANONYMOUS, FORUM, SAVED, SAVED_FORWARD;
 
@@ -67,15 +67,15 @@ final class MessageExportCase {
         }
     }
 
-    enum Header {
+    public enum Header {
         NONE, REPLY, REPLY_LONG, REPLY_QUOTE, REPLY_GIFT, FORWARD_USER, FORWARD_CHANNEL, FORWARD_HIDDEN, VIA_BOT
     }
 
-    enum Keyboard {
+    public enum Keyboard {
         NONE, SHORT, LONG, GRID
     }
 
-    enum Footer {
+    public enum Footer {
         NONE, VIEWS, EDITED
     }
 
@@ -131,6 +131,17 @@ final class MessageExportCase {
         radius = RADII[row[9]];
         font = FONTS[row[10]];
         settings = Settings.values()[row[11]];
+    }
+
+    public static MessageExportCase createSample(Place place, Content content, Header header, int reactions, Keyboard keyboard, Footer footer, long seed) {
+        int[] row = new int[SIZES.length];
+        row[0] = content.ordinal();
+        row[1] = place.ordinal();
+        row[2] = header.ordinal();
+        row[3] = reactions;
+        row[4] = keyboard.ordinal();
+        row[5] = footer.ordinal();
+        return new MessageExportCase(row, seed);
     }
 
     static MessageExportCase fromJson(JSONObject json) throws JSONException {

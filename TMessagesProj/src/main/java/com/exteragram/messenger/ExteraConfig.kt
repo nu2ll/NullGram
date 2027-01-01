@@ -50,6 +50,7 @@ import com.exteragram.messenger.utils.chats.DoubleTapUtils
 import com.exteragram.messenger.utils.network.RemoteUtils
 import com.google.gson.Gson
 import com.google.gson.reflect.TypeToken
+import com.radolyn.ayugram.AyuInfra
 import org.telegram.messenger.AndroidUtilities.dp
 import org.telegram.messenger.ApplicationLoader
 import org.telegram.messenger.BuildVars
@@ -375,7 +376,7 @@ var hideReactionsInPrivateChats by BooleanPref(
 )
 var hideReactionsInChannels by BooleanPref(false)
 var hideReactionsInGroups by BooleanPref(false)
-var doubleTapAction by SanitizedIntegerPref(1, 0..8, sanitize = DoubleTapUtils::sanitizeSetting)
+var doubleTapAction by SanitizedIntegerPref(1, 0..DoubleTapUtils.ACTION_READ_MESSAGE, sanitize = DoubleTapUtils::sanitizeSetting)
 var doubleTapActionOutOwner by SanitizedIntegerPref(1, 0..DoubleTapUtils.MAX_SETTING_INDEX, sanitize = DoubleTapUtils::sanitizeSetting)
 var swipeActions by StringPref(DoubleTapUtils.ACTION_REPLY.toString()) { it.isEmpty() || SWIPE_ACTIONS_REGEX.matches(it) }
 var swipeActionsLoop by BooleanPref(false)
@@ -454,7 +455,7 @@ var messageExportAuthors by BooleanPref(false)
 var messageExportTime by BooleanPref(true)
 
 // Other
-var useGoogleCrashlytics by BooleanPref(BuildVars.isBetaApp())
+var useGoogleCrashlytics by BooleanPref(true)
 var useGoogleAnalytics by BooleanPref(false)
 var enableAdBlock by BooleanPref(true)
 

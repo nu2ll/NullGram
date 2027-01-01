@@ -21,6 +21,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
+import com.radolyn.ayugram.controllers.AyuSpyController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.FileLog;
 import org.telegram.messenger.AppGlobalConfig;
@@ -30,6 +31,7 @@ import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.R;
 import org.telegram.messenger.UserObject;
+import org.telegram.messenger.Utilities;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.BaseFragment;
@@ -153,36 +155,45 @@ public class MessagePrivateSeenView extends FrameLayout {
         TLMethod_messages_getOutboxReadDate req = new TLMethod_messages_getOutboxReadDate();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
         req.msg_id = messageId;
-        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> AndroidUtilities.runOnUIThread(() -> {
-            if (err != null) {
-                if ("USER_PRIVACY_RESTRICTED".equals(err.text)) {
-                    valueTextView.setText(LocaleController.getString(R.string.PmReadUnknown));
-                    premiumTextView.setVisibility(View.GONE);
-                } else if ("YOUR_PRIVACY_RESTRICTED".equals(err.text)) {
-                    isPremiumLocked = true;
-                    valueTextView.setText(LocaleController.getString(R.string.PmRead));
-                    premiumTextView.setText(LocaleController.getString(R.string.PmReadShowWhen));
-                } else {
-                    valueTextView.setText(LocaleController.getString("UnknownError"));
-                    premiumTextView.setVisibility(View.GONE);
-                    BulletinFactory.of(Bulletin.BulletinWindow.make(getContext()), resourcesProvider).showForError(err);
-                }
-            } else if (res instanceof TLGen_OutboxReadDate) {
-                TLGen_OutboxReadDate r = (TLGen_OutboxReadDate) res;
-                valueTextView.setText(LocaleController.formatPmSeenDate(r.date));
-                premiumTextView.setVisibility(View.GONE);
-            }
-            valueLayout.animate().alpha(1f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
-            loadingView.animate().alpha(0f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
+        ConnectionsManager.getInstance(currentAccount).sendRequest(req, (res, err) -> {
+            Utilities.globalQueue.postRunnable(() -> {
+                var existing = AyuSpyController.getInstance(currentAccount).getMessageRead(dialogId, messageId);
 
-            if (isPremiumLocked) {
-                ThemeBind.selectorBackground(this, Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 6, 0), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
-                setOnClickListener(v -> showSheet(getContext(), currentAccount, dialogId, false, dismiss, this::request, resourcesProvider));
-            } else {
-                setBackground(null);
-                setOnClickListener(null);
-            }
-        }));
+                AndroidUtilities.runOnUIThread(() -> {
+                    if (err != null) {
+                        if (existing != null) {
+                            valueTextView.setText(LocaleController.formatPmSeenDate(existing.entityCreateDate));
+                            premiumTextView.setVisibility(View.GONE);
+                        } else if ("USER_PRIVACY_RESTRICTED".equals(err.text)) {
+                            valueTextView.setText(LocaleController.getString(R.string.PmReadUnknown));
+                            premiumTextView.setVisibility(View.GONE);
+                        } else if ("YOUR_PRIVACY_RESTRICTED".equals(err.text)) {
+                            isPremiumLocked = true;
+                            valueTextView.setText(LocaleController.getString(R.string.PmRead));
+                            premiumTextView.setText(LocaleController.getString(R.string.PmReadShowWhen));
+                        } else {
+                            valueTextView.setText(LocaleController.getString("UnknownError"));
+                            premiumTextView.setVisibility(View.GONE);
+                            BulletinFactory.of(Bulletin.BulletinWindow.make(getContext()), resourcesProvider).showForError(err);
+                        }
+                    } else if (res instanceof TLGen_OutboxReadDate) {
+                        TLGen_OutboxReadDate r = (TLGen_OutboxReadDate) res;
+                        valueTextView.setText(LocaleController.formatPmSeenDate(r.date));
+                        premiumTextView.setVisibility(View.GONE);
+                    }
+                    valueLayout.animate().alpha(1f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
+                    loadingView.animate().alpha(0f).setInterpolator(CubicBezierInterpolator.EASE_OUT_QUINT).setDuration(320).start();
+
+                    if (isPremiumLocked) {
+                        ThemeBind.selectorBackground(this, Theme.createRadSelectorDrawable(Theme.getColor(Theme.key_listSelector, resourcesProvider), 6, 0), null, ThemeBind.of(Theme.key_listSelector), resourcesProvider);
+                        setOnClickListener(v -> showSheet(getContext(), currentAccount, dialogId, false, dismiss, this::request, resourcesProvider));
+                    } else {
+                        setBackground(null);
+                        setOnClickListener(null);
+                    }
+                });
+            });
+        });
     }
 
     public boolean isPremiumLocked = false;

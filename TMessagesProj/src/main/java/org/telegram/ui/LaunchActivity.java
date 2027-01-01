@@ -124,6 +124,8 @@ import com.google.common.primitives.Longs;
 import com.google.firebase.appindexing.Action;
 import com.google.firebase.appindexing.FirebaseUserActions;
 import com.google.firebase.appindexing.builders.AssistActionBuilder;
+import com.radolyn.ayugram.AyuConstants;
+import com.radolyn.ayugram.controllers.AyuGhostController;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AccountInstance;
@@ -525,6 +527,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         AppIconController.watchSplashScreen(this);
 
         flagSecureReason = new FlagSecureReason(getWindow(), () -> SharedConfig.passcodeHash.length() > 0 && !SharedConfig.allowScreenCapture);
+        flagSecureReason.setAyuReallySecure(true);
         flagSecureReason.attach();
 
         super.onCreate(savedInstanceState);
@@ -1638,7 +1641,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
         if (isTabletSplitMode()) {
             tabletFullSize = false;
-            List<BaseFragment> fragmentStack = new ArrayList<>(actionBarLayout.getFragmentStack());
+            List<BaseFragment> fragmentStack = actionBarLayout.getFragmentStack();
             if (fragmentStack.size() >= 2) {
                 for (int a = 1; a < fragmentStack.size(); a++) {
                     BaseFragment chatFragment = fragmentStack.get(a);
@@ -2073,7 +2076,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         }
                     }
                     if (error) {
-                        Toast.makeText(this, LocaleController.getString(R.string.UnsupportedContent), Toast.LENGTH_SHORT).show();
+                        try { Toast.makeText(this, LocaleController.getString(R.string.UnsupportedContent), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                     }
                 } else if ("org.telegram.messenger.CREATE_STICKER_PACK".equals(intent.getAction())) {
                     try {
@@ -2210,7 +2213,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                         error = true;
                     }
                     if (error) {
-                        Toast.makeText(this, LocaleController.getString(R.string.UnsupportedContent), Toast.LENGTH_SHORT).show();
+                        try { Toast.makeText(this, LocaleController.getString(R.string.UnsupportedContent), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                     }
                 } else if (Intent.ACTION_VIEW.equals(intent.getAction())) {
                     Uri data = intent.getData();
@@ -3246,6 +3249,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                     open_settings = 1;
                 } else if (intent.getAction().equals("new_dialog")) {
                     open_new_dialog = 1;
+                } else if (intent.getAction().equals("ghost_mode")) {
+                    AyuGhostController.getInstance(currentAccount).setGhostMode(true, BulletinFactory.of(getLastFragment()));
                 } else if (intent.getAction().startsWith("com.tmessages.openchat")) {
 //                    Integer chatIdInt = intent.getIntExtra("chatId", 0);
                     long chatId = intent.getLongExtra("chatId", 0);
@@ -6608,7 +6613,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         }
         final TLMethod_help_getAppUpdate req = new TLMethod_help_getAppUpdate();
         try {
-            req.source = ApplicationLoader.applicationContext.getPackageManager().getInstallerPackageName(ApplicationLoader.applicationContext.getPackageName());
+            req.source = AyuConstants.BUILD_STORE_PACKAGE;
         } catch (Exception ignore) {
 
         }

@@ -145,4 +145,8 @@ public class AccountSelectCell extends FrameLayout {
     public int getAccountNumber() {
         return accountNumber;
     }
+
+    public void setSelected(boolean selected) {
+        checkImageView.setVisibility(selected ? VISIBLE : INVISIBLE);
+    }
 }

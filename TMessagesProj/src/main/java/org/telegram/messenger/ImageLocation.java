@@ -1,5 +1,9 @@
 package org.telegram.messenger;
 
+import android.text.TextUtils;
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.utils.AyuFileLocation;
+
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
@@ -74,6 +78,15 @@ public class ImageLocation {
         if (document == null) {
             return null;
         }
+
+        if (!TextUtils.isEmpty(document.localPath) && document.localPath.contains(AyuConfig.getSavePath())) {
+            ImageLocation imageLocation = ImageLocation.getForPath(document.localPath);
+            if ("application/x-tgsticker".equals(document.mime_type)) {
+                imageLocation.imageType = FileLoader.IMAGE_TYPE_LOTTIE;
+            }
+            return imageLocation;
+        }
+
         ImageLocation imageLocation = new ImageLocation();
         imageLocation.document = document;
         imageLocation.key = document.key;
@@ -126,6 +139,10 @@ public class ImageLocation {
     }
 
     public static ImageLocation getForPhoto(TLRPC.PhotoSize photoSize, TLRPC.Photo photo) {
+        if (photoSize != null && photoSize.location instanceof AyuFileLocation loc) {
+            return ImageLocation.getForPath(loc.path);
+        }
+
         if (photoSize instanceof TLRPC.TL_photoStrippedSize || photoSize instanceof TLRPC.TL_photoPathSize) {
             ImageLocation imageLocation = new ImageLocation();
             imageLocation.photoSize = photoSize;
@@ -342,6 +359,9 @@ public class ImageLocation {
             return imageLocation;
         } else if (photoSize == null || document == null) {
             return null;
+        }
+        if (photoSize.location instanceof AyuFileLocation ayuFileLocation) {
+            return ImageLocation.getForPath(ayuFileLocation.path);
         }
         return getForPhoto(photoSize.location, photoSize.size, null, document, null, TYPE_SMALL, document.dc_id, null, photoSize.type);
     }

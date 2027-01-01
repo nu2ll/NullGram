@@ -57,6 +57,12 @@ import com.exteragram.messenger.plugins.PluginsController;
 import com.exteragram.messenger.plugins.hooks.PluginsHooks;
 import com.exteragram.messenger.utils.text.LocaleUtils;
 import com.exteragram.messenger.utils.media.MediaUtils;
+import com.radolyn.ayugram.utils.AyuMessageSnapshots;
+import com.radolyn.ayugram.AyuConstants;
+import com.radolyn.ayugram.utils.AyuForward;
+import com.radolyn.ayugram.controllers.AyuGhostController;
+import com.radolyn.ayugram.utils.AyuMessageUtils;
+import com.radolyn.ayugram.AyuState;
 
 import org.json.JSONObject;
 import org.telegram.messenger.audioinfo.AudioInfo;
@@ -134,6 +140,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
@@ -1601,6 +1608,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             }
             dialogId = object.getDialogId();
             messageIds.add(object.getId());
+            AyuMessageSnapshots.registerDeletion(currentAccount, object.messageOwner, dialogId, object.getId(), true);
             if (object.isQuickReply()) {
                 topicId = object.getQuickReplyId();
             }
@@ -2032,6 +2040,10 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             return;
         }
 
+        if (true) {
+            return;
+        }
+
         TLMethod_messages_sendScreenshotNotification req = new TLMethod_messages_sendScreenshotNotification();
         req.peer = new TLGen_InputPeer_inputPeerUser();
         req.peer.access_hash = user.access_hash;
@@ -2073,6 +2085,46 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         ArrayList<TLRPC.Message> arr = new ArrayList<>();
         arr.add(message);
         getMessagesStorage().putMessages(arr, false, true, false, 0, false, 0, 0);
+
+        performSendMessageRequest(req, newMsgObj, null, null, null, null, false);
+    }
+
+    public void sendScreenshotMessage2(TLGen_User user, int messageId, TLRPC.Message resendMessage) {
+        if (user == null || user.id == getUserConfig().getClientUserId()) {
+            return;
+        }
+
+        TLMethod_messages_sendScreenshotNotification req = new TLMethod_messages_sendScreenshotNotification();
+        req.peer = new TLGen_InputPeer_inputPeerUser();
+        req.peer.access_hash = user.access_hash;
+        req.peer.user_id = user.id;
+        req.reply_to = createReplyInput(messageId);
+
+        TLRPC.Message message;
+        message = new TLRPC.TL_messageService();
+        message.random_id = getNextRandomId();
+        message.dialog_id = user.id;
+        message.unread = true;
+        message.out = true;
+        message.local_id = message.id = getUserConfig().getNewMessageId();
+        message.from_id = new TLGen_Peer_peerUser();
+        message.from_id.user_id = getUserConfig().getClientUserId();
+        message.flags |= 256;
+        message.flags |= 8;
+        message.reply_to = new TLRPC.TL_messageReplyHeader();
+        message.reply_to.flags |= 16;
+        message.reply_to.reply_to_msg_id = messageId;
+        message.peer_id = new TLGen_Peer_peerUser();
+        message.peer_id.user_id = user.id;
+        message.date = getConnectionsManager().getCurrentTime();
+        message.action = new TLGen_MessageAction_messageActionScreenshotTaken();
+        getUserConfig().saveConfig(false);
+        req.random_id = message.random_id;
+
+        MessageObject newMsgObj = new MessageObject(currentAccount, message, false, true);
+        newMsgObj.messageOwner.send_state = MessageObject.MESSAGE_SEND_STATE_SENDING;
+        newMsgObj.wasJustSent = true;
+        getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload);
 
         performSendMessageRequest(req, newMsgObj, null, null, null, null, false);
     }
@@ -2244,8 +2296,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         final long peer,
         boolean forwardFromMyName,
         boolean hideCaption,
-        boolean notify,
-        int scheduleDate,
+        boolean notifyOrig,
+        int scheduleDateOrig,
         int scheduleRepeatPeriod,
         MessageObject replyToTopMsg,
         int video_timestamp,
@@ -2256,6 +2308,51 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         if (messages == null || messages.isEmpty()) {
             return 0;
         }
+
+        if (getAyuGhostController().isSendWithoutSound()) {
+            notifyOrig = !notifyOrig;
+        }
+        var notify = notifyOrig;
+
+        if (getAyuGhostController().isUseScheduledMessages() && !DialogObject.isEncryptedDialog(peer) && scheduleDateOrig == 0) {
+            scheduleDateOrig = ConnectionsManager.getInstance(currentAccount).getCurrentTime() + AyuMessageUtils.getScheduleTime();
+
+            AyuState.setAutomaticallyScheduled(currentAccount, peer);
+        }
+        var scheduleDate = scheduleDateOrig;
+
+        var ayuForwardNeeded = AyuForward.isFullAyuForwardsNeeded(currentAccount, messages);
+        if (ayuForwardNeeded) {
+            AyuForward.getQueue().postRunnable(() -> {
+                try {
+                    AyuForward.forwardMessages(currentAccount, messages, peer, hideCaption, notify, scheduleDate, scheduleRepeatPeriod, replyToTopMsg, null, video_timestamp, payStars, monoForumPeerId, suggestionParams);
+                } catch (Exception e) {
+                    AyuForward.forceStop();
+                    Log.w("AyuForward", e);
+                }
+            });
+            AndroidUtilities.runOnUIThread(() -> {
+                getNotificationCenter().postNotificationName(AyuConstants.FIX_FORWARD, peer);
+            }, 500);
+            return 0;
+        }
+
+        var ayuIntelligentForwardNeeded = AyuForward.isAyuForwardNeeded(messages);
+        if (ayuIntelligentForwardNeeded) {
+            AyuForward.getQueue().postRunnable(() -> {
+                try {
+                    AyuForward.intelligentForward(currentAccount, messages, peer, forwardFromMyName, hideCaption, notify, scheduleDate, scheduleRepeatPeriod, replyToTopMsg, video_timestamp, payStars, monoForumPeerId, suggestionParams);
+                } catch (Exception e) {
+                    AyuForward.forceStop();
+                    Log.w("AyuForward", e);
+                }
+            });
+            AndroidUtilities.runOnUIThread(() -> {
+                getNotificationCenter().postNotificationName(AyuConstants.FIX_FORWARD, peer);
+            }, 500);
+            return 0;
+        }
+
         int sendResult = 0;
         long myId = getUserConfig().getClientUserId();
         boolean isChannel = false;
@@ -2729,7 +2826,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
                     final TLMethod_messages_forwardMessages req = new TLMethod_messages_forwardMessages();
                     req.to_peer = inputPeer;
-                    req.silent = !notify || MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer, false);
+                    req.silent = !notify || MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer, false) && !AyuGhostController.getInstance(currentAccount).isSendWithoutSound();
                     if (replyToTopMsg != null) {
                         req.top_msg_id = replyToTopMsg.getId();
                         req.flags |= 512;
@@ -2804,7 +2901,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                                 final ArrayList<TLGen_EphemeralMessage> ephemeralMessages = new ArrayList<>();
                                 for (int a1 = 0; a1 < updates.updates.size(); a1++) {
                                     TLGen_Update update = updates.updates.get(a1);
-                                    if (update instanceof TLGen_Update_updateNewMessage || update instanceof TLGen_Update_updateNewChannelMessage || update instanceof TLGen_Update_updateNewScheduledMessage || update instanceof TLGen_Update_updateQuickReplyMessage) {
+                                    if (update instanceof TLGen_Update_updateNewMessage || update instanceof TLGen_Update_updateNewChannelMessage || update instanceof TLGen_Update_updateNewScheduledMessage || update instanceof TLGen_Update_updateQuickReplyMessage || update instanceof TLGen_Update_updateNewEphemeralMessage) {
                                         boolean currentSchedule = false;
                                         boolean scheduled = scheduleDate != 0;
 
@@ -4409,11 +4506,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         TLRPC.TL_messages_sendMedia request = new TLRPC.TL_messages_sendMedia();
         request.peer = peer;
         if (request.peer instanceof TLGen_InputPeer_inputPeerChannel) {
-            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + -peer.channel_id, false);
+            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + -peer.channel_id, false) && !AyuGhostController.getInstance(currentAccount).isSendWithoutSound();
         } else if (request.peer instanceof TLGen_InputPeer_inputPeerChat) {
-            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + -peer.chat_id, false);
+            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + -peer.chat_id, false) && !AyuGhostController.getInstance(currentAccount).isSendWithoutSound();
         } else {
-            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer.user_id, false);
+            request.silent = MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer.user_id, false) && !AyuGhostController.getInstance(currentAccount).isSendWithoutSound();
         }
         request.random_id = random_id != 0 ? random_id : getNextRandomId();
         request.message = "";
@@ -4567,6 +4664,37 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
         if (replyQuote != null && replyQuote.message != null && replyToMsg != null) {
             replyToMsg = replyQuote.message;
+        }
+
+        if (getAyuGhostController().isUseScheduledMessages() && !DialogObject.isEncryptedDialog(peer) && scheduleDate == 0) {
+            scheduleDate = ConnectionsManager.getInstance(currentAccount).getCurrentTime();
+            scheduleDate += AyuMessageUtils.getScheduleTime(photo, document);
+
+            AyuState.setAutomaticallyScheduled(currentAccount, peer);
+        }
+
+        // user can't quote or reply to deleted messages
+        if (replyToMsg != null && replyToMsg.messageOwner != null && AyuMessageUtils.isUnrepliable(replyToMsg) &&
+                !(
+                        // if just a reply to a message in the NOFORWARDS chat, don't prepend
+                        Math.abs(replyToMsg.getDialogId()) == Math.abs(peer) && !replyToMsg.messageOwner.ayuDeleted)
+        ) {
+            if (entities == null) {
+                entities = new ArrayList<>();
+            }
+
+            var pair = AyuMessageUtils.prependPseudoReply(message, caption, photo, document, isGroup ? params.get("groupId") : null, peer, replyQuote, replyToMsg, entities);
+            message = pair.first;
+            caption = pair.second;
+
+            // fix npe when replying to a deleted message from channel
+            if (AyuMessageUtils.isAyuDeleted(replyToMsg) ||
+                    Math.abs(replyToMsg.getDialogId()) != Math.abs(peer) &&
+                            (AyuMessageUtils.isUnforwardable(replyToMsg) || AyuMessageUtils.isChatNoForwards(currentAccount, replyToMsg.getDialogId()))
+            ) {
+                replyToMsg = replyToTopMsg;
+            }
+            replyQuote = null;
         }
 
         String originalPath = null;
@@ -5033,7 +5161,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 }
                 getUserConfig().saveConfig(false);
             }
-            newMsg.silent = !notify || MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer, false);
+            newMsg.silent = !notify || MessagesController.getNotificationsSettings(currentAccount).getBoolean("silent_" + peer, false) && !AyuGhostController.getInstance(currentAccount).isSendWithoutSound();
             if (newMsg.random_id == 0) {
                 newMsg.random_id = getNextRandomId();
             }
@@ -7686,19 +7814,50 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     }
 
     public int getSendingMessageId(long did) {
+        var ids = getSendingMessageIds(did);
+        return ids.isEmpty() ? 0 : ids.get(0);
+    }
+
+    public ArrayList<Integer> getSendingMessageIds(long did) {
+        if (Thread.currentThread() != ApplicationLoader.applicationHandler.getLooper().getThread()) {
+            var result = new AtomicReference<ArrayList<Integer>>();
+            var latch = new CountDownLatch(1);
+
+            AndroidUtilities.runOnUIThread(() -> {
+                result.set(getSendingMessageIdsInternal(did));
+                latch.countDown();
+            });
+
+            try {
+                latch.await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+
+            var ids = result.get();
+            return ids == null ? new ArrayList<>() : ids;
+        }
+
+        return getSendingMessageIdsInternal(did);
+    }
+
+    private ArrayList<Integer> getSendingMessageIdsInternal(long did) {
+        var ids = new ArrayList<Integer>();
+
         for (int a = 0; a < sendingMessages.size(); a++) {
             TLRPC.Message message = sendingMessages.valueAt(a);
             if (message.dialog_id == did) {
-                return message.id;
+                ids.add(message.id);
             }
         }
         for (int a = 0; a < uploadMessages.size(); a++) {
             TLRPC.Message message = uploadMessages.valueAt(a);
-            if (message.dialog_id == did) {
-                return message.id;
+            if (message.dialog_id == did && !ids.contains(message.id)) {
+                ids.add(message.id);
             }
         }
-        return 0;
+
+        return ids;
     }
 
     protected void putToUploadingMessages(MessageObject obj) {
@@ -9372,7 +9531,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     if (size > 32 * 1024 * 1024) {
                         f.delete();
                         AndroidUtilities.runOnUIThread(() -> {
-                            Toast.makeText(ApplicationLoader.applicationContext, LocaleController.getString(R.string.ImportFileTooLarge), Toast.LENGTH_SHORT).show();
+                            try { Toast.makeText(ApplicationLoader.applicationContext, LocaleController.getString(R.string.ImportFileTooLarge), Toast.LENGTH_SHORT).show(); } catch (Exception ignored) {}
                             onStartImport.run(0);
                         });
                         return;
@@ -9493,9 +9652,8 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
     private final static int ERROR_TYPE_UNSUPPORTED = 1;
     private final static int ERROR_TYPE_FILE_TOO_LARGE = 2;
 
-    private static int prepareSendingDocumentInternal(AccountInstance accountInstance, String path, String originalPath, Uri uri, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, final ArrayList<TLRPC.MessageEntity> entities, final MessageObject editingMessageObject, long[] groupId, boolean isGroupFinal, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, Integer[] docType, boolean forceDocument, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, PollSendParams pollSendParams, int pollIndex) {
+    public static int prepareSendingDocumentInternal(AccountInstance accountInstance, String path, String originalPath, Uri uri, String mime, long dialogId, MessageObject replyToMsg, MessageObject replyToTopMsg, TL_stories.StoryItem storyItem, ChatActivity.ReplyQuote quote, final ArrayList<TLRPC.MessageEntity> entities, final MessageObject editingMessageObject, long[] groupId, boolean isGroupFinal, CharSequence caption, boolean notify, int scheduleDate, int scheduleRepeatPeriod, Integer[] docType, boolean forceDocument, SendMessageChatArguments sendMessageChatArguments, long effectId, boolean invertMedia, long payStars, long monoForumPeerId, MessageSuggestionParams suggestionParams, PollSendParams pollSendParams, int pollIndex) {
         final long forcedPollGroupId = pollSendParams != null ? pollSendParams.groupId : 0;
-
         if ((path == null || path.length() == 0) && uri == null) {
             return ERROR_TYPE_UNSUPPORTED;
         }
@@ -12124,7 +12282,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         return bitmap;
     }
 
-    private static VideoEditedInfo createCompressionSettings(String videoPath, long videoOffset) {
+    public static VideoEditedInfo createCompressionSettings(String videoPath, long videoOffset) {
         int[] params = new int[AnimatedFileInfo.PARAM_NUM_COUNT];
         AnimatedFileNative.getVideoInfo(videoPath, params, videoOffset);
 
@@ -12542,6 +12700,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 }
                 params.quick_reply_shortcut_id = retryMessageObject.getQuickReplyId();
                 params.payStars = retryMessageObject.messageOwner.paid_message_stars;
+                if (retryMessageObject.messageOwner.entities != null && !retryMessageObject.messageOwner.entities.isEmpty()) {
+                    params.entities = new ArrayList<>(retryMessageObject.messageOwner.entities);
+                }
             }
             params.ephemeralReceiverBotId = retryMessageObject.getEphemeralReceiverBotId();
             return params;
@@ -12621,6 +12782,11 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             params.sendAnimationData = sendAnimationData;
             params.updateStickersOrder = updateStickersOrder;
             params.hasMediaSpoilers = hasMediaSpoilers;
+
+            if (AyuGhostController.getInstance(UserConfig.selectedAccount).isSendWithoutSound()) {
+                params.notify = !params.notify;
+            }
+
             return params;
         }
     }

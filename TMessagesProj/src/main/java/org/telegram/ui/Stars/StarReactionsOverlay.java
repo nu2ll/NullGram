@@ -226,7 +226,7 @@ public class StarReactionsOverlay extends View {
         if (cell instanceof ChatMessageCell) {
             final ChatMessageCell messageCell = (ChatMessageCell) cell;
             messageCell.setScrimReaction(null);
-            messageCell.drawReactionsLayout(canvas, 1f, hash);
+            messageCell.drawReactionsLayout(canvas, messageCell.getCurrentMessagesGroup() == null ? 1f : messageCell.getGroupAlpha(), hash);
             messageCell.drawReactionsLayoutOverlay(canvas, 1f);
             messageCell.setScrimReaction(hash);
         } else if (cell instanceof ChatActionCell) {

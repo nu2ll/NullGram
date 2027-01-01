@@ -19,6 +19,8 @@ import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.annotation.UiThread;
+import com.exteragram.messenger.ExteraConfig;
+import com.google.firebase.crashlytics.FirebaseCrashlytics;
 import androidx.collection.MutableIntList;
 
 import org.telegram.ui.ActionBar.BaseFragment;

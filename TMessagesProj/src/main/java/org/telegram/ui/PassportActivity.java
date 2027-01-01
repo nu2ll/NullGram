@@ -72,6 +72,7 @@ import org.json.JSONObject;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.BuildConfig;
 import org.telegram.messenger.BuildVars;
 import org.telegram.messenger.DownloadController;
 import org.telegram.messenger.FileLoader;
@@ -6596,7 +6597,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
             return;
         }
         Toast toast = Toast.makeText(getParentActivity(), LocaleController.getString(R.string.UnsupportedAttachment), Toast.LENGTH_SHORT);
-        toast.show();
+        try { toast.show(); } catch (Exception ignored) {}
     }
 
     @Override
@@ -7389,7 +7390,7 @@ public class PassportActivity extends BaseFragment implements NotificationCenter
                 } else {
                     try {
                         PackageInfo pInfo = ApplicationLoader.applicationContext.getPackageManager().getPackageInfo(ApplicationLoader.applicationContext.getPackageName(), 0);
-                        String version = String.format(Locale.US, "%s (%d)", pInfo.versionName, pInfo.versionCode);
+                        String version = String.format(Locale.US, "%s (%d)", BuildConfig.OFFICIAL_TELEGRAM_VERSION_NAME, BuildConfig.OFFICIAL_TELEGRAM_VERSION);
 
                         Intent mailer = new Intent(Intent.ACTION_SENDTO);
                         mailer.setData(Uri.parse("mailto:"));

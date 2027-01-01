@@ -21,16 +21,14 @@ import androidx.room.TypeConverters
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.exteragram.messenger.api.ApiController
 import com.exteragram.messenger.api.dto.AddedRegDateDTO
-import com.exteragram.messenger.api.dto.BoostySubscriberDTO
 import com.exteragram.messenger.api.dto.ProfileDTO
 import org.telegram.messenger.ApplicationLoader
 
-@Database(entities = [ProfileDTO::class, AddedRegDateDTO::class, BoostySubscriberDTO::class], version = 7)
+@Database(entities = [ProfileDTO::class, AddedRegDateDTO::class], version = 7)
 @TypeConverters(Converters::class)
 abstract class ExteraDatabase : RoomDatabase() {
     abstract fun profileDao(): ProfileDao
     abstract fun addedRegDateDao(): AddedRegDateDao
-    abstract fun boostySubscriberDao(): BoostySubscriberDao
 
     companion object {
         @Volatile
@@ -51,7 +49,7 @@ abstract class ExteraDatabase : RoomDatabase() {
                     "extera-database"
                 ).fallbackToDestructiveMigration(true)
                     .addCallback(Callback())
-                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7)
+                    .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_5_6, MIGRATION_6_7)
                     .build()
                 INSTANCE = instance
                 instance

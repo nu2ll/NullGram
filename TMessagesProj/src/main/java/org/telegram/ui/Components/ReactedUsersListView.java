@@ -18,7 +18,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.exteragram.messenger.messagemenu.ui.MenuUserListWidthHelper;
-
+import com.radolyn.ayugram.controllers.AyuFilterController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
@@ -28,6 +28,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Cells.EmptyCell;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.ReactedUserHolderView;
 import org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble;
@@ -45,6 +46,7 @@ public class ReactedUsersListView extends FrameLayout {
 
     private final static int USER_VIEW_TYPE = 0;
     private final static int CUSTOM_EMOJI_VIEW_TYPE = 1;
+    private final static int AYUGRAM_NULL = 666;
 
     private int predictiveCount;
     private int currentAccount;
@@ -111,6 +113,11 @@ public class ReactedUsersListView extends FrameLayout {
                     case USER_VIEW_TYPE:
                         view = new ReactedUserHolderView(ReactedUserHolderView.STYLE_DEFAULT, currentAccount, context, resourcesProvider, true, showReactionPreview);
                         break;
+                    case AYUGRAM_NULL:
+                        var emptyView = new EmptyCell(context);
+                        emptyView.setHeight(1);
+                        view = emptyView;
+                        break;
                     default:
                     case CUSTOM_EMOJI_VIEW_TYPE:
                         if (messageContainsEmojiButton != null) {
@@ -149,6 +156,11 @@ public class ReactedUsersListView extends FrameLayout {
             @Override
             public int getItemViewType(int position) {
                 if (position < userReactions.size()) {
+                    var reaction = userReactions.get(position);
+                    if (AyuFilterController.getInstance(currentAccount).isBlocked(MessageObject.getPeerId(reaction.peer_id))) {
+                        return AYUGRAM_NULL;
+                    }
+
                     return USER_VIEW_TYPE;
                 }
                 return CUSTOM_EMOJI_VIEW_TYPE;

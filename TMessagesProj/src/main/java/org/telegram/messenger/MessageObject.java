@@ -50,6 +50,9 @@ import androidx.annotation.NonNull;
 import androidx.collection.LongSparseArray;
 import androidx.core.graphics.ColorUtils;
 
+import com.radolyn.ayugram.AyuConfig;
+
+import com.radolyn.ayugram.controllers.AyuFilterController;
 import com.exteragram.messenger.feed.FeedTranslationHelper;
 import com.exteragram.messenger.icons.SvgDocumentPreview;
 import com.exteragram.messenger.utils.text.LocaleUtils;
@@ -191,6 +194,7 @@ public class MessageObject {
     public static final int TYPE_UNSUPPORTED = 38;
 
     public int localType;
+    public boolean ayuPushIsPlaceholder;
     public String localName;
     public String localUserName;
     public long localGroupId;
@@ -573,7 +577,7 @@ public class MessageObject {
         if (message.from_id == null) {
             message.flags &= ~256;
         }
-        if (message.from_id == null) {
+        if (message.fwd_from == null) {
             message.flags &= ~4;
         }
         if (message.reply_to == null) {
@@ -6968,7 +6972,7 @@ public class MessageObject {
         } else if (channelJoined) {
             contentType = ChatItemType.MESSAGE;
             type = TYPE_JOINED_CHANNEL;
-            channelJoinedExpanded = MessagesController.getInstance(currentAccount).getMainSettings().getBoolean("c" + getDialogId() + "_rec", true);
+            channelJoinedExpanded = MessagesController.getInstance(currentAccount).getMainSettings().getBoolean("c" + getDialogId() + "_rec", false);
         } else if (messageOwner instanceof TLRPC.TL_message || messageOwner instanceof TLRPC.TL_messageForwarded_old2) {
             if (getMedia(messageOwner) instanceof TLRPC.TL_messageMediaUnsupported) {
                 contentType = ChatItemType.UNSUPPORTED;
@@ -9001,8 +9005,16 @@ public class MessageObject {
 
     private byte compactBotChatState; // 0 unknown, 1 no, 2 yes
 
+    /** AyuGram's list of deleted messages from all chats: channels and bots get the avatar column there, as everyone else. */
+    private boolean isInDeletedFeed() {
+        return searchType == ChatActivity.SEARCH_MY_MESSAGES && customName != null;
+    }
+
     /** Plain: a bot's message in its private chat reads like a channel post (full width, one-line header). */
     public boolean isCompactBotChat() {
+        if (isInDeletedFeed()) {
+            return false;
+        }
         if (compactBotChatState == 0) {
             final TLGen_User user = getDialogId() > 0 ? MessagesController.getInstance(currentAccount).getUser(getDialogId()) : null;
             compactBotChatState = user != null && user.bot ? (byte) 2 : 1;
@@ -9012,7 +9024,7 @@ public class MessageObject {
 
     /** Plain: full-width messages with the small avatar, name and time on one line: channel posts and bot chats. */
     public boolean isCompactInlineHeader() {
-        return isCompactChannelPost() || isCompactBotChat() && !isOutOwner();
+        return isCompactChannelPost() && !isInDeletedFeed() || isCompactBotChat() && !isOutOwner();
     }
 
     private byte compactChannelPostState; // 0 unknown, 1 no, 2 yes
@@ -9265,6 +9277,8 @@ public class MessageObject {
         return messageOwner.rich_message;
     }
 
+    public boolean skipAyuFiltering = false;
+
     /**
      * UI: the message was sent, it has its id and the server's media: the widget made for the temporary message (its
      * id, no flags) is made anew, what it kept moves to the new id.
@@ -9297,6 +9311,11 @@ public class MessageObject {
         if (type != TYPE_TEXT && type != TYPE_EMOJIS && type != TYPE_STORY_MENTION || messageOwner.peer_id == null || TextUtils.isEmpty(messageText) && !isBotPendingDraft) {
             return;
         }
+
+        if (!skipAyuFiltering && eventId == 0 && AyuFilterController.getInstance(currentAccount).isFilteredWithoutCaching(this)) {
+            return;
+        }
+
         boolean hasUrls = applyEntities();
         boolean noforwards = messageOwner != null && messageOwner.noforwards;
         if (!noforwards) {
@@ -10513,6 +10532,10 @@ public class MessageObject {
         messageOwner.unread = false;
     }
 
+    public boolean cantBeRead() {
+        return messageOwner != null && messageOwner.ayuDeleted;
+    }
+
     public static int getUnreadFlags(TLRPC.Message message) {
         int flags = 0;
         if (!message.unread) {
@@ -10650,12 +10673,20 @@ public class MessageObject {
     }
 
     public boolean needDrawBluredPreview() {
+        return needDrawBluredPreview(!AyuConfig.getSaveDeletedMessages());
+    }
+
+    public boolean needDrawBluredPreview(boolean really) {
         if (isRepostPreview) {
             return false;
         }
         if (hasExtendedMediaPreview()) {
             return true;
-        } else if (messageOwner instanceof TLRPC.TL_message_secret) {
+        }
+        if (!really) {
+            return messageOwner instanceof TLRPC.TL_message && getMedia(messageOwner) != null && getMedia(messageOwner).ttl_seconds != 0 && isRoundVideo();
+        }
+        if (messageOwner instanceof TLRPC.TL_message_secret) {
             int ttl = Math.max(messageOwner.ttl, getMedia(messageOwner).ttl_seconds);
             return ttl > 0 && ((getMedia(messageOwner) instanceof TLRPC.TL_messageMediaPhoto || isVideo() || isGif()) && ttl <= 60 || isRoundVideo());
         } else if (messageOwner instanceof TLRPC.TL_message) {
@@ -12337,7 +12368,7 @@ public class MessageObject {
     public boolean canForwardMessage() {
         if (isQuickReply()) return false;
         if (type == TYPE_GIFT_STARS || type == TYPE_GIFT_THEME_UPDATE || type == TYPE_SUGGEST_BIRTHDAY || type == TYPE_GIFT_OFFER || type == TYPE_SHARING_OFFER || type == TYPE_COMMUNITY_CHANGED) return false;
-        return !(messageOwner instanceof TLRPC.TL_message_secret) && !needDrawBluredPreview() && !isLiveLocation() && type != MessageObject.TYPE_PHONE_CALL && !isSponsored() && !messageOwner.noforwards;
+        return !isLiveLocation() && type != MessageObject.TYPE_PHONE_CALL && !isSponsored() && !messageOwner.noforwards;
     }
 
     public boolean canEditMedia() {
@@ -12475,6 +12506,9 @@ public class MessageObject {
     public static boolean canDeleteMessage(int currentAccount, boolean inScheduleMode, TLRPC.Message message, TLGen_Chat chat) {
         if (message == null) {
             return false;
+        }
+        if (message.ayuDeleted) {
+            return true;
         }
         if (ChatObject.isChannelAndNotMegaGroup(chat) && message.action instanceof TLGen_MessageAction_messageActionChatJoinedByRequest) {
             return false;
@@ -12674,7 +12708,7 @@ public class MessageObject {
             TLRPC.PhotoSize currentPhotoObject = FileLoader.getClosestPhotoSizeWithSize(photoThumbs, AndroidUtilities.getPhotoSize(true));
             if (currentPhotoObject != null) {
                 File file = FileLoader.getInstance(currentAccount).getPathToMessage(messageOwner, useFileDatabaseQueue);
-                if (needDrawBluredPreview()) {
+                if (needDrawBluredPreview(true)) {
                     mediaExists = FilePathDatabase.fileExists(new File(file.getAbsolutePath() + ".enc"));
                 }
                 if (!mediaExists) {
@@ -12689,12 +12723,12 @@ public class MessageObject {
             }
             if (!attachPathExists) {
                 File file;
-                if (type == TYPE_VIDEO && needDrawBluredPreview() && isLivePhoto() && getDocumentFast() != null) {
+                if (type == TYPE_VIDEO && needDrawBluredPreview(true) && isLivePhoto() && getDocumentFast() != null) {
                     file = FileLoader.getInstance(currentAccount).getPathToAttach(getDocumentFast(), null, true, useFileDatabaseQueue);
                 } else {
                     file = FileLoader.getInstance(currentAccount).getPathToMessage(messageOwner, useFileDatabaseQueue);
                 }
-                if (type == TYPE_VIDEO && needDrawBluredPreview() || isVoiceOnce() || isRoundOnce()) {
+                if (type == TYPE_VIDEO && needDrawBluredPreview(true) || isVoiceOnce() || isRoundOnce()) {
                     mediaExists = FilePathDatabase.fileExists(new File(file.getAbsolutePath() + ".enc"));
                 }
                 if (!mediaExists) {

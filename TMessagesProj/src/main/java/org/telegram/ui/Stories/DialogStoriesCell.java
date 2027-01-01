@@ -53,6 +53,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.TabIconsMode;
 import com.exteragram.messenger.utils.text.LocaleUtils;
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.AyuGhostController;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BotWebViewVibrationEffect;
@@ -347,6 +349,7 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
         emojiStatusView = new ImageView(context);
         emojiStatusView.setScaleType(ImageView.ScaleType.CENTER);
         emojiStatusView.setImageDrawable(statusDrawable);
+        statusDrawable.setParentView(emojiStatusView);
         addView(emojiStatusView, LayoutHelper.createFrame(40, 40));
 
         subtitleOverlayContainer = new ActionBarAnimatedSubtitleOverlayContainer(context, null, ellipsizeSpanAnimator) {
@@ -1392,8 +1395,10 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
     }
 
     public void setDialogsEmojiStatusVisible(boolean tabIsDefault) {
+        boolean showGhostStatus = AyuConfig.getDisplayGhostStatus()
+            && AyuGhostController.getInstance(currentAccount).isGhostModeActive();
         dialogsEmojiStatusVisibleOut = dialogsEmojiStatusVisible;
-        dialogsEmojiStatusVisible = tabIsDefault || ExteraConfig.getTabIcons() != TabIconsMode.ICONS_ONLY;
+        dialogsEmojiStatusVisible = tabIsDefault || showGhostStatus || ExteraConfig.getTabIcons() != TabIconsMode.ICONS_ONLY;
         invalidate();
     }
 
@@ -2302,14 +2307,32 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
     }
 
     private Drawable premiumStar;
+    private Drawable ghostStatusDrawable;
 
     public void updateStatus(TLGen_User user, boolean animated) {
         if (statusDrawable == null || actionBar == null) {
             return;
         }
+        boolean wasGhostStatus = ghostStatusDrawable != null && statusDrawable.getDrawable() == ghostStatusDrawable;
         Long emojiStatusId = UserObject.getEmojiStatusDocumentId(user);
         final boolean hidden = ExteraConfig.getHideActionBarStatus() || !UserConfig.getInstance(currentAccount).isPremium();
-        if (hidden) {
+        if (AyuConfig.getDisplayGhostStatus() && AyuGhostController.getInstance(currentAccount).isGhostModeActive()) {
+            if (ghostStatusDrawable == null) {
+                ghostStatusDrawable = getContext().getResources().getDrawable(R.drawable.ghost_status).mutate();
+                ghostStatusDrawable = new AnimatedEmojiDrawable.WrapSizeDrawable(ghostStatusDrawable, dp(24), dp(24)) {
+                    @Override
+                    public void draw(@NonNull Canvas canvas) {
+                        canvas.save();
+                        canvas.translate(dp(-2), dp(1));
+                        super.draw(canvas);
+                        canvas.restore();
+                    }
+                };
+            }
+            ghostStatusDrawable.setColorFilter(new PorterDuffColorFilter(getTextLogoColor(), PorterDuff.Mode.MULTIPLY));
+            statusDrawable.set(ghostStatusDrawable, animated);
+            statusDrawable.setParticles(false, animated);
+        } else if (hidden) {
             statusDrawable.set((Drawable) null, animated);
             statusDrawable.setParticles(false, animated);
         } else if (emojiStatusId != null) {
@@ -2336,7 +2359,13 @@ public class DialogStoriesCell extends FrameLayout implements NotificationCenter
             statusDrawable.set((Drawable) null, animated);
             statusDrawable.setParticles(false, animated);
         }
-        statusDrawable.setColor(getThemedColor(Theme.key_profile_verifiedBackground));
+        boolean ghostStatusColor = ghostStatusDrawable != null && statusDrawable.getDrawable() == ghostStatusDrawable
+            || animated && wasGhostStatus && statusDrawable.getDrawable() == null;
+        if (ghostStatusColor) {
+            statusDrawable.setColor(getTextLogoColor());
+        } else {
+            statusDrawable.setColor(getThemedColor(Theme.key_profile_verifiedBackground));
+        }
         emojiStatusView.invalidate();
     }
 

@@ -1,15 +1,29 @@
-const SERVICES = { lastfm: "LAST_FM", statsfm: "STATS_FM" };
+const SERVICES = { lastfm: "LAST_FM", statsfm: "STATS_FM", listenbrainz: "LISTENBRAINZ" };
 
 const DEFAULT_EMOJI = { DEVELOPER: "5359407509327085568", SUPPORTER: "5391059537102927631" };
 
 const TRANSFER_COOLDOWN = 22 * 24 * 60 * 60;
+
+const MAX_LINKS = 4;
+const MAX_LINK_PARTS = 20;
+
+const LINK_TYPES = [
+  ["GITHUB", ["github.com"]],
+  ["STEAM", ["steamcommunity.com", "store.steampowered.com"]],
+  ["LAST_FM", ["last.fm"]],
+  ["STATS_FM", ["stats.fm"]],
+  ["LISTENBRAINZ", ["listenbrainz.org"]],
+  ["YOUTUBE", ["youtube.com", "youtu.be"]],
+  ["X", ["x.com", "twitter.com"]],
+  ["TWITCH", ["twitch.tv"]],
+];
 
 const COMMANDS = {
   me: ["user", "", "Profile"],
   transfer: ["holder", "@USERNAME|ID", "Transfer badge"],
   badge: ["holder", "EMOJI", "Badge emoji"],
   badgetext: ["holder", "TEXT", "Badge text (- clears)"],
-  music: ["holder", "lastfm|statsfm USERNAME", "Connect music"],
+  music: ["holder", "lastfm|statsfm|listenbrainz USERNAME", "Connect music"],
   nobadge: ["holder", "", "Reset badge emoji"],
   nobadgetext: ["holder", "", "Remove badge text"],
   nomusic: ["holder", "", "Remove music"],
@@ -146,6 +160,129 @@ async function statsfm(username) {
   }
 }
 
+function linkType(host) {
+  const name = host.replace(/^www\./, "");
+  const match = LINK_TYPES.find(([, hosts]) => hosts.some((h) => name === h || name.endsWith(`.${h}`)));
+  return match ? match[0] : "WEBSITE";
+}
+
+function cleanLink(item) {
+  try {
+    const url = new URL(item.url);
+    if (!["http:", "https:"].includes(url.protocol) || item.url.length > 2048) return null;
+    const title = typeof item.title === "string" ? item.title.replace(/[\u0000-\u001f\u007f]/g, "").trim().slice(0, 32) : "";
+    return { type: linkType(url.hostname.toLowerCase()), url: item.url, title: title || null };
+  } catch {
+    return null;
+  }
+}
+
+function decodeLinks(payload) {
+  try {
+    const binary = atob(payload.replace(/-/g, "+").replace(/_/g, "/"));
+    const items = JSON.parse(new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0))));
+    if (!Array.isArray(items) || items.length > MAX_LINKS) return null;
+    const links = items.map(cleanLink);
+    return links.every(Boolean) ? links : null;
+  } catch {
+    return null;
+  }
+}
+
+// The app sends: links2 <uploadId> <index>/<total> <base64url part>
+async function receiveLinks(env, own, id, position, part) {
+  const match = /^(\d{1,2})\/(\d{1,2})$/.exec(position || "");
+  const index = Number(match?.[1]);
+  const total = Number(match?.[2]);
+  if (!match || !/^[a-f0-9]{16}$/.test(id || "") || !part || total < 1 || total > MAX_LINK_PARTS || index >= total) {
+    return "failed: wrong format";
+  }
+  const key = `links:${own.id}:${id}`;
+  const parts = index === 0 ? [] : JSON.parse((await env.DB.get(key)) || "null");
+  if (!parts || parts.length !== index) return "failed: missing part";
+  parts.push(part);
+  if (parts.length < total) {
+    await env.DB.put(key, JSON.stringify(parts), { expirationTtl: 10 * 60 });
+    return "ok";
+  }
+  const links = decodeLinks(parts.join(""));
+  await env.DB.delete(key);
+  if (!links) return "failed: wrong links";
+  own.links = links;
+  await store(env, own);
+  return "ok";
+}
+
+function steamIdentifier(value) {
+  const path = String(value || "").trim().replace(/^.*steamcommunity\.com\/(id|profiles)\//i, "");
+  const id = path.split(/[/?#]/)[0];
+  return /^[\w-]{2,64}$/.test(id) ? id : null;
+}
+
+async function steamApi(env, path, params) {
+  const query = new URLSearchParams({ key: env.STEAM_KEY, ...params });
+  const response = await fetch(`https://api.steampowered.com/ISteamUser/${path}/?${query}`);
+  return (await response.json()).response;
+}
+
+async function checkSteam(env, value) {
+  if (!env.STEAM_KEY) return { status: "NO_API_KEY" };
+  const id = steamIdentifier(value);
+  if (!id) return { status: "NOT_FOUND" };
+  try {
+    const steamId = /^\d{17}$/.test(id) ? id : (await steamApi(env, "ResolveVanityURL/v1", { vanityurl: id })).steamid;
+    if (!steamId) return { status: "NOT_FOUND" };
+    const player = (await steamApi(env, "GetPlayerSummaries/v2", { steamids: steamId })).players?.[0];
+    if (!player) return { status: "NOT_FOUND" };
+    return {
+      status: player.communityvisibilitystate === 3 ? "OK" : "PRIVATE",
+      steamId,
+      personaName: player.personaname ?? null,
+      gameName: player.gameextrainfo ?? null,
+      gameId: player.gameid ?? null,
+    };
+  } catch {
+    return { status: "ERROR" };
+  }
+}
+
+async function gamePresence(env, game) {
+  if (!game) return null;
+  const { status, gameName, gameId } = await checkSteam(env, game);
+  if (status !== "OK" || !gameName) return null;
+  return {
+    gameName,
+    gameId,
+    gameUrl: gameId ? `https://store.steampowered.com/app/${gameId}` : null,
+    coverUrl: gameId ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${gameId}/header.jpg` : null,
+    platform: "Steam",
+    isPlaying: true,
+  };
+}
+
+async function listenbrainz(username) {
+  try {
+    const response = await fetch(`https://api.listenbrainz.org/1/user/${encodeURIComponent(username)}/playing-now`);
+    const meta = (await response.json()).payload.listens[0].track_metadata;
+    const info = meta.additional_info || {};
+    const release = info.release_mbid || meta.mbid_mapping?.release_mbid;
+    return {
+      trackName: meta.track_name,
+      artists: [meta.artist_name],
+      albumName: meta.release_name || null,
+      coverUrl: release ? `https://coverartarchive.org/release/${release}/front-250` : null,
+      previewUrl: null,
+      songUrl: info.origin_url || null,
+      isPlaying: true,
+      deviceName: null,
+      platform: info.media_player || "ListenBrainz",
+      duration: info.duration_ms ?? (info.duration ? info.duration * 1000 : null),
+    };
+  } catch {
+    return null;
+  }
+}
+
 async function saveRegDate(env, id, month) {
   const match = /^(0?[1-9]|1[0-2])\.(20\d\d)$/.exec(month || "");
   if (!isId(id) || !match) return false;
@@ -272,6 +409,22 @@ async function inline(query, env) {
     own.music = null;
     return save();
   }
+  if (action === "links2" && holder) {
+    const [, , , part] = text.split(/\s+/);
+    return receiveLinks(env, own, first, second, part);
+  }
+  if (action === "clear_profile_links" && holder) {
+    own.links = [];
+    return save();
+  }
+  if (action === "set_game_presence" && holder && first === "STEAM" && steamIdentifier(second)) {
+    own.game = steamIdentifier(second);
+    return save();
+  }
+  if (action === "clear_game_presence" && holder) {
+    own.game = null;
+    return save();
+  }
   if (action === "transfer_init") return startTransfer(env, own);
   if (action === "transfer_claim" && first) return claimTransfer(env, list, sender, first);
   return "failed: not allowed";
@@ -315,6 +468,8 @@ function card(p) {
     `Profile emoji: <code>${p.profileColor?.backgroundEmojiId ?? "-"}</code>`,
     `Style changes: ${p.canChangeStyle !== false ? "allowed" : "blocked"}`,
     `Music: ${p.music ? `${p.service} · ${escape(p.music)}` : "-"}`,
+    `Links: ${p.links?.length ? p.links.map((l) => escape(l.url)).join(", ") : "-"}`,
+    `Steam: ${p.game ? escape(p.game) : "-"}`,
     `Removed: ${p.deleted ? "yes" : "no"}`,
   ].join("\n");
 }
@@ -451,6 +606,7 @@ async function command(message, env) {
       list.push(target);
     }
     const status = name === "supporter" ? "SUPPORTER" : "DEVELOPER";
+    if (target.status !== status || target.deleted) target.since = new Date().toISOString();
     Object.assign(target, { type: name === "chat" ? "CHAT" : "USER", status, emoji: badge || target.emoji || null, canChange: true, deleted: false });
     target.number ??= Math.max(0, ...list.map((p) => p.number || 0)) + 1;
     await save(target);
@@ -461,7 +617,7 @@ async function command(message, env) {
   if (name === "info") return panel("Profile", card(target));
 
   if (name === "default") {
-    Object.assign(target, { status: "DEFAULT", emoji: null, text: null, nameColor: null, profileColor: null, canChange: false });
+    Object.assign(target, { status: "DEFAULT", links: [], game: null, since: null, emoji: null, text: null, nameColor: null, profileColor: null, canChange: false });
   } else if (name === "settext") {
     if (!rest(1)) return usage(name);
     target.text = badgeText(rest(1));
@@ -577,19 +733,28 @@ export default {
     if (request.method !== "GET") return reply({}, 405);
     const [, version, path] = url.pathname.replace(/\/$/, "").match(/^\/api\/(?:(v\d+)\/)?(.*)$/) || [];
     if (path === undefined) return reply({}, 404);
-    if (path === "boosty-subscribers") return reply([]);
     const list = await load(env);
     if (path === "profiles" || path === "profiles/updates") {
       if (version === "v2") return reply(compact(list));
       return reply((path === "profiles" ? list.filter((p) => !p.deleted) : list).map(profile));
     }
+    if (path === "profiles/steam/check") return reply(await checkSteam(env, url.searchParams.get("identifier")));
     const match = path.match(/^profiles\/(-?\d+)(\/now-playing|\/extras)?$/);
     const found = match && list.find((p) => p.id === match[1] && !p.deleted);
     if (!found) return reply({}, 404);
     if (!match[2]) return reply(profile(found));
-    const source = found.service === "STATS_FM" ? statsfm : nowPlaying;
+    const source = { STATS_FM: statsfm, LISTENBRAINZ: listenbrainz }[found.service] || nowPlaying;
     const track = found.music && (await source(found.music, env));
-    if (match[2] === "/extras") return reply({ id: found.id, nowPlaying: track ? { ...track, service: found.service } : null, links: [] });
+    if (match[2] === "/extras") {
+      const holder = found.status !== "DEFAULT";
+      return reply({
+        id: found.id,
+        supporterSince: holder ? found.since ?? null : null,
+        nowPlaying: track ? { ...track, service: found.service } : null,
+        gamePresence: holder ? await gamePresence(env, found.game) : null,
+        links: holder ? found.links ?? [] : [],
+      });
+    }
     return track ? reply(track) : reply({}, 404);
   },
 };

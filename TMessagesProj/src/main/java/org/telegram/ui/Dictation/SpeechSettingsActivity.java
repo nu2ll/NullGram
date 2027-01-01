@@ -372,7 +372,7 @@ public class SpeechSettingsActivity extends UniversalFragment {
         items.add(UItem.asShadow(null));
         items.add(UItem.asCheck(ID_LIVE_TEXT, LocaleController.getString(R.string.SpeechToTextLiveText)).setChecked(org.telegram.ui.VoiceLive.VoiceLive.isEnabled()));
         items.add(UItem.asShadow(LocaleController.getString(R.string.SpeechToTextLiveTextInfo)));
-        if (getUserConfig().isPremium()) {
+        if (getUserConfig().isPremiumReal()) {
             final boolean local = DictationAsr.isLocalTranscription(currentAccount);
             adapter.whiteSectionStart();
             items.add(UItem.asHeader(ID_TRANSCRIPTION_HEADER, LocaleController.getString(R.string.SpeechToTextTranscriptionHeader)));
@@ -423,7 +423,7 @@ public class SpeechSettingsActivity extends UniversalFragment {
             case ID_TRANSCRIBE_DEVICE:
             case ID_TRANSCRIBE_CLOUD: {
                 final boolean local = item.id == ID_TRANSCRIBE_DEVICE;
-                if (!local && !UserConfig.getInstance(currentAccount).isPremium()) {
+                if (!local && !UserConfig.getInstance(currentAccount).isPremiumReal()) {
                     // [SPEECH-SETTINGS-WHERE] Premium only: the usual Premium toast, View opens the Premium sheet
                     final org.telegram.ui.Components.Bulletin bulletin = org.telegram.ui.Components.BulletinFactory.of(this).createSimpleBulletin(R.raw.star_premium_2,
                         AndroidUtilities.replaceTags(LocaleController.getString(R.string.SpeechToTextTranscriptionCloudPremium)),

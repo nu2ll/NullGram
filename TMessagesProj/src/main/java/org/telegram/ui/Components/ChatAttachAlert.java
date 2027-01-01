@@ -96,6 +96,7 @@ import com.exteragram.messenger.utils.ui.material.FloatingToolbarLayout;
 import com.exteragram.messenger.utils.text.LocaleUtils;
 import com.exteragram.messenger.translator.TranslatorUtils;
 
+import com.radolyn.ayugram.controllers.AyuGhostController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.BuildVars;
@@ -4117,7 +4118,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                 });
             }
             if (editingMessageObject == null && !self) {
-                options.add(R.drawable.input_notify_off, getString(R.string.SendWithoutSound), () -> {
+                options.add(AyuGhostController.getInstance(currentAccount).getSendWithoutSoundIcon(), AyuGhostController.getInstance(currentAccount).getSendWithoutSoundString(), () -> {
                     final long effectId = messageSendPreview != null ? messageSendPreview.getSelectedEffect() : 0;
                     writeButton.setEffect(ChatAttachAlert.this.effectId = effectId);
                     boolean shownDialog = false;
@@ -4759,7 +4760,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             currentAttachLayout.scrollToTop();
             return;
         }
-        if (layout == todoLayout && !UserConfig.getInstance(currentAccount).isPremium()) {
+        if (layout == todoLayout && !UserConfig.getInstance(currentAccount).isPremiumReal()) {
             new PremiumFeatureBottomSheet(baseFragment, PremiumPreviewFragment.PREMIUM_FEATURE_TODO, false).show();
             return;
         }

@@ -803,6 +803,7 @@ public class ActionBarMenuItem extends FrameLayout {
         cell.setTag(id);
         cell.setTag(R.id.object_tag, 1);
         cell.setTag(R.id.fit_width_tag, 1);
+        cell.setBackgroundColor(Theme.getColor(Theme.key_dialogBackgroundGray));
         popupLayout.addView(cell);
         LinearLayout.LayoutParams layoutParams = (LinearLayout.LayoutParams) cell.getLayoutParams();
         if (LocaleController.isRTL) {

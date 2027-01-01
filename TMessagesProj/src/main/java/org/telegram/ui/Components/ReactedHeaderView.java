@@ -16,6 +16,8 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.core.util.Consumer;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.AyuFilterController;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.ImageLocation;
@@ -158,10 +160,18 @@ public class ReactedHeaderView extends FrameLayout {
 
                         List<UserSeen> usersRes = new ArrayList<>();
                         Runnable callback = () -> {
-                            seenUsers.addAll(usersRes);
                             for (UserSeen p : usersRes) {
+                                if (AyuFilterController.getInstance(currentAccount).isBlocked(MessageObject.getObjectPeerId(p.user))) {
+                                    continue;
+                                }
+                                seenUsers.add(p);
+
                                 boolean hasSame = false;
                                 for (int i = 0; i < users.size(); i++) {
+                                    if (AyuFilterController.getInstance(currentAccount).isBlocked(MessageObject.getObjectPeerId(users.get(i).user))) {
+                                        continue;
+                                    }
+
                                     if (MessageObject.getObjectPeerId(users.get(i).user) == MessageObject.getObjectPeerId(p.user)) {
                                         hasSame = true;
                                         if (p.date > 0) {
@@ -233,7 +243,18 @@ public class ReactedHeaderView extends FrameLayout {
         ConnectionsManager.getInstance(currentAccount).sendRequest(getList, (response, error) -> {
             if (response instanceof TLGen_messages_MessageReactionsList) {
                 TLGen_messages_MessageReactionsList list = (TLGen_messages_MessageReactionsList) response;
-                int c = list.count;
+                int rawCount = list.count;
+                int blockedCount = 0;
+                if (AyuConfig.getFiltersEnabled() && message.messageOwner.reactions != null
+                        && message.messageOwner.reactions.recent_reactions != null) {
+                    for (TLGen_MessagePeerReaction recent : message.messageOwner.reactions.recent_reactions) {
+                        if (AyuFilterController.getInstance(currentAccount).isBlocked(
+                                MessageObject.getPeerId(recent.peer_id))) {
+                            blockedCount++;
+                        }
+                    }
+                }
+                int c = Math.max(rawCount - blockedCount, 0);
                 int ic = list.users.size();
                 post(() -> {
                     String str;
@@ -274,6 +295,10 @@ public class ReactedHeaderView extends FrameLayout {
                         iconView.animate().alpha(1f).start();
                     }
                     for (TLGen_User u : list.users) {
+                        if (AyuFilterController.getInstance(currentAccount).isBlocked(u.id)) {
+                            continue;
+                        }
+
                         if (message.messageOwner.from_id != null && u.id != message.messageOwner.from_id.user_id) {
                             boolean hasSame = false;
                             for (int i = 0; i < users.size(); i++) {
@@ -288,6 +313,9 @@ public class ReactedHeaderView extends FrameLayout {
                         }
                     }
                     for (TLGen_Chat u : list.chats) {
+                        if (AyuFilterController.getInstance(currentAccount).isBlocked(-u.id)) {
+                            continue;
+                        }
                         if (message.messageOwner.from_id != null && u.id != message.messageOwner.from_id.user_id) {
                             boolean hasSame = false;
                             for (int i = 0; i < users.size(); i++) {

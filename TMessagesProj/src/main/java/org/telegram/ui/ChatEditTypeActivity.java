@@ -216,7 +216,7 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
         }
         isPrivate = !isForcePublic && !ChatObject.isPublic(currentChat);
         isChannel = ChatObject.isChannel(currentChat) && !currentChat.megagroup;
-        isSaveRestricted = currentChat.noforwards;
+        isSaveRestricted = currentChat.ayuNoforwards;
         if (isForcePublic && !ChatObject.isPublic(currentChat) || isPrivate && currentChat.creator) {
             TLMethod_channels_checkUsername req = new TLMethod_channels_checkUsername();
             req.username = "1";
@@ -1210,20 +1210,20 @@ public class ChatEditTypeActivity extends BaseFragment implements NotificationCe
     }
 
     private boolean trySetRestrict() {
-        if (currentChat.noforwards != isSaveRestricted) {
+        if (currentChat.ayuNoforwards != isSaveRestricted) {
             if (!ChatObject.isChannel(currentChat)) {
                 updateDoneProgress(true);
                 getMessagesController().convertToMegaGroup(getParentActivity(), chatId, this, param -> {
                     if (param != 0) {
                         chatId = param;
                         currentChat = getMessagesController().getChat(param);
-                        getMessagesController().toggleChatNoForwards(-chatId, currentChat.noforwards = isSaveRestricted);
+                        getMessagesController().toggleChatNoForwards(-chatId, currentChat.ayuNoforwards = isSaveRestricted);
                         processDone();
                     }
                 });
                 return false;
             } else {
-                getMessagesController().toggleChatNoForwards(-chatId, currentChat.noforwards = isSaveRestricted);
+                getMessagesController().toggleChatNoForwards(-chatId, currentChat.ayuNoforwards = isSaveRestricted);
             }
         }
         return true;

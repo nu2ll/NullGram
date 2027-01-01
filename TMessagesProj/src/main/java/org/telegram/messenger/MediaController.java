@@ -83,6 +83,9 @@ import com.exteragram.messenger.utils.system.SystemUtils;
 import com.google.android.gms.cast.MediaMetadata;
 import com.google.android.gms.common.images.WebImage;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.AyuMessagesController;
+import com.radolyn.ayugram.controllers.messages.SaveMessageRequest;
 import org.telegram.messenger.audioinfo.AudioInfo;
 import org.telegram.messenger.chromecast.ChromecastController;
 import org.telegram.messenger.chromecast.ChromecastFileServer;
@@ -1794,6 +1797,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 }
             }
         } else if (id == NotificationCenter.messagesDeleted) {
+            if (AyuConfig.getSaveDeletedMessages()) {
+                return;
+            }
             boolean scheduled = (Boolean) args[2];
             if (scheduled) {
                 return;
@@ -1821,6 +1827,9 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 }
             }
         } else if (id == NotificationCenter.removeAllMessagesFromDialog) {
+            if (AyuConfig.getSaveDeletedMessages()) {
+                return;
+            }
             long did = (Long) args[0];
             if (playingMessageObject != null && playingMessageObject.getDialogId() == did) {
                 cleanupPlayer(false, true);
@@ -3410,7 +3419,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             currentTextureViewContainer = null;
             return;
         }
-        if (videoPlayer == null || textureView == currentTextureView) {
+        if (!set || videoPlayer == null || textureView == currentTextureView) {
             return;
         }
         hideRoundFrame();

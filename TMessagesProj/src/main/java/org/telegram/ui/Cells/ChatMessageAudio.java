@@ -363,7 +363,7 @@ class ChatMessageAudio {
         cell.transcribeButton.setBackgroundStrength(cell.isCompactMode() ? COMPACT_PILL_STRENGTH + (cell.currentMessageObject.isOutOwner() ? 0.02f : 0f) : 0.156f);
         cell.transcribeButton.setColor(
             ColorUtils.blendARGB(
-                cell.getThemedColor(cell.isCompactLayout() ? Theme.key_chat_compact_sideButtonIcon : Theme.key_chat_serviceText),
+                cell.getThemedColor(cell.isCompactMode() ? Theme.key_chat_compact_sideButtonIcon : Theme.key_chat_serviceText),
                 cell.getThemedColor(cell.currentMessageObject.isOutOwner() ? Theme.key_chat_outReactionButtonBackground : Theme.key_chat_inReactionButtonBackground),
                 cell.documentAttachType == ChatMessageCell.DOCUMENT_ATTACH_TYPE_AUDIO ? 1 : cell.getVideoTranscriptionProgress()
             ),

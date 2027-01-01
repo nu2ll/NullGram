@@ -19,6 +19,7 @@ import android.view.View;
 import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.radolyn.ayugram.utils.AyuMessageSnapshots;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.BotWebViewVibrationEffect;
 import org.telegram.messenger.ChatObject;
@@ -1125,6 +1126,11 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                 });
             }
         } else {
+            for (var message : messages) {
+                long messageDialogId = mergeDialogId != 0 && message.messageOwner.peer_id != null && message.messageOwner.peer_id.chat_id == -mergeDialogId ? mergeDialogId : -inChat.id;
+                AyuMessageSnapshots.registerDeletion(currentAccount, message.messageOwner, messageDialogId, message.getId(), true);
+            }
+
             if (!supergroupMessageIds.isEmpty()) {
                 MessagesController.getInstance(currentAccount).deleteMessages(supergroupMessageIds, null, null, -inChat.id, topicId, false, mode);
             }
@@ -1168,7 +1174,7 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
             }
 
             final ArrayList<Integer> ids = messages.stream()
-                    .filter(msg -> msg.messageOwner.peer_id != null && msg.messageOwner.peer_id.chat_id != -mergeDialogId)
+                    .filter(msg -> msg.messageOwner.peer_id != null && (msg.messageOwner.peer_id.chat_id != -mergeDialogId || mergeDialogId == 0) && !msg.messageOwner.ayuDeleted)
                     .filter(msg -> {
                         if (participant instanceof TLGen_User) {
                             return msg.messageOwner.from_id.user_id == ((TLGen_User) participant).id;
@@ -1179,6 +1185,10 @@ public class DeleteMessagesBottomSheet extends BottomSheetWithRecyclerListView {
                     })
                     .map(MessageObject::getId)
                     .collect(Collectors.toCollection(ArrayList::new));
+
+            if (ids.isEmpty()) {
+                return;
+            }
 
             TLMethod_channels_reportSpam req = new TLMethod_channels_reportSpam();
             req.channel = MessagesController.getInputChannel(inChat);

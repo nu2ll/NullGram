@@ -30,6 +30,7 @@ import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.utils.network.RemoteUtils;
 import com.exteragram.messenger.utils.system.SystemUtils;
 
+import com.radolyn.ayugram.controllers.AyuAttachments;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
 import org.telegram.messenger.ContactsController;
@@ -53,6 +54,7 @@ import org.telegram.tgnet.RequestDelegate;
 import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
+import org.telegram.ui.ChatActivity;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ChannelAdminLogActivity;
 import org.telegram.ui.Components.AnimatedEmojiDrawable;
@@ -292,7 +294,21 @@ public class ChatUtils {
     }
 
     public CharSequence getMessageText(MessageObject selectedObject, MessageObject.GroupedMessages selectedObjectGroup) {
-        return selectedObject != null ? selectedObject.getMessageTextToTranslate(selectedObjectGroup, null) : null;
+        if (selectedObject == null) {
+            return null;
+        }
+        if (selectedObject.isPoll() && !selectedObject.translated && !selectedObject.isRestrictedMessage && ChatActivity.getMessageCaption(selectedObject, selectedObjectGroup, null) == null) {
+            try {
+                TLGen_Poll poll = ((TLRPC.TL_messageMediaPoll) selectedObject.messageOwner.media).poll;
+                StringBuilder pollText = new StringBuilder("\uD83D\uDCCA ").append(poll.question.text).append("\n");
+                for (TLRPC.PollAnswer answer : poll.answers) {
+                    pollText.append("• ").append(answer.text == null ? "" : answer.text.text).append("\n");
+                }
+                return pollText.toString();
+            } catch (Exception ignored) {
+            }
+        }
+        return selectedObject.getMessageTextToTranslate(selectedObjectGroup, null);
     }
 
     public ArrayList<TLRPC.MessageEntity> copyMessageEntities(ArrayList<TLRPC.MessageEntity> originalEntities) {
@@ -826,6 +842,11 @@ public class ChatUtils {
             if (fileExists(path)) {
                 return path;
             }
+        }
+
+        path = AyuAttachments.getInstance(selectedAccount).getExistingPath(messageObject, false);
+        if (fileExists(path)) {
+            return path;
         }
 
         return null;

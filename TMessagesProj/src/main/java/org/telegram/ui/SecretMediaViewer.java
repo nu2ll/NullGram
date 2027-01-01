@@ -72,6 +72,7 @@ import android.widget.TextView;
 import androidx.media3.common.C;
 import androidx.media3.exoplayer.ExoPlayer;
 
+import com.radolyn.ayugram.AyuConfig;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
 import org.telegram.messenger.ImageLocation;
@@ -471,6 +472,9 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
     @Override
     public void didReceivedNotification(int id, int account, Object... args) {
         if (id == NotificationCenter.messagesDeleted) {
+            if (AyuConfig.getSaveDeletedMessages()) {
+                return;
+            }
             boolean scheduled = (Boolean) args[2];
             if (scheduled) {
                 return;
@@ -966,7 +970,6 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
                 WindowManager.LayoutParams.FLAG_LAYOUT_INSET_DECOR |
                 WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE |
                 WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS;
-        windowLayoutParams.flags |= WindowManager.LayoutParams.FLAG_SECURE;
         AndroidUtilities.logFlagSecure();
         centerImage.setParentView(containerView);
         centerImage.setForceCrossfade(true);
@@ -1354,7 +1357,13 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
 
     private void showSecretHint() {
         secretHint.setMultilineText(true);
-        CharSequence text = LocaleController.getString(isVideo ? R.string.VideoShownOnce : R.string.PhotoShownOnce);
+        int id;
+        if (AyuConfig.getSaveDeletedMessages()) {
+            id = isVideo ? R.string.OnceVideoMessageNote : R.string.OncePhotoMessageNote;
+        } else {
+            id = isVideo ? R.string.VideoShownOnce : R.string.PhotoShownOnce;
+        }
+        CharSequence text = LocaleController.getString(id);
         secretHint.setMaxWidthPx(HintView2.cutInFancyHalf(text, secretHint.getTextPaint()));
         secretHint.setText(text);
         secretHint.setInnerPadding(12, 7, 11, 7);
@@ -1372,7 +1381,7 @@ public class SecretMediaViewer implements NotificationCenter.NotificationCenterD
     private boolean ignoreDelete;
 
     public void openMedia(MessageObject messageObject, PhotoViewer.PhotoViewerProvider provider, Runnable onOpen, Runnable onClose) {
-        if (parentActivity == null || messageObject == null || !messageObject.needDrawBluredPreview() || provider == null) {
+        if (parentActivity == null || messageObject == null || !messageObject.needDrawBluredPreview(true) || provider == null) {
             return;
         }
         final PhotoViewer.PlaceProviderObject object = provider.getPlaceForPhoto(messageObject, null, 0, true, false);

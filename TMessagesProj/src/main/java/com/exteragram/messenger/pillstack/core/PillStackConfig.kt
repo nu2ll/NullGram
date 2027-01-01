@@ -20,6 +20,7 @@ import com.exteragram.messenger.backup.PreferencesUtils
 import com.exteragram.messenger.config.*
 import com.exteragram.messenger.pillstack.ui.pills.crypto.utils.PillStackCurrencies
 import org.telegram.messenger.NotificationCenter
+import org.telegram.messenger.UserConfig
 import java.util.HashSet
 
 const val CONFIG_NAME = "pillstackconfig"
@@ -44,9 +45,11 @@ var lastActivePillId by IntegerPref(-1, "lastActivePillId", backup = false)
 var activePills = mutableListOf<Int>()
 var hiddenPills = mutableListOf<Int>()
 
+private val lastSeenPeriodicOnline = BooleanArray(UserConfig.MAX_ACCOUNT_COUNT)
 private val pendingUpdates = HashSet<Int>()
 
 enum class PillType(val id: Int) {
+    LAST_SEEN(100),
     WEATHER(1),
     GRAM(2),
     BTC(3),
@@ -90,6 +93,10 @@ fun loadConfig() {
 
         val activeString = preferences.getString("activePills", null)
         val hiddenString = preferences.getString("hiddenPills", null)
+
+        for (account in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
+            lastSeenPeriodicOnline[account] = preferences.getBoolean(getLastSeenPeriodicOnlineKey(account), false)
+        }
 
         if (activeString != null) {
             activePills = parsePillsList(activeString).toMutableList()
@@ -148,6 +155,26 @@ fun savePillsLayout() {
 fun saveLastActivePillId(id: Int) {
     lastActivePillId = id
     editor.putInt("lastActivePillId", id).apply()
+}
+
+private fun getLastSeenPeriodicOnlineKey(accountId: Int): String {
+    return "lastSeenPeriodicOnline_$accountId"
+}
+
+fun isLastSeenPeriodicOnlineEnabled(accountId: Int): Boolean {
+    if (accountId !in lastSeenPeriodicOnline.indices) {
+        return false
+    }
+    return lastSeenPeriodicOnline[accountId]
+}
+
+fun setLastSeenPeriodicOnlineEnabled(accountId: Int, enabled: Boolean) {
+    if (accountId !in lastSeenPeriodicOnline.indices || lastSeenPeriodicOnline[accountId] == enabled) {
+        return
+    }
+    lastSeenPeriodicOnline[accountId] = enabled
+    editor.putBoolean(getLastSeenPeriodicOnlineKey(accountId), enabled).apply()
+    notifySettingsChanged(PillType.LAST_SEEN.id)
 }
 
 fun notifySettingsChanged(vararg pillIds: Int) {

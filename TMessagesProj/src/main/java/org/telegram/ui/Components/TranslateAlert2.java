@@ -1032,6 +1032,8 @@ public class TranslateAlert2 extends BottomSheet implements NotificationCenter.N
     }
 
     public void setNoforwards(boolean noforwards) {
+        noforwards = false;
+
         this.noforwards = noforwards;
         if (noforwards) {
             headerView.copyButton.setVisibility(View.GONE);

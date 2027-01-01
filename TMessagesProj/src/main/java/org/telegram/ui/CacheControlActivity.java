@@ -2176,7 +2176,7 @@ public class CacheControlActivity extends BaseFragment implements NotificationCe
         public void addColorKeys(HashSet<Integer> colors) {
             colors.add(Theme.key_featuredStickers_addButton);
         }
-        FrameLayout button;
+        public FrameLayout button;
         AnimatedTextView.AnimatedTextDrawable textView;
         AnimatedTextView.AnimatedTextDrawable valueTextView;
 

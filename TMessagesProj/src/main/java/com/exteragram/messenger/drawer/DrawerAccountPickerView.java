@@ -617,7 +617,7 @@ public class DrawerAccountPickerView extends FrameLayout {
             exteraBadgeDrawable.setCurrentAccount(account);
 
             var statusColor = Theme.getColor(COLOR_KEY_STATUS);
-            var emojiStatusId = DialogObject.getEmojiStatusDocumentId(user.emoji_status);
+            var emojiStatusId = DialogObject.getEmojiStatusDocumentId(user, user.emoji_status);
             var isPremium = MessagesController.getInstance(account).isPremiumUser(user);
             var badge = badgeOverride != null ? badgeOverride : BadgesController.INSTANCE.getBadge(user);
 

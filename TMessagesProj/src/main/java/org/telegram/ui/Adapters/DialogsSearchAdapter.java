@@ -30,6 +30,8 @@ import androidx.recyclerview.widget.DefaultItemAnimator;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.radolyn.ayugram.AyuConfig;
+import com.radolyn.ayugram.controllers.search.AyuDeletedSearch;
 import com.exteragram.messenger.utils.network.RemoteUtils;
 import com.exteragram.messenger.utils.ui.SearchQuickAction;
 
@@ -135,6 +137,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
     private final ArrayList<TLRPC.TL_forumTopic> searchTopics = new ArrayList<>();
     private ArrayList<CharSequence> searchResultNames = new ArrayList<>();
     private final ArrayList<MessageObject> searchForumResultMessages = new ArrayList<>();
+    private final ArrayList<MessageObject> searchForumServerMessages = new ArrayList<>();
     private final ArrayList<MessageObject> searchResultMessages = new ArrayList<>();
     private final ArrayList<String> searchResultHashtags = new ArrayList<>();
     public final ArrayList<TLGen_SponsoredPeer> sponsoredPeers = new ArrayList<>();
@@ -154,6 +157,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
     private int needMessagesSearch;
     private boolean messagesSearchEndReached;
     private boolean localMessagesSearchEndReached;
+    private boolean forumServerSearchEndReached;
     public int localMessagesLoadingRow = -1;
     private String lastMessagesSearchString;
     private int lastMessagesSearchFilterFlags;
@@ -178,6 +182,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
     private final Theme.ResourcesProvider resourcesProvider;
 
     private int currentAccount = UserConfig.selectedAccount;
+    private final AyuDeletedSearch ayuDeletedSearch = new AyuDeletedSearch(currentAccount);
 
     private ArrayList<RecentSearchObject> recentSearchObjects = new ArrayList<>();
     private final ArrayList<RecentSearchObject> filteredRecentSearchObjects = new ArrayList<>();
@@ -405,8 +410,11 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
         if (lastMessagesSearchId != lastSearchId) {
             return;
         }
-        if (delegate != null && delegate.getSearchForumDialogId() != 0 && !localMessagesSearchEndReached) {
-            searchForumMessagesInternal(lastMessagesSearchString, lastMessagesSearchId);
+        if (delegate != null && delegate.getSearchForumDialogId() != 0) {
+            // searchMessagesInternal() would clear the forum results
+            if (!localMessagesSearchEndReached) {
+                searchForumMessagesInternal(lastMessagesSearchString, lastMessagesSearchId);
+            }
         } else {
             searchMessagesInternal(lastMessagesSearchString, lastMessagesSearchId);
         }
@@ -431,6 +439,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
             filteredRecentQuery = null;
             searchResultMessages.clear();
             searchForumResultMessages.clear();
+            ayuDeletedSearch.reset();
             lastForumReqId = 0;
             lastMessagesSearchString = null;
             searchWas = false;
@@ -444,16 +453,26 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
 
         final long dialogId = delegate.getSearchForumDialogId();
 
+        final boolean nextPage = query.equals(lastMessagesSearchString);
+        if (!nextPage) {
+            forumServerSearchEndReached = false;
+            ayuDeletedSearch.start(query.trim(), dialogId, 0, 0);
+        } else if (forumServerSearchEndReached) {
+            loadForumDeletedMessages();
+            return;
+        }
+
         final TLMethod_messages_search req = new TLMethod_messages_search();
         req.limit = 20;
         req.q = query;
         req.filter = new TLGen_MessagesFilter_inputMessagesFilterEmpty();
         req.peer = MessagesController.getInstance(currentAccount).getInputPeer(dialogId);
-        if (query.equals(lastMessagesSearchString) && !searchForumResultMessages.isEmpty()) {
-            req.add_offset = searchForumResultMessages.size();
+        if (nextPage && !searchForumServerMessages.isEmpty()) {
+            req.add_offset = searchForumServerMessages.size();
         }
         lastMessagesSearchString = query;
         final int currentReqId = ++lastForumReqId;
+        final AyuDeletedSearch.Session deletedSession = ayuDeletedSearch.getSession();
         reqForumId = ConnectionsManager.getInstance(currentAccount).sendRequest(req, (response, error) -> {
             final ArrayList<MessageObject> messageObjects = new ArrayList<>();
             if (error == null) {
@@ -475,7 +494,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                     messageObject.setQuery(query);
                 }
             }
-            AndroidUtilities.runOnUIThread(() -> {
+            AyuDeletedSearch.afterServerPage(deletedSession, messageObjects, () -> {
                 if (currentReqId == lastForumReqId && (searchId <= 0 || searchId == lastSearchId)) {
                     waitingResponseCount--;
                     if (error == null) {
@@ -485,7 +504,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                         MessagesController.getInstance(currentAccount).putUsers(res.users, false);
                         MessagesController.getInstance(currentAccount).putChats(res.chats, false);
                         if (req.add_offset == 0) {
-                            searchForumResultMessages.clear();
+                            searchForumServerMessages.clear();
                         }
                         nextSearchRate = res.next_rate;
                         for (int a = 0; a < res.messages.size(); a++) {
@@ -495,10 +514,11 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                             if (maxId != 0 && message.id <= maxId) {
                                 continue;
                             }
-                            searchForumResultMessages.add(messageObjects.get(a));
+                            searchForumServerMessages.add(messageObjects.get(a));
                         }
                         searchWas = true;
-                        localMessagesSearchEndReached = res.messages.size() != 20;
+                        forumServerSearchEndReached = res.messages.size() != 20;
+                        mergeForumDeletedMessages();
                         if (searchId > 0) {
                             lastMessagesSearchId = searchId;
                             if (lastLocalSearchId != searchId) {
@@ -514,11 +534,31 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                             delegate.runResultsEnterAnimation();
                         }
                         notifyDataSetChanged();
+                        if (forumServerSearchEndReached) {
+                            loadForumDeletedMessages();
+                        }
                     }
                 }
                 reqForumId = 0;
             });
         }, ConnectionsManager.RequestFlagFailOnServerErrors);
+    }
+
+    private void mergeForumDeletedMessages() {
+        searchForumResultMessages.clear();
+        searchForumResultMessages.addAll(searchForumServerMessages);
+        ayuDeletedSearch.merge(searchForumResultMessages);
+        localMessagesSearchEndReached = forumServerSearchEndReached && !ayuDeletedSearch.hasMore();
+    }
+
+    private void loadForumDeletedMessages() {
+        ayuDeletedSearch.loadTail(() -> {
+            mergeForumDeletedMessages();
+            if (delegate != null) {
+                delegate.runResultsEnterAnimation();
+            }
+            notifyDataSetChanged();
+        });
     }
 
     private void searchTopics(final String query) {
@@ -552,6 +592,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
             filteredRecentQuery = null;
             searchResultMessages.clear();
             searchForumResultMessages.clear();
+            ayuDeletedSearch.reset();
             lastReqId = 0;
             lastMessagesSearchString = null;
             lastMessagesSearchFilterFlags = 0;
@@ -1190,7 +1231,7 @@ public class DialogsSearchAdapter extends RecyclerListView.SelectionAdapter {
                         MessagesController.getInstance(currentAccount).putUsers(r.users, true);
                         MessagesController.getInstance(currentAccount).putChats(r.chats, true);
 
-                        if (RemoteUtils.getBooleanConfigValue(RemoteUtils.HIDE_ADS, false)) {
+                        if (AyuConfig.getDisableAds() || RemoteUtils.getBooleanConfigValue(RemoteUtils.HIDE_ADS, false)) {
                             for (var peer : r.peers) {
                                 seenSponsoredPeer(peer);
                             }

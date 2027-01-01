@@ -637,6 +637,10 @@ public class EditTextEmoji extends FrameLayout implements NotificationCenter.Not
     @Override
     protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        if (destroyed && sizeNotifierLayout != null) {
+            destroyed = false;
+            sizeNotifierLayout.addDelegate(this);
+        }
         NotificationCenter.getGlobalInstance().addWeakObserver(this, NotificationCenter.emojiLoaded);
     }
 

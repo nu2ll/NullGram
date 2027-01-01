@@ -15,7 +15,6 @@
 package com.exteragram.messenger.api.db
 
 import com.exteragram.messenger.api.dto.AddedRegDateDTO
-import com.exteragram.messenger.api.dto.BoostySubscriberDTO
 import com.exteragram.messenger.api.dto.NowPlayingInfoDTO
 import com.exteragram.messenger.api.dto.ProfileDTO
 import com.exteragram.messenger.utils.backgroundScope
@@ -110,31 +109,4 @@ object DatabaseHelper {
         }
     }
 
-    suspend fun insertBoostySubscribers(subscribers: List<BoostySubscriberDTO>): Boolean {
-        return try {
-            ExteraDatabase.getInstance().boostySubscriberDao().replaceSubscribers(subscribers)
-            true
-        } catch (e: CancellationException) {
-            throw e
-        } catch (t: Throwable) {
-            FileLog.e(t)
-            false
-        }
-    }
-
-    @JvmStatic
-    fun getBoostySubscribers(callback: Consumer<List<BoostySubscriberDTO>>) {
-        scope.launch {
-            try {
-                val subscribers = ExteraDatabase.getInstance().boostySubscriberDao().getAll()
-                val sortedSubscribers = subscribers.sortedByDescending { it.totalAmountRub }
-                callback.accept(sortedSubscribers)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (t: Throwable) {
-                FileLog.e(t)
-                callback.accept(emptyList())
-            }
-        }
-    }
 }

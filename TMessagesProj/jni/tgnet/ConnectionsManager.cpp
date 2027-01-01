@@ -653,6 +653,7 @@ bool ConnectionsManager::processRequestResult(Request *request, std::unique_ptr<
             static std::string authRestart = "AUTH_RESTART";
             static std::string authKeyPermEmpty = "AUTH_KEY_PERM_EMPTY";
             static std::string workerBusy = "WORKER_BUSY_TOO_LONG_RETRY";
+            static std::string layerInvalid = "CONNECTION_LAYER_INVALID";
             static std::string integrityCheckClassic = "INTEGRITY_CHECK_CLASSIC_";
             std::string project;
             std::string nonce;
@@ -674,6 +675,25 @@ bool ConnectionsManager::processRequestResult(Request *request, std::unique_ptr<
                 if (delegate != nullptr) {
                     delegate->onIntegrityCheckClassic(instanceNum, request->requestToken, project, nonce);
                 }
+            } else if (error->error_code == 400 && error->error_message.find(layerInvalid) != std::string::npos && currentUserId == 0 && !datacenter->isCdnDatacenter) {
+                // The key was made by a client of another layer: the request goes again under a new key.
+                discardResponse = true;
+                request->minStartTime = (int32_t) (getCurrentTimeMonotonicMillis() / 1000 + 1);
+                request->startTime = 0;
+                request->startTimeMillis = 0;
+                uint32_t invalidDatacenterId = datacenter->getDatacenterId();
+                int64_t invalidKeyId = datacenter->getPermanentAuthKeyId();
+                // The caller still uses the session, so it is destroyed later.
+                scheduleTask([&, invalidDatacenterId, invalidKeyId] {
+                    Datacenter *invalidDatacenter = getDatacenterWithId(invalidDatacenterId);
+                    if (currentUserId != 0 || invalidDatacenter == nullptr || invalidDatacenter->getPermanentAuthKeyId() != invalidKeyId) {
+                        return;
+                    }
+                    resetDatacenterKeys((int32_t) invalidDatacenterId);
+                    saveConfig();
+                    processRequestQueue();
+                });
+                if (LOGS_ENABLED) DEBUG_E("CONNECTION_LAYER_INVALID recovery: on inactive slot");
             } else {
                 bool failServerErrors = (request->requestFlags & RequestFlagFailOnServerErrors) == 0 || processEvenFailed;
                 bool exceptFloodWait = (request->requestFlags & RequestFlagFailOnServerErrorsExceptFloodWait) != 0;
@@ -1767,6 +1787,29 @@ void ConnectionsManager::setLangCode(std::string langCode) {
         engineApplyEnvironment();
         saveConfig();
     });
+}
+
+// Drops the permanent and temporary keys of a datacenter (-1 for all) with its sessions; its requests go again under the
+// new keys, which processRequestQueue makes.
+void ConnectionsManager::resetDatacenterKeys(int32_t datacenterId) {
+    for (auto & datacenter : datacenters) {
+        if (datacenterId != -1 && datacenter.second->getDatacenterId() != (uint32_t) datacenterId) {
+            continue;
+        }
+        datacenter.second->clearAuthKey();
+        datacenter.second->authorized = false;
+        datacenter.second->resetExportAuthorizationPause();
+        clearRequestsForDatacenter(datacenter.second);
+    }
+    engineDestroySessions(datacenterId);
+    for (auto iter = engine->temporaryKeys.begin(); iter != engine->temporaryKeys.end();) {
+        if (datacenterId == -1 || (uint32_t) (iter->first >> 1) == (uint32_t) datacenterId) {
+            iter = engine->temporaryKeys.erase(iter);
+        } else {
+            iter++;
+        }
+    }
+    engineSaveTemporaryKeys();
 }
 
 void ConnectionsManager::setRegId(std::string regId) {
