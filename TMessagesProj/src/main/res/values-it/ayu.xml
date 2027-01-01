@@ -272,7 +272,7 @@ Evita di usarla su reti inaffidabili.</string>
   <string name="IconAlternative">NullGram Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">extera</string>
+  <string name="IconExtera">Null</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
@@ -362,7 +362,7 @@ Evita di usarla su reti inaffidabili.</string>
   <string name="SuggestGhostModeStoryActionTextNo">No</string>
   <string name="FirstLaunchAlert">NullGram è un software **gratuito** e deve essere scaricato solo dalle nostre **fonti ufficiali**. Ti assumi la **piena responsabilità** dell\'utilizzo di questa applicazione con il tuo account.</string>
   <string name="LocalPremiumAlert">Con Telegram Premium in locale non otterrai limiti aumentati né potrai inviare emoji animate. Gli altri utenti non vedranno la tua emoji premium e il colore delle citazioni.</string>
-  <string name="ExteraChatsAlert">Non fare domande relative ad **NullGram** nelle chat di **exteraGram**. Se hai bisogno di aiuto, chiedi nella chat ufficiale di **NullGram**.</string>
+  <string name="ExteraChatsAlert">Non fare domande relative ad **NullGram** nelle chat di **NullGram**. Se hai bisogno di aiuto, chiedi nella chat ufficiale di **NullGram**.</string>
   <string name="HideNextViewsDescriptionAyu">Nascondi le mie visualizzazioni per sempre, finché la Modalità Fantasma non viene disabilitata.</string>
   <string name="EnableGhostModeStories">Attiva Modalità Fantasma</string>
   <string name="GhostModeIsActive">Modalità Fantasma attiva</string>
@@ -430,11 +430,11 @@ Puoi usarlo per un traduttore con limitazioni e alcune funzioni **in locale** di
   <string name="DonateInfoV0">Offrici un caffè o aiutaci a mantenere attivo il server di aggiornamento. Se cerchi un badge, guarda sopra — al momento non lo assegniamo.</string>
   <string name="DonateInfoV1">Offrici un caffè o aiutaci a mantenere attivo il server di aggiornamento.</string>
   <string name="DonateInfoV2">Offrici un caffè o aiutaci a mantenere attivo il server di aggiornamento. Scrivi a **%1$s** dopo la **donazione**.</string>
-  <string name="DeveloperPopup">**{item}** fa parte del team di sviluppo di **exteraGram**.</string>
-  <string name="SupporterPopup">**{item}** ha supportato lo sviluppo di **exteraGram** o **NullGram** e ha ricevuto un badge unico.</string>
-  <string name="OfficialResourcePopup">**{item}** è una risorsa ufficiale di **exteraGram** o **NullGram**.</string>
+  <string name="DeveloperPopup">**{item}** fa parte del team di sviluppo di **NullGram**.</string>
+  <string name="SupporterPopup">**{item}** ha supportato lo sviluppo di **NullGram** o **NullGram** e ha ricevuto un badge unico.</string>
+  <string name="OfficialResourcePopup">**{item}** è una risorsa ufficiale di **NullGram** o **NullGram**.</string>
   <string name="SessionInfoOfficialApp">App ufficiale</string>
-  <string name="SettingsDescription">Solo un client basato su exteraGram pensato per funzionalità che violano i ToS.</string>
+  <string name="SettingsDescription">Solo un client basato su NullGram pensato per funzionalità che violano i ToS.</string>
   <string name="SecretMessageTecno">I telefoni Tecno sono i migliori.</string>
   <string name="SecretMessageXiaomiSuccess">Stai usando un buon telefono.</string>
   <string name="SecretMessageXiaomiWarning">Compra un Pixel, non invischiarti con Xiaomi.</string>

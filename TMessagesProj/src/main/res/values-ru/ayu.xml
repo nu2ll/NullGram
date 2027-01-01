@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">Настройки NullGram</string>
+  <string name="AyuPreferences">Настройки НуллГрам</string>
   <string name="AyuPreferencesInfo">Режим призрака, шпион, фильтры</string>
   <string name="DocsText">Документация</string>
   <string name="CategoryGeneral">Основные</string>
@@ -155,7 +155,7 @@
   <string name="SettingsBiggerWindow">Увеличить размер окна</string>
   <string name="SettingsIncreaseWebviewHeight">Увеличить высоту</string>
   <string name="SettingsIncreaseWebviewWidth">Увеличить ширину</string>
-  <string name="ExportDataTitle">Экспортировать базу данных NullGram?</string>
+  <string name="ExportDataTitle">Экспортировать базу данных НуллГрам?</string>
   <string name="ExportDataDescription">Выберите версию совместимости, затем место для сохранения базы данных.</string>
   <string name="ExportDataConfirm">Выбрать место</string>
   <string name="ExportDataCancel">Нет, закрыть окно</string>
@@ -163,7 +163,7 @@
   <string name="ExportDataFailure">Не удалось экспортировать базу данных.</string>
   <string name="ExportDataCompatHeader">Версия совместимости</string>
   <string name="ImportDataNotFound">База данных отсутствует.</string>
-  <string name="ImportDataTitle">Импортировать базу данных NullGram?</string>
+  <string name="ImportDataTitle">Импортировать базу данных НуллГрам?</string>
   <string name="ImportDataDescription">Выберите способ импорта, затем файл базы данных.</string>
   <string name="ImportDataConfirm">Выбрать файл</string>
   <string name="ImportDataCancel">Нет, закрыть окно</string>
@@ -269,18 +269,18 @@
   <string name="FiltersClearPopupAltActionText">Очистить неизвестные</string>
   <string name="AppIconHeader">Иконка приложения</string>
   <string name="IconDefault">Обычная</string>
-  <string name="IconAlternative">NullGram Alt</string>
+  <string name="IconAlternative">НуллГрам Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">extera</string>
+  <string name="IconExtera">Нулл</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">Включить WAL-режим</string>
   <string name="PushNotificationCount">Кол-во FCM-уведомлений</string>
-  <string name="AyuAttachments">Папка вложений NullGram</string>
-  <string name="AyuDatabase">База данных сообщений NullGram</string>
+  <string name="AyuAttachments">Папка вложений НуллГрам</string>
+  <string name="AyuDatabase">База данных сообщений НуллГрам</string>
   <string name="TelegramCacheDatabase">База данных сообщений Telegram</string>
   <string name="ConfirmationsTitle">Подтверждения</string>
   <string name="StickerConfirmation">Для стикеров</string>
@@ -360,9 +360,9 @@
   <string name="SuggestGhostModeStoryText">Вы хотите включить **Режим призрака** перед просмотром истории?</string>
   <string name="SuggestGhostModeStoryActionTextYes">Да</string>
   <string name="SuggestGhostModeStoryActionTextNo">Нет</string>
-  <string name="FirstLaunchAlert">NullGram - это **бесплатный** клиент, который следует скачивать только из официальных источников. Вы принимаете на себя **полную ответственность** за использование этого приложения со своим аккаунтом.</string>
+  <string name="FirstLaunchAlert">НуллГрам - это **бесплатный** клиент, который следует скачивать только из официальных источников. Вы принимаете на себя **полную ответственность** за использование этого приложения со своим аккаунтом.</string>
   <string name="LocalPremiumAlert">С локальным Telegram Premium вы не получите увеличение лимитов и не сможете отправлять анимированные эмодзи. Другие пользователи не увидят ваш премиум статус и цвет цитат.</string>
-  <string name="ExteraChatsAlert">Не задавайте вопросы об **NullGram** в чатах **exteraGram**. Если вам нужна помощь, спросите в официальном чате **NullGram**.</string>
+  <string name="ExteraChatsAlert">Не задавайте вопросы об **НуллГрам** в чатах **НуллГрам**. Если вам нужна помощь, спросите в официальном чате **НуллГрам**.</string>
   <string name="HideNextViewsDescriptionAyu">Скрывать мои просмотры всегда, пока режим призрака не будет выключен.</string>
   <string name="EnableGhostModeStories">Включить режим призрака</string>
   <string name="GhostModeIsActive">Режим призрака включён</string>
@@ -422,7 +422,7 @@
   <string name="SearchByIDResults">Найдено по ID</string>
   <string name="ContextCopyCallbackData">Скопировать callback-данные</string>
   <string name="RepeatMessage">Повторить сообщение</string>
-  <string name="RegisterURLScheme">Ассоциировать ссылки с NullGram</string>
+  <string name="RegisterURLScheme">Ассоциировать ссылки с НуллГрам</string>
   <string name="SessionTerminated">Сессия **%1$s** завершена. Вы всё ещё можете просматривать кэш.</string>
   <string name="InvalidConnectionLayerNote">Необходимо перезайти в аккаунт из-за ошибки при обновлении.</string>
   <string name="LocalPremiumNotice">Вы используете **локальный** Telegram Premium.
@@ -430,11 +430,11 @@
   <string name="DonateInfoV0">Угостите нас кофейком или помогите с расходами на сервер обновлений. Если вам нужен значок - смотрите выше, сейчас мы их не выдаем.</string>
   <string name="DonateInfoV1">Угостите нас кофейком или помогите с расходами на сервер обновлений.</string>
   <string name="DonateInfoV2">Угостите нас кофейком или помогите с расходами на сервер обновлений. Напишите **%1$s** после **пожертвования**.</string>
-  <string name="DeveloperPopup">**{item}** является членом команды разработчиков **exteraGram**.</string>
-  <string name="SupporterPopup">**{item}** поддержал(а) разработку **exteraGram** или **NullGram** и получил(а) уникальный значок.</string>
-  <string name="OfficialResourcePopup">**{item}** является официальным ресурсом **exteraGram** или **NullGram**.</string>
+  <string name="DeveloperPopup">**{item}** является членом команды разработчиков **НуллГрам**.</string>
+  <string name="SupporterPopup">**{item}** поддержал(а) разработку **НуллГрам** или **НуллГрам** и получил(а) уникальный значок.</string>
+  <string name="OfficialResourcePopup">**{item}** является официальным ресурсом **НуллГрам** или **НуллГрам**.</string>
   <string name="SessionInfoOfficialApp">Официальное приложение</string>
-  <string name="SettingsDescription">Просто клиент на базе exteraGram с запрещённым функционалом.</string>
+  <string name="SettingsDescription">Просто клиент на базе НуллГрам с запрещённым функционалом.</string>
   <string name="SecretMessageTecno">Телефоны от Tecno — лучшие.</string>
   <string name="SecretMessageXiaomiSuccess">У тебя хороший телефон.</string>
   <string name="SecretMessageXiaomiWarning">Купите Pixel, не ебитесь с Xiaomi.</string>
@@ -447,11 +447,11 @@
   <string name="LoginCompat">Режим совместимости</string>
   <string name="LoginCompatInfo">Может помочь, если не получается войти. Не включайте без необходимости.</string>
   <string name="LoginCompatFailed">Режим совместимости не помог</string>
-  <string name="IntroAbout">Добро пожаловать в NullGram Desktop.
+  <string name="IntroAbout">Добро пожаловать в НуллГрам Desktop.
 Сделайте Telegram своим.</string>
   <string name="AboutText1">Клиент Telegram с запрещённым функционалом на основе {api_link}.</string>
-  <string name="UpdateAyuGram">Обновить NullGram</string>
+  <string name="UpdateAyuGram">Обновить НуллГрам</string>
   <string name="UtilityRestartRequired">Приложение закроется через 5 секунд.</string>
   <string name="GesturesInfo">Двойное нажатие и свайпы по сообщениям</string>
-  <string name="CustomizationOtherSectionsInfo">Больше функций NullGram можно найти в разделах выше.</string>
+  <string name="CustomizationOtherSectionsInfo">Больше функций НуллГрам можно найти в разделах выше.</string>
 </resources>

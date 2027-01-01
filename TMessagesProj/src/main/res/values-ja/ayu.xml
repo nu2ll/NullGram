@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-  <string name="AyuPreferences">NullGram設定</string>
+  <string name="AyuPreferences">ヌルグラム設定</string>
   <string name="AyuPreferencesInfo">Ghost Mode, Spy, Filters</string>
   <string name="DocsText">ドキュメント</string>
   <string name="CategoryGeneral">一般</string>
@@ -78,7 +78,7 @@
   <string name="ExportDatabaseButton">データベースをエクスポート</string>
   <string name="ImportDatabaseButton">データベースをインポート</string>
   <string name="QoLTogglesHeader">便利な機能</string>
-  <string name="KeepAliveService">NullGram通知サービス</string>
+  <string name="KeepAliveService">ヌルグラム通知サービス</string>
   <string name="KeepAliveServiceNote">We recommend migrating to **FCM** version.</string>
   <string name="DisableAds">広告を無効化</string>
   <string name="DisableStories">ストーリー機能を無効化</string>
@@ -155,7 +155,7 @@
   <string name="SettingsBiggerWindow">ウィンドウを拡大</string>
   <string name="SettingsIncreaseWebviewHeight">コンテンツの高さを増やす</string>
   <string name="SettingsIncreaseWebviewWidth">コンテンツの幅を増やす</string>
-  <string name="ExportDataTitle">NullGramデータベースをエクスポートしますか？</string>
+  <string name="ExportDataTitle">ヌルグラムデータベースをエクスポートしますか？</string>
   <string name="ExportDataDescription">互換バージョンを選択し、エクスポートしたデータベースの保存先を選択してください。</string>
   <string name="ExportDataConfirm">保存場所を選択</string>
   <string name="ExportDataCancel">いいえ、ウィンドウを閉じる</string>
@@ -163,7 +163,7 @@
   <string name="ExportDataFailure">データベースのエクスポートに失敗しました。</string>
   <string name="ExportDataCompatHeader">互換バージョン</string>
   <string name="ImportDataNotFound">インポートするデータベースがありません。</string>
-  <string name="ImportDataTitle">NullGramデータベースをインポートしますか？</string>
+  <string name="ImportDataTitle">ヌルグラムデータベースをインポートしますか？</string>
   <string name="ImportDataDescription">インポート方法を選択し、データベースファイルを選択してください。</string>
   <string name="ImportDataConfirm">ファイルを選択</string>
   <string name="ImportDataCancel">いいえ、ウィンドウを閉じる</string>
@@ -269,18 +269,18 @@
   <string name="FiltersClearPopupAltActionText">不明な項目をクリア</string>
   <string name="AppIconHeader">アプリアイコン</string>
   <string name="IconDefault">デフォルト</string>
-  <string name="IconAlternative">NullGram Alt</string>
+  <string name="IconAlternative">ヌルグラム Alt</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">extera</string>
+  <string name="IconExtera">ヌル</string>
   <string name="IconNothing">Nothing</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">WALモードを有効化</string>
   <string name="PushNotificationCount">FCM通知を受信しました</string>
-  <string name="AyuAttachments">NullGram添付フォルダー</string>
-  <string name="AyuDatabase">NullGramメッセージデータベース</string>
+  <string name="AyuAttachments">ヌルグラム添付フォルダー</string>
+  <string name="AyuDatabase">ヌルグラムメッセージデータベース</string>
   <string name="TelegramCacheDatabase">Telegramメッセージデータベース</string>
   <string name="ConfirmationsTitle">送信確認</string>
   <string name="StickerConfirmation">ステッカー</string>
@@ -360,9 +360,9 @@
   <string name="SuggestGhostModeStoryText">ストーリーを表示する前に **匿名モード** を有効化しますか？</string>
   <string name="SuggestGhostModeStoryActionTextYes">はい</string>
   <string name="SuggestGhostModeStoryActionTextNo">いいえ</string>
-  <string name="FirstLaunchAlert">NullGramは**無料の**ソフトウェアです。入手する際は、必ず公式からのみご利用ください。本アプリを使用したアカウントのログインによって生じるいかなる結果についても、すべて自己責任となります。</string>
+  <string name="FirstLaunchAlert">ヌルグラムは**無料の**ソフトウェアです。入手する際は、必ず公式からのみご利用ください。本アプリを使用したアカウントのログインによって生じるいかなる結果についても、すべて自己責任となります。</string>
   <string name="LocalPremiumAlert">ローカルTelegram Premiumを使用している場合、より高い利用上限は適用されず、アニメーション絵文字を送信することもできません。Premium限定の絵文字や引用の色は、他のユーザーには表示されません。</string>
-  <string name="ExteraChatsAlert">**exteraGram** のチャットで **NullGram** に関連する質問をしないでください。ヘルプが必要な場合は、公式の **NullGram** チャットで確認してください。</string>
+  <string name="ExteraChatsAlert">**ヌルグラム** のチャットで **ヌルグラム** に関連する質問をしないでください。ヘルプが必要な場合は、公式の **ヌルグラム** チャットで確認してください。</string>
   <string name="HideNextViewsDescriptionAyu">匿名モードが無効になるまで、閲覧数を非表示にします。</string>
   <string name="EnableGhostModeStories">匿名モードを有効化</string>
   <string name="GhostModeIsActive">匿名モードが有効中</string>
@@ -430,11 +430,11 @@ You may use it for a rate-limited translator and some **local** Telegram Premium
   <string name="DonateInfoV0">Buy us a coffee or keep our update server running. If you need a badge, look above — we don\'t give it at the moment.</string>
   <string name="DonateInfoV1">Buy us a coffee or keep our update server running.</string>
   <string name="DonateInfoV2">Buy us a coffee or keep our update server running. Write to **%1$s** after **donation**.</string>
-  <string name="DeveloperPopup">**{item}**は**exteraGram**開発チームのメンバーです。</string>
-  <string name="SupporterPopup">**{item}** supported the development of **exteraGram** or **NullGram** and received an unique badge.</string>
-  <string name="OfficialResourcePopup">**{item}**は**exteraGram**または**NullGram**の公式リソースです。</string>
+  <string name="DeveloperPopup">**{item}**は**ヌルグラム**開発チームのメンバーです。</string>
+  <string name="SupporterPopup">**{item}** supported the development of **ヌルグラム** or **ヌルグラム** and received an unique badge.</string>
+  <string name="OfficialResourcePopup">**{item}**は**ヌルグラム**または**ヌルグラム**の公式リソースです。</string>
   <string name="SessionInfoOfficialApp">公式アプリ</string>
-  <string name="SettingsDescription">Just an exteraGram based client with ToS-breaking features in mind.</string>
+  <string name="SettingsDescription">Just an ヌルグラム based client with ToS-breaking features in mind.</string>
   <string name="SecretMessageTecno">テクノのスマートフォンが最高です。</string>
   <string name="SecretMessageXiaomiSuccess">あなたは良い携帯電話を使用しています。</string>
   <string name="SecretMessageXiaomiWarning">Pixelを買って、Xiaomiには手を出さないでください。</string>
@@ -447,10 +447,10 @@ You may use it for a rate-limited translator and some **local** Telegram Premium
   <string name="LoginCompat">互換モード</string>
   <string name="LoginCompatInfo">サインインに問題がある場合に役立つことがあります。必要な場合を除き、有効にしないでください。</string>
   <string name="LoginCompatFailed">互換モードが動作しません</string>
-  <string name="IntroAbout">NullGram Desktopへようこそ。Telegramを自分好みにカスタマイズしましょう。</string>
+  <string name="IntroAbout">ヌルグラム Desktopへようこそ。Telegramを自分好みにカスタマイズしましょう。</string>
   <string name="AboutText1">{api_link}をベースにした、Telegramの利用規約に違反するクライアント。</string>
-  <string name="UpdateAyuGram">NullGramを更新</string>
+  <string name="UpdateAyuGram">ヌルグラムを更新</string>
   <string name="UtilityRestartRequired">アプリは5秒後に終了します。</string>
   <string name="GesturesInfo">Double-tap and swipe actions on messages</string>
-  <string name="CustomizationOtherSectionsInfo">You can find more NullGram features in the sections above.</string>
+  <string name="CustomizationOtherSectionsInfo">You can find more ヌルグラム features in the sections above.</string>
 </resources>
