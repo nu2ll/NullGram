@@ -156,7 +156,7 @@
   <string name="SettingsBiggerWindow">نافذة اكبر</string>
   <string name="SettingsIncreaseWebviewHeight">زيادة ارتفاع المحتوي</string>
   <string name="SettingsIncreaseWebviewWidth">زيادة عرض المحتوي</string>
-  <string name="ExportDataTitle">تصدير قاعدة بيانات NullGram ؟</string>
+  <string name="ExportDataTitle">تصدير قاعدة بيانات نولغرام ؟</string>
   <string name="ExportDataDescription">Pick a compatibility version, then choose where to save the exported database.</string>
   <string name="ExportDataConfirm">Choose location</string>
   <string name="ExportDataCancel">لا، إغلاق النافذة</string>
@@ -164,7 +164,7 @@
   <string name="ExportDataFailure">فشل تصدير قاعدة البيانات.</string>
   <string name="ExportDataCompatHeader">Compatibility version</string>
   <string name="ImportDataNotFound">لا توجد قاعدة بيانات للاستيراد.</string>
-  <string name="ImportDataTitle">استيراد قاعدة بيانات NullGram ؟</string>
+  <string name="ImportDataTitle">استيراد قاعدة بيانات نولغرام ؟</string>
   <string name="ImportDataDescription">Choose how to import, then pick a database file.</string>
   <string name="ImportDataConfirm">Choose file</string>
   <string name="ImportDataCancel">لا، إغلاق النافذة</string>
@@ -273,15 +273,15 @@
   <string name="IconAlternative">أبجرام أليت</string>
   <string name="IconDiscord">Discord</string>
   <string name="IconSpotify">Spotify</string>
-  <string name="IconExtera">extera</string>
+  <string name="IconExtera">نول</string>
   <string name="IconNothing">لا شيء</string>
   <string name="IconBard">Google Bard</string>
   <string name="IconYaPlus">Yandex Plus</string>
   <string name="IconAyuTyan">AyuTyan</string>
   <string name="WALMode">تمكين الوضع التجريبي</string>
   <string name="PushNotificationCount">تلقّي إشعارات FCM</string>
-  <string name="AyuAttachments">مجلد مرفقات NullGram</string>
-  <string name="AyuDatabase">قاعدة بيانات رسائل NullGram</string>
+  <string name="AyuAttachments">مجلد مرفقات نولغرام</string>
+  <string name="AyuDatabase">قاعدة بيانات رسائل نولغرام</string>
   <string name="TelegramCacheDatabase">قاعدة بيانات رسائل Telegram</string>
   <string name="ConfirmationsTitle">Send Confirmations</string>
   <string name="StickerConfirmation">Stickers</string>
@@ -361,9 +361,9 @@
   <string name="SuggestGhostModeStoryText">هل تريد تمكين وضع الشبح قبل مشاهدة القصة؟</string>
   <string name="SuggestGhostModeStoryActionTextYes">نعم</string>
   <string name="SuggestGhostModeStoryActionTextNo">لا</string>
-  <string name="FirstLaunchAlert">NullGram برنامج **مجاني**، ويجب الحصول عليه حصريًا من **المصادر الرسمية**. أنت تتحمّل **المسؤولية الكاملة** عن استخدام هذا التطبيق مع حسابك.</string>
+  <string name="FirstLaunchAlert">نولغرام برنامج **مجاني**، ويجب الحصول عليه حصريًا من **المصادر الرسمية**. أنت تتحمّل **المسؤولية الكاملة** عن استخدام هذا التطبيق مع حسابك.</string>
   <string name="LocalPremiumAlert">مع تليجرام المميز المحلي لن تحصل على زيادة في الحدود، ولن تتمكن من إرسال الإيموجي المتحركة. كما أن المستخدمين الآخرين لن يروا إيموجي البريميوم أو لون الاقتباس الخاص بك.</string>
-  <string name="ExteraChatsAlert">لا تطرح أسئلة متعلّقة بـ **NullGram** في محادثات **exteraGram**. إذا احتجت مساعدة، اسأل في الدردشة الرسمية لـ **NullGram**.</string>
+  <string name="ExteraChatsAlert">لا تطرح أسئلة متعلّقة بـ **نولغرام** في محادثات **نولغرام**. إذا احتجت مساعدة، اسأل في الدردشة الرسمية لـ **نولغرام**.</string>
   <string name="HideNextViewsDescriptionAyu">إخفاء مشاهداتي بشكل دائم إلى أن يتم تعطيل وضع الشبح.</string>
   <string name="EnableGhostModeStories">تفعيل وضع الشبح</string>
   <string name="GhostModeIsActive">وضع الشبح **مُفعل**</string>
@@ -431,11 +431,11 @@
   <string name="DonateInfoV0">ادعمنا بشراء كوب قهوة أو بالمساهمة في تشغيل خادم التحديثات. وإذا كنت تبحث عن شارة، انظر إلى الأعلى — فهي غير متاحة حاليًا.</string>
   <string name="DonateInfoV1">ادعمنا بشراء قهوة أو بالمساهمة في تشغيل خادم التحديثات.</string>
   <string name="DonateInfoV2">ادعمنا بشراء قهوة أو بالمساهمة في تشغيل خادم التحديثات، وبعد التبرع راسل **%1$s**.</string>
-  <string name="DeveloperPopup">**{item}** عضو في فريق تطوير exteraGram.</string>
-  <string name="SupporterPopup">**{item}** دعم تطوير exteraGram أو NullGram وحصل على شارة فريدة.</string>
-  <string name="OfficialResourcePopup">**{item}** هو المصدر الرسمي لـ exteraGram أو NullGram.</string>
+  <string name="DeveloperPopup">**{item}** عضو في فريق تطوير نولغرام.</string>
+  <string name="SupporterPopup">**{item}** دعم تطوير نولغرام أو نولغرام وحصل على شارة فريدة.</string>
+  <string name="OfficialResourcePopup">**{item}** هو المصدر الرسمي لـ نولغرام أو نولغرام.</string>
   <string name="SessionInfoOfficialApp">تطبيق رسمي</string>
-  <string name="SettingsDescription">مجرد نسخة مبنية على exteraGram مع التركيز على ميزات تخالف شروط الخدمة.</string>
+  <string name="SettingsDescription">مجرد نسخة مبنية على نولغرام مع التركيز على ميزات تخالف شروط الخدمة.</string>
   <string name="SecretMessageTecno">هواتف التيكنو هي الأفضل.</string>
   <string name="SecretMessageXiaomiSuccess">أنت تستخدم هاتفًا جيداً.</string>
   <string name="SecretMessageXiaomiWarning">اشتري بيكسل، لا تقلل من شياومي.</string>
@@ -448,11 +448,11 @@
   <string name="LoginCompat">Compatibility mode</string>
   <string name="LoginCompatInfo">May help you sign in if you\'re having issues. Don\'t enable it unless you need to.</string>
   <string name="LoginCompatFailed">Compatibility mode didn\'t work</string>
-  <string name="IntroAbout">مرحبًا بك في NullGram لسطح المكتب.
+  <string name="IntroAbout">مرحبًا بك في نولغرام لسطح المكتب.
 خصّص تيليجرام كما تريد.</string>
   <string name="AboutText1">نسخة تيليجرام تخالف شروط الخدمة ومبني على {api_link}.</string>
-  <string name="UpdateAyuGram">تحديث NullGram</string>
+  <string name="UpdateAyuGram">تحديث نولغرام</string>
   <string name="UtilityRestartRequired">سيتم إغلاق التطبيق خلال 5 ثوانٍ.</string>
   <string name="GesturesInfo">Double-tap and swipe actions on messages</string>
-  <string name="CustomizationOtherSectionsInfo">You can find more NullGram features in the sections above.</string>
+  <string name="CustomizationOtherSectionsInfo">You can find more نولغرام features in the sections above.</string>
 </resources>
