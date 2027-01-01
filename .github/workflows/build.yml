@@ -203,7 +203,7 @@ jobs:
       - name: Apply NullGram icons
         run: |
           sudo apt-get install -y webp librsvg2-bin
-          python3 nullicons/apply.py
+          python3 null/apply.py
           gradle :TMessagesProj:generateAppIcons
           git add TMessagesProj/appicons TMessagesProj/src/main/res-appicons \
             TMessagesProj/src/main/AndroidManifest-appicons.xml \
